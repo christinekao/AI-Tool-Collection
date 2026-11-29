@@ -1,3 +1,12 @@
+# Phase 3｜既有 Resource→Concept 關聯證據審查 06（2026-11-29）
+
+- #146 已合併；十份歷史報告與 286 個現行 Resource ID 去重比對：233 已審、53 待審。
+- [Evidence 06](CONCEPT_RELATION_EVIDENCE_06_20261129.md)：下一批 30 筆（openrouter-ai 至 sona-orbit-parroting），97 個出向配對，S 44、P 39、W 14；六批逐邊合計 567（S 211、P 261、W 95）。
+- 累計 263/286 Resource 局部證據對照，剩 23。前 83 筆非全數逐邊審查，不混入 567 分母。下一輪完成最後 23 筆後統一整理候選。
+- 資料政策、可逆隱私及憑證隔離分開；任務治理與獨立行為驗收分開；受限 UI 生成、素材編輯及視覺證據分開。維持正式 refs、Canonical、Graph、Schema、Tags、網站及權限；W 非刪除授權。
+
+---
+
 # Phase 3｜既有 Resource→Concept 關聯證據審查 05（2026-11-29）
 
 - #145 已合併；九份歷史報告與 286 個現行 Resource ID 去重比對：203 已審、83 待審。
