@@ -153839,11 +153839,11 @@
       "title": "Agent Credential Isolation",
       "coreProblem": "如果 Agent 可以直接讀取與持有所有 API keys / secrets，一次 prompt injection 或工具誤用就可能擴大成高權限事故。",
       "solutionMethods": [
-        "讓 Agent 使用 capability，而不是直接取得 secret",
-        "在 Agent 與外部服務間加入 Gatekeeper / broker",
-        "依服務與操作範圍分離 credentials",
-        "使用最小權限與可撤銷授權",
-        "以 company-scoped secrets、short-lived credentials 與 RBAC 控制每個 Agent 能接觸的能力與資料"
+        "先建立 Agent identity 與可呼叫 capability 的對照表；請求包含身份、資源、操作、目的及有效期限，而非 API key。",
+        "由可信任的 broker 在工具／服務邊界驗證身份及政策，僅取用對應服務、scope 與期限的憑證；不允許模型自行指定任意憑證。",
+        "優先使用短期、最小權限、可個別撤銷的授權；角色與 Agent 只得到其工作必要的讀寫能力。",
+        "控制子程序環境、工具回覆、錯誤、日誌與追蹤資料，不讓秘密透過替代入口洩出。",
+        "以隔離測試確認正常操作可通過、其他 Agent 或越權操作被拒、撤銷後不可重用；驗證在途工作與快取憑證如何失效。"
       ],
       "tradeoffs": [
         "憑證代理增加延遲與依賴，需要可用性設計。",
@@ -153854,17 +153854,18 @@
         "需要針對特定 Agent 或工作立即撤銷權限。"
       ],
       "antiPatterns": [
-        "在 Prompt、工具回覆或 Log 中暴露長期 API Key。",
-        "讓唯讀 Agent 共用具有刪除權限的憑證。"
+        "在 Prompt、工具回覆、環境變數或 Log 暴露長期 API Key。",
+        "所有 Agent 共用具寫入及刪除權限的憑證，再依 Prompt 要求唯讀。",
+        "將 ZDR、登入、預算提醒、記憶隔離或欄位遮蔽直接視為完整的逐 Agent 憑證隔離。"
       ],
       "examples": [
-        "Cloudflare Gatekeeper pattern",
-        "cloudflare/cloudflare-os",
-        "Paperclip"
+        "機制參考（部分支持）：Cloudflare OS Gatekeeper 的存取及動作核准；不代表全部憑證隔離已驗證。",
+        "機制參考（部分支持）：Pomerado 的 credential policy／敏感欄位辨識，OpenChatX 的子程序環境控制；仍缺逐 Agent scope、儲存與撤銷測試。",
+        "反例：Paperclip 預算及審批、OpenRouter 的 ZDR、AI Usage Bar 的額度正規化，都不能單獨證明憑證隔離。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-29",
       "tags": [
         "security",
         "credentials",
@@ -153882,14 +153883,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.3-semantic-audit"
       },
-      "definition": "將 Agent 的操作請求與憑證持有權分離；由受控代理以最小權限執行並可個別撤銷，不在模型上下文放置金鑰。",
+      "definition": "Agent 可以提出要執行的操作，但不應直接持有外部服務的憑證。由可信任的執行代理依 Agent 身分、資源、操作範圍與有效期限核准並代為執行，將秘密留在模型及其工具回覆之外，且能獨立撤銷授權。憑證隔離不等於資料去識別、模型供應商資料政策或單純登入。",
       "applicationScenarios": [
         "示意：HR Agent 經代理查詢報表，不直接取得 Workday Token。",
         "示意：社群 Agent 僅提供草稿，發布服務獨立持有憑證。"
       ],
       "validationQuestions": [
-        "Agent 能否透過任一回覆或日誌取得真實憑證？",
-        "撤銷權限後，既有 Token 和執行中的工作是否一併受限？"
+        "使用測試 Agent A 與 B 的不同身分／scope，A 能讀自己的授權資料、但嘗試讀 B 的資源是否確實被拒絕？",
+        "模型輸入、工具回覆、錯誤、子程序環境與日誌是否均無真實憑證？",
+        "撤銷 A 的授權後，舊憑證、重試、在途工作及其他替代執行入口是否符合明確的失效契約？",
+        "拒絕紀錄能否回查至身份、資源、操作與政策版本，但不記錄 secret？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -153927,10 +153930,10 @@
           "decision": "reused",
           "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
         },
-        "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+          "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
         }
       }
     },
@@ -155335,11 +155338,11 @@
       "title": "Confidence-Gated Automation",
       "coreProblem": "自動化系統若只看模型輸出的 top answer，不知道模型對答案有多不確定，就很難決定何時可以自動執行、何時應升級到人工或更強模型。",
       "solutionMethods": [
-        "讓 decision model 輸出可解讀的 confidence / probability",
-        "設定高信心閾值：高於門檻才允許自動 action",
-        "低信心時升級到 human review 或更強模型",
-        "在實際 domain 上校準 probability，而不是直接相信 raw confidence",
-        "特別檢查模型是否存在『高信心但錯誤』的語言或資料分佈"
+        "定義任務、可接受的錯誤類型及不同錯誤成本；準備與實際資料分佈相符且獨立的標註評估集。",
+        "收集模型分數與真實結果；比較各分數區間的實際正確率與樣本數，必要時校準，另以保留測試集評估。",
+        "依風險選擇閾值，量測自動處理覆蓋率、錯誤率及人工覆核量；資料不足、低信心或未見情境轉人工／升級。",
+        "型別驗證、來源完整性、權限與不可逆操作核准是獨立 Gate，不可被高信心跳過。",
+        "部署後追蹤分佈變動、高信心錯誤與人工回饋；達到停止條件時降低自動處理範圍或重新校準。"
       ],
       "tradeoffs": [
         "保守閾值降低錯誤操作，但增加人工量和延遲。",
@@ -155354,14 +155357,13 @@
         "讓信心分數跳過不可逆操作的安全 Gate。"
       ],
       "examples": [
-        "Laya confidence gating",
-        "human escalation threshold",
-        "model escalation policy",
-        "Laya"
+        "機制參考（部分支持）：Laya 的結構化決策檢查與溫度限制，以及 Jev 的型別化決策與信心資訊；尚未證明任務實際校準、門檻及升級效果。",
+        "反例：n8n 條件分支、股票或收藏排名、公司名稱規則、單一模型回報 0.95，不等於 95% 實際正確率。",
+        "示意：資料抽取 100 筆中，模型標為高信心的 80 筆仍有 8 筆錯誤；該區間觀察正確率為 90%，不是模型自報分數。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-29",
       "tags": [
         "confidence",
         "calibration",
@@ -155380,14 +155382,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "將經校準的模型不確定性轉成執行門檻：僅在資料充足且風險可接受時自動處理，其他轉人工或升級。",
+      "definition": "將模型對任務結果的不確定性，以實際標註資料校準成可用的可靠度估計，再依錯誤成本、資料完整性及獨立政策決定自動處理、拒答、升級或人工覆核。信心分數不是正確性保證，也不能取代高風險操作的授權。",
       "applicationScenarios": [
         "示意：招聘資料抽取的歧義欄位轉 Recruiter 人工確認。",
         "示意：帳務差異只有來源與金額均符合時才自動結案。"
       ],
       "validationQuestions": [
-        "各信心區間的實際錯誤率是否有足夠樣本？",
-        "高風險操作是否另有不可跳過的審批條件？"
+        "是否使用獨立標註資料而非模型自評，核對不同信心區間的正確率與樣本量？",
+        "在固定閾值下，自動處理的錯誤率、覆蓋率、人工量與高風險錯誤是否符合預先規格？",
+        "低信心、缺資料、未見情境及高信心錯誤各會如何處理？",
+        "模型版本、語言、來源分佈改變時，何時停止自動化並重新校準？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -155425,10 +155429,10 @@
           "decision": "reused",
           "reason": "重用現有 Concept，不推測新增正式 Typed References。"
         },
-        "riskNotes": "所有情境只是尚未實測的示意，第三方來源、授權、Runtime 和外部整合未查證。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "僅內容整理，未實際執行外部模型或流程；CI 須另外檢查。"
+          "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
         }
       }
     },
@@ -156501,13 +156505,11 @@
       "title": "Design ↔ Code Loop",
       "coreProblem": "設計與程式實作分離時，reference、UI draft 與實際 code 容易在 handoff 中失真，修改也需要人工往返。",
       "solutionMethods": [
-        "從 prompt / screenshot / reference 生成 UI draft",
-        "把設計輸出轉成可編輯的前端程式碼",
-        "讓 Agent 透過 MCP 直接操作設計工具",
-        "支援 code-to-design / design-to-code 的反覆迭代與視覺驗收",
-        "先 shape UX/UI，再進入 build，而不是讓 Agent 邊寫 code 邊臨時決定產品與視覺結構",
-        "在 live browser 中生成與比較 visual variants，再把選擇回寫到實際前端實作",
-        "把 motion implementation 也納入 design-to-code：從設計意圖映射到 timeline、ScrollTrigger、framework lifecycle 與 cleanup，而不是只把動畫當 decoration"
+        "先確認使用者任務、資訊架構、元件狀態、設計 Token 與完成條件；保留可比較的規格及畫面版本。",
+        "產出可編輯設計稿或視覺變體，將選定方案映射至現有元件、資料契約及程式碼；可用 MCP 協助但不是必要條件。",
+        "在真實瀏覽器以固定資料、視窗尺寸及操作步驟比較實作，檢查鍵盤、響應式、loading／empty／error 與實際互動。",
+        "對差異判斷是設計意圖、元件契約或實作錯誤；修正對應來源，保留前後版本及差異理由，再重新驗收。",
+        "若包含動畫，明確記錄觸發、狀態、時間軸、cleanup 與 reduced motion；避免只比較靜態截圖。"
       ],
       "tradeoffs": [
         "雙向同步減少手動交接，但設計元件不一定能一對一對映程式行為。",
@@ -156522,16 +156524,13 @@
         "只看靜態截圖，不實測鍵盤、回應式與錯誤狀態。"
       ],
       "examples": [
-        "Google Stitch",
-        "Stitch MCP",
-        "Stitch Skills",
-        "abi/screenshot-to-code",
-        "Impeccable",
-        "GSAP Skills"
+        "機制參考（部分支持）：Stitch／Stitch Skills 提供設計生成、修改與資產取得；Stitch MCP 提供 SDK 回應及下載契約。",
+        "機制參考（部分支持）：FigCC 的 Figma 選取摘要與 Bridge 寫入驗收契約；Impeccable／Taste Skill 的畫面審查規則與 Gate；未實測完整雙向閉環。",
+        "示意：先比較兩個 Dashboard 篩選設計，再實作選定版本；用固定資料測試篩選、鍵盤及行動版，修正差異後再回歸。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-29",
       "tags": [
         "design-to-code",
         "code-to-design",
@@ -156551,14 +156550,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "將設計意圖、可編輯視覺稿、實作與真實瀏覽器驗收連成反覆回饋，確保每輪修改可回溯至規格及視覺差異。",
+      "definition": "把設計意圖、可編輯視覺稿、程式實作及真實瀏覽器／使用情境驗收接成可重複的回饋迴圈。每輪以同一需求、元件狀態、可及性和行為契約比較設計與實際畫面，再將差異回寫設計或程式；一次性生成、元件安裝與部署都不是完整閉環。",
       "applicationScenarios": [
         "示意：以 Figma 元件和現有 React Primitives 對照實作，再跑行動版差異檢查。",
         "示意：製作儀表板先比較兩種篩選互動，再由實際資料驗收。"
       ],
       "validationQuestions": [
-        "設計與程式是否共享元件狀態與 Token 契約？",
-        "每輪視覺改善是否經真實 Browser、無障礙和回歸驗證？"
+        "是否能以同一需求與元件狀態對照設計版本、程式 diff 和實際瀏覽器畫面？",
+        "是否實測至少目標桌面／行動尺寸、鍵盤、錯誤狀態及真實資料操作，而非只有 screenshot？",
+        "設計與實作不一致時，是否能追溯修改責任、回寫選定來源並重新驗收？",
+        "若動畫、效能或可及性失敗，是否保留回滾或降級條件？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -156596,10 +156597,10 @@
           "decision": "reused",
           "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
         },
-        "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+          "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
         }
       }
     },
@@ -159490,7 +159491,7 @@
       "title": "Reference-Backed Pattern Mining",
       "status": "active",
       "addedAt": "2026-10-07",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-29",
       "tags": [
         "reference",
         "pattern-mining",
@@ -159499,10 +159500,11 @@
       ],
       "coreProblem": "單一熱門作品或 prompt 很容易被誤認為通用方法；真正可重用的知識通常分散在多個案例的 prompt、工具、限制與結果中。",
       "solutionMethods": [
-        "以多個已完成案例作為 evidence，而不是從單一範例下結論。",
-        "拆解每個案例的目標、輸入、工具、製作方法、限制與輸出特徵。",
-        "跨案例尋找重複出現的 solution pattern、workflow stage 與 acceptance criteria。",
-        "只把跨案例仍成立的模式內化成 Concept／Workflow；個別作者 prompt 保留為來源證據。"
+        "界定要解決的問題及比較維度，至少挑選兩個可核對且具獨立證據的案例；保留來源、版本與授權限制。",
+        "逐案記錄目標、輸入、實作機制、限制、輸出及驗收證據；不把作者自述當成實測。",
+        "在相同問題維度比較重複出現的機制，找出例外、必要前提與相反案例；區分相關性與因果。",
+        "將原理寫成問題→機制→適用條件→反例→驗收，必要時用新案例或自有小實驗檢查可遷移性。",
+        "把個別 Prompt、素材與工具留在 Resource；只有能跨案例解釋且有邊界的知識才提升為 Concept／Workflow。"
       ],
       "exampleRefs": [
         {
@@ -159526,7 +159528,7 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "從多份來源案例比較輸入、方法、限制與結果，找出跨案例仍成立的原則，保留原文與反例作為證據。",
+      "definition": "從多份可追溯且具有可比較結果的來源案例，抽取共同機制而非複製外觀或熱門 Prompt。比較目標、輸入、方法、限制、輸出與反例，將跨案例仍成立的原理及適用邊界保留為可重用知識；收藏目錄是研究入口，不是萃取完成。",
       "tradeoffs": [
         "多例可降低單例偏誤但來源仍可能同質。",
         "保守歸納增加可信度卻較難採用新手法。"
@@ -159537,15 +159539,19 @@
       ],
       "antiPatterns": [
         "從單一爆紅案例推論普遍效果。",
-        "刪掉來源或反例只留下通用結論。"
+        "刪掉來源或反例只留下通用結論。",
+        "將 Pinterest 看板、Awesome Finance／Quant 索引或設計規則集合視為已完成的跨案例模式萃取。"
       ],
       "applicationScenarios": [
-        "示意：多個 Dashboard 案例歸納權限與刷新原則。",
-        "示意：教學網站案例比較提示與回饋設計。"
+        "示意：以既有 Skillry 影片案例的原 Prompt、原始輸出與 remake 比較建立案例表；此為研究入口，尚未完成獨立跨案例原理驗證。",
+        "示意：比較兩個有可回查狀態機的介面案例，萃取共同的 loading／error 回饋規則，再用第三個案例檢查例外。",
+        "示意：多個 Dashboard 案例歸納權限與刷新原則；教學網站案例比較提示與回饋設計。"
       ],
       "validationQuestions": [
-        "通用原則是否有獨立案例支持？",
-        "是否保留原始證據與適用邊界？"
+        "是否至少有兩個可獨立回查、具共同問題與可比較結果的案例？",
+        "每個共同原理是否能對應原始案例機制與證據，並能說明不成立的情境？",
+        "是否區分作者原始 Prompt／個別樣式與可遷移的機制，保留授權限制？",
+        "以另一個案例或自有測試時，是否仍能符合預先定義的驗收條件？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -159583,10 +159589,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
         }
       }
     },
@@ -160719,11 +160725,11 @@
       "title": "Source-Grounded Product Media",
       "coreProblem": "AI 產品宣傳影片若只靠文字描述或想像生成 UI，常出現畫面漂亮但與真實產品不一致、功能被誤呈現、品牌語言漂移，最後還需要大量人工重做。",
       "solutionMethods": [
-        "把 codebase、release notes、真實元件與 design system 當成 media generation 的 ground truth",
-        "先從產品實際功能與近期變更整理 audience-facing value，再寫分鏡與文案",
-        "能直接掛載真實元件時優先重用，不用假的 screenshot 或重新捏一套 UI",
-        "從產品已有色彩、字體、圓角、互動與資訊層級推導影片視覺語言",
-        "輸出可重新 render 的工程、素材來源與檢查記錄，讓媒體產物可追溯且可修改"
+        "固定產品版本及發布範圍，列出 claim→來源（元件、已驗功能、release note）→可展示畫面→審核者；未證主張不得當已上線功能。",
+        "依受眾挑選有證據的價值主張，再安排分鏡；能使用核准的真實元件或錄屏時優先使用，合成畫面清楚標示。",
+        "從產品色彩、字型、元件狀態、操作順序與資訊層級推導視覺規格；保留實際產品限制。",
+        "以合成或去識別化資料替代客戶資訊，核對素材、音訊及商用授權。",
+        "保存可重新渲染的工程、素材來源與版本；逐鏡比對事實、畫面及文案，再做播放品質驗收。"
       ],
       "tradeoffs": [
         "以真實元件與功能畫面為基準可減少誤導，但需處理產品版本變更與機敏資料遮蔽。",
@@ -160738,11 +160744,13 @@
         "直接展示含客戶資料的正式介面，沒有遮罩、授權或來源確認。"
       ],
       "examples": [
-        "Guizang Product Video Skill"
+        "待補證案例：Guizang Product Video Skill 提供產品影片的風格及素材輸入規格；尚缺逐項功能主張、實際產品來源與分鏡的對照證據。",
+        "反例：HyperFrames、通用影片生成器或剪輯器可提供時間軸與渲染，但不能因此證明宣傳中的產品能力。",
+        "示意：產品有篩選功能而尚未支援自動預測，就只能展示已核實的篩選；預測概念畫面須標明非現行功能。"
       ],
       "status": "active",
       "addedAt": "2026-09-30",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-29",
       "tags": [
         "product-video",
         "source-grounding",
@@ -160762,14 +160770,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "以真實產品的程式碼、元件、設計規範與發行紀錄為宣傳媒體的事實來源，從已實作功能提煉價值主張並保留素材追溯；視覺效果不得創造產品實際沒有的能力。",
+      "definition": "先以可核對的產品版本、實際功能、真實元件與發行紀錄確立每項宣傳主張，再把證據映射成文案、分鏡和視覺素材。生成技術可以改變呈現方式，但不能添加不存在的功能、偽造使用結果或讓示意數據看似真實；每項主張與媒體產物應可回溯。",
       "applicationScenarios": [
         "示意：內部報表產品影片直接使用經核准的 Demo 元件，將資料改為合成樣本。",
         "示意：SaaS 新功能發布將 Release Notes 對應到實際頁面與互動，產生可重新渲染的版本化短片。"
       ],
       "validationQuestions": [
-        "每個宣傳功能與畫面能否追溯到產品版本、真實元件或可查核的規格？",
-        "素材授權、機敏資料遮蔽與實際觀看驗收是否都完成，而不只檢查影片檔能輸出？"
+        "任選一個影片功能主張，是否能找到對應產品版本與實際功能證據，再定位到分鏡？",
+        "若畫面或說明使用合成數值、原型、未上線功能，是否清楚標示且不誤導？",
+        "素材使用權、個資遮蔽、逐鏡事實核對與實際播放是否分別完成？",
+        "產品更新後，能否辨識受影響的主張和鏡頭並重製？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -160807,10 +160817,10 @@
           "decision": "reused",
           "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
         },
-        "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+          "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
         }
       }
     },
@@ -161242,7 +161252,7 @@
       "entityType": "concept",
       "title": "Workflow × Agent System × Agent OS — AI 自動化三層架構",
       "coreProblem": "AI 自動化經常把固定流程、Agent 的自主決策能力，以及執行權限與資源治理混成同一層，導致架構責任不清、驗收困難、難以擴充且可能出現權限風險。",
-      "definition": "Workflow 定義任務步驟及流程邊界；Agent System 依情境推理、選擇工具、取得補充資訊並驗證成果；Agent OS（概念稱呼）提供 Runtime、身份及權限、預算、稽核、監控、排程與擴展能力，不一定是作業系統本身。",
+      "definition": "三層是責任邊界而非必須採購的三種產品：Workflow 定義固定業務流程、狀態及結案條件；Agent System 在不確定情境中依證據推理、選擇工具與提出動作；Agent OS／Runtime Governance 負責實際執行、身份權限、資源預算、排程與稽核。各層可由同一套或多套服務提供，但模型不能繞過執行層政策。",
       "layers": [
         {
           "layer": "Workflow",
@@ -161300,12 +161310,12 @@
       ],
       "exampleScenario": "自動處理客服客訴：流程層負責收信分類、查詢、回覆與結案；系統層處理模糊需求、查詢選擇、客戶澄清與回信品質；運行治理層負責權限、Token 預算、稽核與多 Agent 調度。",
       "solutionMethods": [
-        "先定義固定的業務流程，再區分哪些環節必須讓 Agent 自主判斷。",
-        "將 Agent 決策與工具執行分開；模型可以提議動作，但不可直接繞過 API、資料庫或執行環境的權限。",
-        "設定高風險操作的人工核准、資料最小權限與不可變更的工具政策。",
-        "為每個步驟設計可觀測性、輸入輸出紀錄、失敗重試和結案驗收。",
-        "統一管理模型用量、預算、佇列及跨 Agent 工作分派，避免高負載時重複處理同一客訴。",
-        "將用於管理和運行 Agent 的多種服務視為架構性 Agent OS，而非宣稱必然存在一個特定 OS 產品。"
+        "將任務分成固定可驗證的業務步驟與需要自主判斷的例外；能以確定性規則完成時不必加入 Agent。",
+        "Workflow 定義事件、狀態、輸入輸出、失敗轉人工、冪等識別及結案條件。",
+        "Agent System 根據可查證資訊選擇下一步，回傳有結構的提案、理由與證據；未知情境可以拒答或詢問。",
+        "Runtime 以身分、工具允許清單、資料範圍、預算及核准政策檢查實際操作；記錄拒絕及結果。",
+        "以同一案例測試正常、資料不足、越權、預算超限、重複事件及中斷恢復，分別定位失敗責任；擴充 Agent 前先確定所有權與佇列契約。",
+        "Agent OS 是架構性稱呼；Runtime、Orchestrator、Gateway 及 Governance 可拆為多服務，不代表同一業界產品或固定拓樸。"
       ],
       "tradeoffs": [
         "Workflow 容易預測與驗收，但不擅長處理長尾模糊情境。",
@@ -161326,8 +161336,8 @@
         "把 Agent OS 當作正式且單一的業界產品標準，而忽略 Runtime、Orchestrator 和 Governance 可以拆成不同服務。"
       ],
       "examples": [
-        "客服客訴：收信 → 分類 → 查訂單 → 客戶澄清 → 回覆 → 結案",
-        "工作流／自主 Agent／Runtime 治理責任邊界"
+        "示意：客服客訴由 Workflow 觸發與管理結案，Agent System 依證據選查物流或退款紀錄並提出回覆，Runtime 強制唯讀、預算與核准。",
+        "研究候選（尚未建立正式 Resource 引用）：Microsoft AI Agents for Beginners 01／04／16 章可對照 Agent、工具與部署治理；Smolagents 的 MultiStepAgent、OpenClaw 的 agentRunHandler／agentWaitHandler 各支持局部責任，不代表完整三層架構已實測。"
       ],
       "relatedConceptRefs": [
         {
@@ -161347,7 +161357,7 @@
       "notes": "使用者的 OS 一詞指 Agent 的運作環境與治理能力，不等同傳統作業系統。需要保留資料查詢與刪除的實際存取控制、Token／費用 Budget、Log 與多人/多 Agent 調度之間的工程責任邊界。本次只整理概念，未實作任何客服系統。",
       "status": "active",
       "addedAt": "2026-11-08",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-29",
       "tags": [
         "agent-architecture",
         "workflow",
@@ -161384,8 +161394,10 @@
         "示意：招募自動化以 Workflow 管理審核狀態，Agent 草擬建議，執行層強制人類核准與可追溯寫回。"
       ],
       "validationQuestions": [
-        "每個步驟是否明確區分固定流程、模型推理與實際有權限的工具執行？",
-        "出現重試、預算超限或越權請求時，Runtime 是否在 Prompt 之外實際阻擋並留下稽核證據？"
+        "固定流程、模型提案與實際有權限的工具動作，是否有各自的輸入輸出、責任人及測試？",
+        "資料不足時是否有明確停止／澄清路徑，不由模型自行承諾結果？",
+        "越權、預算超限及重複事件時，是否由 Runtime 或資料服務實際拒絕，並保留可追溯證據？",
+        "增加 Agent 或重啟工作時，是否維持任務所有權、冪等、核准及最小權限？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -161423,10 +161435,10 @@
           "decision": "reused",
           "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
         },
-        "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+          "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
         }
       }
     }
