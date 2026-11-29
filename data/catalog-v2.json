@@ -153944,7 +153944,7 @@
       "title": "Agent-Native Tool Abstraction",
       "status": "active",
       "addedAt": "2026-10-05",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "agents",
         "mcp",
@@ -153954,10 +153954,12 @@
       ],
       "coreProblem": "複雜專業工作常需要多套底層工具、不同 API 與大量操作知識；若 agent 必須自己理解每個工具的細節，context 與操作成本都很高。",
       "solutionMethods": [
-        "在專業工具之上提供一致的 agent-facing CLI/MCP interface。",
-        "把 provider-specific complexity 封裝在 adapter/provider layer。",
-        "用 guided skill/workflow 告訴 agent 何時選哪一種能力，而不是把所有底層細節塞進 prompt。",
-        "讓底層 provider 可以替換，但上層 investigation model 維持穩定。"
+        "先從任務需要的能力定義共同契約，例如 Search／Fetch 的參數、資料範圍、來源、分頁、錯誤與可選能力。",
+        "由 Adapter 將共同請求轉成 Provider 專有 API，再正規化回應；保留來源、資料單位、時間、權限與未支援欄位，不掩蓋差異。",
+        "以明確 Schema 驗證輸入及輸出；型別合法不等於語意真實、來源充分或具操作授權。",
+        "區分空結果、未支援、權限拒絕、限流、逾時、可重試錯誤與未知結果；不將所有例外吞成空值。",
+        "描述唯讀／寫入、副作用、授權與可重試性；具副作用的請求需符合執行層政策、冪等與回讀契約。",
+        "以各 Adapter 的同一組正負案例和實際回應檢查共同語意、差異及版本相容；只有經驗證的共同能力才允許無感替換。"
       ],
       "exampleRefs": [
         {
@@ -153976,7 +153978,7 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "以一致的 Agent 能力介面封裝 Provider API、驗證與錯誤格式；上層依契約選能力，底層 Adapter 負責差異。",
+      "definition": "以 Agent 可理解且可驗證的能力契約描述工具的輸入、輸出、錯誤、權限及副作用，再由 Adapter 負責不同 API、格式或供應商的轉換。共同介面應保持語意一致，特有能力則明列；MCP、CLI 或相同名稱只是接入方式，不能單獨證明互通。",
       "tradeoffs": [
         "統一介面降低認知成本，卻可能遮蔽供應商特殊能力。",
         "Adapter 需維護版本與例外處理，否則增加偵錯成本。"
@@ -153986,16 +153988,19 @@
         "更換服務時希望保留上層任務邏輯。"
       ],
       "antiPatterns": [
-        "把相同工具名稱視為完全相容的輸入輸出。",
-        "把權限錯誤轉成空結果，令 Agent 誤判沒有資料。"
+        "把相同工具名稱、MCP 入口或 Marketplace manifest 當成已統一語意的跨 Provider Adapter。",
+        "把權限拒絕、未支援或逾時轉成空結果。",
+        "宣稱型別或 Schema 通過即代表內容真實、安全或已取得執行授權。"
       ],
       "applicationScenarios": [
-        "示意：跨文件服務提供統一 Search/Fetch 契約並保留權限標籤。",
-        "示意：查詢工具統一輸入，但 SQL 方言由 Adapter 處理。"
+        "示意：跨文件服務提供統一 Search／Fetch 契約，區分權限拒絕、無結果與未支援，並保留來源標籤。",
+        "示意：查詢工具統一輸入與回傳欄位，由 Adapter 處理不同 SQL 方言、資料單位及錯誤。"
       ],
       "validationQuestions": [
-        "每個 Adapter 是否符合相同的 I/O 及錯誤契約？",
-        "Provider 特有能力是否清楚標成選用而非共同保證？"
+        "每個 Adapter 是否對同一組輸入提供相同語意的輸出、來源及錯誤契約？",
+        "不支援的能力、權限拒絕與無結果是否明確區分？",
+        "型別驗證之外是否有語意、授權、副作用及回讀測試？",
+        "替換 Provider 或更新 API 後是否重跑契約測試並保留差異？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -154033,10 +154038,10 @@
           "decision": "reused",
           "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
         },
-        "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+        "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+          "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -156611,11 +156616,12 @@
       "title": "Deterministic Execution Boundary",
       "coreProblem": "在交易、付款、部署等高風險系統中，如果讓 LLM 直接位於每次執行迴圈內，非決定性輸出、模型失誤與 prompt injection 可能直接轉成真實世界動作。",
       "solutionMethods": [
-        "讓 LLM 負責研究、規劃與產生可檢查的程式碼，而不是逐次決定實際執行動作",
-        "把正式執行交給 deterministic code、scheduler、state machine 或 reconciler",
-        "在 Agent 與執行層之間建立明確 contract 與資料格式",
-        "對真實動作加入 kill switch、人工 redline、權限限制與 audit log",
-        "每次高風險 action 後從外部系統 read-back 驗證實際狀態"
+        "先區分唯讀研究、可逆修改及高風險或不可逆操作；模型只提出必要的結構化請求，不能直接繞過工具或資料服務的政策。",
+        "定義命令、預期版本、狀態機、金額／數量／範圍限制及失敗規則；執行前驗證輸入、權限、核准、前置條件與有效期限。",
+        "將高風險操作交給權限受限的執行器、scheduler 或 reconciler；設定人工核准、停止開關及操作上限，Prompt 不可變更政策。",
+        "使用穩定冪等識別與併發控制防止重複副作用；遇到逾時或未知狀態先核對外部結果，再依明確契約決定是否重試。",
+        "保存請求、決策、執行版本、外部回執及讀回狀態；驗證最終業務結果，必要時補償、回復或轉人工。",
+        "以合成資料驗正常、非法輸入、越權、重放、重複、逾時及外部狀態不符；確定性程式仍需獨立測試，不保證業務無錯。"
       ],
       "tradeoffs": [
         "分離推理與執行提高可稽核性，卻增加 Contract、工作流和例外處理成本。",
@@ -156626,16 +156632,19 @@
         "需要重放相同輸入以驗證動作是否一致且符合限制。"
       ],
       "antiPatterns": [
-        "讓模型自行決定每筆真實交易並持續掌握執行憑證。",
-        "只看 API 成功回應就認定最終狀態符合預期，不執行 read-back。"
+        "讓模型直接持有可執行高風險動作的憑證，自行改寫限制。",
+        "將 Schema 通過或 API 受理當作最終業務成功。",
+        "逾時即盲目重送具副作用的請求，忽略冪等及外部狀態。",
+        "把事件圖、人工核准標記或部署主機視為已驗證的業務狀態機。"
       ],
       "examples": [
-        "Blave Agent",
-        "GitHub Agentic Workflows"
+        "局部機制支持：GitHub Agentic Workflows 的模型提議與獨立 safe-output job／目標驗證；n8n 的節點圖、執行及取消契約，未驗所有外部副作用。",
+        "部分支持：Blave Agent 的研究與排程分離文件，Pomerado 的執行政策及參數契約；完整狀態機、授權及回讀尚待證。",
+        "反例：Agent Loop Visualizer 的事件圖、PythonAnywhere 的 WSGI 部署、UB Mode 工程紀律，不證明模型與確定性業務執行分離。"
       ],
       "status": "active",
       "addedAt": "2026-09-27",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "deterministic-execution",
         "agent-safety",
@@ -156658,14 +156667,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "讓 LLM 產生可審核的研究與計畫，將付款、交易、部署和資料寫入交由明確狀態機及決定性程式執行；高風險操作另設審批、上限與回讀核對。",
+      "definition": "模型負責研究、解釋、選擇方案或產生待審核的操作提案；真正有副作用的業務動作由受控程式依可驗證的狀態、規則、權限及核准執行。確定性指在相同有效輸入、狀態及政策下有可預期的決策，不代表外部系統永不失敗或結果必然相同。",
       "applicationScenarios": [
         "示意：模型只產生待核准的付款批次，受控系統驗證金額與權限後執行。",
         "示意：模型提出部署方案，CI 測試及人工 Release Gate 決定是否套用。"
       ],
       "validationQuestions": [
-        "相同狀態與命令是否會產生可預測、可重放的動作？",
-        "模型輸出無效或外部回讀不符時，是否能停止並留下稽核紀錄？"
+        "相同有效輸入、狀態及政策是否得到可預期的許可／拒絕決策？",
+        "模型能否藉由輸入、工具或重試繞過權限、額度及核准？",
+        "重複命令、併發、逾時及未知結果是否避免重複副作用？",
+        "是否以外部讀回核對最終狀態，並具備停止、稽核及回復路徑？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -156703,10 +156714,10 @@
           "decision": "reused",
           "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
         },
-        "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+          "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -157485,13 +157496,12 @@
       "title": "Explicit Visual System",
       "coreProblem": "只用『漂亮、高級、科技感』等形容詞無法穩定重現視覺風格；色彩、字體、比例、spacing 與 editorial rules 必須被明確化。",
       "solutionMethods": [
-        "把 color palette、typography、spacing、layout ratio 轉成明確規則",
-        "用 design tokens / style rules 取代模糊形容詞",
-        "把視覺規則封裝成 Skill 或 acceptance checklist",
-        "用 reference 驗證規則是否真的呈現在畫面上",
-        "把 durable product truth 與 surface-level visual direction 分離保存，避免品牌、受眾與產品限制被短期視覺偏好覆蓋",
-        "將 typography、layout、color、motion、tone 等設計方向寫成可版本化 DESIGN.md，而不是只留在單次 prompt",
-        "把紙張冷暖、墨色數量、留白比例、cluster 大小、排印語彙與禁用樣式寫成明確 generation grammar，降低視覺漂移"
+        "先固定產品目的、受眾、品牌與不可改變的資料及操作限制，再選擇可調整的視覺方向；保留事實與風格的責任邊界。",
+        "從具來源的參考案例觀察色彩、字型、版面、空間及互動，寫成可重用的 DESIGN.md、Token 或明確生成配方；不直接複製未授權素材。",
+        "定義語意角色而非只列數值，例如 primary action、danger、muted、surface；建立字級、間距、元件狀態、斷點與動效的對應規則。",
+        "把基本規則、頁面例外、品牌／受眾差異及允許的創意範圍分開；紙張、墨色、留白等媒體規則同樣可以明文化。",
+        "將規則落到元件或提示規格，驗證桌面與行動版、鍵盤焦點、對比、loading／empty／error 及 reduced motion；不僅比較單張截圖。",
+        "以版本化規則、變更理由、受影響頁面與實際畫面回歸維持一致性。"
       ],
       "tradeoffs": [
         "明確規則提升一致性，但過度僵硬會限制探索與創意。",
@@ -157502,48 +157512,20 @@
         "多個設計或程式 Agent 需要共享可核對的品牌規格。"
       ],
       "antiPatterns": [
-        "只寫『高級科技感』而不明確定義字體、顏色和間距。",
-        "建立 Design Tokens 卻不檢查實際畫面與互動是否符合。"
+        "只要求高級感或科技感，不定義可驗收的視覺規則。",
+        "直接複製單一案例或元件，沒有說明它在產品中的語意與限制。",
+        "建立 Token 文件卻不驗證實際頁面、互動及裝置。",
+        "以風格一致為由改寫產品事實、隱藏錯誤狀態或犧牲可及性。"
       ],
       "examples": [
-        "frontend-design",
-        "Google Stitch",
-        "Stitch MCP",
-        "Stitch Skills",
-        "abi/screenshot-to-code",
-        "yanliudesign/mono-color-skill",
-        "Nutlope/hallmark",
-        "alchaincy/huashu-design",
-        "ui-ux-gold-standard",
-        "shadcn/ui",
-        "ant-design/ant-design",
-        "chakra-ui/chakra-ui",
-        "saadeghi/daisyui",
-        "magicuidesign/magicui",
-        "Kokonut UI",
-        "uiverse-io/galaxy",
-        "Motion.dev",
-        "Anime.js",
-        "motion-dev-animations-skill",
-        "Motion Sites",
-        "Particles Casberry",
-        "MotionSites AI",
-        "OpenUI",
-        "Inspora",
-        "Wellmade",
-        "Bencho",
-        "landing.love",
-        "MaxiBestOf",
-        "Arrow 2",
-        "Recraft",
-        "Rive",
-        "Coolors",
-        "Impeccable",
-        "Photo Riso Poster"
+        "局部機制支持：Huashu Design 的品牌與色彩規則、Chakra UI 的 Token／全局樣式、Hallmark 的主題與 lint、UI UX Gold Standard 的設計規則生成及保存。",
+        "局部機制支持：Impeccable 的設計脈絡與一致性檢查、Photo Riso Poster／Mono Color 的色彩及構圖配方。",
+        "部分支持：Ant Design、Coolors、Motion.dev 分別提供元件、色彩、動畫切面；不能把局部能力當成完整設計系統。",
+        "反例：Anime.js 動畫函式、Inspora／Landing Love／MaxiBestOf 案例目錄、UIverse 單一元件、Stitch MCP 的 SDK 下載，皆不足以證明全局視覺規則。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "visual-system",
         "design-tokens",
@@ -157563,14 +157545,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "將顏色、文字階層、排版、空間比例、互動狀態與動效節奏寫成可版本化的視覺規則，讓設計不靠模糊形容詞猜測。",
+      "definition": "將視覺意圖轉成有版本、可在畫面與程式中核對的共用規則：色彩角色、字級層級、空間比例、元件狀態、動效及例外。設計系統是這些規則與適用範圍，不是漂亮的參考圖、孤立元件或動畫函式的集合。",
       "applicationScenarios": [
         "示意：個人作品集建立字級、間距與卡片規則，所有頁面共用。",
         "示意：短片視覺識別使用固定色彩角色與排版比例，仍容許場景變化。"
       ],
       "validationQuestions": [
-        "每一個視覺規則是否可在畫面或程式中驗證？",
-        "新版本修改設計 Token 後，是否有跨頁與裝置回歸？"
+        "每一項規則能否對應實際 Token、元件、生成規格或畫面驗收？",
+        "相同語意角色是否在不同頁面和狀態保持一致？",
+        "例外是否有明確理由，且不違反資料、操作、可及性與品牌限制？",
+        "規則變更後是否以真實畫面、跨裝置及互動回歸確認結果？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -157608,10 +157592,10 @@
           "decision": "reused",
           "reason": "沿用同 ID 既有 Concept，完整保留 Typed References，不建立推測關聯。"
         },
-        "riskNotes": "新增的跨域情境只是未實測示意；外部 Runtime、效果、作者來源及授權未核實。",
+        "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只有 Canonical 內容整理；外部模型、Runtime、工具整合與授權未實測，Repo CI 需另驗收。"
+          "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -159141,21 +159125,13 @@
       "title": "Evidence-Gated Verification",
       "coreProblem": "Agent 宣稱『完成』不代表功能、UI、安全、媒體輸出或瀏覽器行為真的正確；需要獨立 evidence 才能接受結果。",
       "solutionMethods": [
-        "以 test / browser / scanner / output validation 產生可檢查 evidence",
-        "把 acceptance criteria 寫在執行前，而不是完成後臨時判斷",
-        "失敗時回到修復 loop，驗證通過才交付",
-        "對高風險工作使用不同 verifier 或人工 review",
-        "把 board approval、review stage、diff / screenshot / test evidence 與 rollback 納入 Agent 任務驗收",
-        "高風險流程採 verify-before-report：寫檔後重讀、下單後向外部系統查回結果，避免把意圖誤報成成功",
-        "創意輸出也能定義 machine-checkable oracle，在人工 review 前先檢查 continuity、節奏、framing、音訊與 motion blur",
-        "把可機械判定的 UI 問題交給 deterministic detector rules，把需要設計判斷的層級、清晰度與情緒表現留給 LLM critique / human review",
-        "生成式視覺在交付前逐項檢查構圖、色彩、文字與來源 evidence 是否符合約束；若關鍵規則失敗，限制次數後重生一次",
-        "把 Agent 產生的寫入內容先轉成 structured safe outputs，再由獨立、權限受限的 job 驗證與套用",
-        "Skill router 的 routing config 與 scenario mapping 也要用 regression suite / coherence check 驗證，避免能力目錄改動後 silently misroute",
-        "研究型圖表交付前驗證 diagram 可生成、版面可讀與 source references 完整",
-        "文字後處理只允許命中明確規則的變更，將 minimal-change constraint 本身當作品質 gate",
-        "產品影片在輸出前用 contact sheet、transition review、full-size frame 與實際試看片做人工 acceptance",
-        "整合與交付時從 Git、實際測試與 QA evidence 核對結果，不直接採信 Agent 自述；QA 用 PASS / FAIL / UNPROVEN / NOT_EXECUTED 明確區分驗證狀態"
+        "先為任務寫出 Definition of Done：輸入及環境、預期結果、驗收方法、證據位置、負責人、風險等級與阻擋條件。",
+        "依產物選擇判定方式：程式用 unit／integration／regression 與實際操作；UI 用瀏覽器狀態、尺寸、可及性及效能；資料用來源、範圍與對帳；圖文影音用可機械檢查條件及人工品質審查。",
+        "將驗收與產製分離，優先以固定預期值、權限受限的 verifier 或獨立審查比較；避免同一 Agent 單靠自己的文字宣稱完成。",
+        "依風險分層執行 Schema、來源支持性、功能、安全、權限、部署與真實外部效果等 Gate；每項記錄實際測試範圍和限制。",
+        "有副作用的操作使用 structured safe outputs、核准、回讀與回復條件；未取得最終狀態證據時，不將請求成功當作業務成功。",
+        "保留版本、Diff、測試紀錄、畫面與必要的輸出；判定 PASS／FAIL／UNPROVEN／NOT_TESTED，失敗回修並重跑，缺證或未測不得放行必要 Gate。",
+        "對 Skill 路由、創意重生、文字最小修改、圖表引用及影片連續性同樣設定可檢查條件、重試上限與人工覆核。"
       ],
       "tradeoffs": [
         "自動化增加一致性但無法覆蓋所有主觀品質。",
@@ -159166,31 +159142,20 @@
         "交付影響正式系統或高風險資料。"
       ],
       "antiPatterns": [
-        "把 CI PASS 當作正式站和第三方整合都已通過。",
-        "把未執行或失敗檢查改寫成 PASS。"
+        "完成後才調整驗收條件以符合已有產物。",
+        "把活動、預覽、核准、CI 或 API 受理等單一狀態當作全部驗收通過。",
+        "只驗成功案例，不驗缺資料、越權、失敗、回復及回歸。",
+        "將未執行或證據不足的項目寫成 PASS。"
       ],
       "examples": [
-        "NVIDIA/SkillSpector",
-        "akto-api-security/akto",
-        "vulture-s/whisper-guard",
-        "另一個 Whisper UI 專案",
-        "Playwright",
-        "Hermes Snyk Plugin",
-        "Paperclip",
-        "Blave Agent",
-        "OneTake",
-        "Impeccable",
-        "Photo Riso Poster",
-        "GitHub Agentic Workflows",
-        "Reverse Skill",
-        "Research to Diagram",
-        "lieflat-less-ai-tone",
-        "Guizang Product Video Skill",
-        "LoopAgentTeams"
+        "局部機制支持：Playwright 的操作及狀態斷言；GitHub Agentic Workflows 的編譯與 safe-output 驗證；SkillSpector 的檢查覆蓋 ledger。",
+        "局部機制支持：OneTake 的畫面／音訊檢查、Whisper Guard 的規則與 benchmark 契約、Reverse Skill 2 的引用追溯與完整性檢查；未實測第三方效果。",
+        "部分支持：Hermes Snyk Plugin 的掃描選型及重掃規格、Paperclip 的預算／審批治理；不等同完整交付品質。",
+        "反例：Google Flow 的預覽與版本歷史、活動看板、Claude-mem 的 Session 儲存、插件目錄，不構成獨立成果驗收。原 Whisper UI 身分未確認。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "verification",
         "acceptance",
@@ -159212,14 +159177,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "以預先定義、可重現的證據關卡驗收產物；CI、部署、外部效果和授權屬不同驗證範圍。",
+      "definition": "在執行前定義可接受的結果、證據、獨立判定方式及失敗處理，交付時以實際觀測驗證產物是否符合。品質 Gate 必須具有明確通過與阻擋條件；Agent 自述、活動狀態、生成完成、人工核准與 CI 結果各只代表其驗證範圍，不能互相替代。",
       "applicationScenarios": [
         "示意：報表部署前核對來源與刷新紀錄。",
         "示意：影片輸出結合格式檢查與實際看片。"
       ],
       "validationQuestions": [
-        "每個 PASS 是否有可重現證據？",
-        "FAIL、UNPROVEN、NOT_TESTED 是否被區分？"
+        "每一個必要 Gate 是否在執行前定義可判定的預期結果、證據及阻擋條件？",
+        "是否核對真實產物、外部狀態與獨立預期值，而非只採信 Agent 自述？",
+        "是否清楚區分局部測試、部署、真實外部效果及授權，並記錄 FAIL、UNPROVEN 與 NOT_TESTED？",
+        "失敗或缺證是否阻擋放行、保留回復條件並重跑受影響測試？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -159257,10 +159224,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -159913,23 +159880,12 @@
       "title": "Reusable Agent Skills",
       "coreProblem": "如果每次任務都重新寫 prompt 與操作步驟，專業知識無法累積、版本化，也很難跨 Agent 或專案重用。",
       "solutionMethods": [
-        "把 domain knowledge、workflow、工具用法與驗收規則封裝成 Skill",
-        "讓 Skill 只在相關任務載入，避免永久污染 context",
-        "用檔案與版本控制管理 Skill",
-        "建立可搜尋的 Skill catalog，並在採用前做品質與安全檢查",
-        "在 runtime 載入共享 Skills / project context，而不是為每個 Agent 重新訓練",
-        "把創意製作方法、工具腳本與驗收規則一起封裝成可版本化 Agent Skill",
-        "讓 Skills / Rules 依需求 lazy load，避免所有能力永久佔用 context",
-        "把跨 harness 共用的設計 vocabulary、命令與 hooks 封裝成單一可攜 Skill，而不是為每個 Agent 維護不同 prompt",
-        "把 visual analysis、generation constraints 與自我檢查封裝成單一可攜 prompt skill，讓不同 image-capable assistants 重用同一套方法",
-        "把 learn-while-doing 的 gap mapping、prediction checkpoint、transfer check 與 assistance fading 封裝成跨 coding-agent 可重用 Skill",
-        "大型 Skill library 先用 task-aware router 選擇必要 playbook，再按需求載入工具與子 Skill",
-        "由領域官方維護 Agent Skill pack，將 API、best practices、framework lifecycle 與 performance guidance 一起版本化",
-        "把 research → structure → artifact generation 封裝成可安裝 Skill，而不是只保存一次性的 prompt",
-        "將 conversion copywriting 的 context gathering、page structure 與 quality checks 封裝成 reusable marketing skill",
-        "把 post-draft editing 的允許修改範圍寫成可重用規則 Skill",
-        "把產品 codebase、真實元件、motion、sound 與 render workflow 封裝成可重用 product-video Skill",
-        "把完整 SDLC 的角色分工、階段轉換、交接、測試與驗收規則封裝成 Agent Skills，而不是依賴另一個常駐 orchestration service"
+        "定義 Skill 何時啟用、何時不啟用、需要哪些輸入與權限，以及預期產物與停止條件；以 SKILL.md 或目標 Host 支援的格式封裝。",
+        "把常用專業流程、範例、參考資料及必要腳本分開保存；先載入入口，再依任務讀取細節，避免全量 Context。",
+        "以相同工作契約重用工程、設計、學習、研究、行銷或媒體流程；例如需求釐清→操作→產物→驗收，而不是只保存一次性的 Prompt。",
+        "固定版本與相依項目，明列 Host 專屬命令、工具介面、環境及授權差異；移植需做相容性檢查，不假設所有 Host 同樣支援。",
+        "從大型技能庫依任務與風險選取最小必要能力；設計正負觸發案例、功能與回歸測試，檢查是否錯載或漏載。",
+        "安裝或執行前查核來源、授權、外送、腳本與工具權限；採最小權限，測試失敗需可停用或回復前版。"
       ],
       "tradeoffs": [
         "重用性提高但路由、依賴與版本需要維護。",
@@ -159940,53 +159896,20 @@
         "已有明確流程、驗收與測試樣本。"
       ],
       "antiPatterns": [
-        "安裝不明來源 Skill 並放開金鑰權限。",
-        "只測成功案例不測觸發與回歸。"
+        "安裝來源不明的 Skill 並授予金鑰或高權限工具。",
+        "把工具 API、角色模板、Plugin 或收藏目錄直接稱作可重用 Skill。",
+        "將所有 Skill 常駐 Context，或只測成功案例而不測錯誤觸發與回歸。",
+        "宣稱同一 Skill 跨 Host 完全相容，卻未核對相依、工具與權限。"
       ],
       "examples": [
-        "affaan-m/ecc",
-        "acheAIsuiyimen/ache-life-to-comic-skill",
-        "frontend-design",
-        "mattpocock/skills",
-        "addyosmani/agent-skills",
-        "ECPay/ECPay-API-Skill",
-        "reverse-skill",
-        "K-Dense-AI/scientific-agent-skills",
-        "mukul975/Anthropic-Cybersecurity-Skills",
-        "KKKKhazix/khazix-skills",
-        "Ayueh0102/Ronnier-skill",
-        "yusufkaraaslan/Skill_Seekers",
-        "NVIDIA/SkillSpector",
-        "VoltAgent/awesome-agent-skills",
-        "ComposioHQ/awesome-claude-skills",
-        "hesreallyhim/awesome-claude-code",
-        "VoltAgent/awesome-openclaw-skills",
-        "Stitch Skills",
-        "yanliudesign/mono-color-skill",
-        "Nutlope/hallmark",
-        "alchaincy/huashu-design",
-        "motion-dev-animations-skill",
-        "baoyu-skill",
-        "Punk-skill",
-        "gzh-design-skill",
-        "OpenMontage",
-        "Paperclip",
-        "OneTake",
-        "OpenChatX",
-        "Impeccable",
-        "Photo Riso Poster",
-        "JIT Learning Loop",
-        "Reverse Skill",
-        "GSAP Skills",
-        "Research to Diagram",
-        "Copywriting Skill",
-        "lieflat-less-ai-tone",
-        "Guizang Product Video Skill",
-        "LoopAgentTeams"
+        "局部機制支持：Anthropics Skills 的結構及評估指引、Matt Pocock Skills 的需求釐清／TDD／除錯工作契約、Addy Osmani Agent Skills 的任務選取與驗收。",
+        "局部機制支持：Motion Animations Skill 的範例及設定驗證、Research to Diagram 的獨立 SKILL.md、Mono Color Skill 的視覺配方。",
+        "部分支持：Skill Seekers 的打包契約不證生成內容品質；VoltAgent／Composio 的技能索引是選型入口，SkillSpector 是安全審查切面。",
+        "反例：Paperclip 的組織任務、Hairline 的 UI 元件、FigCC 的 Plugin／Bridge、AutoClip 的 CLI／MCP，不能單獨證明獨立 Skill。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "skills",
         "reuse",
@@ -160005,14 +159928,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "將專業流程、工具契約、觸發與驗收封裝成版本化、按需載入 Skill；可重用不代表已安全安裝或已實測。",
+      "definition": "Agent Skill 是可以依任務選用的工作知識包：把觸發條件、專業步驟、輸入輸出、工具使用規則及驗收條件封裝成可版本管理的指引與必要資產。Skill 教 Agent 如何完成工作，Tool 提供可呼叫能力，Plugin 可以包裝或分發兩者，Resource 目錄則協助選型；四者不必然等價。",
       "applicationScenarios": [
         "示意：面試教練 Skill 固定問題和品質檢查。",
         "示意：程式交接 Skill 使用 Scope、Diff、Evidence Gate。"
       ],
       "validationQuestions": [
-        "是否測過 Trigger、Functional 與 Regression？",
-        "是否審查 Skill 來源、相依與安全權限？"
+        "是否明列觸發／不觸發條件、輸入輸出及完成標準？",
+        "正負觸發、正常功能、缺資料與權限拒絕是否均有驗收案例？",
+        "版本、依賴、來源授權、外送及 Host 差異是否可追溯？",
+        "修改或升級 Skill 後，是否能重跑回歸並回復前版？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -160050,10 +159975,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -161038,11 +160963,12 @@
       "title": "Vendor-Agnostic Orchestration",
       "coreProblem": "如果 workflow 綁死單一模型或供應商，價格、額度、能力或訂閱一變，整套自動化就可能失效。",
       "solutionMethods": [
-        "先定義 Collector、Analyst、Reviewer 等角色，再綁定模型",
-        "讓 provider / model 可以替換而不改 workflow contract",
-        "使用 routing / fallback 層處理 quota 與可用性",
-        "把 orchestration 與實際模型能力解耦",
-        "先定義 Designer、Implementer、Reviewer、QA 等角色與交付 contract，再依任務型態把 Claude、Codex 或其他 client 綁定到角色，而不是把整條流程綁死單一模型"
+        "先定義各任務的輸入輸出、依賴、所有權、停止條件及驗收；角色是工作責任，不是模型名稱。",
+        "建立 Agent／Provider 能力表，明列工具、Schema、Context、資料政策、費用、額度與權限；只有符合必要條件的候選才能接手。",
+        "將流程狀態與工作產物保存於可回查的任務紀錄，使用版本化交接契約與隔離工作區，避免切換工具遺失任務。",
+        "以 Adapter／Gateway 處理已驗證的請求格式、供應商選擇及 fallback；區分同一模型跨供應商與不同模型替換，不預設等效。",
+        "在額度、失敗或可用性變動時，僅在核准的資料、成本與授權邊界內切換；不符合條件即停止或轉人工。",
+        "以固定案例比較各 Provider 的功能、工具契約、品質、權限、成本及失敗恢復；任務結果須由主線驗收，不以角色數量判定成功。"
       ],
       "tradeoffs": [
         "Provider 切換降低單一供應商風險，但不同模型的輸出、工具支援與隱私條款不一定相容。",
@@ -161053,24 +160979,20 @@
         "同類角色需要在不同 Coding Agent、模型或執行環境之間替換。"
       ],
       "antiPatterns": [
-        "只抽象模型名稱，不驗證工具、上下文、結構化輸出及執行權限差異。",
-        "發生錯誤就將敏感輸入自動送往未核准的備援供應商。"
+        "只抽象模型名稱，不驗工具、輸出、上下文及權限。",
+        "把角色模板或統一模型 API 當作完整多 Agent 任務治理。",
+        "自動把敏感資料送往未核准的備援供應商。",
+        "切換執行者時忽略任務所有權、進度、重複副作用及驗收。"
       ],
       "examples": [
-        "Orca",
-        "OmniRoute",
-        "Sol/Terra/Luna orchestration",
-        "irons163/orchestrate-sol-terra-luna",
-        "irons163/three-tier-agent-orchestrator",
-        "codex router",
-        "Agency Agents",
-        "Paperclip",
-        "GitHub Agentic Workflows",
-        "LoopAgentTeams"
+        "局部機制支持：Orca 的多 Agent 工作台、主機能力與啟動回退；Project Hub 的對話切換、排隊與交接；OpenHands Agent Canvas 的 ACP 分類及 runtime 服務。",
+        "局部機制支持：OpenRouter 與 Vercel AI Gateway 的供應商限制、排序及備援文件契約；不等同任務編排或實際品質等價。",
+        "部分支持：GitHub Agentic Workflows 的流程編譯、LoopAgentTeams 的角色分工、OmniRoute 的模型目錄切面；實際跨供應商 Adapter 未全面驗證。",
+        "反例：Agency Agents 角色範本、Block Buzz 訊息 Relay、單一 MiniMax 模型介紹都不證跨供應商協調；原 Codex Router 身分待確認。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "orchestration",
         "vendor-agnostic",
@@ -161091,14 +161013,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "先以角色、輸入輸出與驗收契約定義協作流程，再以可替換的 Provider Adapter 對接模型或 Agent；可攜的工作契約不表示不同模型、權限與工具能力完全等價。",
+      "definition": "以任務、角色、交付契約及協作狀態定義流程，再由適配層選擇可用的 Agent 或模型供應商。供應商可替換指工作契約與驗收仍成立，而非所有模型能力相等；工作編排、模型 API 路由、工具介面及權限治理是不同職責。",
       "applicationScenarios": [
         "示意：技術交接將 Planner、Implementer 和 Reviewer 定義為角色，以固定輸出契約選擇不同 Agent。",
         "示意：文件摘要服務在核准的模型清單內切換 Provider，保留品質檢查與資料流轉記錄。"
       ],
       "validationQuestions": [
-        "切換 Provider 後，原先的 Tool Contract、權限和品質回歸是否仍成立？",
-        "備援路由是否核對資料駐留、機密性、費率與人工核准邊界？"
+        "替換 Provider 後，相同工作契約、必要工具及品質驗收是否仍成立？",
+        "是否明列每個模型／Agent 的能力、權限、成本與資料政策差異？",
+        "備援切換前是否核對授權，並保留任務狀態、來源及成本紀錄？",
+        "逾時、額度超限或中斷時是否有停止、接手、去重及獨立驗收策略？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -161136,10 +161060,10 @@
           "decision": "reused",
           "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
         },
-        "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+          "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
