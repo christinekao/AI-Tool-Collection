@@ -1,3 +1,12 @@
+# Phase 3｜既有 Resource→Concept 關聯證據審查 05（2026-11-29）
+
+- #145 已合併；九份歷史報告與 286 個現行 Resource ID 去重比對：203 已審、83 待審。
+- [Evidence 05](CONCEPT_RELATION_EVIDENCE_05_20261129.md)：下一批 30 筆（lucasmarkes-hairline 至 openmontage），96 個出向配對，S 32、P 51、W 13；五批逐邊合計 470（S 167、P 222、W 81）。
+- 累計 233/286 Resource 局部證據對照，剩 53。前 83 筆非全數逐邊審查，不混入 470 分母。下一輪依歷史報告與現行 Resource ID 去重接續。
+- 能力接入不等於路由成功；Session 儲存、經驗反思與企業知識檢索分開；影音產物 schema、成本與非同步狀態契約可作組合候選；本機部署不等於資料不外送。維持正式 refs、Canonical、Graph、Schema、Tags、網站及權限；W 非刪除授權。
+
+---
+
 # Phase 3｜既有 Resource→Concept 關聯證據審查 04（2026-11-29）
 
 - #144 已合併；八份歷史報告與 286 個現行 Resource ID 去重比對：173 已審、113 待審。
