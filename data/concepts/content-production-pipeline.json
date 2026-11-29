@@ -5,10 +5,12 @@
   "title": "Composable Content Production Pipeline",
   "coreProblem": "內容產製常包含研究、標題、腳本、視覺、語音、簡報與後製；如果每一步靠人工搬運，難以規模化與重用。",
   "solutionMethods": [
-    "把內容工作拆成 research → draft → asset → review → export 階段",
-    "每個階段使用專門 Skill / tool，而不是一個模型包辦全部",
-    "定義中間 artifact contract，讓下一步可以直接消費",
-    "在交付前加入品質檢查與人工 final polish"
+    "先確定受眾、內容目的、事實來源、格式與權利限制；建立可引用的研究資料、需求及完成條件。",
+    "依內容類型分段產製：研究→草稿／腳本→素材→版面／時間軸→審查→匯出；每一階段明列前置資料、輸出 schema、負責人與失敗路徑。",
+    "保存中間 Artifact 的來源、版本、相依及採用狀態；修正只重跑受影響階段，不必每次重新生成全部內容。",
+    "依能力選用適合的 Skill 或工具，先驗證實際格式、輸入輸出及授權能否銜接，不假設各項工具已整合。",
+    "以事實、引用、素材權利、品牌、可讀性、影音連續性、音訊及目標平台格式設置品質 Gate；人工覆核與合成資料標示視風險必要。",
+    "輸出後驗證可開啟或播放的實際產物；若需發布，另設身份、平台授權、人工核准及回查；成效回饋不因發布成功而自動成立。"
   ],
   "tradeoffs": [
     "分階段可局部重跑，卻須維護檔案格式和版本。",
@@ -19,34 +21,20 @@
     "素材變更時希望重做受影響階段，而非整條管線。"
   ],
   "antiPatterns": [
-    "沒有中間契約，無法分辨哪個檔案是最新版。",
-    "未驗證內容直接自動發布到多個平台。"
+    "缺乏中間產物版本及來源，無法識別目前採用成果。",
+    "生成檔案成功就宣稱事實正確、品質通過或已發布。",
+    "無核准地自動發布未驗內容，或將素材可下載視為可商用。",
+    "將每個單階段工具直接視為已驗證的完整產製流程。"
   ],
   "examples": [
-    "acheAIsuiyimen/ache-life-to-comic-skill",
-    "baoyu-skill",
-    "Punk-skill",
-    "gzh-design-skill",
-    "gbro-cover-design",
-    "gbro-collage-broll",
-    "blogger-distiller",
-    "viral-hook-title",
-    "bobyu89/codex-ppt-style-expanded",
-    "vulture-s/whisper-guard",
-    "另一個 Whisper UI 專案",
-    "OpenMontage",
-    "remove.bg",
-    "OneTake",
-    "ChatCut",
-    "DaVinci Resolve",
-    "Research to Diagram",
-    "Copywriting Skill",
-    "lieflat-less-ai-tone",
-    "Guizang Product Video Skill"
+    "局部機制支持：Baoyu 的封面、插圖及發布分段契約；Codex PPT Style Expanded 的風格、版面與可編輯簡報組裝；Collage B-roll 的規劃、靜幀核准及後續生成。",
+    "局部機制支持：OpenMontage 的素材、生成、剪輯及輸出契約；HyperFrames 的可編輯專案至渲染；Toonflow 的劇本、素材、生成與狀態管理。",
+    "部分支持：Whisper Guard 的轉錄清理、remove.bg 的素材處理、Copywriting Skill 的文案修訂，各屬單一階段；實際相容與授權另驗。",
+    "來源待確認：Viral Hook Title 與 Whisper UI 原收藏身份不明，不把相似工具功能當成原始證據。OneTake／Punk Skill 等非商業限制仍適用。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "content",
     "pipeline",
@@ -68,14 +56,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "將研究、草稿、素材、審核與匯出拆成可重用階段；中間 Artifact 有版本、來源與接續契約。",
+  "definition": "將內容製作拆為有清楚輸入、輸出、版本、來源及驗收條件的階段；研究、文案、素材、組裝、審查與交付可由不同人員、工具或 Skill 負責並局部重跑。生成完成、可匯出、已核准、已發布及成效回饋是不同狀態。",
   "applicationScenarios": [
     "示意：有引用的研究摘要生成簡報，圖表與敘述再獨立審查。",
     "示意：教學長文轉為字幕和短片，仍共享同一事實來源。"
   ],
   "validationQuestions": [
-    "每個 Artifact 是否保存輸入版本與來源？",
-    "驗收是否包含正確性、素材授權和格式規格？"
+    "每個階段的輸入、輸出、版本、來源、相依與驗收是否可回查？",
+    "修改某份來源或素材時是否能判定受影響的階段並局部重跑？",
+    "是否分別驗證內容事實、素材權利、品牌、實際播放／開啟及輸出格式？",
+    "發布及成效追蹤是否具獨立授權、實際回查與明確停止條件？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -113,10 +103,10 @@
       "decision": "reused",
       "reason": "重用現存 Concept，正式 Typed References 不修改。"
     },
-    "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+      "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
