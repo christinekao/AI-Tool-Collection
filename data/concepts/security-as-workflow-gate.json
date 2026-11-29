@@ -5,13 +5,12 @@
   "title": "Security as a Workflow Gate",
   "coreProblem": "Agent 能快速產生與修改程式碼，但功能測試通過不代表 dependency、container、IaC、SBOM 或 API 使用方式安全。",
   "solutionMethods": [
-    "把 SAST / SCA / container / IaC scan 放進 Agent workflow",
-    "在交付前建立 security acceptance gate",
-    "對 private repo 與外部 scan 明確要求授權",
-    "將 finding 修復與再掃描納入同一 loop",
-    "將 Agent 的 repository writes 經過 safe-output validation 與 scoped-permission apply job，而不是讓 reasoning job 直接拿高權限寫入",
-    "在 reverse / pentest case 初始化時先建立 authorization scope 與 network profile，scope 未就緒前不得對 target 執行 ACT",
-    "將使用者確認的 Spec 視為正式授權邊界；超出範圍、需要帳號／金鑰或預留核准事項時才要求使用者決策，並明確記錄授權缺口。此為 workflow constraint，不能誤當成工具層安全隔離"
+    "在工作開始前確認目標、授權範圍、資料敏感度、工具與網路政策；未核准的新目標、外送或憑證使用不得直接執行。",
+    "將讀寫、發布、外部連線及高風險操作分配給最小權限身份；用執行器、服務端或受控 job 強制檢查，不以 Prompt 充當隔離。",
+    "依威脅模型選擇秘密掃描、依賴、SAST／SCA、容器、IaC 或其他適用檢查；明列工具版本、範圍、未掃描項目與資料外送方式。",
+    "設置明確阻擋條件、核准責任人、例外到期及回滾策略；未測或超出範圍不視為安全通過。",
+    "對 finding 分類、重現、修復及重新掃描；保存政策版本、範圍、拒絕／放行與例外證據，且避免在日誌暴露秘密。",
+    "以合成負例驗證未授權寫入、替代入口、過期授權、重大 finding 與未知結果確實受到阻擋；安全與功能品質分開驗收。"
   ],
   "tradeoffs": [
     "前置掃描減少已知風險但帶來誤報成本。",
@@ -22,23 +21,20 @@
     "交付包含 Container、API、IaC 或正式權限。"
   ],
   "antiPatterns": [
-    "CI 功能全綠就跳過安全驗證。",
-    "關閉掃描規則或讓 Agent 自行升權。"
+    "功能 CI 通過就跳過安全驗收。",
+    "為讓流程成功而關閉必要掃描、讓 Agent 自行升權或未經核准外送私有資料。",
+    "掃描無發現便宣稱沒有漏洞，忽略覆蓋缺口與未知風險。",
+    "只把限制寫在 Spec 或 Prompt，未在執行層驗證拒絕。"
   ],
   "examples": [
-    "Hermes Snyk Plugin",
-    "Akto",
-    "NVIDIA SkillSpector",
-    "NVIDIA/SkillSpector",
-    "akto-api-security/akto",
-    "cloudflare/cloudflare-os",
-    "GitHub Agentic Workflows",
-    "Reverse Skill",
-    "LoopAgentTeams"
+    "局部機制支持：Cloudflare OS Gatekeeper 的讀取權限及操作審批；GitHub Agentic Workflows 的 scoped safe-output job 權限與目標檢查；Anthropic Sandbox Runtime 的模型外檔案及網路規則。",
+    "局部機制支持：SkillSpector 的安裝前掃描與檢查缺漏紀錄；Prelaunch Check Defense 的部署前安全規格；Claude-Codex Harness Sync 的敏感內容及憑證移植限制。",
+    "部分支持：Hermes Snyk Plugin 的固定掃描選型、Akto 的盤點及政策切面；尚缺全部拒絕入口、強制放行及資料外送驗收。",
+    "反例：一般 SEO 檢查、媒體 URI 處理、呈現核准狀態的圖示，不證明安全 Gate 已強制執行。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "security",
     "sast",
@@ -59,14 +55,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "把明確授權、最小權限、安全掃描及修復再驗證設為不可省略的放行條件，獨立於一般功能品質驗收。",
+  "definition": "在工作流程的重要邊界，以明確授權、最小權限、資料外送政策及安全驗證作為不可繞過的准入或放行條件。安全 Gate 不只是提醒或掃描報告；模型外的執行與發布層必須依政策拒絕未授權操作，並保留修復、重驗及例外紀錄。",
   "applicationScenarios": [
     "示意：企業自動化部署前檢查資料外送與權限。",
     "示意：安裝開源 Skill 前掃描指令與依賴。"
   ],
   "validationQuestions": [
-    "是否查核授權、秘密、依賴與外送路徑？",
-    "Critical Finding 是否會確實阻擋發布？"
+    "授權範圍、身份、憑證、資料外送及高風險動作是否有明確且模型不可更改的政策？",
+    "未授權、超範圍、過期核准與替代入口是否由執行層實際拒絕？",
+    "必要掃描是否記錄版本、覆蓋、未測項目及阻擋條件？",
+    "重大 finding 或例外到期時是否阻擋發布，修復後是否有重新驗收與稽核證據？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -104,10 +102,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
