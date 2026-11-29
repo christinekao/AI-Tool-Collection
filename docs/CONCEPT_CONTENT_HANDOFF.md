@@ -1,3 +1,12 @@
+# Phase 3｜既有 Resource→Concept 關聯證據審查 03（2026-11-29）
+
+- #143 已合併；七份歷史報告與 286 個現行 Resource ID 去重比對：143 已審、143 待審。
+- [Evidence 03](CONCEPT_RELATION_EVIDENCE_03_20261129.md)：下一批 30 筆（debpalash-voicestudio 至 heydamir-unslop），88 個出向配對，S 34、P 44、W 10；三批逐邊合計 259（S 94、P 115、W 50）。
+- 累計 173/286 Resource 局部證據對照，剩 113。前 83 筆不混入逐邊分母；下輪按 Resource ID 與歷史報告去重後繼續。
+- 編譯、權限執行、驗收分開；記憶歷史不等於任務恢復；影片生成不等於來源保真。維持正式 refs、Canonical、Graph、Schema、Tags、網站及權限；W 非刪除授權。
+
+---
+
 # Phase 3｜既有 Resource→Concept 關聯證據審查 02（2026-11-28）
 
 - #142 已合併，六份前期報告與 286 個 Resource ID 去重比對：113 已審、173 待審。
