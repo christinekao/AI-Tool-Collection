@@ -5,13 +5,12 @@
   "title": "Reference as Prompt Evidence",
   "coreProblem": "「高級一點」「更漂亮」等抽象設計語言很難讓 Agent 穩定產出一致結果。",
   "solutionMethods": [
-    "提供具體 visual / motion / typography reference",
-    "先抽取 layout、spacing、type hierarchy、motion timing 等 design signals",
-    "明確寫出要學什麼與禁止複製什麼",
-    "最後用實際畫面對照 reference 原則驗收",
-    "先把 reference 拆成可觀察的節奏、靜止比例、cut、motion curve 與構圖訊號，再開始生成設計",
-    "先把照片轉成 counts、spacing、occlusion、direction、depth、color roles 等文字 evidence，再用這些 evidence 驅動生成，而不是直接要求模型模仿原圖",
-    "影片 reference 只提煉節奏、構圖與 motion 手法；產品畫面與功能則回到 codebase / real components 取得 ground truth"
+    "先定義生成目標及所需參考範圍，保存來源及使用權限制，避免不必要收集個人或機密內容。",
+    "逐項記錄可觀察的數量、位置、間距、層級、色彩、方向、遮擋、深度與狀態；影片另記節奏、切換、靜止比例及動作曲線；無法確認即標未知。",
+    "將觀察與解釋分開，把要保留的關係、允許變化、禁止複製的元素及可創作範圍轉成可驗收 Prompt。",
+    "參考素材的視覺手法與產品事實分離；真實產品功能、畫面及數據仍從已核准的產品來源取得。",
+    "生成後逐項比較規格、畫面、時序、互動及來源不變量；記錄偏離與修改理由，不僅以主觀相似度驗收。",
+    "將可重用的觀察方式保存為方法；若要提升為跨案例通用原理，需另外比較多個獨立來源及反例。"
   ],
   "tradeoffs": [
     "具體參考減少模糊性但可能限制創意。",
@@ -22,24 +21,19 @@
     "有合法參考可拆出具體設計訊號。"
   ],
   "antiPatterns": [
-    "要求一比一複製來源作品。",
-    "只貼連結卻不說學習和禁止複製的元素。"
+    "只貼參考連結或要求一比一複製，沒有可觀察規格。",
+    "把對作者意圖的猜測當成已觀察事實。",
+    "從參考影片推論產品具有不存在的功能，或將參考授權視為自動取得。"
   ],
   "examples": [
-    "Inspora",
-    "Landing Love",
-    "Bencho",
-    "MaxiBestOf",
-    "Google Stitch",
-    "Wellmade",
-    "landing.love",
-    "OneTake",
-    "Photo Riso Poster",
-    "Guizang Product Video Skill"
+    "局部機制支持：Photo Riso Poster 將觀察事實、未知欄位及抽象映射轉為生成提示規格。",
+    "部分支持：Bencho 的互動參考、Higgsfield 的參考素材與攝影機描述、Inspora／Landing Love／MaxiBestOf 的案例選取；尚缺逐項觀察至提示與產物驗收。",
+    "反例：Artlist 素材庫、OneTake 影格差異驗收、Guizang Product Video Skill 的素材與風格輸入，均不證明已完成參考觀察至提示契約。",
+    "示意：參考介面的標題層級及留白，以自有內容重製，不複製圖像、品牌或未授權素材。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "design-evidence",
     "reference",
@@ -61,14 +55,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "把參考作品抽成可觀察的排版、節奏與互動訊號作為 Prompt 證據；參考不等於複製授權。",
+  "definition": "將參考圖、介面或影片中可直接觀察的事實抽成明確的提示規格與驗收條件，例如排版、比例、色彩角色、互動、時間與動作；區分觀察、推論、未知及創意決策。參考來源只支持所觀察的特徵，不等於可複製素材、產品功能或作者授權。",
   "applicationScenarios": [
     "示意：簡報以字級層級和留白作為參考。",
     "示意：短影音只提取節奏，素材獨立製作。"
   ],
   "validationQuestions": [
-    "Prompt 是否描述具體 layout、spacing 與 motion？",
-    "能否說明哪些原則來自參考而非複製素材？"
+    "每個提示約束是否能對應可觀察來源或明確標示的創意決策？",
+    "是否保存來源、未知欄位與禁止複製的元素？",
+    "生成結果能否依數量、比例、層級、動作與互動等具體條件驗收？",
+    "產品事實、素材權利及跨案例通用性是否另有證據，而非僅依參考圖推論？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -106,10 +102,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
