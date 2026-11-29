@@ -154158,10 +154158,12 @@
       "title": "Agent Runtime & Harness",
       "coreProblem": "模型本身不等於可工作的 Agent；實際工程需要一層 runtime 把工具執行、Skills、Hooks、MCP、環境、權限與工作狀態接起來。",
       "solutionMethods": [
-        "用統一 runtime 管理模型、工具與工作目錄",
-        "透過 MCP / Skills / Hooks 擴充能力而不是把所有規則塞進 system prompt",
-        "把執行環境、工具權限與模型本身解耦",
-        "讓同一套工程 workflow 能跨不同 coding agents 重用"
+        "定義執行迴圈：接收任務與授權脈絡、載入模型及必要能力、解析提案、驗證工具參數、受控執行、回傳結果、依完成或停止條件結束。",
+        "工具明列名稱、輸入輸出 Schema、錯誤、唯讀／寫入、權限與副作用；型別通過僅代表契約成立，不代表事實真實或已核准。",
+        "將工作目錄、檔案範圍、子程序環境、網路及秘密政策交由模型以外的執行層強制管理；所有替代工具入口均需同樣檢查。",
+        "以事件 ID、Session、工作狀態、用量、時間及結果記錄操作；限制回合、工具呼叫、成本、重試與停止，避免無限執行。",
+        "按需載入 MCP、Skill、Hook 或索引，明確區分這些擴充的責任；支援 Host 能力差異及版本相容檢查。",
+        "針對中斷、逾時、取消、未知結果與重複請求定義恢復及清理；以權限拒絕、工具錯誤、輸出驗證及完整事件回放驗收。"
       ],
       "tradeoffs": [
         "通用 Harness 易擴充，但擴大工具與權限暴露面。",
@@ -154172,21 +154174,20 @@
         "多模型共享流程但各自工具權限不同。"
       ],
       "antiPatterns": [
-        "把模型的操作意圖當作已成功執行。",
-        "預設給所有 Agent 完整 Shell 和 Secret 權限。"
+        "把模型輸出工具名稱或操作意圖當作已執行成功。",
+        "讓模型自行變更權限、工作目錄、網路與憑證政策。",
+        "把工具或 Skill 目錄視為完整 Runtime，忽略事件、停止、錯誤與恢復。",
+        "逾時即重試具副作用的動作，未核對實際結果。"
       ],
       "examples": [
-        "openai/codex",
-        "affaan-m/ecc",
-        "RTK",
-        "Paperclip",
-        "Blave Agent",
-        "OpenChatX",
-        "GitHub Agentic Workflows"
+        "局部機制支持：Codex 的操作核准、命令參數及事件生命週期；DeepSeek Superagent Prototype 的准入、持久回覆、重試與預算狀態。",
+        "局部機制支持：Cindy 的能力登錄與 Session 儲存、OpenHands Agent Canvas 的命令與擴充載入、OpenChatX 的載入去重與子程序環境控制。",
+        "部分支持：RTK 的輸出過濾、ToolAnything 的工具註冊、ECC 的 Host Hooks 與 Sandbox Runtime 的命令隔離各是單一切面，非完整 Harness。",
+        "反例：MiniMax 單一模型、BotSkills 的描述解析及 Blave Agent 局部財務計算，不能單獨證明模型與工具執行生命週期。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "agent-runtime",
         "harness",
@@ -154205,14 +154206,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "Agent Harness 將模型推理接到工具、檔案、權限及工作狀態；聊天模型本身不代表可可靠交付工作的 Agent。",
+      "definition": "Agent Harness 是把模型推理轉成可受控工具執行及可追蹤工作狀態的執行框架。它管理模型回合、工具契約、工作目錄、權限、預算、事件、停止及恢復；模型本身、工具目錄、Prompt 或單一 Hook 都不是完整 Harness。",
       "applicationScenarios": [
         "示意：Coding Harness 管理 Worktree、測試與寫入審查。",
         "示意：資料 Agent 唯讀分析，需核准的寫入使用獨立工具。"
       ],
       "validationQuestions": [
-        "是否能追蹤模型決策、工具呼叫與結果？",
-        "禁用某項能力後，能否避免其他路徑繞過權限？"
+        "是否能追溯同一任務的模型回合、工具請求、政策判斷、事件及實際結果？",
+        "是否測過合法及非法參數、權限拒絕、工具錯誤、預算超限與停止？",
+        "禁用能力後，子程序、MCP 或其他入口是否仍無法繞過政策？",
+        "中斷、重啟及取消時是否保留正確工作狀態、避免重複副作用並清理資源？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -154250,10 +154253,10 @@
           "decision": "reused",
           "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
         },
-        "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+          "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -155652,10 +155655,12 @@
       "title": "Composable Content Production Pipeline",
       "coreProblem": "內容產製常包含研究、標題、腳本、視覺、語音、簡報與後製；如果每一步靠人工搬運，難以規模化與重用。",
       "solutionMethods": [
-        "把內容工作拆成 research → draft → asset → review → export 階段",
-        "每個階段使用專門 Skill / tool，而不是一個模型包辦全部",
-        "定義中間 artifact contract，讓下一步可以直接消費",
-        "在交付前加入品質檢查與人工 final polish"
+        "先確定受眾、內容目的、事實來源、格式與權利限制；建立可引用的研究資料、需求及完成條件。",
+        "依內容類型分段產製：研究→草稿／腳本→素材→版面／時間軸→審查→匯出；每一階段明列前置資料、輸出 schema、負責人與失敗路徑。",
+        "保存中間 Artifact 的來源、版本、相依及採用狀態；修正只重跑受影響階段，不必每次重新生成全部內容。",
+        "依能力選用適合的 Skill 或工具，先驗證實際格式、輸入輸出及授權能否銜接，不假設各項工具已整合。",
+        "以事實、引用、素材權利、品牌、可讀性、影音連續性、音訊及目標平台格式設置品質 Gate；人工覆核與合成資料標示視風險必要。",
+        "輸出後驗證可開啟或播放的實際產物；若需發布，另設身份、平台授權、人工核准及回查；成效回饋不因發布成功而自動成立。"
       ],
       "tradeoffs": [
         "分階段可局部重跑，卻須維護檔案格式和版本。",
@@ -155666,34 +155671,20 @@
         "素材變更時希望重做受影響階段，而非整條管線。"
       ],
       "antiPatterns": [
-        "沒有中間契約，無法分辨哪個檔案是最新版。",
-        "未驗證內容直接自動發布到多個平台。"
+        "缺乏中間產物版本及來源，無法識別目前採用成果。",
+        "生成檔案成功就宣稱事實正確、品質通過或已發布。",
+        "無核准地自動發布未驗內容，或將素材可下載視為可商用。",
+        "將每個單階段工具直接視為已驗證的完整產製流程。"
       ],
       "examples": [
-        "acheAIsuiyimen/ache-life-to-comic-skill",
-        "baoyu-skill",
-        "Punk-skill",
-        "gzh-design-skill",
-        "gbro-cover-design",
-        "gbro-collage-broll",
-        "blogger-distiller",
-        "viral-hook-title",
-        "bobyu89/codex-ppt-style-expanded",
-        "vulture-s/whisper-guard",
-        "另一個 Whisper UI 專案",
-        "OpenMontage",
-        "remove.bg",
-        "OneTake",
-        "ChatCut",
-        "DaVinci Resolve",
-        "Research to Diagram",
-        "Copywriting Skill",
-        "lieflat-less-ai-tone",
-        "Guizang Product Video Skill"
+        "局部機制支持：Baoyu 的封面、插圖及發布分段契約；Codex PPT Style Expanded 的風格、版面與可編輯簡報組裝；Collage B-roll 的規劃、靜幀核准及後續生成。",
+        "局部機制支持：OpenMontage 的素材、生成、剪輯及輸出契約；HyperFrames 的可編輯專案至渲染；Toonflow 的劇本、素材、生成與狀態管理。",
+        "部分支持：Whisper Guard 的轉錄清理、remove.bg 的素材處理、Copywriting Skill 的文案修訂，各屬單一階段；實際相容與授權另驗。",
+        "來源待確認：Viral Hook Title 與 Whisper UI 原收藏身份不明，不把相似工具功能當成原始證據。OneTake／Punk Skill 等非商業限制仍適用。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "content",
         "pipeline",
@@ -155715,14 +155706,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "將研究、草稿、素材、審核與匯出拆成可重用階段；中間 Artifact 有版本、來源與接續契約。",
+      "definition": "將內容製作拆為有清楚輸入、輸出、版本、來源及驗收條件的階段；研究、文案、素材、組裝、審查與交付可由不同人員、工具或 Skill 負責並局部重跑。生成完成、可匯出、已核准、已發布及成效回饋是不同狀態。",
       "applicationScenarios": [
         "示意：有引用的研究摘要生成簡報，圖表與敘述再獨立審查。",
         "示意：教學長文轉為字幕和短片，仍共享同一事實來源。"
       ],
       "validationQuestions": [
-        "每個 Artifact 是否保存輸入版本與來源？",
-        "驗收是否包含正確性、素材授權和格式規格？"
+        "每個階段的輸入、輸出、版本、來源、相依與驗收是否可回查？",
+        "修改某份來源或素材時是否能判定受影響的階段並局部重跑？",
+        "是否分別驗證內容事實、素材權利、品牌、實際播放／開啟及輸出格式？",
+        "發布及成效追蹤是否具獨立授權、實際回查與明確停止條件？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -155760,10 +155753,10 @@
           "decision": "reused",
           "reason": "重用現存 Concept，正式 Typed References 不修改。"
         },
-        "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+          "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -155774,13 +155767,12 @@
       "title": "Context Governance",
       "coreProblem": "Agent 的 context window 有限；如果把整份 codebase、長篇 CLI output 與大量無關資訊全部塞進去，成本、延遲與判斷品質都會變差。",
       "solutionMethods": [
-        "依程式結構只提供當下任務需要的 code view",
-        "壓縮或過濾高噪音 terminal / CLI output",
-        "把穩定知識放到可查詢索引，而不是每回合重送",
-        "在 handoff 時只保留與決策相關的完整脈絡",
-        "外部 MCP 與 Toolbox schema 採 lazy exposure，只在需要時把能力加入 context",
-        "將 durable product-marketing context 存成持久檔案，寫作前先讀既有產品事實，只詢問本次任務缺少的資訊",
-        "把 Spec、Tickets、decisions、handoff、進度與驗證證據分開保存，compact / resume 後先重讀規則與索引，再接續工作，降低長任務 context 漂移"
+        "先確定任務、資料授權、必要規則、來源版本及 Context 預算；保留不可丟失的限制與當前狀態。",
+        "將穩定知識、Spec、Tickets、決策、原始證據與工作摘要分開保存；以索引、符號或來源連結按需選取，而非整份重送。",
+        "對程式碼、CLI 輸出及工具 Schema 設定最小必要讀取、選用與壓縮規格，保留錯誤、例外、退出狀態及回查位置。",
+        "檢查索引新鮮度、資料範圍、來源衝突與信任邊界；過期或不確定時回查原始資料，不把摘要當成唯一真實來源。",
+        "達到預算或任務階段邊界時建立有版本的 handoff，明列已做、未做、決策、失敗、驗收狀態及下一步；新 Session 先讀規則與相關證據。",
+        "量測實際 Context 用量、檢索與壓縮遺漏、錯誤引用及交接恢復品質；不能以 Token 降低直接推論答案品質或成本一定改善。"
       ],
       "tradeoffs": [
         "過濾降低成本，可能漏掉少見但重要的限制。",
@@ -155791,25 +155783,20 @@
         "完整工具 Schema 與歷史資料一次灌入導致延遲。"
       ],
       "antiPatterns": [
-        "把整份 Codebase 和所有工具說明常駐 Context。",
-        "Compact 後只剩結論，丟失原始證據與未完成項目。"
+        "將整個 Codebase、工具目錄及全部聊天記錄常駐 Context。",
+        "壓縮時丟失錯誤、限制、來源及未完成事項，只留下結論。",
+        "以舊索引、摘要或模型記憶覆寫目前真實資料。",
+        "用 Token 節省率或活動看板直接宣稱任務品質已改善。"
       ],
       "examples": [
-        "Graft",
-        "RTK",
-        "Codebase Memory MCP",
-        "Spectra",
-        "rankupgames/Spectra",
-        "codebase-index",
-        "Graphify-Labs/graphify",
-        "Code Graph",
-        "OpenChatX",
-        "Copywriting Skill",
-        "LoopAgentTeams"
+        "局部機制支持：Graft 的受限讀取、預算及授權回執；Codebase Index 的來源區間與過期檢查；Spectra 的完整／增量交付與 Git Hook 更新。",
+        "局部機制支持：RTK 的輸出壓縮與用量量測、TokenEconomizer 的環境事實精簡、Claude-mem 的按需檢索、AgentRelay 的有上限 Git-aware handoff。",
+        "部分支持：Code Graph 的選讀入口、What's My Agent Doing 的 Session 與 Token 可見性；未證完整載入／壓縮／恢復策略。",
+        "反例：Answer Me With HTML 的文件渲染與引用檢查、Parroting 的語音輸入與詞典，不構成 Agent Context 生命週期治理。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "context",
         "token-efficiency",
@@ -155830,14 +155817,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "把有限 Context 視為受治理的工作記憶；只載入當前必要資訊，穩定知識留在可追溯索引並保留交接決策。",
+      "definition": "把模型有限的 Context 視為有預算、範圍、來源及生命週期的工作記憶；根據任務與權限選取必要資料、壓縮噪音、保留可回查索引並在跨 Session 交接時恢復關鍵決策。Context 治理不等於持久記憶、聊天記錄、單純 Token 顯示或文件渲染。",
       "applicationScenarios": [
         "示意：長期開發專案以 Spec、Decision、Handoff 索引恢復任務。",
         "示意：企業知識問答只檢索已授權且最新的相關片段。"
       ],
       "validationQuestions": [
-        "摘要與檢索後是否仍能回查原始來源？",
-        "資料被排除時是否有回查途徑而非永久遺失？"
+        "是否能說明每次載入的資料範圍、來源版本、授權及預算？",
+        "壓縮或檢索後是否仍保留必要規則、例外與可回查原始證據？",
+        "索引過期、來源衝突或資料不足時是否會回查、拒答或澄清？",
+        "新 Session 是否能由 handoff 正確恢復未完成工作，且不重複已完成操作？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -155875,10 +155864,10 @@
           "decision": "reused",
           "reason": "重用現存 Concept，正式 Typed References 不修改。"
         },
-        "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+          "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -158700,14 +158689,12 @@
       "title": "Persistent Agent Memory",
       "coreProblem": "Agent session 結束後容易失去前次工作脈絡，導致重複探索、重複決策，或忘記使用者與專案已確認的資訊。",
       "solutionMethods": [
-        "把長期記憶寫入獨立持久層",
-        "區分短期 session context 與長期 memory",
-        "只保存可重用的重要事實、決策與偏好",
-        "提供查詢與更新機制，而不是把整段聊天永久塞進 prompt",
-        "讓不同 Agent / harness 共用同一個 project memory，而不是各自封閉在自己的 session",
-        "用明確 handoff protocol 保存目前進度、失敗嘗試與 open questions",
-        "以 compact summary + recent context + UUID handoff 讓長任務跨新的聊天 session 接續",
-        "把 episodic memories 依 bank / project 隔離，透過 retain / recall 持續累積，而不是每次重新餵完整歷史"
+        "區分當前 Context、原始事件紀錄及長期可重用記憶；保留來源、時間、身份／專案範圍、事實與假設的區別。",
+        "在任務關卡擷取可重用資訊及交接摘要，保存已完成、未完成、失敗嘗試及決策理由；原始證據保持可回查。",
+        "以穩定記錄 ID、版本及來源建立寫入／更新契約；同一事件重試不應重複累積，矛盾或過期事實需標示而非靜默覆寫。",
+        "在新 Session 以任務、專案及授權條件檢索相關記憶，保留原始證據連結；記憶不足時回查來源或要求澄清。",
+        "設定跨專案隔離、敏感資料最小化、保存期限、撤回與刪除條件；不把共用記憶等同跨 Host 可攜或憑證隔離。",
+        "驗證寫入後跨 Session 查回、更新後不再採用舊值、撤回及越權拒絕，並比較召回相關性與錯誤引用。"
       ],
       "tradeoffs": [
         "可減少重複探索但增加過期與衝突記錄。",
@@ -158718,26 +158705,20 @@
         "長期任務需在不同時段接續。"
       ],
       "antiPatterns": [
-        "永久注入所有聊天逐字稿。",
-        "讓未證實推論直接覆寫事實。"
+        "將完整聊天逐字稿永久注入每次任務。",
+        "將未核實推論寫成事實，或無聲覆寫有衝突的來源。",
+        "只證明資料已保存，未驗證新 Session 能查回或舊資料能撤回。",
+        "跨專案共用所有記憶，不核對資料範圍與授權。"
       ],
       "examples": [
-        "claude-mem",
-        "Hermes Memory Wiki",
-        "simonw/llm",
-        "claude-obsidian",
-        "ai-memory",
-        "bruiandy/claude-obsidian",
-        "acheAIsuiyimen/ache-life-to-comic-skill",
-        "Claude-Mem",
-        "LLM",
-        "Onyx",
-        "OpenChatX",
-        "Hindsight"
+        "局部機制支持：Claude-mem 的 Session 擷取、SQLite 儲存與搜尋；Hindsight 的 retain／recall、文件版本及混合檢索；gbrain 的持久事實、查詢及撤回。",
+        "局部機制支持：Talorys 的記憶比對與 supersede 契約；AI Memory 的擷取、交接及召回。",
+        "部分支持：Hermes Memory Wiki 的既有記憶整理、llm 的持久對話紀錄與 OpenChatX 的跨 Session 摘要；未證完整記憶寫入、召回及失效。",
+        "反例：Onyx 的企業文件檢索、Open WebUI 的聊天及模型連線、cc-harness 的操作回執，均不證明持久 Agent 記憶。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "memory",
         "persistent-memory",
@@ -158755,14 +158736,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "以獨立持久層跨 Session 保存有來源的決策、事實與進度；記憶存續不等於跨 Agent 移植或準確召回。",
+      "definition": "將跨 Session 仍有價值的事實、決策、偏好、任務進度及未解問題保存於獨立持久層，在新任務按範圍查回並可更新、失效或撤回。持久記憶必須具寫入、查詢與生命週期契約；聊天歷史、文件檢索或保存月冊並不單獨構成 Agent 記憶。",
       "applicationScenarios": [
         "示意：專案交接保存資料來源和未解風險。",
         "示意：研究助手保存引用版本與待查問題。"
       ],
       "validationQuestions": [
-        "是否保留來源、時間與變更歷史？",
-        "記憶衝突時能否辨別事實與假設？"
+        "同一決策是否能從新 Session 查回來源、版本與適用範圍？",
+        "重複寫入、事實更新及衝突時是否保留可辨別的版本與證據？",
+        "撤回或過期後，索引、摘要與新 Session 是否不再採用該記憶？",
+        "是否以跨專案越權及無關記憶的負例驗證隔離與召回品質？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -158800,10 +158783,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -159343,13 +159326,12 @@
       "title": "Reference as Prompt Evidence",
       "coreProblem": "「高級一點」「更漂亮」等抽象設計語言很難讓 Agent 穩定產出一致結果。",
       "solutionMethods": [
-        "提供具體 visual / motion / typography reference",
-        "先抽取 layout、spacing、type hierarchy、motion timing 等 design signals",
-        "明確寫出要學什麼與禁止複製什麼",
-        "最後用實際畫面對照 reference 原則驗收",
-        "先把 reference 拆成可觀察的節奏、靜止比例、cut、motion curve 與構圖訊號，再開始生成設計",
-        "先把照片轉成 counts、spacing、occlusion、direction、depth、color roles 等文字 evidence，再用這些 evidence 驅動生成，而不是直接要求模型模仿原圖",
-        "影片 reference 只提煉節奏、構圖與 motion 手法；產品畫面與功能則回到 codebase / real components 取得 ground truth"
+        "先定義生成目標及所需參考範圍，保存來源及使用權限制，避免不必要收集個人或機密內容。",
+        "逐項記錄可觀察的數量、位置、間距、層級、色彩、方向、遮擋、深度與狀態；影片另記節奏、切換、靜止比例及動作曲線；無法確認即標未知。",
+        "將觀察與解釋分開，把要保留的關係、允許變化、禁止複製的元素及可創作範圍轉成可驗收 Prompt。",
+        "參考素材的視覺手法與產品事實分離；真實產品功能、畫面及數據仍從已核准的產品來源取得。",
+        "生成後逐項比較規格、畫面、時序、互動及來源不變量；記錄偏離與修改理由，不僅以主觀相似度驗收。",
+        "將可重用的觀察方式保存為方法；若要提升為跨案例通用原理，需另外比較多個獨立來源及反例。"
       ],
       "tradeoffs": [
         "具體參考減少模糊性但可能限制創意。",
@@ -159360,24 +159342,19 @@
         "有合法參考可拆出具體設計訊號。"
       ],
       "antiPatterns": [
-        "要求一比一複製來源作品。",
-        "只貼連結卻不說學習和禁止複製的元素。"
+        "只貼參考連結或要求一比一複製，沒有可觀察規格。",
+        "把對作者意圖的猜測當成已觀察事實。",
+        "從參考影片推論產品具有不存在的功能，或將參考授權視為自動取得。"
       ],
       "examples": [
-        "Inspora",
-        "Landing Love",
-        "Bencho",
-        "MaxiBestOf",
-        "Google Stitch",
-        "Wellmade",
-        "landing.love",
-        "OneTake",
-        "Photo Riso Poster",
-        "Guizang Product Video Skill"
+        "局部機制支持：Photo Riso Poster 將觀察事實、未知欄位及抽象映射轉為生成提示規格。",
+        "部分支持：Bencho 的互動參考、Higgsfield 的參考素材與攝影機描述、Inspora／Landing Love／MaxiBestOf 的案例選取；尚缺逐項觀察至提示與產物驗收。",
+        "反例：Artlist 素材庫、OneTake 影格差異驗收、Guizang Product Video Skill 的素材與風格輸入，均不證明已完成參考觀察至提示契約。",
+        "示意：參考介面的標題層級及留白，以自有內容重製，不複製圖像、品牌或未授權素材。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "design-evidence",
         "reference",
@@ -159399,14 +159376,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "把參考作品抽成可觀察的排版、節奏與互動訊號作為 Prompt 證據；參考不等於複製授權。",
+      "definition": "將參考圖、介面或影片中可直接觀察的事實抽成明確的提示規格與驗收條件，例如排版、比例、色彩角色、互動、時間與動作；區分觀察、推論、未知及創意決策。參考來源只支持所觀察的特徵，不等於可複製素材、產品功能或作者授權。",
       "applicationScenarios": [
         "示意：簡報以字級層級和留白作為參考。",
         "示意：短影音只提取節奏，素材獨立製作。"
       ],
       "validationQuestions": [
-        "Prompt 是否描述具體 layout、spacing 與 motion？",
-        "能否說明哪些原則來自參考而非複製素材？"
+        "每個提示約束是否能對應可觀察來源或明確標示的創意決策？",
+        "是否保存來源、未知欄位與禁止複製的元素？",
+        "生成結果能否依數量、比例、層級、動作與互動等具體條件驗收？",
+        "產品事實、素材權利及跨案例通用性是否另有證據，而非僅依參考圖推論？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -159444,10 +159423,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -160311,13 +160290,12 @@
       "title": "Security as a Workflow Gate",
       "coreProblem": "Agent 能快速產生與修改程式碼，但功能測試通過不代表 dependency、container、IaC、SBOM 或 API 使用方式安全。",
       "solutionMethods": [
-        "把 SAST / SCA / container / IaC scan 放進 Agent workflow",
-        "在交付前建立 security acceptance gate",
-        "對 private repo 與外部 scan 明確要求授權",
-        "將 finding 修復與再掃描納入同一 loop",
-        "將 Agent 的 repository writes 經過 safe-output validation 與 scoped-permission apply job，而不是讓 reasoning job 直接拿高權限寫入",
-        "在 reverse / pentest case 初始化時先建立 authorization scope 與 network profile，scope 未就緒前不得對 target 執行 ACT",
-        "將使用者確認的 Spec 視為正式授權邊界；超出範圍、需要帳號／金鑰或預留核准事項時才要求使用者決策，並明確記錄授權缺口。此為 workflow constraint，不能誤當成工具層安全隔離"
+        "在工作開始前確認目標、授權範圍、資料敏感度、工具與網路政策；未核准的新目標、外送或憑證使用不得直接執行。",
+        "將讀寫、發布、外部連線及高風險操作分配給最小權限身份；用執行器、服務端或受控 job 強制檢查，不以 Prompt 充當隔離。",
+        "依威脅模型選擇秘密掃描、依賴、SAST／SCA、容器、IaC 或其他適用檢查；明列工具版本、範圍、未掃描項目與資料外送方式。",
+        "設置明確阻擋條件、核准責任人、例外到期及回滾策略；未測或超出範圍不視為安全通過。",
+        "對 finding 分類、重現、修復及重新掃描；保存政策版本、範圍、拒絕／放行與例外證據，且避免在日誌暴露秘密。",
+        "以合成負例驗證未授權寫入、替代入口、過期授權、重大 finding 與未知結果確實受到阻擋；安全與功能品質分開驗收。"
       ],
       "tradeoffs": [
         "前置掃描減少已知風險但帶來誤報成本。",
@@ -160328,23 +160306,20 @@
         "交付包含 Container、API、IaC 或正式權限。"
       ],
       "antiPatterns": [
-        "CI 功能全綠就跳過安全驗證。",
-        "關閉掃描規則或讓 Agent 自行升權。"
+        "功能 CI 通過就跳過安全驗收。",
+        "為讓流程成功而關閉必要掃描、讓 Agent 自行升權或未經核准外送私有資料。",
+        "掃描無發現便宣稱沒有漏洞，忽略覆蓋缺口與未知風險。",
+        "只把限制寫在 Spec 或 Prompt，未在執行層驗證拒絕。"
       ],
       "examples": [
-        "Hermes Snyk Plugin",
-        "Akto",
-        "NVIDIA SkillSpector",
-        "NVIDIA/SkillSpector",
-        "akto-api-security/akto",
-        "cloudflare/cloudflare-os",
-        "GitHub Agentic Workflows",
-        "Reverse Skill",
-        "LoopAgentTeams"
+        "局部機制支持：Cloudflare OS Gatekeeper 的讀取權限及操作審批；GitHub Agentic Workflows 的 scoped safe-output job 權限與目標檢查；Anthropic Sandbox Runtime 的模型外檔案及網路規則。",
+        "局部機制支持：SkillSpector 的安裝前掃描與檢查缺漏紀錄；Prelaunch Check Defense 的部署前安全規格；Claude-Codex Harness Sync 的敏感內容及憑證移植限制。",
+        "部分支持：Hermes Snyk Plugin 的固定掃描選型、Akto 的盤點及政策切面；尚缺全部拒絕入口、強制放行及資料外送驗收。",
+        "反例：一般 SEO 檢查、媒體 URI 處理、呈現核准狀態的圖示，不證明安全 Gate 已強制執行。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "security",
         "sast",
@@ -160365,14 +160340,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "把明確授權、最小權限、安全掃描及修復再驗證設為不可省略的放行條件，獨立於一般功能品質驗收。",
+      "definition": "在工作流程的重要邊界，以明確授權、最小權限、資料外送政策及安全驗證作為不可繞過的准入或放行條件。安全 Gate 不只是提醒或掃描報告；模型外的執行與發布層必須依政策拒絕未授權操作，並保留修復、重驗及例外紀錄。",
       "applicationScenarios": [
         "示意：企業自動化部署前檢查資料外送與權限。",
         "示意：安裝開源 Skill 前掃描指令與依賴。"
       ],
       "validationQuestions": [
-        "是否查核授權、秘密、依賴與外送路徑？",
-        "Critical Finding 是否會確實阻擋發布？"
+        "授權範圍、身份、憑證、資料外送及高風險動作是否有明確且模型不可更改的政策？",
+        "未授權、超範圍、過期核准與替代入口是否由執行層實際拒絕？",
+        "必要掃描是否記錄版本、覆蓋、未測項目及阻擋條件？",
+        "重大 finding 或例外到期時是否阻擋發布，修復後是否有重新驗收與稽核證據？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -160410,10 +160387,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
