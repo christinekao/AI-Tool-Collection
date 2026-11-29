@@ -1,3 +1,12 @@
+# Phase 3｜既有 Resource→Concept 關聯證據審查 04（2026-11-29）
+
+- #144 已合併；八份歷史報告與 286 個現行 Resource ID 去重比對：173 已審、113 待審。
+- [Evidence 04](CONCEPT_RELATION_EVIDENCE_04_20261129.md)：下一批 30 筆（heygen-com-hyperframes 至 loopagentteams），115 個出向配對，S 41、P 56、W 18；四批逐邊合計 374（S 135、P 171、W 68）。
+- 累計 203/286 Resource 局部證據對照，剩 83。前 83 筆非全數逐邊審查，不混入 374 分母。下一輪依歷史報告與現行 Resource ID 去重接續。
+- 工作台切換、任務所有權與獨立驗收分開；型別與信心校準分開；歷史報表與 point-in-time 分開；媒體時間軸、來源保真及視覺一致性分開。維持正式 refs、Canonical、Graph、Schema、Tags、網站及權限；W 非刪除授權。
+
+---
+
 # Phase 3｜既有 Resource→Concept 關聯證據審查 03（2026-11-29）
 
 - #143 已合併；七份歷史報告與 286 個現行 Resource ID 去重比對：143 已審、143 待審。
