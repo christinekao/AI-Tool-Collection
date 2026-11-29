@@ -5,21 +5,13 @@
   "title": "Evidence-Gated Verification",
   "coreProblem": "Agent 宣稱『完成』不代表功能、UI、安全、媒體輸出或瀏覽器行為真的正確；需要獨立 evidence 才能接受結果。",
   "solutionMethods": [
-    "以 test / browser / scanner / output validation 產生可檢查 evidence",
-    "把 acceptance criteria 寫在執行前，而不是完成後臨時判斷",
-    "失敗時回到修復 loop，驗證通過才交付",
-    "對高風險工作使用不同 verifier 或人工 review",
-    "把 board approval、review stage、diff / screenshot / test evidence 與 rollback 納入 Agent 任務驗收",
-    "高風險流程採 verify-before-report：寫檔後重讀、下單後向外部系統查回結果，避免把意圖誤報成成功",
-    "創意輸出也能定義 machine-checkable oracle，在人工 review 前先檢查 continuity、節奏、framing、音訊與 motion blur",
-    "把可機械判定的 UI 問題交給 deterministic detector rules，把需要設計判斷的層級、清晰度與情緒表現留給 LLM critique / human review",
-    "生成式視覺在交付前逐項檢查構圖、色彩、文字與來源 evidence 是否符合約束；若關鍵規則失敗，限制次數後重生一次",
-    "把 Agent 產生的寫入內容先轉成 structured safe outputs，再由獨立、權限受限的 job 驗證與套用",
-    "Skill router 的 routing config 與 scenario mapping 也要用 regression suite / coherence check 驗證，避免能力目錄改動後 silently misroute",
-    "研究型圖表交付前驗證 diagram 可生成、版面可讀與 source references 完整",
-    "文字後處理只允許命中明確規則的變更，將 minimal-change constraint 本身當作品質 gate",
-    "產品影片在輸出前用 contact sheet、transition review、full-size frame 與實際試看片做人工 acceptance",
-    "整合與交付時從 Git、實際測試與 QA evidence 核對結果，不直接採信 Agent 自述；QA 用 PASS / FAIL / UNPROVEN / NOT_EXECUTED 明確區分驗證狀態"
+    "先為任務寫出 Definition of Done：輸入及環境、預期結果、驗收方法、證據位置、負責人、風險等級與阻擋條件。",
+    "依產物選擇判定方式：程式用 unit／integration／regression 與實際操作；UI 用瀏覽器狀態、尺寸、可及性及效能；資料用來源、範圍與對帳；圖文影音用可機械檢查條件及人工品質審查。",
+    "將驗收與產製分離，優先以固定預期值、權限受限的 verifier 或獨立審查比較；避免同一 Agent 單靠自己的文字宣稱完成。",
+    "依風險分層執行 Schema、來源支持性、功能、安全、權限、部署與真實外部效果等 Gate；每項記錄實際測試範圍和限制。",
+    "有副作用的操作使用 structured safe outputs、核准、回讀與回復條件；未取得最終狀態證據時，不將請求成功當作業務成功。",
+    "保留版本、Diff、測試紀錄、畫面與必要的輸出；判定 PASS／FAIL／UNPROVEN／NOT_TESTED，失敗回修並重跑，缺證或未測不得放行必要 Gate。",
+    "對 Skill 路由、創意重生、文字最小修改、圖表引用及影片連續性同樣設定可檢查條件、重試上限與人工覆核。"
   ],
   "tradeoffs": [
     "自動化增加一致性但無法覆蓋所有主觀品質。",
@@ -30,31 +22,20 @@
     "交付影響正式系統或高風險資料。"
   ],
   "antiPatterns": [
-    "把 CI PASS 當作正式站和第三方整合都已通過。",
-    "把未執行或失敗檢查改寫成 PASS。"
+    "完成後才調整驗收條件以符合已有產物。",
+    "把活動、預覽、核准、CI 或 API 受理等單一狀態當作全部驗收通過。",
+    "只驗成功案例，不驗缺資料、越權、失敗、回復及回歸。",
+    "將未執行或證據不足的項目寫成 PASS。"
   ],
   "examples": [
-    "NVIDIA/SkillSpector",
-    "akto-api-security/akto",
-    "vulture-s/whisper-guard",
-    "另一個 Whisper UI 專案",
-    "Playwright",
-    "Hermes Snyk Plugin",
-    "Paperclip",
-    "Blave Agent",
-    "OneTake",
-    "Impeccable",
-    "Photo Riso Poster",
-    "GitHub Agentic Workflows",
-    "Reverse Skill",
-    "Research to Diagram",
-    "lieflat-less-ai-tone",
-    "Guizang Product Video Skill",
-    "LoopAgentTeams"
+    "局部機制支持：Playwright 的操作及狀態斷言；GitHub Agentic Workflows 的編譯與 safe-output 驗證；SkillSpector 的檢查覆蓋 ledger。",
+    "局部機制支持：OneTake 的畫面／音訊檢查、Whisper Guard 的規則與 benchmark 契約、Reverse Skill 2 的引用追溯與完整性檢查；未實測第三方效果。",
+    "部分支持：Hermes Snyk Plugin 的掃描選型及重掃規格、Paperclip 的預算／審批治理；不等同完整交付品質。",
+    "反例：Google Flow 的預覽與版本歷史、活動看板、Claude-mem 的 Session 儲存、插件目錄，不構成獨立成果驗收。原 Whisper UI 身分未確認。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "verification",
     "acceptance",
@@ -76,14 +57,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "以預先定義、可重現的證據關卡驗收產物；CI、部署、外部效果和授權屬不同驗證範圍。",
+  "definition": "在執行前定義可接受的結果、證據、獨立判定方式及失敗處理，交付時以實際觀測驗證產物是否符合。品質 Gate 必須具有明確通過與阻擋條件；Agent 自述、活動狀態、生成完成、人工核准與 CI 結果各只代表其驗證範圍，不能互相替代。",
   "applicationScenarios": [
     "示意：報表部署前核對來源與刷新紀錄。",
     "示意：影片輸出結合格式檢查與實際看片。"
   ],
   "validationQuestions": [
-    "每個 PASS 是否有可重現證據？",
-    "FAIL、UNPROVEN、NOT_TESTED 是否被區分？"
+    "每一個必要 Gate 是否在執行前定義可判定的預期結果、證據及阻擋條件？",
+    "是否核對真實產物、外部狀態與獨立預期值，而非只採信 Agent 自述？",
+    "是否清楚區分局部測試、部署、真實外部效果及授權，並記錄 FAIL、UNPROVEN 與 NOT_TESTED？",
+    "失敗或缺證是否阻擋放行、保留回復條件並重跑受影響測試？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -121,10 +104,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

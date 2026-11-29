@@ -5,11 +5,12 @@
   "title": "Deterministic Execution Boundary",
   "coreProblem": "在交易、付款、部署等高風險系統中，如果讓 LLM 直接位於每次執行迴圈內，非決定性輸出、模型失誤與 prompt injection 可能直接轉成真實世界動作。",
   "solutionMethods": [
-    "讓 LLM 負責研究、規劃與產生可檢查的程式碼，而不是逐次決定實際執行動作",
-    "把正式執行交給 deterministic code、scheduler、state machine 或 reconciler",
-    "在 Agent 與執行層之間建立明確 contract 與資料格式",
-    "對真實動作加入 kill switch、人工 redline、權限限制與 audit log",
-    "每次高風險 action 後從外部系統 read-back 驗證實際狀態"
+    "先區分唯讀研究、可逆修改及高風險或不可逆操作；模型只提出必要的結構化請求，不能直接繞過工具或資料服務的政策。",
+    "定義命令、預期版本、狀態機、金額／數量／範圍限制及失敗規則；執行前驗證輸入、權限、核准、前置條件與有效期限。",
+    "將高風險操作交給權限受限的執行器、scheduler 或 reconciler；設定人工核准、停止開關及操作上限，Prompt 不可變更政策。",
+    "使用穩定冪等識別與併發控制防止重複副作用；遇到逾時或未知狀態先核對外部結果，再依明確契約決定是否重試。",
+    "保存請求、決策、執行版本、外部回執及讀回狀態；驗證最終業務結果，必要時補償、回復或轉人工。",
+    "以合成資料驗正常、非法輸入、越權、重放、重複、逾時及外部狀態不符；確定性程式仍需獨立測試，不保證業務無錯。"
   ],
   "tradeoffs": [
     "分離推理與執行提高可稽核性，卻增加 Contract、工作流和例外處理成本。",
@@ -20,16 +21,19 @@
     "需要重放相同輸入以驗證動作是否一致且符合限制。"
   ],
   "antiPatterns": [
-    "讓模型自行決定每筆真實交易並持續掌握執行憑證。",
-    "只看 API 成功回應就認定最終狀態符合預期，不執行 read-back。"
+    "讓模型直接持有可執行高風險動作的憑證，自行改寫限制。",
+    "將 Schema 通過或 API 受理當作最終業務成功。",
+    "逾時即盲目重送具副作用的請求，忽略冪等及外部狀態。",
+    "把事件圖、人工核准標記或部署主機視為已驗證的業務狀態機。"
   ],
   "examples": [
-    "Blave Agent",
-    "GitHub Agentic Workflows"
+    "局部機制支持：GitHub Agentic Workflows 的模型提議與獨立 safe-output job／目標驗證；n8n 的節點圖、執行及取消契約，未驗所有外部副作用。",
+    "部分支持：Blave Agent 的研究與排程分離文件，Pomerado 的執行政策及參數契約；完整狀態機、授權及回讀尚待證。",
+    "反例：Agent Loop Visualizer 的事件圖、PythonAnywhere 的 WSGI 部署、UB Mode 工程紀律，不證明模型與確定性業務執行分離。"
   ],
   "status": "active",
   "addedAt": "2026-09-27",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "deterministic-execution",
     "agent-safety",
@@ -52,14 +56,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "讓 LLM 產生可審核的研究與計畫，將付款、交易、部署和資料寫入交由明確狀態機及決定性程式執行；高風險操作另設審批、上限與回讀核對。",
+  "definition": "模型負責研究、解釋、選擇方案或產生待審核的操作提案；真正有副作用的業務動作由受控程式依可驗證的狀態、規則、權限及核准執行。確定性指在相同有效輸入、狀態及政策下有可預期的決策，不代表外部系統永不失敗或結果必然相同。",
   "applicationScenarios": [
     "示意：模型只產生待核准的付款批次，受控系統驗證金額與權限後執行。",
     "示意：模型提出部署方案，CI 測試及人工 Release Gate 決定是否套用。"
   ],
   "validationQuestions": [
-    "相同狀態與命令是否會產生可預測、可重放的動作？",
-    "模型輸出無效或外部回讀不符時，是否能停止並留下稽核紀錄？"
+    "相同有效輸入、狀態及政策是否得到可預期的許可／拒絕決策？",
+    "模型能否藉由輸入、工具或重試繞過權限、額度及核准？",
+    "重複命令、併發、逾時及未知結果是否避免重複副作用？",
+    "是否以外部讀回核對最終狀態，並具備停止、稽核及回復路徑？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -97,10 +103,10 @@
       "decision": "reused",
       "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
     },
-    "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+      "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

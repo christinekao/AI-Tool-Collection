@@ -5,7 +5,7 @@
   "title": "Agent-Native Tool Abstraction",
   "status": "active",
   "addedAt": "2026-10-05",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "agents",
     "mcp",
@@ -15,10 +15,12 @@
   ],
   "coreProblem": "複雜專業工作常需要多套底層工具、不同 API 與大量操作知識；若 agent 必須自己理解每個工具的細節，context 與操作成本都很高。",
   "solutionMethods": [
-    "在專業工具之上提供一致的 agent-facing CLI/MCP interface。",
-    "把 provider-specific complexity 封裝在 adapter/provider layer。",
-    "用 guided skill/workflow 告訴 agent 何時選哪一種能力，而不是把所有底層細節塞進 prompt。",
-    "讓底層 provider 可以替換，但上層 investigation model 維持穩定。"
+    "先從任務需要的能力定義共同契約，例如 Search／Fetch 的參數、資料範圍、來源、分頁、錯誤與可選能力。",
+    "由 Adapter 將共同請求轉成 Provider 專有 API，再正規化回應；保留來源、資料單位、時間、權限與未支援欄位，不掩蓋差異。",
+    "以明確 Schema 驗證輸入及輸出；型別合法不等於語意真實、來源充分或具操作授權。",
+    "區分空結果、未支援、權限拒絕、限流、逾時、可重試錯誤與未知結果；不將所有例外吞成空值。",
+    "描述唯讀／寫入、副作用、授權與可重試性；具副作用的請求需符合執行層政策、冪等與回讀契約。",
+    "以各 Adapter 的同一組正負案例和實際回應檢查共同語意、差異及版本相容；只有經驗證的共同能力才允許無感替換。"
   ],
   "exampleRefs": [
     {
@@ -37,7 +39,7 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "以一致的 Agent 能力介面封裝 Provider API、驗證與錯誤格式；上層依契約選能力，底層 Adapter 負責差異。",
+  "definition": "以 Agent 可理解且可驗證的能力契約描述工具的輸入、輸出、錯誤、權限及副作用，再由 Adapter 負責不同 API、格式或供應商的轉換。共同介面應保持語意一致，特有能力則明列；MCP、CLI 或相同名稱只是接入方式，不能單獨證明互通。",
   "tradeoffs": [
     "統一介面降低認知成本，卻可能遮蔽供應商特殊能力。",
     "Adapter 需維護版本與例外處理，否則增加偵錯成本。"
@@ -47,16 +49,19 @@
     "更換服務時希望保留上層任務邏輯。"
   ],
   "antiPatterns": [
-    "把相同工具名稱視為完全相容的輸入輸出。",
-    "把權限錯誤轉成空結果，令 Agent 誤判沒有資料。"
+    "把相同工具名稱、MCP 入口或 Marketplace manifest 當成已統一語意的跨 Provider Adapter。",
+    "把權限拒絕、未支援或逾時轉成空結果。",
+    "宣稱型別或 Schema 通過即代表內容真實、安全或已取得執行授權。"
   ],
   "applicationScenarios": [
-    "示意：跨文件服務提供統一 Search/Fetch 契約並保留權限標籤。",
-    "示意：查詢工具統一輸入，但 SQL 方言由 Adapter 處理。"
+    "示意：跨文件服務提供統一 Search／Fetch 契約，區分權限拒絕、無結果與未支援，並保留來源標籤。",
+    "示意：查詢工具統一輸入與回傳欄位，由 Adapter 處理不同 SQL 方言、資料單位及錯誤。"
   ],
   "validationQuestions": [
-    "每個 Adapter 是否符合相同的 I/O 及錯誤契約？",
-    "Provider 特有能力是否清楚標成選用而非共同保證？"
+    "每個 Adapter 是否對同一組輸入提供相同語意的輸出、來源及錯誤契約？",
+    "不支援的能力、權限拒絕與無結果是否明確區分？",
+    "型別驗證之外是否有語意、授權、副作用及回讀測試？",
+    "替換 Provider 或更新 API 後是否重跑契約測試並保留差異？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -94,10 +99,10 @@
       "decision": "reused",
       "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
     },
-    "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+      "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

@@ -5,11 +5,12 @@
   "title": "Vendor-Agnostic Orchestration",
   "coreProblem": "如果 workflow 綁死單一模型或供應商，價格、額度、能力或訂閱一變，整套自動化就可能失效。",
   "solutionMethods": [
-    "先定義 Collector、Analyst、Reviewer 等角色，再綁定模型",
-    "讓 provider / model 可以替換而不改 workflow contract",
-    "使用 routing / fallback 層處理 quota 與可用性",
-    "把 orchestration 與實際模型能力解耦",
-    "先定義 Designer、Implementer、Reviewer、QA 等角色與交付 contract，再依任務型態把 Claude、Codex 或其他 client 綁定到角色，而不是把整條流程綁死單一模型"
+    "先定義各任務的輸入輸出、依賴、所有權、停止條件及驗收；角色是工作責任，不是模型名稱。",
+    "建立 Agent／Provider 能力表，明列工具、Schema、Context、資料政策、費用、額度與權限；只有符合必要條件的候選才能接手。",
+    "將流程狀態與工作產物保存於可回查的任務紀錄，使用版本化交接契約與隔離工作區，避免切換工具遺失任務。",
+    "以 Adapter／Gateway 處理已驗證的請求格式、供應商選擇及 fallback；區分同一模型跨供應商與不同模型替換，不預設等效。",
+    "在額度、失敗或可用性變動時，僅在核准的資料、成本與授權邊界內切換；不符合條件即停止或轉人工。",
+    "以固定案例比較各 Provider 的功能、工具契約、品質、權限、成本及失敗恢復；任務結果須由主線驗收，不以角色數量判定成功。"
   ],
   "tradeoffs": [
     "Provider 切換降低單一供應商風險，但不同模型的輸出、工具支援與隱私條款不一定相容。",
@@ -20,24 +21,20 @@
     "同類角色需要在不同 Coding Agent、模型或執行環境之間替換。"
   ],
   "antiPatterns": [
-    "只抽象模型名稱，不驗證工具、上下文、結構化輸出及執行權限差異。",
-    "發生錯誤就將敏感輸入自動送往未核准的備援供應商。"
+    "只抽象模型名稱，不驗工具、輸出、上下文及權限。",
+    "把角色模板或統一模型 API 當作完整多 Agent 任務治理。",
+    "自動把敏感資料送往未核准的備援供應商。",
+    "切換執行者時忽略任務所有權、進度、重複副作用及驗收。"
   ],
   "examples": [
-    "Orca",
-    "OmniRoute",
-    "Sol/Terra/Luna orchestration",
-    "irons163/orchestrate-sol-terra-luna",
-    "irons163/three-tier-agent-orchestrator",
-    "codex router",
-    "Agency Agents",
-    "Paperclip",
-    "GitHub Agentic Workflows",
-    "LoopAgentTeams"
+    "局部機制支持：Orca 的多 Agent 工作台、主機能力與啟動回退；Project Hub 的對話切換、排隊與交接；OpenHands Agent Canvas 的 ACP 分類及 runtime 服務。",
+    "局部機制支持：OpenRouter 與 Vercel AI Gateway 的供應商限制、排序及備援文件契約；不等同任務編排或實際品質等價。",
+    "部分支持：GitHub Agentic Workflows 的流程編譯、LoopAgentTeams 的角色分工、OmniRoute 的模型目錄切面；實際跨供應商 Adapter 未全面驗證。",
+    "反例：Agency Agents 角色範本、Block Buzz 訊息 Relay、單一 MiniMax 模型介紹都不證跨供應商協調；原 Codex Router 身分待確認。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "orchestration",
     "vendor-agnostic",
@@ -58,14 +55,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "先以角色、輸入輸出與驗收契約定義協作流程，再以可替換的 Provider Adapter 對接模型或 Agent；可攜的工作契約不表示不同模型、權限與工具能力完全等價。",
+  "definition": "以任務、角色、交付契約及協作狀態定義流程，再由適配層選擇可用的 Agent 或模型供應商。供應商可替換指工作契約與驗收仍成立，而非所有模型能力相等；工作編排、模型 API 路由、工具介面及權限治理是不同職責。",
   "applicationScenarios": [
     "示意：技術交接將 Planner、Implementer 和 Reviewer 定義為角色，以固定輸出契約選擇不同 Agent。",
     "示意：文件摘要服務在核准的模型清單內切換 Provider，保留品質檢查與資料流轉記錄。"
   ],
   "validationQuestions": [
-    "切換 Provider 後，原先的 Tool Contract、權限和品質回歸是否仍成立？",
-    "備援路由是否核對資料駐留、機密性、費率與人工核准邊界？"
+    "替換 Provider 後，相同工作契約、必要工具及品質驗收是否仍成立？",
+    "是否明列每個模型／Agent 的能力、權限、成本與資料政策差異？",
+    "備援切換前是否核對授權，並保留任務狀態、來源及成本紀錄？",
+    "逾時、額度超限或中斷時是否有停止、接手、去重及獨立驗收策略？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -103,10 +102,10 @@
       "decision": "reused",
       "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
     },
-    "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+      "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
