@@ -5,13 +5,11 @@
   "title": "Design ↔ Code Loop",
   "coreProblem": "設計與程式實作分離時，reference、UI draft 與實際 code 容易在 handoff 中失真，修改也需要人工往返。",
   "solutionMethods": [
-    "從 prompt / screenshot / reference 生成 UI draft",
-    "把設計輸出轉成可編輯的前端程式碼",
-    "讓 Agent 透過 MCP 直接操作設計工具",
-    "支援 code-to-design / design-to-code 的反覆迭代與視覺驗收",
-    "先 shape UX/UI，再進入 build，而不是讓 Agent 邊寫 code 邊臨時決定產品與視覺結構",
-    "在 live browser 中生成與比較 visual variants，再把選擇回寫到實際前端實作",
-    "把 motion implementation 也納入 design-to-code：從設計意圖映射到 timeline、ScrollTrigger、framework lifecycle 與 cleanup，而不是只把動畫當 decoration"
+    "先確認使用者任務、資訊架構、元件狀態、設計 Token 與完成條件；保留可比較的規格及畫面版本。",
+    "產出可編輯設計稿或視覺變體，將選定方案映射至現有元件、資料契約及程式碼；可用 MCP 協助但不是必要條件。",
+    "在真實瀏覽器以固定資料、視窗尺寸及操作步驟比較實作，檢查鍵盤、響應式、loading／empty／error 與實際互動。",
+    "對差異判斷是設計意圖、元件契約或實作錯誤；修正對應來源，保留前後版本及差異理由，再重新驗收。",
+    "若包含動畫，明確記錄觸發、狀態、時間軸、cleanup 與 reduced motion；避免只比較靜態截圖。"
   ],
   "tradeoffs": [
     "雙向同步減少手動交接，但設計元件不一定能一對一對映程式行為。",
@@ -26,16 +24,13 @@
     "只看靜態截圖，不實測鍵盤、回應式與錯誤狀態。"
   ],
   "examples": [
-    "Google Stitch",
-    "Stitch MCP",
-    "Stitch Skills",
-    "abi/screenshot-to-code",
-    "Impeccable",
-    "GSAP Skills"
+    "機制參考（部分支持）：Stitch／Stitch Skills 提供設計生成、修改與資產取得；Stitch MCP 提供 SDK 回應及下載契約。",
+    "機制參考（部分支持）：FigCC 的 Figma 選取摘要與 Bridge 寫入驗收契約；Impeccable／Taste Skill 的畫面審查規則與 Gate；未實測完整雙向閉環。",
+    "示意：先比較兩個 Dashboard 篩選設計，再實作選定版本；用固定資料測試篩選、鍵盤及行動版，修正差異後再回歸。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-29",
   "tags": [
     "design-to-code",
     "code-to-design",
@@ -55,14 +50,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "將設計意圖、可編輯視覺稿、實作與真實瀏覽器驗收連成反覆回饋，確保每輪修改可回溯至規格及視覺差異。",
+  "definition": "把設計意圖、可編輯視覺稿、程式實作及真實瀏覽器／使用情境驗收接成可重複的回饋迴圈。每輪以同一需求、元件狀態、可及性和行為契約比較設計與實際畫面，再將差異回寫設計或程式；一次性生成、元件安裝與部署都不是完整閉環。",
   "applicationScenarios": [
     "示意：以 Figma 元件和現有 React Primitives 對照實作，再跑行動版差異檢查。",
     "示意：製作儀表板先比較兩種篩選互動，再由實際資料驗收。"
   ],
   "validationQuestions": [
-    "設計與程式是否共享元件狀態與 Token 契約？",
-    "每輪視覺改善是否經真實 Browser、無障礙和回歸驗證？"
+    "是否能以同一需求與元件狀態對照設計版本、程式 diff 和實際瀏覽器畫面？",
+    "是否實測至少目標桌面／行動尺寸、鍵盤、錯誤狀態及真實資料操作，而非只有 screenshot？",
+    "設計與實作不一致時，是否能追溯修改責任、回寫選定來源並重新驗收？",
+    "若動畫、效能或可及性失敗，是否保留回滾或降級條件？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -100,10 +97,10 @@
       "decision": "reused",
       "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
     },
-    "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，不宣稱完整第三方整合、執行、安全性或授權已驗。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+      "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
     }
   }
 }
