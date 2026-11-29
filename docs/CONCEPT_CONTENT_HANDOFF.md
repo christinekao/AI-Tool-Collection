@@ -1,3 +1,12 @@
+# Phase 3｜Resource 局部證據審查完成候選（2026-11-29）
+
+- #147 已合併；十一份歷史報告與 286 個現行 Resource ID 去重比對：263 已審、23 待審。
+- [Evidence 07](CONCEPT_RELATION_EVIDENCE_07_20261129.md)：最後 23 筆（stitch-skills 至 zhulinsen-daily-stock-analysis），63 個出向配對，S 21、P 30、W 12；七批逐邊合計 630（S 232、P 291、W 107）。
+- 累計 286/286 Resource 局部證據對照，剩 0；以十二份報告讀回確認。前 83 筆非全數逐邊審查；709 個 Resource→Concept 出向配對中仍有 79 未納入七批逐邊判定；24 個反向配對另計。
+- 下一階段整合 W/P、無直接關聯候選與既有 Concept/Combination/Workflow 邊界，建立受控修正清單。W 不是刪除授權，P 不是完整支持。保留正式 refs、Canonical、Graph、Schema、Tags、網站及權限；原有 deferred/source-blocked 狀態維持。
+
+---
+
 # Phase 3｜既有 Resource→Concept 關聯證據審查 06（2026-11-29）
 
 - #146 已合併；十份歷史報告與 286 個現行 Resource ID 去重比對：233 已審、53 待審。
