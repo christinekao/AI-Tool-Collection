@@ -1,3 +1,13 @@
+# Phase 4｜Relationship Reconstruction 01（2026-11-29）
+
+- #149 已合併；709 出向配對原判定 S266/P325/W118 不變。新增 [修正總表](CONCEPT_RELATION_RECONSTRUCTION_01_20261129.md)、[W 清單](CONCEPT_RELATION_REPAIR_WEAK_20261129.md)、[P 清單](CONCEPT_RELATION_REPAIR_PARTIAL_20261129.md)。
+- 118 W 人工分流候選：62 語意錯配、49 補證後裁決、7 來源待確認。325 P 全數縮限／補證。55 無直接關聯：34 新增候選、17 獨立 Resource、4 待解；全部保留原始理由及報告。
+- 68 Concept 中 18 個無 S 出向證據；2 個無 Resource→Concept 出向配對。不是 Concept 無效或孤立；24 個反向配對另審。
+- 下一輪先讀回並核對 24 個反向配對，優先改善 credential isolation、source-grounded product media、confidence gated automation、design-to-code、reference-backed pattern mining、三層架構六個 Concept 的核心定義、最小證據與反例。保留 ID、分類及 Schema。正式 ref 增刪/遷移須受控獨立核准；W 並非刪除授權。原 14 deferred/4 source-blocked 不變。
+- 本輪未修改 Canonical 或 Graph。不得重複 Resource 審查；使用修正清單接續。
+
+---
+
 # Phase 3｜Resource→Concept 出向配對補齊（2026-11-29）
 
 - #148 已合併。前期 83 筆 Resource 中，55 筆無直接關聯；餘 28 筆的 79 個出向配對已逐一審查。
