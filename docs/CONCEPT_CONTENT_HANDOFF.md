@@ -1,3 +1,12 @@
+# Phase 3｜Resource→Concept 出向配對補齊（2026-11-29）
+
+- #148 已合併。前期 83 筆 Resource 中，55 筆無直接關聯；餘 28 筆的 79 個出向配對已逐一審查。
+- [Evidence 08](CONCEPT_RELATION_EVIDENCE_08_20261129.md)：S 34、P 34、W 11；八批合計 709（S 266、P 325、W 118），涵蓋 231 個具有出向關聯 Resource。另有 55 個無直接關聯，總計 286。
+- 24 個 Concept→Resource 反向配對不納入 709；前期 34 個新增既有 Concept 候選、17 個 resource-only、4 個 deferred 仍為候選。原 14 deferred/4 source-blocked 維持。
+- 下一階段建立可追溯的修正清單，區分來源身分、語意不符、證據缺口及關聯範圍。W 不等於刪除授權，P 不等於完整支持。不修改正式 Canonical、refs、Graph、Schema、Tags、網站及權限。
+
+---
+
 # Phase 3｜Resource 局部證據審查完成候選（2026-11-29）
 
 - #147 已合併；十一份歷史報告與 286 個現行 Resource ID 去重比對：263 已審、23 待審。
