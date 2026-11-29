@@ -1,3 +1,12 @@
+# Phase 4｜Concept Improvement 01（2026-11-29）
+
+- #150 已合併；[首批內容改善及反向關聯](CONCEPT_CONTENT_IMPROVEMENT_01_20261129.md)。68 個 Concept 直接擷取 24 個反向配對，S10/P12/W2（21 個互為反向，3 個單向）。W 為 episodic-character-asset-consistency→waooai-waoowaoo 與 outcome-first-minimal-brief-ai-web-design→akseolabs-seo-cinematic-ui，對應出向也為 W，須同時裁決。
+- 已修改六個 Concept JSON：agent-credential-isolation、source-grounded-product-media、confidence-gated-automation、design-to-code-loop、reference-backed-pattern-mining、workflow-agent-system-agent-os-three-layer-architecture。改善核心原理、機制、證據限制及驗收，保留 ID、分類、Tags、source、所有 typed refs 與原有欄位。
+- 本分支 6/68 已實作，正式主線仍須 CI、合併及部署確認。709 出向與 24 反向配對保持不變；443 P/W 候選尚未裁決。不得把內容改善當成第三方 Runtime 驗證。
+- 下一輪確認 P1 Graph Unit Tests、V2 Data Validate、catalog/Pages，再續改善其他 Concept；依證據缺口及錯配優先。不重複 Resource 審查、不自動刪除或遷移正式 refs。
+
+---
+
 # Phase 4｜Relationship Reconstruction 01（2026-11-29）
 
 - #149 已合併；709 出向配對原判定 S266/P325/W118 不變。新增 [修正總表](CONCEPT_RELATION_RECONSTRUCTION_01_20261129.md)、[W 清單](CONCEPT_RELATION_REPAIR_WEAK_20261129.md)、[P 清單](CONCEPT_RELATION_REPAIR_PARTIAL_20261129.md)。
