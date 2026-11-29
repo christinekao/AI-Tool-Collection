@@ -5,13 +5,12 @@
   "title": "Context Governance",
   "coreProblem": "Agent 的 context window 有限；如果把整份 codebase、長篇 CLI output 與大量無關資訊全部塞進去，成本、延遲與判斷品質都會變差。",
   "solutionMethods": [
-    "依程式結構只提供當下任務需要的 code view",
-    "壓縮或過濾高噪音 terminal / CLI output",
-    "把穩定知識放到可查詢索引，而不是每回合重送",
-    "在 handoff 時只保留與決策相關的完整脈絡",
-    "外部 MCP 與 Toolbox schema 採 lazy exposure，只在需要時把能力加入 context",
-    "將 durable product-marketing context 存成持久檔案，寫作前先讀既有產品事實，只詢問本次任務缺少的資訊",
-    "把 Spec、Tickets、decisions、handoff、進度與驗證證據分開保存，compact / resume 後先重讀規則與索引，再接續工作，降低長任務 context 漂移"
+    "先確定任務、資料授權、必要規則、來源版本及 Context 預算；保留不可丟失的限制與當前狀態。",
+    "將穩定知識、Spec、Tickets、決策、原始證據與工作摘要分開保存；以索引、符號或來源連結按需選取，而非整份重送。",
+    "對程式碼、CLI 輸出及工具 Schema 設定最小必要讀取、選用與壓縮規格，保留錯誤、例外、退出狀態及回查位置。",
+    "檢查索引新鮮度、資料範圍、來源衝突與信任邊界；過期或不確定時回查原始資料，不把摘要當成唯一真實來源。",
+    "達到預算或任務階段邊界時建立有版本的 handoff，明列已做、未做、決策、失敗、驗收狀態及下一步；新 Session 先讀規則與相關證據。",
+    "量測實際 Context 用量、檢索與壓縮遺漏、錯誤引用及交接恢復品質；不能以 Token 降低直接推論答案品質或成本一定改善。"
   ],
   "tradeoffs": [
     "過濾降低成本，可能漏掉少見但重要的限制。",
@@ -22,25 +21,20 @@
     "完整工具 Schema 與歷史資料一次灌入導致延遲。"
   ],
   "antiPatterns": [
-    "把整份 Codebase 和所有工具說明常駐 Context。",
-    "Compact 後只剩結論，丟失原始證據與未完成項目。"
+    "將整個 Codebase、工具目錄及全部聊天記錄常駐 Context。",
+    "壓縮時丟失錯誤、限制、來源及未完成事項，只留下結論。",
+    "以舊索引、摘要或模型記憶覆寫目前真實資料。",
+    "用 Token 節省率或活動看板直接宣稱任務品質已改善。"
   ],
   "examples": [
-    "Graft",
-    "RTK",
-    "Codebase Memory MCP",
-    "Spectra",
-    "rankupgames/Spectra",
-    "codebase-index",
-    "Graphify-Labs/graphify",
-    "Code Graph",
-    "OpenChatX",
-    "Copywriting Skill",
-    "LoopAgentTeams"
+    "局部機制支持：Graft 的受限讀取、預算及授權回執；Codebase Index 的來源區間與過期檢查；Spectra 的完整／增量交付與 Git Hook 更新。",
+    "局部機制支持：RTK 的輸出壓縮與用量量測、TokenEconomizer 的環境事實精簡、Claude-mem 的按需檢索、AgentRelay 的有上限 Git-aware handoff。",
+    "部分支持：Code Graph 的選讀入口、What's My Agent Doing 的 Session 與 Token 可見性；未證完整載入／壓縮／恢復策略。",
+    "反例：Answer Me With HTML 的文件渲染與引用檢查、Parroting 的語音輸入與詞典，不構成 Agent Context 生命週期治理。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "context",
     "token-efficiency",
@@ -61,14 +55,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "把有限 Context 視為受治理的工作記憶；只載入當前必要資訊，穩定知識留在可追溯索引並保留交接決策。",
+  "definition": "把模型有限的 Context 視為有預算、範圍、來源及生命週期的工作記憶；根據任務與權限選取必要資料、壓縮噪音、保留可回查索引並在跨 Session 交接時恢復關鍵決策。Context 治理不等於持久記憶、聊天記錄、單純 Token 顯示或文件渲染。",
   "applicationScenarios": [
     "示意：長期開發專案以 Spec、Decision、Handoff 索引恢復任務。",
     "示意：企業知識問答只檢索已授權且最新的相關片段。"
   ],
   "validationQuestions": [
-    "摘要與檢索後是否仍能回查原始來源？",
-    "資料被排除時是否有回查途徑而非永久遺失？"
+    "是否能說明每次載入的資料範圍、來源版本、授權及預算？",
+    "壓縮或檢索後是否仍保留必要規則、例外與可回查原始證據？",
+    "索引過期、來源衝突或資料不足時是否會回查、拒答或澄清？",
+    "新 Session 是否能由 handoff 正確恢復未完成工作，且不重複已完成操作？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -106,10 +102,10 @@
       "decision": "reused",
       "reason": "重用現存 Concept，正式 Typed References 不修改。"
     },
-    "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+      "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

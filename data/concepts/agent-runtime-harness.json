@@ -5,10 +5,12 @@
   "title": "Agent Runtime & Harness",
   "coreProblem": "模型本身不等於可工作的 Agent；實際工程需要一層 runtime 把工具執行、Skills、Hooks、MCP、環境、權限與工作狀態接起來。",
   "solutionMethods": [
-    "用統一 runtime 管理模型、工具與工作目錄",
-    "透過 MCP / Skills / Hooks 擴充能力而不是把所有規則塞進 system prompt",
-    "把執行環境、工具權限與模型本身解耦",
-    "讓同一套工程 workflow 能跨不同 coding agents 重用"
+    "定義執行迴圈：接收任務與授權脈絡、載入模型及必要能力、解析提案、驗證工具參數、受控執行、回傳結果、依完成或停止條件結束。",
+    "工具明列名稱、輸入輸出 Schema、錯誤、唯讀／寫入、權限與副作用；型別通過僅代表契約成立，不代表事實真實或已核准。",
+    "將工作目錄、檔案範圍、子程序環境、網路及秘密政策交由模型以外的執行層強制管理；所有替代工具入口均需同樣檢查。",
+    "以事件 ID、Session、工作狀態、用量、時間及結果記錄操作；限制回合、工具呼叫、成本、重試與停止，避免無限執行。",
+    "按需載入 MCP、Skill、Hook 或索引，明確區分這些擴充的責任；支援 Host 能力差異及版本相容檢查。",
+    "針對中斷、逾時、取消、未知結果與重複請求定義恢復及清理；以權限拒絕、工具錯誤、輸出驗證及完整事件回放驗收。"
   ],
   "tradeoffs": [
     "通用 Harness 易擴充，但擴大工具與權限暴露面。",
@@ -19,21 +21,20 @@
     "多模型共享流程但各自工具權限不同。"
   ],
   "antiPatterns": [
-    "把模型的操作意圖當作已成功執行。",
-    "預設給所有 Agent 完整 Shell 和 Secret 權限。"
+    "把模型輸出工具名稱或操作意圖當作已執行成功。",
+    "讓模型自行變更權限、工作目錄、網路與憑證政策。",
+    "把工具或 Skill 目錄視為完整 Runtime，忽略事件、停止、錯誤與恢復。",
+    "逾時即重試具副作用的動作，未核對實際結果。"
   ],
   "examples": [
-    "openai/codex",
-    "affaan-m/ecc",
-    "RTK",
-    "Paperclip",
-    "Blave Agent",
-    "OpenChatX",
-    "GitHub Agentic Workflows"
+    "局部機制支持：Codex 的操作核准、命令參數及事件生命週期；DeepSeek Superagent Prototype 的准入、持久回覆、重試與預算狀態。",
+    "局部機制支持：Cindy 的能力登錄與 Session 儲存、OpenHands Agent Canvas 的命令與擴充載入、OpenChatX 的載入去重與子程序環境控制。",
+    "部分支持：RTK 的輸出過濾、ToolAnything 的工具註冊、ECC 的 Host Hooks 與 Sandbox Runtime 的命令隔離各是單一切面，非完整 Harness。",
+    "反例：MiniMax 單一模型、BotSkills 的描述解析及 Blave Agent 局部財務計算，不能單獨證明模型與工具執行生命週期。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "agent-runtime",
     "harness",
@@ -52,14 +53,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "Agent Harness 將模型推理接到工具、檔案、權限及工作狀態；聊天模型本身不代表可可靠交付工作的 Agent。",
+  "definition": "Agent Harness 是把模型推理轉成可受控工具執行及可追蹤工作狀態的執行框架。它管理模型回合、工具契約、工作目錄、權限、預算、事件、停止及恢復；模型本身、工具目錄、Prompt 或單一 Hook 都不是完整 Harness。",
   "applicationScenarios": [
     "示意：Coding Harness 管理 Worktree、測試與寫入審查。",
     "示意：資料 Agent 唯讀分析，需核准的寫入使用獨立工具。"
   ],
   "validationQuestions": [
-    "是否能追蹤模型決策、工具呼叫與結果？",
-    "禁用某項能力後，能否避免其他路徑繞過權限？"
+    "是否能追溯同一任務的模型回合、工具請求、政策判斷、事件及實際結果？",
+    "是否測過合法及非法參數、權限拒絕、工具錯誤、預算超限與停止？",
+    "禁用能力後，子程序、MCP 或其他入口是否仍無法繞過政策？",
+    "中斷、重啟及取消時是否保留正確工作狀態、避免重複副作用並清理資源？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -97,10 +100,10 @@
       "decision": "reused",
       "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
     },
-    "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+      "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

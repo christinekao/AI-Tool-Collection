@@ -1,3 +1,13 @@
+# Phase 4｜Concept Improvement 03（2026-11-30）
+
+- #151 已合併 `f76d14065025483a69a9e11b8731d4458ccfee58`；PR P1、V2、Unified Intake Gate 全數通過，Catalog Sync 後主線 `ffadddb50593d7ca5d5f1426fb5ab8f85802240e` Pages 46287812155 成功。原 Pages 46287794482 因更新後部署取消，不視為網站故障。
+- #152 已合併 `e2c6d2dbc967071bc1be47801690176af0f283ea`；P1 46287769747、V2 46287769730、Unified Intake 46287769760 全數通過。[第二批改善](CONCEPT_CONTENT_IMPROVEMENT_02_20261130.md) 已入主線，累計 12/68；#152 主線部署另驗。
+- [第三批改善](CONCEPT_CONTENT_IMPROVEMENT_03_20261130.md)：persistent-agent-memory、agent-runtime-harness、security-as-workflow-gate、reference-as-prompt-evidence、content-production-pipeline、context-governance。六個 Canonical 內容已修改，原始例子完整留於報告；累計 18/68 已實作、12/68 已合併，第三批需 CI 及發布驗收。
+- 保留全部 ID、分類、Tags、原 source、typed refs、原欄位及應用情境；未重新判定 733 條雙向關聯或處置 443 P/W 候選。第三方 Runtime 未實測。
+- 下一輪確認第三批 P1/V2/Unified Intake 與部署，再續 capability-cost-routing、local-first-sensitive-data-processing、episodic-character-asset-consistency、robust-backtest-validation、point-in-time-retrieval、continuity-driven-motion-design。不得重做 Resource 審查或自動增刪正式 refs。
+
+---
+
 # Phase 4｜Concept Improvement 01（2026-11-29）
 
 - #150 已合併；[首批內容改善及反向關聯](CONCEPT_CONTENT_IMPROVEMENT_01_20261129.md)。68 個 Concept 直接擷取 24 個反向配對，S10/P12/W2（21 個互為反向，3 個單向）。W 為 episodic-character-asset-consistency→waooai-waoowaoo 與 outcome-first-minimal-brief-ai-web-design→akseolabs-seo-cinematic-ui，對應出向也為 W，須同時裁決。
