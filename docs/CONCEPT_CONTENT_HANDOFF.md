@@ -1,3 +1,13 @@
+# Phase 4｜Concept Improvement 05（2026-11-30）
+
+- #153 已合併 `4b4dc83fe9fa91b09f29781caec80a73efcdac59`；主線 P1 46289066807、V2 46289066768、Intake 46289066845、Catalog Sync 46289066767 全數成功，更新後 `256e11e3132dc3b01a8d11cea116bffe6c19c51f` Pages 46289099693 成功。
+- #154 已合併 `6b9b955f24ff99111f8445f98f80d10672af6e68`；P1 46289047238、V2 46289047258、Intake 46289047246 全數成功。[第四批](CONCEPT_CONTENT_IMPROVEMENT_04_20261130.md) 已入主線，累計 24/68；主線部署另驗。
+- [第五批](CONCEPT_CONTENT_IMPROVEMENT_05_20261130.md)：agent-organization-control-plane、motion-interaction-layer、evidence-preserving-visual-abstraction、heterogeneous-model-review、reference-application-pattern-mining、editable-generative-assets。累計 30/68 已實作、24/68 已合併；第五批需 CI、合併及發布驗收。
+- 原始例子與原始完整版本可回查。所有 ID、分類、Tags、source、typed refs、原有欄位與應用情境保留。733 條雙向關聯及 443 個修正候選維持，不將內容改善視為正式關聯修復。第三方未實測。
+- 下一輪確認第四批部署及第五批 CI，再依既有優先表續做 evidence-backed-agent-investigation、closed-loop-social-content-system、semantic-layer-for-ai、lease-based-agent-task-coordination、outcome-first-minimal-brief-ai-web-design、reversible-privacy-boundary。不得重做 Resource 審查或自動增刪正式 refs。
+
+---
+
 # Phase 4｜Concept Improvement 03（2026-11-30）
 
 - #151 已合併 `f76d14065025483a69a9e11b8731d4458ccfee58`；PR P1、V2、Unified Intake Gate 全數通過，Catalog Sync 後主線 `ffadddb50593d7ca5d5f1426fb5ab8f85802240e` Pages 46287812155 成功。原 Pages 46287794482 因更新後部署取消，不視為網站故障。
