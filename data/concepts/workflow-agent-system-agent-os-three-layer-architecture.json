@@ -4,7 +4,7 @@
   "entityType": "concept",
   "title": "Workflow × Agent System × Agent OS — AI 自動化三層架構",
   "coreProblem": "AI 自動化經常把固定流程、Agent 的自主決策能力，以及執行權限與資源治理混成同一層，導致架構責任不清、驗收困難、難以擴充且可能出現權限風險。",
-  "definition": "Workflow 定義任務步驟及流程邊界；Agent System 依情境推理、選擇工具、取得補充資訊並驗證成果；Agent OS（概念稱呼）提供 Runtime、身份及權限、預算、稽核、監控、排程與擴展能力，不一定是作業系統本身。",
+  "definition": "三層是責任邊界而非必須採購的三種產品：Workflow 定義固定業務流程、狀態及結案條件；Agent System 在不確定情境中依證據推理、選擇工具與提出動作；Agent OS／Runtime Governance 負責實際執行、身份權限、資源預算、排程與稽核。各層可由同一套或多套服務提供，但模型不能繞過執行層政策。",
   "layers": [
     {
       "layer": "Workflow",
@@ -62,12 +62,12 @@
   ],
   "exampleScenario": "自動處理客服客訴：流程層負責收信分類、查詢、回覆與結案；系統層處理模糊需求、查詢選擇、客戶澄清與回信品質；運行治理層負責權限、Token 預算、稽核與多 Agent 調度。",
   "solutionMethods": [
-    "先定義固定的業務流程，再區分哪些環節必須讓 Agent 自主判斷。",
-    "將 Agent 決策與工具執行分開；模型可以提議動作，但不可直接繞過 API、資料庫或執行環境的權限。",
-    "設定高風險操作的人工核准、資料最小權限與不可變更的工具政策。",
-    "為每個步驟設計可觀測性、輸入輸出紀錄、失敗重試和結案驗收。",
-    "統一管理模型用量、預算、佇列及跨 Agent 工作分派，避免高負載時重複處理同一客訴。",
-    "將用於管理和運行 Agent 的多種服務視為架構性 Agent OS，而非宣稱必然存在一個特定 OS 產品。"
+    "將任務分成固定可驗證的業務步驟與需要自主判斷的例外；能以確定性規則完成時不必加入 Agent。",
+    "Workflow 定義事件、狀態、輸入輸出、失敗轉人工、冪等識別及結案條件。",
+    "Agent System 根據可查證資訊選擇下一步，回傳有結構的提案、理由與證據；未知情境可以拒答或詢問。",
+    "Runtime 以身分、工具允許清單、資料範圍、預算及核准政策檢查實際操作；記錄拒絕及結果。",
+    "以同一案例測試正常、資料不足、越權、預算超限、重複事件及中斷恢復，分別定位失敗責任；擴充 Agent 前先確定所有權與佇列契約。",
+    "Agent OS 是架構性稱呼；Runtime、Orchestrator、Gateway 及 Governance 可拆為多服務，不代表同一業界產品或固定拓樸。"
   ],
   "tradeoffs": [
     "Workflow 容易預測與驗收，但不擅長處理長尾模糊情境。",
@@ -88,8 +88,8 @@
     "把 Agent OS 當作正式且單一的業界產品標準，而忽略 Runtime、Orchestrator 和 Governance 可以拆成不同服務。"
   ],
   "examples": [
-    "客服客訴：收信 → 分類 → 查訂單 → 客戶澄清 → 回覆 → 結案",
-    "工作流／自主 Agent／Runtime 治理責任邊界"
+    "示意：客服客訴由 Workflow 觸發與管理結案，Agent System 依證據選查物流或退款紀錄並提出回覆，Runtime 強制唯讀、預算與核准。",
+    "研究候選（尚未建立正式 Resource 引用）：Microsoft AI Agents for Beginners 01／04／16 章可對照 Agent、工具與部署治理；Smolagents 的 MultiStepAgent、OpenClaw 的 agentRunHandler／agentWaitHandler 各支持局部責任，不代表完整三層架構已實測。"
   ],
   "relatedConceptRefs": [
     {
@@ -109,7 +109,7 @@
   "notes": "使用者的 OS 一詞指 Agent 的運作環境與治理能力，不等同傳統作業系統。需要保留資料查詢與刪除的實際存取控制、Token／費用 Budget、Log 與多人/多 Agent 調度之間的工程責任邊界。本次只整理概念，未實作任何客服系統。",
   "status": "active",
   "addedAt": "2026-11-08",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-29",
   "tags": [
     "agent-architecture",
     "workflow",
@@ -146,8 +146,10 @@
     "示意：招募自動化以 Workflow 管理審核狀態，Agent 草擬建議，執行層強制人類核准與可追溯寫回。"
   ],
   "validationQuestions": [
-    "每個步驟是否明確區分固定流程、模型推理與實際有權限的工具執行？",
-    "出現重試、預算超限或越權請求時，Runtime 是否在 Prompt 之外實際阻擋並留下稽核證據？"
+    "固定流程、模型提案與實際有權限的工具動作，是否有各自的輸入輸出、責任人及測試？",
+    "資料不足時是否有明確停止／澄清路徑，不由模型自行承諾結果？",
+    "越權、預算超限及重複事件時，是否由 Runtime 或資料服務實際拒絕，並保留可追溯證據？",
+    "增加 Agent 或重啟工作時，是否維持任務所有權、冪等、核准及最小權限？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -185,10 +187,10 @@
       "decision": "reused",
       "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
     },
-    "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源審查補強機制與反例；案例明列部分支持、研究候選或示意，不宣稱完整第三方整合、執行、安全性或授權已驗。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+      "evidence": "Concept 內容改善與原始關聯保留；未執行第三方 Runtime、模型、整合及授權查核。Repo CI 與部署需另驗。"
     }
   }
 }
