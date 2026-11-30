@@ -66,7 +66,7 @@ test('Broken explicit typed references fail independently of semantic review fla
 // Workflow reconstruction: reviewed stages must provide independent, nonempty contracts.
 test('Rebuilt workflows retain structured stage outputs and gates without claiming runtime proof',()=>{
  const reviewed=original.workflows.filter(w=>w.intakeReview?.readingSpec?.id==='standard'&&w.intakeReview?.dedupeReview?.decision==='update');
- for(const id of ["agent-stack","coding-agent-stack","codebase-agent-context-stack","cross-agent-continuity-stack","long-running-agent-foundation-stack","spec-multi-agent-delivery-evidence-qa-stack","generative-ui-stack","ai-vector-asset-code-stack","reference-agent-implementation","agentic-video-production-stack"])assert.ok(reviewed.some(w=>w.id===id),id+' missing reconstruction');
+ for(const id of ["agent-stack","coding-agent-stack","codebase-agent-context-stack","cross-agent-continuity-stack","long-running-agent-foundation-stack","spec-multi-agent-delivery-evidence-qa-stack","generative-ui-stack","ai-vector-asset-code-stack","reference-agent-implementation","agentic-video-production-stack","stack","web-research-agent-stack","local-pii-ai-processing-loop","system-1-system-2-agent-routing-stack","stateful-repository-agent-automation-stack"])assert.ok(reviewed.some(w=>w.id===id),id+' missing reconstruction');
  for(const w of reviewed){
   assert.ok(w.problem?.trim()&&w.solutionStrategy?.trim(),w.id+' problem/strategy');
   assert.equal(w.intakeReview.verification.status,'not-tested');

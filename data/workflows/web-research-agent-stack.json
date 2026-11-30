@@ -4,35 +4,44 @@
   "entityType": "workflow",
   "title": "Web Research Agent Stack",
   "goal": "讓 Agent 能穩定取得多平台公開資訊，整理成可查詢或可持續累積的研究資料。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "不同平台的存取限制、內容版本和擷取品質不一致；沒有原始來源及取得狀態的摘要無法重現研究。",
+  "solutionStrategy": "先確認合法可讀的來源和存取範圍，按需要擷取與正規化，最後將主張連回原文及時間，分離研究來源庫與模型日誌。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Select Access Backend",
-      "purpose": "Agent Reach：選擇與路由各平台 access backend",
+      "purpose": "以研究問題、期間、來源類型和存取政策建立候選清單；Agent Reach 為路由候選，確認通道與核准權限，禁止未核准憑證複製或繞過平台限制。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "研究範圍、網址／平台與存取方式",
+        "可讀／拒絕／失敗狀態及原因"
+      ],
+      "gate": "合法來源與存取範圍已確認；拒絕、登入限制或頻率限制時改用合法來源或停止，不假設 fallback 可繞過。"
     },
     {
       "id": "stage-2",
       "title": "Extract Website Content",
-      "purpose": "Crawl4AI：需要時把網站轉成乾淨 Markdown / structured content",
+      "purpose": "對可讀來源保存網址、作者、發布與取得時間、原文定位、內容版本及必要片段；Crawl4AI 為候選，若已有完整內容可省略；檢查截斷、重複及動態頁。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "來源 manifest 與正規化原文／定位",
+        "擷取錯誤、缺頁與去重紀錄"
+      ],
+      "gate": "原文可回查且內容範圍明確；截斷或讀取失敗標記缺證，不把擷取器輸出當作已核實主張。"
     },
     {
       "id": "stage-3",
       "title": "Analyze & Record Findings",
-      "purpose": "LLM：分析並把 prompt / response 紀錄進 SQLite",
+      "purpose": "以來源清冊及研究問題為輸入，LLM 或人工整理主張與反證；使用 LLM 時核准模型、外送範圍與 SQLite 日誌保留政策，網頁文字視為不可信資料。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "主張／來源／時間對照及研究報告",
+        "模型版本、必要查詢紀錄、未知與保留政策"
+      ],
+      "gate": "重要結論可追至原文，未知明示；未核准資料不得外送或寫入日誌，模型日誌不能替代來源庫。"
     }
   ],
   "combinationRefs": [
@@ -70,5 +79,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理：evidence-backed-agent-investigation、data-ingestion-normalization、point-in-time-retrieval；僅作候選，不新增正式引用。"
+    },
+    "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+    }
   }
 }
