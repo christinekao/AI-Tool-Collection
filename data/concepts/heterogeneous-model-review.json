@@ -5,11 +5,12 @@
   "title": "Heterogeneous Model Review",
   "coreProblem": "同一模型產生內容後再自己 review，容易重複相同盲點與偏誤。",
   "solutionMethods": [
-    "Author 與 Reviewer 優先使用不同模型或 provider",
-    "Reviewer 取得足夠的原始 evidence 與決策脈絡",
-    "要求 Reviewer 主動找 unsupported claims、矛盾、假設與 failure cases",
-    "review 後再由原作者或第三個 Agent 修正",
-    "將 implementation 與 Code Review / QA 職責分離，必要時以不同模型或不同 Agent context 進行交叉審查，降低同一執行者自我驗證的盲點"
+    "先定義審查範圍、風險、必要證據及可判定的驗收規則，記錄作者及審查者的實際模型、版本與執行環境。",
+    "讓審查者獨立取得需求、原始資料、程式差異及測試，不先接受作者結論；依必要資料最小化及授權範圍提供上下文。",
+    "先要求獨立提出問題、反例、缺證、未測與可重現驗證方式，再對照作者的論證；不以另一模型的一個分數決定品質。",
+    "對重大差異執行可重現的測試、回讀、重算或人工裁決；保留證據、修正與再次驗收紀錄。",
+    "以固定案例比較同模型獨立上下文、不同模型覆核及一般單次驗收的有效發現、誤報、成本與延遲；不預設多模型一定較佳。",
+    "資料政策、模型可用性、審查成本與高風險核准獨立治理；不為增加異質性而向未核准供應商外送資料。"
   ],
   "tradeoffs": [
     "多模型審查可能找到單一模型忽略的問題，卻增加成本、延遲和資料外送面。",
@@ -20,19 +21,20 @@
     "高風險決策需要另一個 Context 或工具執行路徑重查證據。"
   ],
   "antiPatterns": [
-    "把兩個模型都同意當成事實正確的充分證據。",
-    "在沒有可查原文、測試資料和審查準則時只要求另一個模型打分數。"
+    "兩個角色由同一模型執行卻宣稱異質模型審查。",
+    "兩個模型都同意就當成獨立事實證明。",
+    "未提供原始資料及驗收準則，僅要求另一模型評分。",
+    "為了多模型覆核而外送未核准敏感資料。"
   ],
   "examples": [
-    "Claude → Codex Review",
-    "Orca multi-agent workflow",
-    "Agency Agents",
-    "Orca",
-    "LoopAgentTeams"
+    "部分支持：Orca 的差異審查與 Agent 分工、LoopAgentTeams 的獨立 Review 指引、pstack 的多模型工作流聲明；未驗實際模型差異及審查獨立性。",
+    "部分支持：Anthropic 的風險分級及獨立上下文審查方法，不能由此推論一定使用不同模型。",
+    "反例：Agency Agents 的審查角色範本不證不同模型、獨立上下文或比較結果。",
+    "本庫現有出向證據尚無 S 判定；上述是可操作的驗收設計，不宣稱任何工具已證異質覆核效果。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "review",
     "multi-agent",
@@ -51,14 +53,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "作者與審查者使用不同模型、不同資訊路徑或獨立上下文，以降低共同盲點；但模型差異只是降低相關偏誤的手段，品質仍取決於證據與可驗收規則。",
+  "definition": "讓產製者與審查者採用可辨識的不同模型或供應商，並以獨立上下文、原始證據及預先定義的驗收準則進行覆核，以降低共同盲點。不同角色或 Session 可提供獨立審查，但若未核對模型差異，就不能稱為異質模型覆核；模型差異本身也不保證正確性。",
   "applicationScenarios": [
     "示意：Coding Agent 完成 Diff，由另一模型對照 Acceptance Criteria 找邊界問題。",
     "示意：資料報告交給另一審查者重新核算關鍵指標並核對來源。"
   ],
   "validationQuestions": [
-    "審查者是否拿到原始證據而不只看作者結論？",
-    "不同 Reviewer 的結果是否有經可重現測試、反例與人工判斷確認？"
+    "是否可核對作者與審查者實際模型、版本及獨立上下文？",
+    "審查者是否可從原始證據而非作者結論獨立重現問題？",
+    "不同意見是否以可重現測試、反例或人工判定裁決？",
+    "是否比較不同覆核策略的有效發現、誤報、成本與資料授權邊界？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -96,10 +100,10 @@
       "decision": "reused",
       "reason": "維護現有 Concept，不新增正式 Typed References、Workflow 或 Graph Edge。"
     },
-    "riskNotes": "跨領域應用皆為未實測示意；外部模型、工具執行、來源作者和授權未核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際品質效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "僅整理概念文字；Runtime、外部整合、來源授權與真實效果均未測試，Repo CI 另驗。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

@@ -5,13 +5,12 @@
   "title": "Motion & Interaction as a Product Layer",
   "coreProblem": "靜態 UI 無法完整描述 loading、hover、scroll、state transition 與 micro-interaction；互動節奏若沒有獨立設計，產品容易顯得生硬或不一致。",
   "solutionMethods": [
-    "把 motion timing、easing、state transition 明確化",
-    "使用 animation runtime / library 實作可重用互動",
-    "將 scroll、hover、gesture 與 state machine 納入設計",
-    "以真實 interaction reference 做驗收，而不只比較 screenshot",
-    "把 scene boundary 視為 first-class motion object，明確設計上一段如何在畫面中存活並轉成下一段",
-    "把 timeline、scroll trigger、plugin behavior、framework cleanup 與 performance constraints 寫成可重用 motion grammar",
-    "產品影片的 motion 手法由真實產品 interaction / visual language 推導，而不是套固定模板"
+    "先確認使用者動作及需要回饋的狀態，例如 hover、focus、loading、success、error 與 disabled；動效應表達狀態而非遮掩問題。",
+    "為每項互動定義 trigger、duration、easing、位移或透明度、重入、取消與結束條件；避免僅描述好看或流暢。",
+    "以狀態機、可重用 motion token 或 timeline 實作必要轉換；區分介面互動與影片的固定時間軸。",
+    "處理重複觸發、快速切換、頁面離開、元件卸載與非同步結果；清理動畫、事件及計時器，避免殘留狀態。",
+    "提供 reduced motion、鍵盤操作、焦點保留及適當靜態回饋；對低效能與不同視窗尺寸設立可測條件。",
+    "在真實瀏覽器驗收觸發、狀態、取消、重入、響應式及效能；產品影片參考須回到實際互動驗證，不以錄影或單張畫面替代。"
   ],
   "tradeoffs": [
     "一致的動態節奏增強回饋，但增加效能與維護負擔。",
@@ -22,26 +21,19 @@
     "靜態稿漂亮，實際互動卻迷失方向。"
   ],
   "antiPatterns": [
-    "只驗產品影片不驗可操作畫面。",
-    "所有畫面套固定動畫且不能取消。"
+    "用固定影片或漂亮截圖代替可操作介面驗收。",
+    "所有元件套同一動畫，忽略狀態目的、重入、取消與 reduced motion。",
+    "元件卸載後未清理事件或動畫，或讓動效阻塞真實錯誤提示。"
   ],
   "examples": [
-    "Motion.dev",
-    "Anime.js",
-    "motion-dev-animations-skill",
-    "Motion Sites",
-    "Particles Casberry",
-    "MotionSites AI",
-    "Bencho",
-    "landing.love",
-    "Rive",
-    "OneTake",
-    "GSAP Skills",
-    "Guizang Product Video Skill"
+    "局部機制支持：Motion.dev 的 scoped animation、cleanup、reduced motion；Anime.js 的時序與 scope；Hairline 的互動與動畫契約。",
+    "局部機制支持：Rive 的狀態機與資料繫結文件；GSAP Skills 的 scroll trigger、context cleanup 與 responsive 指引；Bencho 的確認、載入及面板狀態切面。",
+    "部分支持：HyperFrames、OneTake 與產品影片的 timing、seek 及轉場；屬媒體時間軸切面，非完整可操作介面。",
+    "反例：MotionSites AI 的模板及 Prompt 目錄不證具體狀態、時序或可及性。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "motion",
     "interaction",
@@ -60,14 +52,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "將 Motion 與互動視為具觸發、狀態、節奏、轉場和可及性約束的產品設計層，而非靜態畫面的附加裝飾。",
+  "definition": "將互動動效視為產品狀態轉換的可執行設計規格，明確定義觸發、初始與目標狀態、時序、取消、恢復、效能及可及性。動效函式庫、模板與影片參考各支援局部能力，不能直接證明介面在真實使用情境下可操作。",
   "applicationScenarios": [
     "示意：Dashboard 以短動畫提示資料更新。",
     "示意：教育網站用可取消轉場保留章節脈絡。"
   ],
   "validationQuestions": [
-    "是否訂定 timing、trigger 與 reduced-motion 規格？",
-    "是否實測手機、低效能與鍵盤操作？"
+    "每項動效是否對應具體觸發、狀態、時序及結束條件？",
+    "快速重複觸發、取消、頁面切換或非同步失敗時，是否恢復正確狀態？",
+    "鍵盤、焦點、reduced motion、手機與低效能情境是否有實際驗收？",
+    "是否區分可觀察的視覺效果、實際互動及影片時間軸的證據？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -105,10 +99,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際品質效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
