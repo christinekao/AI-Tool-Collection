@@ -5,12 +5,12 @@
   "title": "Long-running Agent Operations",
   "coreProblem": "Agent 任務跑幾小時後，可能卡在確認、失敗、quota、環境狀態或沒人知道誰正在做什麼。",
   "solutionMethods": [
-    "把長任務拆成可觀察 task",
-    "記錄 owner、status、blocker、evidence、next action",
-    "提供工作區隔離與 resume / recovery 能力",
-    "只在真正需要人類決策時中斷",
-    "用 heartbeat queue、persistent task state、budget checks 與 orphaned-run recovery 支撐 24/7 Agent 執行",
-    "在使用者確認 Spec 後，已授權工作可持續推進；待決事項只阻擋相依工作，其餘 Tickets 繼續執行，避免整條流程因單一 decision point 停住"
+    "以穩定任務 ID、目標、owner、依賴、狀態、驗收及授權範圍建立工作佇列；將阻礙限制在相依任務，其他已授權工作可繼續。",
+    "保存可回查 checkpoint、工作區、版本、已完成成果、未完成事項、事件與下一步；恢復前核對實際狀態，而非只採信舊摘要。",
+    "以心跳、租約或狀態檢查辨識失聯、卡住、逾時及重複工作；重新派工前確認舊執行者、在途副作用與所有權。",
+    "建立每任務與整體預算、重試上限、排程、警示、暫停、取消及停止政策；未核准操作不得因無人值守而自行升權。",
+    "針對工作區隔離、遠端連線、終端、暫存與資源回收定義明確責任；復原時以穩定識別、冪等及外部回讀避免重複副作用。",
+    "使用正常、斷線、重啟、超支、租約逾期、核准撤銷及依賴失敗案例驗收；結案以實際產物、測試及外部結果為依據。"
   ],
   "tradeoffs": [
     "持續執行提高吞吐，但需要監控、預算上限和無人值守的錯誤復原。",
@@ -21,19 +21,20 @@
     "單一待確認問題讓不相依任務全部停擺。"
   ],
   "antiPatterns": [
-    "只有聊天視窗中的進度敘述，沒有實際任務狀態與重跑證據。",
-    "不設費用、權限或停止條件就無限重試。"
+    "用聊天中的進度聲明、活動看板或 heartbeat 取代持久任務狀態。",
+    "不設預算、權限及停止條件就持續重試。",
+    "恢復後直接重做已完成或未知結果的有副作用操作。",
+    "單一待核准事項阻塞所有不相依且已授權任務，或擅自越過核准。"
   ],
   "examples": [
-    "Orca",
-    "Shared Handoff Bridge pattern",
-    "Hermes Agent",
-    "Paperclip",
-    "LoopAgentTeams"
+    "局部機制支持：Herdr 的 Session resume 計畫與遠端重接；Project Hub 的任務狀態、恢復與交接准入；LoopAgentTeams 的工作區及相依紀錄。",
+    "局部機制支持：AgentRelay 的 heartbeat、lease 及 handoff；Paperclip 的任務 checkout、心跳；Orca 的 worktree 主機歸屬、重播及停止／回收切面。",
+    "部分支持：Cindy 的 Session 儲存、T3 Code 的遠端等待與讀回、AI Usage Bar 的額度通知；未證完整 checkpoint、冪等與恢復。",
+    "示意：持續資料同步將批次寫入及結果回讀記錄在 checkpoint，斷線後先對帳，才重跑未完成批次。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "long-running-agent",
     "operations",
@@ -51,14 +52,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "長時間 Agent 工作須拆成可觀察的任務狀態、心跳、預算、阻礙與恢復契約；可自動前進的部分只在已授權範圍內運作，重大決策仍升級人工。",
+  "definition": "將跨 Session 或長時間執行的 Agent 工作建成有持久狀態、任務所有權、依賴、預算、可觀測事件及恢復契約的操作系統。允許已授權且獨立的任務持續推進，受阻或高風險工作按條件暫停；活動、心跳與聊天進度不是完成證據。",
   "applicationScenarios": [
     "示意：專案任務由 Queue 管理依賴，阻礙項暫停但獨立測試繼續。",
     "示意：批次資料同步記錄 Checkpoint、失敗範圍和可重跑階段。"
   ],
   "validationQuestions": [
-    "任務停止後是否能從最新可信 Checkpoint 恢復而不重複副作用？",
-    "逾時、超支或授權撤銷時是否有明確停機與通知責任？"
+    "是否能從持久紀錄回查任務所有權、依賴、證據、checkpoint 與目前授權？",
+    "中斷、失聯、重啟及接手時是否先核對舊狀態與外部副作用？",
+    "逾時、超支、撤銷授權及取消時是否能實際停止、通知與回收資源？",
+    "是否以成果回讀、測試及重複／失敗案例驗證真正恢復與結案？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -96,10 +99,10 @@
       "decision": "reused",
       "reason": "維護現有 Concept，不新增正式 Typed References、Workflow 或 Graph Edge。"
     },
-    "riskNotes": "跨領域應用皆為未實測示意；外部模型、工具執行、來源作者和授權未核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "僅整理概念文字；Runtime、外部整合、來源授權與真實效果均未測試，Repo CI 另驗。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

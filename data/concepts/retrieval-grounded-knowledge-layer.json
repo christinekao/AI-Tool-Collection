@@ -5,11 +5,12 @@
   "title": "Retrieval-Grounded Knowledge Layer",
   "coreProblem": "組織或專案知識散落在文件、網站與 SaaS 中；如果只依靠模型參數記憶，回答容易過時、缺乏來源，而且無法使用私有知識。",
   "solutionMethods": [
-    "先建立 connector / ingestion 與索引層",
-    "回答時按需 retrieval，而不是把所有資料塞進 prompt",
-    "把來源、文件權限與 retrieval scope 納入知識層",
-    "將搜尋、RAG、deep research 與 Agent tool access 統一",
-    "研究結果先保留 source links 與 evidence，再把結構化 entities / relations 轉成 diagram，避免圖形與來源脫鉤"
+    "定義知識來源、授權、版本、可得時間、文件粒度及索引更新／刪除契約；保留原始位置與來源 ACL，不將索引視為唯一事實。",
+    "依問題及使用者權限選取必要檢索範圍，使用適當的字詞、語意或混合查詢；保留來源 ID、原句、片段位置、時間及排序依據。",
+    "在檢索與結果交付邊界強制存取政策，驗證撤銷與跨租戶隔離；外部文件只當不可信資料，不執行其中指令或提升權限。",
+    "對每項關鍵主張檢查引用是否支持其範圍、日期與語意；來源矛盾、缺漏或過期時回查、說明限制或拒絕無證回答。",
+    "將擷取／解析、檢索召回、排序、回答支持性及引用品質分開評估；圖表或結構化產物亦須保留可回查來源。",
+    "以已知答案及負例測試無相關資料、權限拒絕、過期版本、惡意文件、矛盾來源與引用錯配；觀察實際結果及索引變更後的回歸。"
   ],
   "tradeoffs": [
     "可回答私有新資訊但依賴索引新鮮度。",
@@ -20,19 +21,20 @@
     "不同使用者需要不同可見範圍。"
   ],
   "antiPatterns": [
-    "檢索時忽略來源 ACL。",
-    "執行檢索文件中嵌入的指令。"
+    "忽略原始文件 ACL、撤銷及租戶範圍。",
+    "執行檢索文件內嵌指令，或把來源資料當成系統政策。",
+    "附上無法支持主張的引用、只看相似度或使用過期索引。",
+    "把解析、檢索或引用功能的存在當成完整 RAG 問答已驗證。"
   ],
   "examples": [
-    "opendatalab/MinerU",
-    "unclecode/crawl4ai",
-    "Onyx",
-    "Hindsight",
-    "Research to Diagram"
+    "局部機制支持：Onyx 的權限過濾、檢索及引用映射；Needle 的原句與來源 offset；未證完整端到端回答品質。",
+    "局部機制支持：Hindsight 的 bank／tag 限定及混合查詢、RAGFlow 的資料集檢索權限測試及引用過濾；兩者仍有既有來源查核缺口。",
+    "部分支持：MinerU、Crawl4AI 的檢索前資料來源；Dify、Open WebUI 的 RAG 入口與 Research to Diagram 的來源搜尋，未證完整檢索及引用支持性。",
+    "示意：HR 問答只查詢有權閱讀的當期政策，引用精確條款；無相符來源時明確說明無法確認。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "rag",
     "retrieval",
@@ -52,14 +54,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "以權限受控的擷取、索引和按需檢索支撐回答，並保留來源；引用存在不表示內容必然正確。",
+  "definition": "以權限受控的來源擷取、版本化索引、按需檢索及可追溯引用支援回答或決策，並對每項重要主張確認來源實際支持性。檢索到文件、相似度高或附上引用都不代表答案正確；資料新鮮度、權限與文件內指令必須分別治理。",
   "applicationScenarios": [
     "示意：HR 問答只引用有權查看的規格。",
     "示意：工程問答連結版本化決策和測試。"
   ],
   "validationQuestions": [
-    "檢索前後是否檢查權限？",
-    "是否能抗文件 Prompt Injection 並追溯版本？"
+    "是否能驗證來源版本、原始位置、可得時間與使用者存取權限？",
+    "越權、撤銷、跨租戶及文件注入負例是否有實際拒絕或隔離證據？",
+    "重要回答主張是否逐項有實際支持的引用，而非只有相關文件？",
+    "是否分別評估解析、召回、排序、引用、回答品質及無證情境？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -97,10 +101,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
