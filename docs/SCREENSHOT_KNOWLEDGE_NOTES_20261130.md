@@ -74,6 +74,16 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 
 **整合位置與待核項目**　三張需另行覆核，公開文件省略個人及內部細節。
 
+## 正式條目整合進度
+
+| 主題 | 更新的正式條目 | 已寫入內容 | 驗收狀態 |
+|---|---|---|---|
+| Context、Skill 與記憶 | [Context Governance](../data/concepts/context-governance.json) | 任務素材、可重用操作步驟與跨回合記憶的載入責任及更新驗收 | 條目收錄檢查通過 |
+| Context、Skill 與記憶 | [Progressive Context Recall](../data/concepts/progressive-context-recall.json) | 以分支、交接摘要與原始測試紀錄示範何時展開來源 | 條目收錄檢查通過 |
+| Agent 工作環境與 Harness | [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) | 固定流程與動態路由的選用，沿用同組測例比較品質、延遲和成本 | 條目收錄檢查通過 |
+
+以上是部分主張已寫入既有條目，仍須驗證整體建置、部署及逐張清理資格。
+
 ## 原圖對照
 
 | 編號 | 原圖 | 主題 | 判讀狀態 |
