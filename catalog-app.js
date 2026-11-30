@@ -345,7 +345,8 @@ function detail(x){
   const stages=list(x.stages);
   body+=section('工作流程',stages.length?'<ol class="steps">'+stages.map(stage=>'<li><strong>'+esc(stage.title||stage.purpose||stage.id)+'</strong>'+para(stage.purpose)+(list(stage.uses).length?'<div class="small-label">使用項目</div>'+refsHtml(stage.uses):'')+(list(stage.outputs).length?'<div class="small-label">輸出</div>'+bullets(stage.outputs):'')+(stage.gate?'<p class="gate">檢查條件：'+esc(stage.gate)+'</p>':'')+'</li>').join('')+'</ol>':'<p class="muted">尚未定義流程步驟</p>');
   body+=section('使用情境',bullets(x.useCases));
-  body+=section('相關 Combinations',refsHtml(x.combinationRefs));
+  body+=globalThis.WorkflowReading?.render(x,state.data,state.workflowReview,globalThis.WorkflowReview)||'';
+   body+=section('相關 Combinations',refsHtml(x.combinationRefs));
  }
  const urls=[{u:x.url||x.githubUrl,label:'開啟原始收藏'},{u:x.homepage,label:'專案網站／官方 Repo'},{u:x.source?.upstream,label:'上游原始專案'},{u:x.source?.url,label:'查看原始來源'}].filter(a=>url(a.u));
  const unique=[...new Map(urls.map(a=>[a.u,a])).values()];
@@ -507,7 +508,8 @@ function wire(){
 }
 async function init(){
  try{
-  const [res,taxRes]=await Promise.all([fetch('data/catalog-v2.json',{cache:'no-store'}),fetch('data/taxonomy-v1.json',{cache:'no-store'}),globalThis.KnowledgeDiagrams?.load()]);
+  const [res,taxRes,,workflowReview]=await Promise.all([fetch('data/catalog-v2.json',{cache:'no-store'}),fetch('data/taxonomy-v1.json',{cache:'no-store'}),globalThis.KnowledgeDiagrams?.load(),globalThis.WorkflowReading?.load()]);
+   state.workflowReview=workflowReview;
   if(!res.ok||!taxRes.ok)throw Error('HTTP catalog '+res.status+' taxonomy '+taxRes.status);
   const taxonomy=await taxRes.json();
   TOPICS=[...taxonomy.domains,...taxonomy.purposeFacets.filter(f=>f.showInTopics!==false)];

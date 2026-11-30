@@ -85,3 +85,33 @@ test('helpers gracefully handle unknown stage and missing row',()=>{
  assert.match(view.laneLabel('safety-boundary-first'),/權限/);
  assert.match(view.sourceLabel('canonical-stage-text-only'),/原始 Workflow/);
 });
+
+const reading=require('../workflow-reading.js');
+const readingCatalog={...canonical,resources:read('resources')};
+const flow=id=>readingCatalog.workflows.find(w=>w.id===id);
+test('three pilot pairs: formal members and exact review-only stage options, no mutation',()=>{
+ const before=JSON.stringify(readingCatalog);
+ for(const [id,n] of [['agent-stack',4],['reference-agent-implementation',9],['goal-build-evidence-learning-loop',0]]){
+  const m=reading.model(flow(id),readingCatalog,review,view),html=reading.render(flow(id),readingCatalog,review,view);
+  assert.equal(m.members.length,n);assert.ok(m.row);assert.ok(html.includes('正式成員（'+n+'）'));assert.ok(html.includes('#/combinations/'+id));assert.ok(html.includes('REVIEW ONLY'));
+  if(!n){assert.ok(html.includes('data-zero-options'));assert.ok(!html.includes('data-candidate-resource='))}
+ }
+ assert.equal(JSON.stringify(readingCatalog),before);
+});
+test('missing or forged review fails closed, canonical pair stays readable',()=>{
+ for(const r of [null,{...review,migrationApproved:true}]){
+  const html=reading.render(flow('agent-stack'),readingCatalog,r,view);
+  assert.ok(html.includes('data-review-unavailable'));assert.ok(!html.includes('data-candidate-resource='));assert.ok(html.includes('#/combinations/agent-stack'));
+ }
+});
+test('nonpilot, missing, mismatched and duplicate source do not invent pair',()=>{
+ assert.equal(reading.render(flow('coding-agent-stack'),readingCatalog,review,view),'');
+ const w=flow('agent-stack');
+ for(const combinations of [[],readingCatalog.combinations.map(c=>c.id===w.id?{...c,workflowRefs:[]}:c),[...readingCatalog.combinations,readingCatalog.combinations.find(c=>c.id===w.id)]])
+  assert.equal(reading.render(w,{...readingCatalog,combinations},review,view),'');
+});
+test('pilot escapes canonical text and uses only internal source links',()=>{
+ const c=structuredClone(readingCatalog);c.combinations.find(x=>x.id==='agent-stack').rationale='<img src=x onerror=alert(1)>';
+ const html=reading.render(c.workflows.find(x=>x.id==='agent-stack'),c,review,view,'knowledge');
+ assert.ok(html.includes('&lt;img'));assert.ok(!html.includes('<img'));assert.ok(html.includes('#/node/combination/agent-stack'));assert.ok(!html.includes('javascript:'));
+});
