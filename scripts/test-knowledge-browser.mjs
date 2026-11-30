@@ -274,8 +274,8 @@ try{
    for(const width of [375,430,768,1440]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     await pause(125);
-    const measure=await evaluate('(()=>{const f='+query+';return {client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,diagramWidth:f.clientWidth,diagramScroll:f.scrollWidth,overflowNodes:[...f.querySelectorAll(".kd-node,.kd-row,.kd-connector")].filter(n=>n.scrollWidth>n.clientWidth+3).length}})()');
-    assert.ok(measure.client===width&&measure.diagramWidth>0&&measure.scroll<=measure.client+3&&measure.diagramScroll<=measure.diagramWidth+3&&measure.overflowNodes===0,'Diagram overflow '+entry+' '+d.id+' '+width+': '+JSON.stringify(measure));
+    const measure=await evaluate('(()=>{const f='+query+';return {viewport:window.innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,diagramWidth:f.clientWidth,diagramScroll:f.scrollWidth,overflowNodes:[...f.querySelectorAll(".kd-node,.kd-row,.kd-connector")].filter(n=>n.scrollWidth>n.clientWidth+3).length}})()');
+    assert.ok(measure.viewport===width&&measure.client>0&&measure.client<=width&&measure.diagramWidth>0&&measure.scroll<=measure.client+3&&measure.diagramScroll<=measure.diagramWidth+3&&measure.overflowNodes===0,'Diagram overflow '+entry+' '+d.id+' '+width+': '+JSON.stringify(measure));
     diagramCases++;
     if(entry==='index.html'&&(width===375||width===1440)){
      await evaluate(query+'.scrollIntoView({block:"start",behavior:"instant"})');
