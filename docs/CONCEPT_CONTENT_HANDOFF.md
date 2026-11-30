@@ -1,3 +1,10 @@
+# 全庫整合審查 01（2026-11-30）
+
+- [完整性與知識責任](LIBRARY_INTEGRATION_REVIEW_01_20261130.md)：#189 四項 CI 通過並合併，36/36 Workflow 正文完成，衍生 catalog/graph 已部署；main P1／Live 待驗。固定 snapshot 與 CI 收據已記錄。
+- 四層407／六類565，17配對0跨流程正式重用，三案例精讀，55 Resource 無直接 Concept link 不直接視為缺陷。下一批讀17配對與重疊矩陣，先試 Workflow-first 閱讀，不遷移、刪除或升格。
+
+---
+
 # Workflow Quality Review 07（2026-11-30）
 
 - [第七批](WORKFLOW_QUALITY_REVIEW_07_20261130.md)：四筆、26階段，保留原文與57項輸出，補4個缺失 Gate；累計36/36正文重建（本批 PR 建立後）。新增12頁閱讀驗收，累計108頁，CI 待驗。
