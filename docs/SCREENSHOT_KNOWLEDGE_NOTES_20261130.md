@@ -6,6 +6,8 @@
 
 把模型、工具、狀態、驗收拆開。步驟固定的流程先用規則或排程，只有路徑需動態判斷時才交給 Agent。把固定 I/O 和驗收條件放在 Harness；模型可換，測例及輸出格式應保持可比較。代理編排先以單 Agent 基準量測，再比較多角色的品質、延遲和成本。
 
+已核對 `IMG_1169.PNG` 與 `IMG_1170.PNG`。兩圖屬於同一組說明，前圖說明如何按任務選型，後圖整理四種做法。已將規則自動化、檢索增強模型、固定工作流內的模型判讀，以及 Agent 動態決策的選型示例整合到 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)。
+
 **整合位置與待核項目**　Concept `agent-runtime-harness`；與 `cross-agent-harness-portability` 比對相容性。模型名稱與社群成效數字待核。
 
 ## Context、Skill 與記憶
