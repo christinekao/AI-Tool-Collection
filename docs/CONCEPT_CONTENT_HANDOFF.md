@@ -1,3 +1,11 @@
+# Knowledge Quality Review 06（2026-11-30）
+
+- #166 已合併，更新後 Pages 46366711520 成功。#167 intake/validate 通過，unit 未確認；本批以 #167 head 為堆疊基準，不得先於 #167 合併。
+- [第六批](CONCEPT_QUALITY_REVIEW_06_20261130.md)：六筆 Evaluation & Verification 正文整合，累計 25/68 提交、13/68 合併；正文字符 6765→6133。原始來源、案例、情境、ID、分類、Tags、正式引用、19 圖保留。
+- 本輪 CI／正式站／獨立閱讀審查待驗。下輪核對上游及本批後續 Security & Governance 六筆。733 雙向證據、443 候選維持；Combination 0/17、Workflow 0/36。
+
+---
+
 # Knowledge Quality Review 05（2026-11-30）
 
 - #165 主線 P1 46365730608、Catalog Sync 46365730702、Pages 46365750816 成功。#166 intake/unit/validate 全數成功並合併，正式站另驗。

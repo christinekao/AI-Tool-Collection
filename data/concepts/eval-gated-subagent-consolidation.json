@@ -5,12 +5,12 @@
   "title": "Eval-Gated Subagent Consolidation",
   "coreProblem": "多 Agent 架構隨團隊擴張容易產生過度路由、重複 Agent、額外延遲與 Context 在 Handoff 時流失；但一味刪除 Subagents 也可能讓重要的獨立驗證、平行作業或業務規則失效。缺少端到端證據時，無法判斷最適切的 Agent 邊界。",
   "solutionMethods": [
-    "先盤點實際流量、Agent Chain、上下游耦合、共享資料、業務規則及必要獨立性；固定端到端 Baseline，包含正常、負例、關鍵路徑、重複執行與保留案例。",
-    "找出頻繁串接、共享 Context 且沒有獨立權限或成果價值的候選；依工作契約與 Context 需求分割，不依部門或職稱。",
-    "把可按需載入的專業程序改為 Skill，固定資料存取、API 與強制權限放至 Tool／MCP；不要把所有指引移到常駐 System Prompt。",
-    "一次只改一個 Agent 或緊密耦合群組，以同一案例比較逐項 PASS→FAIL、FAIL→PASS、成本、延遲、Token、Tool Calls 與 Handoff 遺漏。",
-    "保留真正需要獨立 Context、平行研究、第二意見及安全審查的 Subagent；必要時以有結構化輸出及受限權限的 Tool 呼叫。",
-    "以共同 Eval、必要人審、寫入門檻、預算、重大任務阻擋及可回復版本裁決；平均改善不得抵銷關鍵任務回歸。"
+    "盤點流量、Agent Chain、上下游耦合、共享資料、業務規則及必要獨立性；固定正常、負例、關鍵路徑、重複執行及保留案例的 Baseline。",
+    "找出頻繁串接、共享 Context 且無獨立權限或成果價值的候選；依工作契約與 Context 需求分割，不依部門職稱。",
+    "按需載入專業程序為 Skill；固定資料存取、API 與強制權限交 Tool／MCP，不將指引全移入常駐 System Prompt。",
+    "每次只改一個 Agent 或緊密耦合群組，在同一案例逐項比較 PASS→FAIL、FAIL→PASS、成本、延遲、Token、Tool Calls 及 Handoff 遺漏。",
+    "保留需獨立 Context、平行研究、第二意見與安全審查的 Subagent；必要時採結構化輸出及受限權限 Tool 呼叫。",
+    "以共同 Eval、必要人審、寫入門檻、預算、重大任務阻擋及可回復版本裁決。"
   ],
   "tradeoffs": [
     "單一主 Agent 可減少跨 Agent 的有損摘要與多次模型呼叫，但過長 Context、Tool 選擇負荷或指令衝突仍可能拖垮品質",
@@ -25,8 +25,8 @@
   ],
   "antiPatterns": [
     "把每個部門、功能或 Prompt 建成獨立 Subagent。",
-    "未建立可重跑任務 Baseline 即刪減 Agent。",
-    "只比較平均成本或通過率，掩蓋重大任務 PASS→FAIL。",
+    "未建立可重跑 Baseline 即刪減 Agent。",
+    "以 Agent 數量、平均成本或通過率抵銷重大任務 PASS→FAIL。",
     "為減少數量而移除獨立安全審查、權限隔離或必要平行 Context。"
   ],
   "examples": [
@@ -68,16 +68,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "在可重跑的端到端任務評估下，縮減沒有獨立價值的 Subagent 邊界，並保留必要的隔離 Context、平行作業與獨立驗收。是否整併由逐項任務品質、重大回歸、成本及協作負荷決定，而不是 Agent 數量或平均分數。",
+  "definition": "依可重跑的端到端任務評估，縮減缺少獨立價值的 Subagent 邊界，同時維持必要隔離、平行能力與獨立驗收。",
   "applicationScenarios": [
     "示意：程式 Agent 整併多個重複規劃子流程，仍保留獨立 Security Review。",
     "示意：客服分類 Agent 將共用規則改成 Skill，但人工升級 Gate 保留。"
   ],
   "validationQuestions": [
-    "是否固定可重跑的端到端 Baseline、關鍵 Chain、負例及 Held-out Cases？",
-    "候選是否逐項比較重大回歸、成本、延遲、Token 與 Tool Calls？",
-    "必要隔離、平行 Context、獨立驗收及硬性業務規則是否仍有效？",
-    "是否有共同裁決、核准、成本限制、停止條件及可回復版本？"
+    "是否固定可重跑端到端 Baseline、關鍵 Chain、負例、重複執行及 Held-out Cases？",
+    "是否逐項比較重大回歸、改善、成本、延遲、Token、Tool Calls 及 Handoff 遺漏？",
+    "隔離、平行 Context、獨立驗收及硬性業務規則是否仍有效？",
+    "是否有共同裁決、核准、寫入門檻、成本限制、停止條件及可回復版本？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -93,9 +93,13 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "antiPatterns",
+        "validationQuestions"
       ],
-      "reason": "比對現有 Canonical Concept ID 與標題後補強原記錄，無新增同義或重複項目。"
+      "reason": "比對 Evaluation & Verification 六筆的獨立責任及既有圖解，整合重述、保留證據契約與正式身分；逐項對照見第六批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
