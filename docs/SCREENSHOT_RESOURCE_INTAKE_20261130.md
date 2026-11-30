@@ -1,0 +1,89 @@
+# 截圖資源收錄清單｜2026-11-30
+
+這批涵蓋「Repo 推薦」40 張與「軟體與工具推薦」33 張。每張截圖保留一筆對照，同一工具的多張截圖在正式收錄時歸為一筆。原圖留在使用者本機，這裡只記檔名、辨識結果及公開來源。
+
+| 後續用途 | 優先查核的候選 |
+|---|---|
+| Career 2.0 | Prepare Interview Pack、AI Job Search。核對履歷資料流向、匯出及職缺來源。Reactive Resume 已有紀錄。 |
+| Agent 接續與評估 | AI Continuity Plugin、τ²-Bench、Perch。分別查核狀態儲存、基準測試範圍及本機多 Agent 切換。 |
+| 動畫與剪輯 | Mografy、ComfyUI Manager。釐清各自工作位置、輸入輸出及相依版本。Editkin、FFmpeg 已有紀錄。 |
+| 自動化與資料 | RSSHub、Kestra、Dagster。分別比對來源訂閱、工作流排程及資料資產用途。 |
+| 模型閘道與觀測 | Helicone、Portkey。查核實際支援的路由、日誌及資料留存。 |
+
+「README 可讀」表示已取得上游文件開頭。版本、授權、完整來源審查與執行驗證仍需完成。既有紀錄採 manifest 的確定匹配，其他候選正式建立前仍需用名稱與 URL 查重。方案、折扣和活動的截圖僅供辨識，使用現況需向官方核對。
+
+| # | 原圖 | 截圖重點 | 來源／處理 |
+|---:|---|---|---|
+| 1 | `IMG_1227.PNG` | Pydantic AI | 既有 `pydantic-pydantic-ai` · [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/README.md)（README 可讀） |
+| 2 | `IMG_1230.PNG` | OpenCodeReview | 候選待審 |
+| 3 | `IMG_1236.PNG` | τ²-Bench；Langfuse | 候選待審 · [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench/blob/main/README.md)（README 可讀） |
+| 4 | `IMG_1237.PNG` | Prepare Interview Pack | 候選待審 · [qinkio/prepare-interview-pack](https://github.com/qinkio/prepare-interview-pack/blob/main/README.md)（README 可讀） |
+| 5 | `IMG_1245.PNG` | Hypit | 候選待審 · [hypit-ai/hypit](https://github.com/hypit-ai/hypit/blob/main/README.md)（README 可讀） |
+| 6 | `IMG_1248.PNG` | OpenArch | 候選待審 |
+| 7 | `IMG_1255.PNG` | System Design Interview Practice | 候選待審 · [候選來源](https://algomaster.io) |
+| 8 | `IMG_1264.PNG` | AI Job Search | 候選待審 · [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search)（待核對） |
+| 9 | `IMG_1283.PNG` | Cloudflare Security Audit Skill | 候選待審 · [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/blob/main/README.md)（README 可讀） |
+| 10 | `IMG_1284.PNG` | Reactive Resume | 既有 `reactive-resume` · [reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume/blob/main/README.md)（README 可讀） |
+| 11 | `IMG_1293.PNG` | AI Data Extractor | 候選待審 · [kruzovic7/ai-data-extractor](https://github.com/kruzovic7/ai-data-extractor)（待核對） |
+| 12 | `IMG_1297.PNG` | Jev Ultrafast | 候選待審 · [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast/blob/main/README.md)（README 可讀） |
+| 13 | `IMG_1301.PNG` | Codex Quick Chat | 候選待審 |
+| 14 | `IMG_1304.PNG` | AI Continuity Plugin | 候選待審 · [vikcena01/ai-continuity-plugin](https://github.com/vikcena01/ai-continuity-plugin/blob/main/README.md)（README 可讀） |
+| 15 | `IMG_1306.PNG` | Addy Osmani Agent Skills | 既有 `addyosmani-agent-skills` · [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/main/README.md)（README 可讀） |
+| 16 | `IMG_1312.PNG` | Anthropic Financial Services | 候選待審 · [anthropics/financial-services](https://github.com/anthropics/financial-services/blob/main/README.md)（README 可讀） |
+| 17 | `IMG_7523.PNG` | Playwright MCP；Tavily MCP；Firecrawl MCP | 候選待審 · [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp/blob/main/README.md)（README 可讀）、[tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp/blob/main/README.md)（README 可讀）、[firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/README.md)（README 可讀） |
+| 18 | `IMG_7566.PNG` | Herd Desktop；Herd Gallery | 候選待審 |
+| 19 | `IMG_7594.PNG` | Codex Plugin for Claude Code | 候選待審 · [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc/blob/main/README.md)（README 可讀） |
+| 20 | `IMG_7603.PNG` | Claude 專案接手與 Repo 研究筆記 | 候選待審 |
+| 21 | `IMG_7617.PNG` | Mografy | 候選待審 · [mografy/mografy](https://github.com/mografy/mografy/blob/main/README.md)（README 可讀） |
+| 22 | `IMG_7640.PNG` | Harness Relay | 既有 `agentic-system-lab-harness-relay` · [候選來源](https://agentic-system-lab.github.io/harness-relay/) |
+| 23 | `IMG_7653.PNG` | RSSHub | 候選待審 · [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub/blob/master/README.md)（README 可讀） |
+| 24 | `IMG_7654.PNG` | AI 姿勢參考圖庫 | 候選待審 · [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh/blob/main/README.md)（README 可讀） |
+| 25 | `IMG_7655.PNG` | Kestra | 候選待審 · [kestra-io/kestra](https://github.com/kestra-io/kestra/blob/develop/README.md)（README 可讀） |
+| 26 | `IMG_7657.PNG` | Helicone | 候選待審 · [Helicone/helicone](https://github.com/Helicone/helicone/blob/main/README.md)（README 可讀） |
+| 27 | `IMG_7659.PNG` | Portkey AI Gateway | 候選待審 · [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway/blob/main/README.md)（README 可讀） |
+| 28 | `IMG_7660.PNG` | Dagster | 候選待審 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） |
+| 29 | `IMG_7672.PNG` | Agentic Awesome Skills | 候選待審 |
+| 30 | `IMG_7674.PNG` | AstrBot | 候選待審 · [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot/blob/master/README.md)（README 可讀） |
+| 31 | `IMG_7684.PNG` | Editkin | 既有 `hao0321-editkin` · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
+| 32 | `IMG_7696.PNG` | Claude Trading Skills | 候選待審 |
+| 33 | `IMG_7702.PNG` | OpenBB | 候選待審 · [OpenBB-finance/OpenBB](https://github.com/OpenBB-finance/OpenBB)（待核對） |
+| 34 | `IMG_7706.PNG` | 動畫工具串文一：reanimate、motion-design-skill、anidoodle | 候選待審 |
+| 35 | `IMG_7707.PNG` | 動畫工具串文二：cinetic、motionmaxxing、Manim、blender-skills、Three.js 生態 | 候選待審 |
+| 36 | `IMG_7708.PNG` | 動畫工具串文三：EffectCraft、Openverse、librosa、WhisperX、Remotion Skills、FFmpeg | 既有 `ffmpeg（同圖其餘候選待查）` · [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg/blob/master/README.md)（README 可讀） |
+| 37 | `IMG_7709.PNG` | ComfyUI Manager | 候選待審 · [Comfy-Org/ComfyUI-Manager](https://github.com/Comfy-Org/ComfyUI-Manager/blob/main/README.md)（README 可讀） |
+| 38 | `IMG_7723.PNG` | OpenClaw 與 Google 整合 | 候選待審 |
+| 39 | `IMG_7743.PNG` | Awesome LLM Apps | 候選待審 |
+| 40 | `IMG_8812.PNG` | Qiaomu Anything to NotebookLM | 候選待審 |
+| 41 | `IMG_1244.PNG` | Claude Code Mod（同系列） | 同主題合併覆核 |
+| 42 | `IMG_1246.PNG` | Claude Code Mod（同系列） | 同主題合併覆核 |
+| 43 | `IMG_1305.PNG` | GitLab Orbit | 候選待審 |
+| 44 | `IMG_7143.PNG` | 數位發展部 AI 算力平台活動（同活動） | 同主題合併覆核 |
+| 45 | `IMG_7144.PNG` | 數位發展部 AI 算力平台活動（同活動） | 同主題合併覆核 |
+| 46 | `IMG_7145.PNG` | MuseAI 方案活動（同系列） | 同主題合併覆核 |
+| 47 | `IMG_7170.PNG` | Herd 多 Agent 終端工具 | 候選待審 |
+| 48 | `IMG_7391.PNG` | MuseAI 可用性討論（同系列） | 同主題合併覆核 |
+| 49 | `IMG_7393.PNG` | MuseAI 使用經驗（同系列） | 同主題合併覆核 |
+| 50 | `IMG_7409.PNG` | MuseAI 可用性與帳號設定（同系列） | 同主題合併覆核 |
+| 51 | `IMG_7410.PNG` | Simular Box；Perch | 候選待審 · [候選來源](https://box.simular.ai/)、[候選來源](https://perchapp.dev) |
+| 52 | `IMG_7415.PNG` | Hermes Agent 組合：OpenCode、DeepSeek、OpenWhisper、Edge TTS、yt-dlp、FFmpeg、Obsidian、Notion | 候選待審 · [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg/blob/master/README.md)（README 可讀） |
+| 53 | `IMG_7416.PNG` | MuseAI 使用經驗（同系列） | 同主題合併覆核 |
+| 54 | `IMG_7417.PNG` | MuseAI 使用經驗（同系列） | 同主題合併覆核 |
+| 55 | `IMG_7452.PNG` | Remotion 與 HyperFrames 討論 | 候選待審 |
+| 56 | `IMG_7490.PNG` | Matt Pocock Skills、Ponytail、Impeccable、Anatomy、Claude Video、Claude Mem、Obsidian Skills（合輯） | 候選待審 |
+| 57 | `IMG_7569.PNG` | MuseAI 教學（同系列） | 同主題合併覆核 |
+| 58 | `IMG_7577.PNG` | API 帳單／方案畫面（工具身分待辨識） | 候選待審 |
+| 59 | `IMG_7590.PNG` | Cognition Poke／Devin 活動 | 候選待審 · [候選來源](https://poke.com/bots) |
+| 60 | `IMG_7591.PNG` | FFmpeg Skill 剪輯示例 | 候選待審 |
+| 61 | `IMG_7592.PNG` | VS Code、Antigravity 與 Claude 多工具討論 | 候選待審 |
+| 62 | `IMG_7598.PNG` | Editkin × Social Post | 既有 `hao0321-editkin` · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
+| 63 | `IMG_7605.PNG` | Editkin 公開資訊 | 既有 `hao0321-editkin` · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
+| 64 | `IMG_7607.PNG` | Editkin 產品與社群營運 | 既有 `hao0321-editkin` · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
+| 65 | `IMG_7618.PNG` | Editkin 功能說明 | 既有 `hao0321-editkin` · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
+| 66 | `IMG_7641.PNG` | Claude Pro、Google Ultra、Cursor、Wgetcloud、ChatGPT Plus 方案比較 | 候選待審 |
+| 67 | `IMG_7646.PNG` | OpenUsage；同圖 Mac 工具合集 | 候選待審 |
+| 68 | `IMG_7647拷貝.PNG` | EmojiCue | 候選待審 |
+| 69 | `IMG_7648.PNG` | CleanShot X | 候選待審 |
+| 70 | `IMG_7649.PNG` | PopClip | 候選待審 |
+| 71 | `IMG_7675.PNG` | Perch | 候選待審 · [候選來源](https://perchapp.dev) |
+| 72 | `IMG_7730.PNG` | DIVE into Pondlife（休閒 App） | 其他用途，暫不收錄 |
+| 73 | `IMG_8768.PNG` | Bevel（健康與運動 App） | 其他用途，暫不收錄 |
