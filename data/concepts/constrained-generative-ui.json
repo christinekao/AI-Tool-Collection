@@ -5,11 +5,10 @@
   "title": "Generative UI under Constraints",
   "coreProblem": "如果模型可以任意輸出 UI 結構與元件，容易產生不一致、不可維護、無法符合 design system 的介面。",
   "solutionMethods": [
-    "建立允許的元件 registry 與型別化 Props、資料、事件契約，對應設計系統的 Primitive；明確限制未知元件、任意 HTML、腳本、URL 與操作。",
-    "模型只產生描述，Renderer 先驗 schema 與語意，再使用受信任的元件映射組裝；拒絕非法屬性，不將字串解譯成程式。",
-    "串流時處理不完整結構、無效資料、更新順序、焦點與中斷；提供可預期的 loading、error、取消與靜態 fallback。",
-    "讀寫資料及有副作用事件透過獨立應用 API 驗證身份、資源、參數、狀態與授權；生成的按鈕不會自動取得權限。",
-    "以正常、未知元件、惡意內容、非法事件、串流中斷及手機／鍵盤情境驗收資料契約、實際行為與可及性。"
+    "建立允許的元件 registry，對應 Design System Primitive，定義型別化 Props、資料與事件；限制未知元件、任意 HTML、腳本、URL 及操作。",
+    "Renderer 驗證 Schema 與語意後使用可信元件映射組裝，拒絕非法屬性，不將字串解譯成程式。",
+    "串流處理不完整結構、無效資料、更新順序、焦點與中斷；提供 loading、error、取消及靜態 fallback。",
+    "讀寫及副作用事件交獨立應用 API 驗身份、資源、參數、狀態與授權；生成的按鈕不會自動取得權限。"
   ],
   "tradeoffs": [
     "有限 Schema 提高一致性，卻限制特殊需求的表達。",
@@ -20,8 +19,8 @@
     "產品希望動態組裝介面但仍守住 Design System。"
   ],
   "antiPatterns": [
-    "將模型輸出的 HTML 或事件字串直接執行。",
-    "只檢查元件 schema，未檢查資料來源、實際事件授權及錯誤狀態。",
+    "直接執行模型輸出的 HTML 或事件字串。",
+    "以合法 Schema 宣稱內容正確、操作獲准或 UI 可用，忽略資料來源及錯誤狀態。",
     "用畫面預覽取代可操作性、鍵盤及中斷回歸。"
   ],
   "examples": [
@@ -48,16 +47,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "模型輸出受限的介面描述（元件類型、Props、資料與事件），由應用程式的受控 Renderer 驗證及組裝。此機制把模型的版面選擇與應用程式實際操作權限分開；Schema 合法不代表內容正確、操作獲准或介面可用。",
+  "definition": "模型只提出受限的介面描述，由受控 Renderer 組裝；版面選擇與實際應用操作權限分離。",
   "applicationScenarios": [
     "示意：客服分析介面從核准的 Chart、Table、Filter 中選擇。",
     "示意：多步驟表單由 Schema 決定 UI，提交走獨立受控 API。"
   ],
   "validationQuestions": [
-    "未知元件、非法 Props、腳本或不允許事件是否被拒絕？",
-    "不完整串流、取消、失敗及無資料時是否能保持可操作狀態？",
-    "讀寫事件是否由應用 API 獨立檢查有效身份、資料範圍及權限？",
-    "是否用真實瀏覽器核對視覺、鍵盤、焦點、手機及實際互動？"
+    "正常與惡意資料、未知元件、非法 Props、腳本、URL 或事件是否依契約接受或拒絕？",
+    "不完整串流、取消、失敗、無效資料及無資料時是否保持可操作？",
+    "讀寫事件是否由獨立 API 檢查身份、資源、參數、狀態及權限？",
+    "是否用真實瀏覽器核對視覺、可及性、鍵盤、焦點、手機及實際互動？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -73,9 +72,13 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "antiPatterns",
+        "validationQuestions"
       ],
-      "reason": "核對現有 Concept ID 與標題，只修改既有紀錄不新增同義實體。"
+      "reason": "依執行語意移植、生成介面、局部編輯、快速決策、資源路由及信心校準區分責任；整合重述並保留正式身分與各自驗收契約，逐項對照見第八批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",

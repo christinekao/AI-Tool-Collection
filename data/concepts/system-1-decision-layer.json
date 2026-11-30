@@ -5,11 +5,11 @@
   "title": "System 1 Decision Layer",
   "coreProblem": "很多 Agent 流程會把每個分類、路由、guardrail、風險判斷都丟給生成式 LLM；這會增加 latency、token 成本，也讓原本只需要固定結構答案的決策變成難以解析的自由文字生成。",
   "solutionMethods": [
-    "定義高頻任務的固定輸出及錯誤代價，例如 choice、boolean、score 或 probability；先判斷是否可由確定性規則直接處理。",
-    "依任務、語言、領域及分布選擇合適模型或 checkpoint；若支援單次 forward pass 回答多個結構化問題，另驗各輸出品質與相依。",
-    "以獨立標註樣本比較準確、召回、校準、分布外與未知類別，避免把 score 直接當正確率。",
+    "定義高頻任務的固定輸出及錯誤代價，如 choice、boolean、score 或 probability；優先判斷能否由確定性規則處理。",
+    "依任務、語言、領域及分布選模型或 checkpoint；若單次 forward pass 支援多個結構化問題，另驗各輸出品質與相依。",
+    "用獨立標註樣本核對準確率、召回、校準、分布外與未知類別，不以 score 當正確率。",
     "設定低信心、資料缺失、衝突或高風險案例的 abstain／升級條件；較大模型或人工判斷仍需驗收，高風險行為由獨立政策核准。",
-    "量測各分流的誤判、coverage、升級率、延遲、Token、返工及總成本；模型、語言或資料分布改變後重測門檻。"
+    "量測各分流誤判、coverage、升級率、延遲、Token、返工及總成本；模型、語言或資料分布改變後重測門檻。"
   ],
   "tradeoffs": [
     "快速分類可降低延遲與費用，但小模型在分布外輸入或多語情境可能誤判。",
@@ -51,16 +51,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "將高頻、低歧義、輸出型別固定的判斷交給較輕量且可量測的決策層，必要時升級至較深推理或人工。它不是單純小模型路由：型別化答案、信心校準、錯誤代價、端到端成本及獨立執行授權均須各自驗收。",
+  "definition": "將高頻、低歧義、固定輸出型別的判斷交給可量測的輕量決策層，避免不必要的生成式推理；不只是選用小模型。",
   "applicationScenarios": [
     "示意：招募流程先由小型分類器辨識履歷文件類型，不確定時交給人工覆核。",
     "示意：客服查詢以 typed intent 判斷入口流程，遇到退款或身份風險則升級完整推理和核准。"
   ],
   "validationQuestions": [
-    "哪些任務可由確定性規則或型別化輕量模型判斷，哪些必須升級？",
-    "是否用獨立樣本驗證多語、未知類別、分布外與分數校準？",
-    "低信心與高風險時是否真正 abstain 或轉人工，且不繞過授權？",
-    "整體成本、延遲、錯誤、coverage 及升級率是否可量測並回歸？"
+    "哪些任務適合確定性規則或型別化輕量模型，哪些必須升級？",
+    "獨立樣本是否涵蓋多語、未知類別、分布外、準確／召回及分數校準？",
+    "低信心、缺資料、衝突與高風險時是否實際 abstain 或升級，且不繞過授權？",
+    "是否能量測各分流的成本、延遲、錯誤、coverage、升級率及返工並回歸？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -76,9 +76,12 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "validationQuestions"
       ],
-      "reason": "先核對既有 Canonical Concept ID 與標題，只在原紀錄補強內容，不建立重複 Concept。"
+      "reason": "依執行語意移植、生成介面、局部編輯、快速決策、資源路由及信心校準區分責任；整合重述並保留正式身分與各自驗收契約，逐項對照見第八批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
