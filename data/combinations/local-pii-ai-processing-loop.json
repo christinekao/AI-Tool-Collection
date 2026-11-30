@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "Local PII → Cloud AI → Local Restore Loop",
   "goal": "讓含敏感個資的文件仍可使用雲端 AI，同時把原始 PII 與還原 mapping 留在本機信任邊界。",
-  "problem": "直接上傳 PII 有風險，永久遮罩又會破壞最終文件可用性。",
-  "rationale": "本機偵測與 reversible masking → 雲端只處理 placeholder → 本機 restore → privacy QA gate。",
+  "problem": "直接上傳個資有風險；永久遮罩又可能破壞需由授權人員使用的最終文件。可還原代號與脈絡仍可能識別個人，不能將假名化當匿名。",
+  "rationale": "PII Guard 是本筆唯一正式 Resource，局部證據支持繁中偵測、本機代號／還原作業及部分 policy 拒絕契約；Microsoft Presidio、CKIP Transformers、Ollama／本機 LLM、Claude Code／雲端 AI、Local mapping store 均保留為未解析候選，不代表已接入。能力分工為本機偵測、可逆代號、隔離的 mapping、經授權的外部處理與本機輸出核對；原本偵測→mask→AI→restore→QA 的順序由同名 Workflow 保存。共同契約須含文件及 job ID、代號與版本、映射存放權限、保留期限、允許外送欄位、還原範圍與人工覆核。白名單、漏報、自由文字脈絡及生成回覆中的未知代號皆須檢查；偵測或 Hook 不能保證無外洩。未知或未核准時留在本機或停止，不承諾合規、匿名或可安全上傳。適用經授權的 HR、合約及客服資料；正式成員不足兩個，暫保留為架構候選，跨工具相容及跨 Workflow 重用未證。",
   "members": [
     {
       "type": "resource",
@@ -69,5 +69,56 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "alternatives": [
+    "若不需還原，採資料最小化、不可逆遮蔽或合成資料，仍須評估間接識別風險。",
+    "若外送未獲授權，保留本機人工／模型處理；驗模型、日誌、暫存及網路邊界。",
+    "其他偵測器或 mapping store 只作候選替換，須驗繁中漏報、誤報、代號碰撞、檔案權限、還原及刪除。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "沿用同名 Workflow 及本庫已保存的成員局部來源；實際版本、資料治理、授權、隔離與跨工具整合尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "比對同名 Workflow、既有 Concept 與組合，整合原問題及搭配理由，保留執行順序於 Workflow，不重述階段。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 及分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Combination 欄位，說明獨立責任、相容性、候選替代及證據限制。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "跨工具能力尚無實測契約，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "相關原理：reversible-privacy-boundary、local-first-sensitive-data-processing、quality-gates-verification（既有正式引用）。既有正式 Typed References 原樣保留；其他僅候選，不新增 Graph Edge。"
+    },
+    "riskNotes": "第三方整合、資料隔離、授權、費用及成效未實測；未安裝工具、未外送資料、未執行付費服務。原始資料、憑證及外部寫入須獨立授權。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：僅用虛構繁中資料測漏報、誤報、白名單、未知代號、錯誤 job、未核准輸出、還原範圍及資料留存，不上傳真實個資。 本庫 CI 與正式站另驗，不代表工具互通。"
+    }
   }
 }
