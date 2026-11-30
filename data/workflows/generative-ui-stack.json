@@ -4,44 +4,58 @@
   "entityType": "workflow",
   "title": "Generative UI Stack",
   "goal": "讓 Agent 不只輸出文字，而是依既有 design system 產生受控、可串流、可互動的 UI。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "動態介面若只依模型文字或設計草稿生成，會缺少產品行為、元件型別、串流錯誤與副作用的信任邊界。",
+  "solutionStrategy": "先確定使用情境與設計規格，再建立可控元件及描述契約，最後在實際 renderer 驗證正常、異常與授權拒絕；不需要動態介面時保留固定 UI。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Define Visual Direction",
-      "purpose": "frontend-design / Stitch：定義視覺方向與介面品質",
+      "purpose": "以產品任務、真實資料欄位、品牌規則及裝置尺寸為輸入，使用 frontend-design 或 Stitch 作視覺草稿候選；明定空白、載入、錯誤與成功狀態。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "視覺規格與畫面狀態表",
+        "裝置尺寸及互動驗收案例"
+      ],
+      "gate": "關鍵任務、產品事實與設計方向可對照；缺資料或核准時不生成假功能。"
     },
     {
       "id": "stage-2",
       "title": "Select UI Primitives",
-      "purpose": "shadcn/ui：提供可控 component primitives",
+      "purpose": "依畫面狀態表選擇既有元件或 shadcn/ui 候選，建立受控 registry；定義名稱、props、可及名稱、焦點及事件的實作契約。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "元件 registry 與 props 型別",
+        "元件狀態及鍵盤測試案例"
+      ],
+      "gate": "每個允許元件有可執行的對應實作；未知元件或不支援的屬性不得渲染。"
     },
     {
       "id": "stage-3",
       "title": "Constrain UI Schema",
-      "purpose": "OpenUI：限制模型只能使用允許的 component schema 並串流 render",
+      "purpose": "以 registry 為輸入建立模型可輸出的 schema、根節點、資料綁定及事件白名單；OpenUI 作候選，明定串流分段、取消、解析失敗與 fallback。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "版本化 UI schema 與 renderer mapping",
+        "合法／非法／截斷輸出 fixtures",
+        "事件授權邊界"
+      ],
+      "gate": "合法描述可解析；非法 props、未知事件及不完整輸出安全降級；schema 合法仍須獨立檢查操作權限。"
     },
     {
       "id": "stage-4",
       "title": "Generate Dynamic UI",
-      "purpose": "Agent：依需求動態產生 UI",
+      "purpose": "用受控測試資料讓 Agent 依 schema 生成 UI，透過實際 renderer 檢查互動、鍵盤、手機、串流取消及 API 授權拒絕；失敗時採固定介面或回到前階段。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "可重現的 UI 描述與畫面",
+        "正常與異常互動測試證據",
+        "fallback 與權限拒絕紀錄"
+      ],
+      "gate": "核對正常及異常案例均符合預期，未授權副作用不得執行；沒有瀏覽器和 API 證據不得宣稱 runtime 通過。"
     }
   ],
   "combinationRefs": [
@@ -81,5 +95,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination 及 Audit06 階段候選重構；沿用前次已保存局部來源審查，未重新實測產品、版本或整合。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段身份、順序與正式引用，將工具摘要改成執行、產物與驗收，不複製 Combination 契約。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "保留既有 Tags，不增刪。"
+    },
+    "classificationReason": "維持既有分類與證據。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用原 schema，以 purpose 說明輸入及執行，以 outputs、gate 記錄可回查產物與停止條件。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具未實測，不新增 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：constrained-generative-ui、component-primitives-design-system、explicit-visual-system；不新增正式引用。"
+    },
+    "riskNotes": "第三方工具、費用、格式、權限、實際渲染及交付未實測；此為規劃驗收而非運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "先以自有或合成測試素材逐階段驗證正常、異常、回復及最終交付；本庫 CI 與正式站另驗。"
+    }
   }
 }

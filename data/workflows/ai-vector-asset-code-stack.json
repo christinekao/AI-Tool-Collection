@@ -4,44 +4,56 @@
   "entityType": "workflow",
   "title": "AI Vector Asset → Code Stack",
   "goal": "把 AI 產生的視覺資產保留成真正可編輯、可程式化與可動畫的 SVG，而不是停在一次性的 PNG。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "點陣圖或不安全的 SVG 即使外觀看似正確，也可能無法局部編輯、縮放、動畫或安全整合至產品。",
+  "solutionStrategy": "以授權來源與向量結構為起點，先檢查可編輯性與安全，再修改程式、選擇必要動效並在產品畫面驗收；維持原始及交付版本可追溯。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Generate Editable SVG",
-      "purpose": "Arrow 2：text/image → editable SVG",
+      "purpose": "根據自有或授權素材、尺寸、色彩與圖形需求產生或取得 SVG；Arrow 2 為候選。保留原始版本，辨識原生向量與點陣描摹差異。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "原始 SVG 與來源授權紀錄",
+        "viewBox、path/group 與依賴清冊"
+      ],
+      "gate": "可解析且關鍵元素可獨立選取；檢查腳本、事件、外部 URL 與嵌入資產，未核准內容不得匯入。"
     },
     {
       "id": "stage-2",
       "title": "Refine SVG in Code",
-      "purpose": "Codex：直接修改 SVG path、色彩、尺寸或轉成 React component",
+      "purpose": "以安全 SVG 和修改需求為輸入，由 Codex 或人工修改 path、尺寸、色彩角色，必要時轉 React 元件；保留原版及 diff。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "可編輯的 SVG 或 React 元件",
+        "局部修改 diff 與前後畫面"
+      ],
+      "gate": "指定局部修改成功且無非預期結構變更；縮放、可及名稱及必要字型依賴可驗，失敗回復原版。"
     },
     {
       "id": "stage-3",
       "title": "Add Motion & Interaction",
-      "purpose": "Motion.dev：需要時加入 interaction / animation",
+      "purpose": "依互動需求決定是否需要動效；Motion.dev 或 CSS 為候選，定義觸發、結束、取消、清理與 reduced motion。無動效需求記錄不適用理由。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "動效規格及實作或不適用紀錄",
+        "靜態替代與取消測試"
+      ],
+      "gate": "動效不阻礙核心操作、可取消且無殘留；reduced motion 可用，否則退回靜態資產。"
     },
     {
       "id": "stage-4",
       "title": "Integrate & Review UI",
-      "purpose": "Stitch / 前端專案：把向量資產放入完整 UI 並做視覺驗收",
+      "purpose": "在目標頁面整合已驗資產；Stitch 只作設計對照候選，不假定 SVG 匯入支援。測多尺寸、背景、互動與實際渲染。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "整合版本與資產路徑",
+        "多尺寸截圖及安全／可及性結果"
+      ],
+      "gate": "目標瀏覽器無破圖、裁切或未授權外部請求；可重現局部修改及縮放，未驗格式不宣稱互通。"
     }
   ],
   "combinationRefs": [
@@ -84,5 +96,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination 及 Audit06 階段候選重構；沿用前次已保存局部來源審查，未重新實測產品、版本或整合。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段身份、順序與正式引用，將工具摘要改成執行、產物與驗收，不複製 Combination 契約。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "保留既有 Tags，不增刪。"
+    },
+    "classificationReason": "維持既有分類與證據。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用原 schema，以 purpose 說明輸入及執行，以 outputs、gate 記錄可回查產物與停止條件。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具未實測，不新增 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：editable-generative-assets、motion-interaction-layer、design-to-code-loop；不新增正式引用。"
+    },
+    "riskNotes": "第三方工具、費用、格式、權限、實際渲染及交付未實測；此為規劃驗收而非運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "先以自有或合成測試素材逐階段驗證正常、異常、回復及最終交付；本庫 CI 與正式站另驗。"
+    }
   }
 }
