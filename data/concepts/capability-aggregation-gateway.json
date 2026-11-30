@@ -5,10 +5,12 @@
   "title": "Capability Aggregation Gateway",
   "coreProblem": "當 Agent 同時需要本機檔案、shell、電腦控制、Skills、Rules、外部 MCP 與子 Agent 時，逐一把每種能力直接接到模型會造成工具管理分散、context 膨脹與治理困難。",
   "solutionMethods": [
-    "在模型與實際工具之間加入單一 capability gateway",
-    "把本機工具、外部 MCP、Skills、Rules 與 Subagents 統一成可管理的能力目錄",
-    "能力 schema 採 lazy discovery / loading，避免一次暴露全部工具",
-    "把 model/planner 與 tool/runtime 分離，讓 runtime 可以獨立演進"
+    "建立能力 registry，區分模型、Tool、MCP server、Skill 與 Subagent，記錄識別、來源、版本、輸入輸出、依賴、權限、成本及實際可用性。",
+    "提供可篩選的 discovery 與按需載入；只公開符合任務及權限的能力，明列未支援欄位與供應商差異。",
+    "由 Adapter 處理各入口的連線、請求格式、認證與結果轉換；共同契約保留語意、來源及錯誤，不把相同 API 名稱當作完全相容。",
+    "發現、選擇、授權及執行分別治理；執行端再次檢查有效身份、資源範圍與副作用，憑證留在受控邊界。",
+    "處理限流、逾時、能力撤回、版本變更及服務不可用；僅對符合政策與契約的能力安全降級，未知寫入結果先回查。",
+    "測試多來源發現、schema、權限拒絕、錯誤語意、切換與版本漂移，記錄實際使用的 Provider 及結果；不將目錄收錄視為已驗執行。"
   ],
   "tradeoffs": [
     "集中管理可能形成 Gateway 故障單點。",
@@ -19,15 +21,19 @@
     "想按任務授權工具並追查實際呼叫。"
   ],
   "antiPatterns": [
-    "只聚合工具名稱，忽略輸入 Schema 與權限。",
-    "每回合載入所有工具詳細文件而不做檢索。"
+    "把模型 API 聚合直接稱作所有工具、Skill 與 Subagent 的完整 Gateway。",
+    "只聚合名稱或一次載入所有工具文件，不驗證能力、權限及實際可用性。",
+    "把 Provider 錯誤轉成空結果，或自動向未核准備援傳送資料。",
+    "讓能力發現或選擇跳過執行端的權限及副作用檢查。"
   ],
   "examples": [
-    "OpenChatX"
+    "局部機制支持：OpenRouter 的多供應商統一模型 API、Vercel AI Gateway 的統一模型 API 及認證文件、Open WebUI 的不同模型連線設定與發現。僅證模型聚合切面。",
+    "部分支持：Cindy 的多 Harness 能力登錄、OpenChatX 的 MCP 聚合聲明、Ollama 的共用模型 API 及 runner；尚未查完整工具或跨供應商轉送。",
+    "反例：單純將工具名稱列於同一目錄，未提供可核對的 schema、權限與錯誤契約，不構成可驗證 Gateway。"
   ],
   "status": "active",
   "addedAt": "2026-09-28",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "mcp",
     "gateway",
@@ -47,14 +53,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "在模型與多種本機、MCP 和外部工具間建立可發現的能力目錄，統一 Schema 與權限並依任務延遲載入。",
+  "definition": "在模型或規劃器與多種能力來源之間建立受治理的發現、描述及轉接入口，使上層可依任務取得適合的工具、模型或其他能力，並在執行時保留權限、輸入輸出、錯誤及來源契約。多供應商模型 API 是聚合的一種切面，不等於已統一所有本機工具、MCP、Skill 與 Agent 執行能力。",
   "applicationScenarios": [
     "示意：企業自動化閘道分隔唯讀報表和需核准的寫入。",
     "示意：媒體 Agent 按階段只載入研究、配音或渲染能力。"
   ],
   "validationQuestions": [
-    "工具發現、權限核准與執行是否有獨立 Gate？",
-    "某個 Provider 失敗時是否保留錯誤原因並安全降級？"
+    "是否能依任務發現具版本、必要 schema、來源及權限的可用能力？",
+    "各 Adapter 是否保留共同語意、特有能力及錯誤分類？",
+    "能力撤回、越權、逾時及 Provider 不可用時是否實際拒絕或安全降級？",
+    "是否區分模型聚合、工具發現、路由與實際執行，逐項保存驗收證據？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -92,10 +100,10 @@
       "decision": "reused",
       "reason": "重用現有 Concept，不推測新增正式 Typed References。"
     },
-    "riskNotes": "所有情境只是尚未實測的示意，第三方來源、授權、Runtime 和外部整合未查證。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "僅內容整理，未實際執行外部模型或流程；CI 須另外檢查。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
