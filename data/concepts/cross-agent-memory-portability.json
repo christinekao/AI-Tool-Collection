@@ -5,11 +5,12 @@
   "title": "Cross-Agent Memory Portability",
   "coreProblem": "不同 coding agent 往往各自有自己的 memory、session 與本機狀態；一旦從 Claude Code 換到 Codex、OpenCode 或另一台電腦，就要重新解釋架構、失敗嘗試、目前進度與待解問題。",
   "solutionMethods": [
-    "把 project memory 放在獨立於單一 Agent 的共享服務或資料層",
-    "替不同 harness 提供共同的 MCP / lifecycle hook 接入",
-    "讓下一個 Agent 取得 bounded brief，而不是整份歷史全部灌進 context",
-    "把 handoff 做成 typed、可 claim、可追蹤的 protocol",
-    "將 project knowledge 與 personal handoff 分開，支援多使用者與跨機器"
+    "定義版本化交換格式，包含專案與記憶識別、來源、時間、有效版本、決策與假設、任務狀態、未完成事項及可回查證據；保留未知欄位處理規則。",
+    "依目標任務及 Context 預算產生有界 Handoff Pack；區分持久知識、個人記憶、暫時執行狀態及原始 Session，不全量同步。",
+    "在匯出前檢查資料授權、專案隔離、個人資訊、憑證及可外送範圍；不得直接移植金鑰或原 Host 的高權限狀態。",
+    "由目標 Host 的 Adapter 驗證 schema、版本、支援欄位、來源可達性、工具及權限；不相容或衝突時保留原始資料並轉人工，不靜默丟失語意。",
+    "接手前核對最新 Git、資料、任務所有權與在途操作；匯入記憶、確認交接及恢復真實操作分開處理。",
+    "以兩個目標 Host 測試匯出、匯入、讀回、修改、衝突、撤回及再次交接；比較必要欄位、引用及狀態是否保留，記錄不支援能力。"
   ],
   "tradeoffs": [
     "標準化交接降低模型切換成本，但不同 Agent 的 Hook、能力與權限不一定等價。",
@@ -20,18 +21,20 @@
     "跨機器交接需要知道最新 Commit、阻礙、Owner 與下一個可執行步驟。"
   ],
   "antiPatterns": [
-    "把整份 Session Transcript 視為已確認的交接真相。",
-    "在未驗證目標 Host 權限與能力下，自動恢復高風險操作。"
+    "將整份 Session Transcript 或模型摘要視為經核實的交接真相。",
+    "以共用儲存、MCP 入口或相同欄位名稱宣稱跨 Host 完全互通。",
+    "自動同步個人記憶、秘密或未核准的高權限執行狀態。",
+    "未核對目標 Host、最新版本、任務所有權與在途副作用即恢復操作。"
   ],
   "examples": [
-    "ai-memory",
-    "Orca session handoff pattern",
-    "Shared Handoff Bridge pattern",
-    "Hindsight"
+    "部分支持：AI Memory 的交接契約；gbrain 的 CLI／MCP 入口；AgentRelay 的 Git-aware handoff，均未證不同 Host 全部讀寫及恢復互通。",
+    "部分支持：Hindsight 的 Cloud、自架、Embedded 與 MCP 入口；多部署方式不等於記憶交換格式或匯出可攜已驗。",
+    "示意：從一個 Coding Agent 轉至另一 Host 時，移交規格、決策、Commit、未測事項及來源，先核對權限與工作區再接手。",
+    "本庫現有四條出向關聯均為部分支持，尚無 S；跨 Host 往返與完整恢復仍需驗證。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "memory",
     "cross-agent",
@@ -51,14 +54,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "把專案記憶與 Session 交接設計成可跨 Harness 移植的交換契約，重點是有界摘要、狀態、來源、認領與衝突處理，而不只是共用儲存。",
+  "definition": "以不依賴單一 Host 的交換契約，將已授權的專案記憶、決策來源、工作狀態及未解事項安全移交給另一 Agent 或 Harness。共用資料庫、CLI／MCP 入口或可匯出聊天紀錄不證格式、語意、權限及恢復互通；移植也不等於任務已安全重新執行。",
   "applicationScenarios": [
     "示意：開發專案用帶 Commit 與未測項目的 Handoff Pack 交給另一個 Agent。",
     "示意：資料維運的班次交接只轉移核准的狀態與異常，不同步敏感憑證。"
   ],
   "validationQuestions": [
-    "跨 Host 接手時是否仍可追溯原始決策、失敗與最新 Git 狀態？",
-    "交接資料包含敏感內容或衝突版本時，能否停止自動套用？"
+    "交換格式是否保留原始決策、來源、版本、有效範圍與未完成事項？",
+    "不同 Host 匯出、匯入與讀回是否保留必要語意並揭示不相容欄位？",
+    "是否能拒絕未授權資料、秘密、衝突版本與過期狀態？",
+    "恢復操作前是否獨立核對目標 Host 能力、Git、所有權與外部副作用？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -96,10 +101,10 @@
       "decision": "reused",
       "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
     },
-    "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

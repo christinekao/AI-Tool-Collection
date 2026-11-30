@@ -5,11 +5,12 @@
   "title": "Task-Aware Skill Routing",
   "coreProblem": "當 Skill 與工具數量增加後，Agent 若直接從全部能力中臨場猜選擇，容易選錯工具、漏掉必要前置條件，且不同環境的 tool availability 也會造成流程漂移。",
   "solutionMethods": [
-    "先依任務型態、目標物、意圖與授權範圍做結構化 routing，再載入對應 Skill",
-    "把 routing rules 放在單一 source of truth，避免多份文件互相矛盾",
-    "在執行前檢查實際工具可用性，必要時走 bootstrap / fallback，而不是假設工具已安裝",
-    "用 regression cases 驗證 routing hint 是否穩定映射到預期 primary skill",
-    "將 case initialization、scope、evidence 與 handoff contract 做成 routing 的固定前置／後置流程"
+    "建立版本化 Skill catalog，描述觸發與不觸發條件、輸入輸出、依賴、Host、權限、成本及驗收；路由規則維持單一可核對來源。",
+    "先判斷任務類型、目標物及產物契約，再比較候選 Skill 的必要能力、風險及授權，排除不適用者。",
+    "若多個候選匹配，依明確優先規則選主要 Skill；只有需要時才載入輔助 Skill，遇到歧義、未知任務或能力不足應澄清、停止或選擇已核准 fallback。",
+    "執行前檢查目標 Host 實際可用工具、版本、相依、輸入及權限；安裝、外送與寫入另經授權及安全驗收。",
+    "記錄候選、路由理由、規則版本、實際載入、執行結果及錯誤；不得以成功選型當作任務驗收。",
+    "建立正常、否定、歧義、衝突、工具缺少、權限拒絕及版本改變的 regression suite；以正確選擇率、錯載、漏載及下游結果比較路由改善。"
   ],
   "tradeoffs": [
     "集中路由減少工具誤選與重複 Context，但規則過時會導致整批任務錯誤分流。",
@@ -20,15 +21,20 @@
     "任務依賴特定工具或授權，卻常在執行時才發現環境不支援。"
   ],
   "antiPatterns": [
-    "單靠關鍵字命中就直接執行高權限 Skill，不檢查任務與授權。",
-    "更新路由規則只測命中成功案例，沒有不應觸發與衝突回歸。"
+    "只憑關鍵字直接執行高權限 Skill，未確認任務、資料及授權。",
+    "更新路由只測正例，忽略不應觸發、歧義及工具不可用。",
+    "把人工技能目錄、文件選型建議或路由命中當成完整執行證據。",
+    "自動安裝或擴大權限以補足缺失工具。"
   ],
   "examples": [
-    "Reverse Skill"
+    "部分支持：Claude SEO 的專業檢查文件、Marketing Skills 的任務選型指引、UI Design Codex Bundle 的需求與資料規則。均未證完整執行時路由。",
+    "部分支持：Reverse Skill 2 的文件分流與 scope；本輪已保存證據僅覆蓋唯讀 case-review。Skills.sh 為人工選型及分類入口，非自動路由證據。",
+    "示意：同一句履歷需求若目的是新增素材而非投遞客製，應選不同 Skill；缺少原始履歷或 JD 時依契約要求補資料。",
+    "本庫現有五條出向關聯均為部分支持，尚無 S；本輪規格不宣稱任何工具已通過完整路由回歸。"
   ],
   "status": "active",
   "addedAt": "2026-09-30",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "skill-routing",
     "tool-routing",
@@ -48,14 +54,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "按任務目標、輸入型態、允許權限與目前可用工具選出主要 Skill，再按需載入前置知識及驗收契約；路由是選擇與檢查，不代表 Skill 已安全安裝或完成執行。",
+  "definition": "依任務意圖、預期產物、資料範圍、風險、可用工具及授權選擇適合的 Skill，並按需載入其操作指引與驗收規格。路由是有可驗證規則的選擇流程，不是單靠關鍵字命中，也不等於已安裝、安全、執行成功或模型供應商路由。",
   "applicationScenarios": [
     "示意：履歷任務先辨識是新增、比對還是客製化，再導向不同 Skill 並保留證據邊界。",
     "示意：資料維運依輸入為 SQL、Dashboard 或事故紀錄選擇檢查流程，工具缺少時返回受控 fallback。"
   ],
   "validationQuestions": [
-    "同一任務的正例、負例與歧義輸入是否都能穩定選中正確 Skill？",
-    "執行前是否核實實際工具、權限、輸入輸出契約與失敗 fallback？"
+    "正例、負例、歧義及多候選任務是否能依規則選擇、澄清或拒絕？",
+    "路由前後是否核對 Host、版本、依賴、必要資料及權限？",
+    "是否記錄候選、選擇理由、規則版本與實際執行結果，區分路由和成果？",
+    "更新規則或技能後，是否重跑錯載、漏載、衝突及 fallback 測試？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -93,10 +101,10 @@
       "decision": "reused",
       "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
     },
-    "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

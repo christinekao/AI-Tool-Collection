@@ -1,3 +1,13 @@
+# Phase 4｜Concept Improvement 08（2026-11-30）
+
+- #156 主線 P1 46341978322、V2 46341978231、Intake 46341978237、Catalog Sync 46341978242 及更新後 Pages 46341999424 均成功。
+- #157 已合併 `477403fb3c715fe53689014642043a00495320e3`，PR P1 46342359556、V2 46342359586、Intake 46342359562 均成功；累計 42/68 已合併，主線部署另驗。
+- [第八批](CONCEPT_CONTENT_IMPROVEMENT_08_20261130.md)：memory-observability、task-aware-skill-routing、cross-agent-memory-portability、capability-aggregation-gateway、codebase-knowledge-graph、editable-agentic-timeline。累計 48/68 已實作，需第八批 CI、合併與部署驗收。
+- 保留原始欄位、source、ID、分類、Tags、typed refs、原始例子及情境。733 條雙向關聯及 443 個修正候選不變，未實測第三方。
+- 下一輪確認第七批部署、第八批 CI，再續 component-primitives-design-system、cross-agent-shared-memory、file-first-memory-source-of-truth、research-to-structured-visualization、cross-layer-software-reconstruction、outbound-private-tool-bridge。不重做 Resource 審查，不自動修改正式 refs。
+
+---
+
 # Phase 4｜Concept Improvement 07（2026-11-30）
 
 - #155 主線 P1 46338860945、V2 46338860908、Intake 46338860902、Catalog Sync 46338861055 及更新後 Pages 46338882791 均成功。

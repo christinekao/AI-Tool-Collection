@@ -5,10 +5,12 @@
   "title": "Codebase Knowledge Graph",
   "coreProblem": "大型 codebase 的檔案、module、function、dependency、call relationship 很難靠每次全文閱讀重新理解。",
   "solutionMethods": [
-    "建立 code index / graph / topology",
-    "記錄 module、dependency、call 與 symbol 關係",
-    "透過 MCP 或 retrieval API 讓 Agent 按需查詢",
-    "背景更新索引，避免每次從零探索"
+    "固定 Repo、工作區、Commit、語言、解析器及索引範圍；為檔案、模組、符號、宣告及引用建立可定位識別。",
+    "從 AST、匯入、符號解析與建置資訊擷取可證的引用、呼叫及依賴；動態追蹤、字串推論及反射等關係分別標示來源和不確定性。",
+    "對每個節點及邊保留檔案、行號或符號位置、來源版本、擷取方式及證據等級；不以文字相似度生成已證呼叫關係。",
+    "以索引或圖查詢找出直接及間接依賴、可能受影響的測試或入口；回查原始程式與執行證據，避免將圖上的可達性當作實際執行順序。",
+    "隨 Commit 或工作樹變更進行增量更新、刪除失效節點與邊，或重建索引；標示索引落後與未解析語言，限制跨工作區權限。",
+    "用已知呼叫、同名符號、重新命名、刪除、動態分派及陳舊索引案例檢查準確性和覆蓋；重構後仍需實際 diff、測試及瀏覽器驗收。"
   ],
   "tradeoffs": [
     "索引減少重複閱讀，動態呼叫和反射可能不完整。",
@@ -19,22 +21,20 @@
     "變更前需找出受影響的元件與測試。"
   ],
   "antiPatterns": [
-    "憑文字相似就宣稱有真實呼叫關係。",
-    "未標示來源 Commit 就使用過期索引修改程式。"
+    "以文字相似度、名稱相同或模型推測建立已證的呼叫邊。",
+    "未記錄來源 Commit、語言覆蓋及解析限制即用圖修改程式。",
+    "將靜態可達性或不存在的邊當作所有實際行為及安全影響的證明。",
+    "索引不刪除已移除符號或過期關係，卻持續宣稱與工作樹同步。"
   ],
   "examples": [
-    "Codebase Memory MCP",
-    "Graphify",
-    "Spectra",
-    "codebase-index",
-    "rankupgames/Spectra",
-    "Graphify-Labs/graphify",
-    "Code Graph",
-    "Graft"
+    "局部機制支持：Codebase Index 的符號、引用、依賴及驗證查詢；Graphify 的 AST、關係證據標記與圖查詢；Spectra 的符號關係解析與拓樸索引。",
+    "局部機制支持：Code Graph 的節點、呼叫及影響範圍文件原理；不宣稱已對實際 Repo 進行完整量測。",
+    "部分支持：Codebase Memory MCP 的圖查詢與索引入口、Graft 的 AST 摘要與結構化查詢、Oh My Mermaid 的架構依賴圖；尚缺完整解析或邊建置證據。",
+    "示意：欄位變更前由引用圖找到候選 Endpoint，再回查原始程式及實際測試，不只依圖判定影響。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "code-intelligence",
     "knowledge-graph",
@@ -54,14 +54,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "建立包含符號、模組、依賴和呼叫關係的可查詢程式碼索引，輔助定位影響範圍但不替代實際測試。",
+  "definition": "以版本化程式碼解析及可追溯的關係證據，建立可查詢的符號、模組、引用、依賴與呼叫圖，協助理解程式及定位可能影響範圍。靜態解析、動態觀察與推測的邊須分別標記；圖提供調查入口，不保證所有實際呼叫與影響已完整涵蓋。",
   "applicationScenarios": [
     "示意：企業 API 專案由資料欄位改動追蹤可能受影響的 Endpoint。",
     "示意：元件庫以引用圖定位共用 Component 的消費者。"
   ],
   "validationQuestions": [
-    "每條關係是靜態分析、動態追蹤還是推測？",
-    "索引是否標示來源 Commit 並在修改後重建？"
+    "每條關係是否能回查來源 Commit、檔案位置及擷取方式，區分觀察與推論？",
+    "同名符號、動態呼叫、未支援語言與解析失敗是否清楚標記？",
+    "重新命名、刪除與工作樹變更後是否驗證索引新鮮度及失效關係？",
+    "影響分析是否回查原始程式並由實際測試驗證，而非只依圖推論？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -99,10 +101,10 @@
       "decision": "reused",
       "reason": "重用現有 Concept，不推測新增正式 Typed References。"
     },
-    "riskNotes": "所有情境只是尚未實測的示意，第三方來源、授權、Runtime 和外部整合未查證。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "僅內容整理，未實際執行外部模型或流程；CI 須另外檢查。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
