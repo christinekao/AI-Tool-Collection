@@ -5,12 +5,12 @@
   "title": "Lease-Based Multi-Agent Task Coordination & Advisory File Claims",
   "coreProblem": "同一專案多個 Coding Agents 平行修改時，僅有共享記憶或聊天交接不夠：兩個 Agent 可能重複接手任務、覆蓋同個檔案、採用相衝突的技術決策，也可能從過期狀態繼續執行。",
   "solutionMethods": [
-    "定義穩定 Task ID、owner、session、lease ID、expiry 及 heartbeat；以原子條件更新領取與續租，避免兩個執行者同時取得有效所有權。",
-    "對失聯或租約到期，先確認舊執行者及在途副作用；使用版本或 fencing token 等適用機制拒絕舊持有者寫入，再依政策回收。",
-    "工作前宣告 File／Glob Scope，發現交疊時警告、停止或重新分工；高風險修改使用隔離工作樹、實際 diff 及合併檢查，不依賴 advisory claim。",
-    "保存決策、失敗、測試、工作區、Commit、變更檔案與驗收狀態；依任務及預算整理 Context Pack，保留原始證據。",
-    "交接時先核對最新 Git、租約、工作區、在途操作與未完成事項，新持有者確認讀取及接手後再釋放舊 Claim；避免丟失或重複執行。",
-    "區分 Agent 狀態訊息與可執行命令；使用具範圍的可信通道，限制終端及敏感資料；以重複認領、逾時、舊持有者、重啟及合併衝突負例驗收。"
+    "定義穩定 Task ID、owner、session、lease ID、expiry 及 heartbeat；以原子條件領取與續租，維持唯一有效持有者。",
+    "失聯或到期時先核對舊執行者及在途副作用；採版本或 fencing token 等機制拒絕過期持有者寫入，再依政策回收。",
+    "開工前宣告 File／Glob Scope，交疊時警告、停止或重新分工；寫入仍檢查有效租約、資源權限、冪等，敏感改動用隔離工作樹、Diff 與合併驗收。",
+    "保存決策、失敗、測試、工作區、Commit、變更檔案與驗收狀態；按任務與預算整理 Context Pack，保留原始證據。",
+    "交接前核對 Git、租約、工作區、在途操作及未完成事項；新持有者確認接手後釋放舊 Claim，避免丟失或重複執行。",
+    "區分狀態訊息與可執行命令，使用具範圍的可信通道，限制終端及敏感資料。"
   ],
   "tradeoffs": [
     "Lease 可避免重複接案，但不會讓 Agent 的任務本身自動鎖住全部系統資源",
@@ -66,15 +66,15 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "用具到期時間、持有者、Session 及更新條件的 Task Lease 表示暫時任務所有權，使並行 Agent 的領取、失聯回收及移交有可檢查的協調契約。檔案範圍 Claim 通常是預警而非強制鎖；真正寫入仍需有效租約、資源權限、隔離、冪等及 Git／成果驗收。",
+  "definition": "以可到期、可續租且有條件更新的 Task Lease 管理並行 Agent 的暫時任務所有權；File Claim 則預警修改範圍衝突。",
   "applicationScenarios": [
     "示意：兩個 Agent 在開工前聲明 File Glob，重疊時重新分派工作。",
     "示意：中斷任務經 Lease 逾期後，先核對 Git 與前次 Trace 再重新認領。"
   ],
   "validationQuestions": [
-    "同時領取、續租競爭及到期回收是否能維持唯一有效任務所有權？",
-    "舊租約持有者及在途操作是否受到獨立拒絕或結果核對，避免重複副作用？",
-    "File Scope 交疊是否可辨識，且實際 Git、工作樹與合併驗收仍獨立進行？",
+    "同時領取、續租競爭、重啟及到期回收是否維持唯一有效任務所有權？",
+    "舊持有者寫入及在途操作是否經拒絕或結果核對，避免重複副作用？",
+    "File Scope 交疊是否可辨識，並獨立驗證實際工作樹、Git 與合併衝突？",
     "新 Agent 是否能核對 Lease、Owner、Git、原始證據與未完成事項後安全接手？"
   ],
   "source": {
@@ -91,9 +91,12 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "validationQuestions"
       ],
-      "reason": "已比對現有 68 筆 Concept，保留原有 ID 與身分，只補同一筆知識的內容。"
+      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
