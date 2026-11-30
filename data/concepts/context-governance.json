@@ -6,7 +6,7 @@
   "coreProblem": "Agent 的 context window 有限；如果把整份 codebase、長篇 CLI output 與大量無關資訊全部塞進去，成本、延遲與判斷品質都會變差。",
   "solutionMethods": [
     "先確定任務、授權、來源版本與 Context 預算，列出不可丟失的規則、限制及當前狀態。",
-    "分開保存穩定知識、Spec、Tickets、決策、原始證據與工作摘要；透過索引、符號或來源連結按需選取，不重送整份資料。",
+    "分開保存穩定知識、Spec、Tickets、決策、原始證據與工作摘要；透過索引、符號或來源連結按需選取，不重送整份資料。 明確區分三種載入項目：當前任務素材隨回合選取；可重複的操作步驟與驗收保存在 Skill；跨回合仍有效的偏好、事實和決策放在各自可更新的記憶來源。",
     "對程式碼、CLI 輸出與工具 Schema 設最小必要讀取及壓縮規格；保留錯誤、例外、退出狀態與回查位置。",
     "依索引新鮮度、資料範圍、來源衝突與信任邊界判定能否使用；不確定時回查原始資料，摘要不作唯一權威。",
     "到達預算或階段邊界時建立版本化 Handoff，保存已做、未做、決策、失敗、驗收及下一步；新 Session 先讀規則與相關證據。"
@@ -63,17 +63,24 @@
     "實際 Context 用量、載入範圍、來源版本、授權與預算能否核對？",
     "檢索及壓縮是否遺漏必要規則、例外或原始證據，或造成錯誤引用？",
     "索引過期、來源衝突或資料不足時是否回查、拒答或澄清？",
-    "新 Session 是否由 Handoff 正確恢復未完成工作，且不重複已完成操作？"
+    "新 Session 是否由 Handoff 正確恢復未完成工作，且不重複已完成操作？",
+    "任務、操作規則或使用者偏好變更時，是否能更新正確的來源，並在下一個 Session 讀到新版？"
   ],
   "source": {
     "type": "existing-canonical-material",
-    "description": "既有 Concept 文字資料，來源作者與授權未獨立查核。"
+    "description": "既有 Concept 文字資料，來源作者與授權未獨立查核。",
+    "providedMaterial": {
+      "path": "docs/SCREENSHOT_KNOWLEDGE_NOTES_20261130.md",
+      "section": "Context、Skill 與記憶",
+      "scope": "使用者提供的截圖摘要，作為工程原則與示例；工具版本、功能主張與應用成效未獨立驗證。"
+    }
   },
   "intakeReview": {
     "policyVersion": "1.0",
     "sourceStatus": "provided-material",
     "sourceEvidenceFields": [
-      "source"
+      "source",
+      "source.providedMaterial"
     ],
     "dedupeReview": {
       "decision": "update",
@@ -85,7 +92,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。"
+      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。 另比對本批截圖摘要，僅整合原條目尚未說明的責任區分、具體情境或驗收條件。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
