@@ -5,13 +5,14 @@
   "title": "Source-First Job Intelligence: ATS Provenance, Dedup & Evidence-Gated Applications",
   "coreProblem": "傳統求職入口常將同一職缺跨網站重發、重新上架與第三方中介轉載，搜尋者不易判斷來源、招聘是否仍進行、工作地點與技能標籤是否正確，造成重複、過期或錯誤投遞；資料量大並不代表高可信度與高匹配度。",
   "solutionMethods": [
-    "將 Employer ATS／官方 Careers、第三方 Job Aggregators、公司直連 RSS／feeds 分類並附來源 Link 與收錄時間；當來源混合時避免對外宣稱全部是一手職缺",
-    "以標準 Job Schema（company identity、board id、source id、posting url、remote/country/city、salary、last seen）清理異構資料，再用 stable identity/dedup fingerprint 合併跨版貼文但保留來源與原始連結",
-    "維護 open／closed／last-seen 的 soft-close lifecycle；提交前驗證 Employer ATS 原頁面是否仍接受申請，而非只相信第三方聚合站時間戳記",
-    "以 curated dictionary 或可信的結構化抽取處理 seniority、salary currency、work-mode 和 skills；不確定時保留未知、不要猜測薪資／遠端政策",
-    "LLM 協助匹配和 CV tailoring 必須回溯到候選人已確認的真實證據，不得生成不存在的經歷；Agent 的搜尋應 read-only by default，申請／帳戶修改需另行批准",
-    "將查詢條件（地理 OR/AND 語意、未知 Filter 被忽略、remote 跨境合法性與薪資幣別）列入檢查，保留 JSON 查詢、取得日期與結果 URL，便於自動化去重",
-    "將過期風險、Evergreen/ghost-like signal 作可解釋的指標而非雇主欺詐判定，最後以回覆率、有效職缺、投遞成本與申請轉換驗證系統效益"
+    "分類雇主 ATS／官方 Careers、公司直連 RSS／feed 與第三方聚合來源，保存原 URL、來源類型、取得及更新時間；混合來源不得全稱一手。",
+    "建立 Job Schema：公司身分、board/source/job ID、posting URL、職級、工作模式、國家／城市、薪資及幣別、last seen；保留缺失與原始資料。",
+    "用穩定 ID 或可追溯 fingerprint 找重複候選，核對雇主、地點、職級與重新上架差異後合併；保留所有來源，避免誤合併不同職位。",
+    "管理 open、closed、unknown、last seen 及 soft-close；投遞前重新核對官方申請頁是否有效及仍接受申請，避免只信聚合時間戳。",
+    "以 curated dictionary 或可驗證結構化抽取正規化職級、薪資幣別、工作模式及技能；不確定時標未知，遠端可否跨境另驗。",
+    "保存查詢與條件，核對地理 OR／AND、無效或被忽略 filter、薪資幣別及日期，確認回傳結果符合實際需求；未支援條件不宣稱精準。",
+    "以已確認履歷證據對照 JD 必要條件、優勢及缺口；搜尋預設唯讀，未授權不得編造經歷、修改帳號、上傳個資或送出申請。",
+    "以可解釋的過期、evergreen／ghost-like 訊號供人工排序，非欺詐裁決；以有效職缺、回覆率、投遞成本與申請轉換衡量成效。"
   ],
   "tradeoffs": [
     "企業 ATS 一手來源減少部分轉載與重複，卻無法覆蓋全市場（部分公司仍只用代理招聘或封閉平台）",
@@ -26,11 +27,10 @@
     "以多市場招聘職缺建立求職 CRM、履歷 Evidence Bank 或職缺推薦服務"
   ],
   "antiPatterns": [
-    "將聚合平台報告的多百萬職缺數直接當作完全即時、全數雇主一手、完全去重保證",
-    "根據工作名稱一樣就合併不同國家、職級及分店的職缺",
-    "忽略 query 被服務端拒絕或略過的 filter，卻以為查詢精準",
-    "把 ghost-job 風險訊號描述成雇主已經確實造假",
-    "讓 Agent 在未審閱的情況下修改履歷、上傳個資或送出真實工作申請"
+    "將聚合筆數視為完全即時、全數一手且去重的有效職缺。",
+    "僅依職稱合併不同地點、職級、雇主或分店。",
+    "忽略不支援的搜尋條件或猜測薪資與跨境遠端資格。",
+    "把 ghost-job 訊號當成已證實欺詐，或讓 Agent 未經審閱上傳個資與投遞。"
   ],
   "exampleRefs": [
     {
@@ -44,7 +44,7 @@
   ],
   "status": "active",
   "addedAt": "2026-10-23",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "ats",
     "job-discovery",
@@ -72,14 +72,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "將職缺視為有來源、身份、更新時間與狀態生命週期的資料紀錄，優先核對雇主 ATS／官方公告、保留第三方轉載證據，並把匹配與履歷客製化限制在真實可追溯的求職素材之內。",
+  "definition": "以雇主與職位的穩定身分、原始發布來源、可得時間及申請狀態管理職缺資料，再用已確認的個人經歷進行匹配與履歷客製化。第三方轉載、搜尋命中、重複上架及風險訊號均不證招聘仍開放或雇主欺詐。",
   "applicationScenarios": [
     "示意：個人求職 CRM 匯入官方 ATS 與聚合站貼文，以雇主／職位 ID 合併重複紀錄並保留所有來源。",
     "示意：內部人才情報系統建立可核對的職缺關閉與重新上架紀錄，不把推定 ghost job 當成已證實造假。"
   ],
   "validationQuestions": [
-    "投遞前是否重新開啟雇主原始申請頁，確認職位、地點、薪資幣別與申請狀態？",
-    "相同職稱但不同地點或職級是否分開保留，且 CV 主張都能回溯至已確認的個人經歷？"
+    "投遞前是否核對原始雇主頁、職位身分、地點、薪資幣別與接受申請狀態？",
+    "去重、重發及關閉是否保留來源與不同地點／職級，並明示未知？",
+    "查詢的 OR／AND、工作模式、薪資、日期及未支援 filter 是否實際核對？",
+    "CV 每個主張能否回溯已確認經歷，且個資外送、修改與投遞分別獲准？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -117,10 +119,10 @@
       "decision": "reused",
       "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
     },
-    "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+    "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+      "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
     }
   }
 }
