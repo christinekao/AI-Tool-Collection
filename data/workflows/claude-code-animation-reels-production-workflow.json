@@ -4,40 +4,42 @@
   "entityType": "workflow",
   "title": "Claude Code 動畫 Reels｜從風格、Fish Audio 配音到 9:16 MP4 的六步驟 Workflow",
   "goal": "以一個痛點和一個解法為主題，使用 Claude Code 協調原創風格設計、腳本、Fish Audio 配音、時間戳、分鏡、動態畫面與 MP4 驗收，並將格式與流程規則重用於下一支 Reels。",
-  "problem": "手動分散建立專案、風格圖、TTS、時間軸、分鏡和輸出規格，容易遺漏依賴安裝審核、授權、對時與最終成片驗收。",
-  "solutionStrategy": "先建立單一專案資料夾並確認工具與原創風格，再以腳本和時間戳串聯 TTS、分鏡、動畫渲染；將 9:16、安全區、文字行數、每卡停留、輸出與驗收作為明確交付條件；僅在確有可執行、可測試的 SKILL.md 後才另建 Skill 實作。",
+  "problem": "手動分散建立專案、風格圖、TTS、時間軸、分鏡和輸出規格，容易遺漏依賴安裝審核、授權、對時與最終成片驗收。 原創風格、實際可渲染的素材、授權與音畫對時必須各自驗收。",
+  "solutionStrategy": "先建立單一專案資料夾並確認工具與原創風格，再以腳本和時間戳串聯 TTS、分鏡、動畫渲染；將 9:16、安全區、文字行數、每卡停留、輸出與驗收作為明確交付條件；僅在確有可執行、可測試的 SKILL.md 後才另建 Skill 實作。 保留準備階段及六步驟，依版本化素材、腳本、音軌與分鏡交付；未確認 renderer、費用或授權時停止，不以工具安裝當成影片完成。",
   "stages": [
     {
       "id": "stage-0",
       "title": "準備主題與環境",
-      "purpose": "安裝 Claude Desktop Code 功能、建立獨立專案資料夾；選擇一個痛點及一個解法",
+      "purpose": "安裝 Claude Desktop Code 功能、建立獨立專案資料夾；選擇一個痛點及一個解法。補充執行契約：先由使用者確認主題、觀眾、時長、畫面比例及可用專案位置；唯讀盤點 Host、渲染器和既有素材，不假設已安裝或授權。",
       "uses": [],
       "unresolvedUses": [
         "Claude Code Desktop"
       ],
       "outputs": [
         "專案資料夾",
-        "主題描述"
+        "主題描述",
+        "版本化 creative brief、環境及權限清冊"
       ],
-      "gate": "確認本次影片主題、目標觀眾、Reels 時長與專案位置"
+      "gate": "確認本次影片主題、目標觀眾、Reels 時長與專案位置 補充：主題及工作範圍確認才進入準備；未核准不安裝、不登入。"
     },
     {
       "id": "stage-1",
       "title": "初始化影片專案",
-      "purpose": "在指定資料夾建立 assets、script、audio、storyboard、frames、render 等工作結構",
+      "purpose": "在指定資料夾建立 assets、script、audio、storyboard、frames、render 等工作結構。補充執行契約：在核准目錄建立素材、腳本、音訊、分鏡、渲染與 QA 的版本及路徑規則，保留原始檔與候選輸出。",
       "uses": [],
       "unresolvedUses": [
         "Claude Code"
       ],
       "outputs": [
-        "專案結構與檔案命名規則"
+        "專案結構與檔案命名規則",
+        "素材 manifest、路徑與版本紀錄"
       ],
-      "gate": "檢查所有檔案僅在指定專案資料夾內，不改動其他專案"
+      "gate": "檢查所有檔案僅在指定專案資料夾內，不改動其他專案 補充：路徑及寫入範圍可回查；禁止覆寫未核准原檔或其他專案。"
     },
     {
       "id": "stage-2",
       "title": "檢查及核准依賴",
-      "purpose": "檢查 Node.js、FFmpeg 與 Fish Audio API/CLI 可用性；缺少軟體時先提安裝方案及成本，再經使用者允許安裝",
+      "purpose": "檢查 Node.js、FFmpeg 與 Fish Audio API/CLI 可用性；缺少軟體時先提安裝方案及成本，再經使用者允許安裝。補充執行契約：核對 Node.js、FFmpeg、TTS、實際動畫 renderer 的版本、來源、功能、成本及相依；先做最小無副作用能力檢查，再由本人批准必要安裝。",
       "uses": [],
       "unresolvedUses": [
         "Node.js",
@@ -47,14 +49,15 @@
       "outputs": [
         "依賴版本表",
         "驗證結果",
-        "待核准安裝或服務費用清單"
+        "待核准安裝或服務費用清單",
+        "工具能力矩陣與安裝／費用核准"
       ],
-      "gate": "不得自行安裝、貼出 API 金鑰或在未確認授權下使用聲音複製功能"
+      "gate": "不得自行安裝、貼出 API 金鑰或在未確認授權下使用聲音複製功能 補充：缺 renderer、授權或核准即阻擋製作；秘密由使用者管理，不因工具名稱推定相容。"
     },
     {
       "id": "stage-3",
       "title": "建立原創視覺風格",
-      "purpose": "從參考圖片萃取色彩、排版、線條和情緒，生成原創設計示意圖並等待使用者核准後才製作整支動畫",
+      "purpose": "從參考圖片萃取色彩、排版、線條和情緒，生成原創設計示意圖並等待使用者核准後才製作整支動畫。補充執行契約：以具權利的參考抽取色彩、形狀、構圖等抽象原則，產出自有角色與風格板，記錄比例、配色、線條及禁止模仿元素。",
       "uses": [],
       "unresolvedUses": [
         "Pinterest 或自有合法設計參考",
@@ -63,14 +66,15 @@
       "outputs": [
         "參考資料授權備註",
         "風格板或示意圖",
-        "風格核准"
+        "風格核准",
+        "原創角色／風格規格與素材權利清冊"
       ],
-      "gate": "勿直接複製原作畫面；須確認參考素材和生成素材可用於預計的商業用途"
+      "gate": "勿直接複製原作畫面；須確認參考素材和生成素材可用於預計的商業用途 補充：使用者核准樣張及授權才進入批次生成；未確認參考權利不得上傳或直接改編。"
     },
     {
       "id": "stage-4",
       "title": "撰寫台詞、配音和對時",
-      "purpose": "台詞保存為純文字；使用合法授權的聲音模型產出配音、逐句時間戳及音訊檔",
+      "purpose": "台詞保存為純文字；使用合法授權的聲音模型產出配音、逐句時間戳及音訊檔。補充執行契約：固定台詞版本、語言、合法音色與服務條件；取得實際音訊後驗聽並以可靠對齊校正起訖時間，記錄缺值、重錄與音軌長度。",
       "uses": [],
       "unresolvedUses": [
         "Fish Audio TTS"
@@ -78,14 +82,15 @@
       "outputs": [
         "script.txt",
         "narration.wav 或 mp3",
-        "timestamps.json"
+        "timestamps.json",
+        "腳本雜湊、音軌版本、逐句對齊差異"
       ],
-      "gate": "核對發音與逐句時間戳；若 API 缺少對齊值需另做校正，不可虛構時間"
+      "gate": "核對發音與逐句時間戳；若 API 缺少對齊值需另做校正，不可虛構時間 補充：沒有真實音訊或可靠時間戳不得聲稱已配音；未經同意不複製聲音。"
     },
     {
       "id": "stage-5",
       "title": "分鏡及動畫",
-      "purpose": "將時間戳對齊大標題、痛點情境、解法三點和 CTA；製作可重現的動態畫面",
+      "purpose": "將時間戳對齊大標題、痛點情境、解法三點和 CTA；製作可重現的動態畫面。補充執行契約：以已驗音軌與角色規格建立逐鏡 shot ID、時間碼、動態、文字卡及素材版本；先渲染代表片段再擴展，保存可編輯來源。",
       "uses": [],
       "unresolvedUses": [
         "Video renderer and motion framework (to be selected)"
@@ -93,14 +98,15 @@
       "outputs": [
         "storyboard.json",
         "畫面素材",
-        "可編輯動畫原始檔"
+        "可編輯動畫原始檔",
+        "逐鏡時間軸、試渲染與音畫差異"
       ],
-      "gate": "逐鏡核對音畫同步和實際素材授權，避免字詞溢出與畫面過度擁擠"
+      "gate": "逐鏡核對音畫同步和實際素材授權，避免字詞溢出與畫面過度擁擠 補充：無法對時、字卡不足兩秒、超過兩行或角色漂移須修正，未核准成本不新增生成。"
     },
     {
       "id": "stage-6",
       "title": "影片驗收、修正與輸出",
-      "purpose": "完成 9:16 的 MP4，透過實際影片影格和音訊檢驗字幕安全範圍、停留時間、畫面錯誤和語音同步",
+      "purpose": "完成 9:16 的 MP4，透過實際影片影格和音訊檢驗字幕安全範圍、停留時間、畫面錯誤和語音同步。補充執行契約：以實際 MP4 的媒體資訊、完整播放、關鍵影格及音軌核對 9:16、文字安全區、停留時間、音畫、授權及輸出路徑；保存 QA 與可回復版本。",
       "uses": [],
       "unresolvedUses": [
         "FFmpeg",
@@ -109,9 +115,10 @@
       "outputs": [
         "final.mp4",
         "QA 檢查紀錄",
-        "可重用規則（待獨立建立 Skill）"
+        "可重用規則（待獨立建立 Skill）",
+        "最終檔版本、播放／影格／音訊驗收證據"
       ],
-      "gate": "手機 9:16，字幕與圖像不超出安全區；每卡最多兩行，至少停留 2 秒；測試結果支持後才宣稱已完成"
+      "gate": "手機 9:16，字幕與圖像不超出安全區；每卡最多兩行，至少停留 2 秒；測試結果支持後才宣稱已完成 補充：只有實際檔案與 QA 通過才標完成；可重用規則仍是構想，未有獨立實作與測試不得標已建立 Skill。"
     }
   ],
   "acceptanceCriteria": [
@@ -226,5 +233,50 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source",
+      "workflowRefs"
+    ],
+    "sourceGap": "依原 Workflow、原始使用者文字／筆記、正式引用與本庫六筆 Resource 用途限制及兩筆 Prompt 規範增量補強；未重新核實上游版本、商用條款、未解析工具與實際運行。詳見第七批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "workflowRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對素材權利、獨立證據、失敗與回復增量補強，不改正式關聯。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host、帳戶及生成能力尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "原 Workflow 無正式 Concept 引用，保留現況，不因相似性新增關聯。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行生成、配音、安裝、登入、發布、履歷外送、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議以自有或合成素材、模擬履歷及合法案例驗證逐階段產物、權利、回復與可重現性；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }
