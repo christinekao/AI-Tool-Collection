@@ -520,6 +520,355 @@
       ],
       "takeaway": "知識與閱讀、搜尋及檢索工具分離；更換工具後，衍生資料可從正式來源重建。",
       "boundary": "架構示意；尚未完成第三方索引重建、版本一致性與權限實測。"
+    },
+    {
+      "id": "progressive-recall-depth",
+      "owner": "progressive-context-recall",
+      "sourceConceptIds": [
+        "progressive-context-recall",
+        "context-governance",
+        "persistent-agent-memory"
+      ],
+      "kind": "principle",
+      "title": "漸進式召回：讀到足夠證據就停止",
+      "groups": [
+        {
+          "title": "同一份知識，不同讀取深度",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "索引｜低 Context 成本",
+                  "detail": "例：薪資驗證 → 稅額公式、異常紀錄、核准規則。"
+                }
+              ],
+              "connection": "只有相關項目才展開"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "摘要｜中等細節",
+                  "detail": "例：公式曾修訂，但摘要未列完整適用條件。"
+                }
+              ],
+              "connection": "若關鍵限制、矛盾或原句不足，回查來源"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "原始紀錄｜完整證據",
+                  "detail": "例：核准版本、適用期間、例外及原始文件位置。",
+                  "role": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "不同結果，不同動作",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "證據足夠",
+                  "detail": "停止展開，引用有效版本。",
+                  "role": "gate"
+                },
+                {
+                  "title": "證據不足或過期",
+                  "detail": "繼續回查；不要補猜。"
+                },
+                {
+                  "title": "無權限／來源不可得",
+                  "detail": "停止或澄清，不繞過權限。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "漸進召回不是越短越好；當證據不足時必須增加讀取深度。",
+      "boundary": "示意資料；層級成本為相對概念，不代表實測 Token 節省。"
+    },
+    {
+      "id": "controlled-prompt-comparison",
+      "owner": "prompt-to-output-comparative-learning",
+      "sourceConceptIds": [
+        "prompt-to-output-comparative-learning",
+        "quality-gates-verification"
+      ],
+      "kind": "principle",
+      "title": "控制變因：如何判斷 Prompt 改動是否有效？",
+      "groups": [
+        {
+          "title": "固定可比較條件",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "共同輸入",
+                  "detail": "相同素材、任務、模型版本與設定；先固定評估條件。"
+                }
+              ],
+              "connection": "只調整待比較的指令"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "A｜Baseline",
+                  "detail": "原始 Prompt → 實際輸出 A。"
+                },
+                {
+                  "title": "B｜Variant",
+                  "detail": "加入指定的指令 → 實際輸出 B。",
+                  "role": "primary"
+                }
+              ],
+              "connection": "以相同標準評估兩組結果"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "比較差異",
+                  "detail": "事實、版面、失敗、成本；多次生成檢查隨機性。"
+                }
+              ],
+              "connection": "提出規則假設，而非直接宣告因果"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "保留案例／新素材",
+                  "detail": "重新驗證指令是否可遷移，保留反例及限制。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "同時更換素材、模型與 Prompt，便無法可靠歸因於 Prompt；新案例才檢查規則能否重用。",
+      "boundary": "教學實驗設計；沒有填入虛構效能數字或宣稱模型實測。"
+    },
+    {
+      "id": "agentic-ci-boundaries",
+      "owner": "agentic-ci-workflow-compilation",
+      "sourceConceptIds": [
+        "agentic-ci-workflow-compilation",
+        "deterministic-execution-boundary",
+        "security-as-workflow-gate"
+      ],
+      "kind": "principle",
+      "title": "Agentic CI：編譯通過不代表執行獲准",
+      "groups": [
+        {
+          "title": "建置階段｜宣告到可執行規格",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Markdown + frontmatter",
+                  "detail": "觸發、任務、權限、允許輸出。"
+                }
+              ],
+              "connection": "編譯及驗證結構"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "標準 CI Workflow",
+                  "detail": "固定編譯器版本；可審查生成差異。",
+                  "role": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "執行階段｜提案與寫入分離",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Agent Job",
+                  "detail": "最小權限讀取；輸出結構化操作提案。"
+                }
+              ],
+              "connection": "提案不是執行授權"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "獨立 Safe-output Job",
+                  "detail": "核對 schema、目標、身份、範圍及必要人審。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "依政策決定"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "通過",
+                  "detail": "受控寫入、回讀、獨立測試。",
+                  "role": "primary"
+                },
+                {
+                  "title": "拒絕／未知",
+                  "detail": "不寫入，或先核對實際狀態；保留原因。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "編譯、模型提案、授權、實際寫入及結果驗收是五個不同證據。",
+      "boundary": "架構示意；不代表任何第三方 CI 已完整實測。"
+    },
+    {
+      "id": "coding-stack-responsibilities",
+      "owner": "ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge",
+      "sourceConceptIds": [
+        "ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge",
+        "agent-runtime-harness",
+        "vendor-agnostic-orchestration"
+      ],
+      "kind": "principle",
+      "title": "AI Coding Stack：五種責任，不是五個必裝工具",
+      "groups": [
+        {
+          "title": "需求與決策（互補，非固定順序）",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Spec / SDD",
+                  "detail": "做什麼？需求、限制、驗收。"
+                },
+                {
+                  "title": "ADR / Architecture Knowledge",
+                  "detail": "為什麼這樣設計？選擇、取捨、後果。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "執行與協作（依任務選用）",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Coding Agent / Harness",
+                  "detail": "真正執行推理、工具呼叫、程式修改。",
+                  "role": "primary"
+                },
+                {
+                  "title": "ADE / Workspace",
+                  "detail": "Session、Worktree、Diff、並行與交接。"
+                },
+                {
+                  "title": "Model Gateway",
+                  "detail": "模型 API、已配置的路由及備援。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "不同任務的合理組合",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "小修正",
+                  "detail": "Agent + 必要規格及測試即可。"
+                },
+                {
+                  "title": "大型平行開發",
+                  "detail": "有需求時才加入隔離 Workspace、ADR 或 Gateway。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "用責任辨識工具缺口，而非湊齊產品；Spec 與 ADR 不同，Gateway 也不負責工作區。",
+      "boundary": "責任分類示意，不是產品強制架構或實測相容性。"
+    },
+    {
+      "id": "cognitive-transfer-evidence",
+      "owner": "cognitive-skill-transfer-loop",
+      "sourceConceptIds": [
+        "cognitive-skill-transfer-loop"
+      ],
+      "kind": "principle",
+      "title": "技能遷移：會看答案，不等於會解新題",
+      "groups": [
+        {
+          "title": "具體例子｜SQL Join 粒度",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "最小心智模型",
+                  "detail": "一對多 Join：左表一列可能對應右表多列。"
+                }
+              ],
+              "connection": "在看結果前先推導"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "預測",
+                  "detail": "左表 A 有一筆，右表 A 有三筆；INNER JOIN 會得到幾筆？",
+                  "role": "primary"
+                }
+              ],
+              "connection": "實際證據對照"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "驗證與解釋",
+                  "detail": "結果三筆；因為每個匹配組合都形成一列。"
+                }
+              ],
+              "connection": "改變條件，檢查是否真的理解"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "遷移題",
+                  "detail": "左表 A 有兩筆，右表 A 有三筆；先獨立推導，再核對六筆。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "根據遷移結果調整",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "能獨立說明原因",
+                  "detail": "逐步減少提示。"
+                },
+                {
+                  "title": "仍依賴原題答案",
+                  "detail": "返回粒度與匹配關係，換例重練。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "真正的學習證據是新條件下的獨立推導，而非跟著 Agent 完成原題。",
+      "boundary": "合成教學案例，假設 A 為相同 Join key 且無額外篩選；非實際學習成效研究。"
     }
   ]
 }

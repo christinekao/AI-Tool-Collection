@@ -7,9 +7,9 @@ const ids=new Set(fs.readdirSync('data/concepts').filter(x=>x.endsWith('.json'))
 const sandbox={};vm.createContext(sandbox);vm.runInContext(fs.readFileSync('knowledge-diagrams.js','utf8'),sandbox);
 const api=sandbox.KnowledgeDiagrams;
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
-test('all nine previously illustrated principles/candidates are preserved, using real Concept IDs',()=>{
+test('all previously illustrated principles/candidates are preserved, using real Concept IDs',()=>{
  assert.equal(payload.schemaVersion,1);
- const expected=['skill-contract','agent-core-responsibilities','reliable-historical-analysis','consistent-ai-video-production','heterogeneous-review','semantic-layer-query','enterprise-knowledge-system','cross-agent-project-continuity','file-first-source-of-truth'];
+ const expected=['skill-contract','agent-core-responsibilities','reliable-historical-analysis','consistent-ai-video-production','heterogeneous-review','semantic-layer-query','enterprise-knowledge-system','cross-agent-project-continuity','file-first-source-of-truth','progressive-recall-depth','controlled-prompt-comparison','agentic-ci-boundaries','coding-stack-responsibilities','cognitive-transfer-evidence'];
  assert.ok(expected.every(id=>payload.diagrams.some(d=>d.id===id)));
  const unique=new Set();
  for(const d of payload.diagrams){

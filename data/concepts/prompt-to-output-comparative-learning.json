@@ -5,7 +5,7 @@
   "title": "Prompt-to-Output Comparative Learning",
   "status": "active",
   "addedAt": "2026-10-07",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "prompt",
     "output",
@@ -15,10 +15,11 @@
   ],
   "coreProblem": "只保存 prompt 看不到它實際造成什麼結果；只保存成品又不知道哪些 instruction、context 或工具造成差異。",
   "solutionMethods": [
-    "把 prompt／instruction 與可觀察 output 綁在同一個 reference record。",
-    "在可能時保留 original 與 controlled remake，建立可比較結果。",
-    "比較結構、視覺、節奏、技術實作與失敗點，而不是只做主觀好不好看評價。",
-    "將差異轉成下一輪可測試的 instruction、workflow 或 acceptance rule。"
+    "固定任務、原始素材、Prompt、模型及版本、可取得的設定、工具環境、輸出與評估標準；區分缺失資訊與已知條件。",
+    "先建立 baseline，再只調整欲比較的指令或明確記錄多項變因；需要時重複生成並保留失敗、成本及隨機性。",
+    "依任務比較結構、事實、視覺、節奏、可操作性或其他可判定項目；盲評或固定準則可降低對作者與版本的偏好。",
+    "將觀察差異、可能原因與未控制變因分開，形成可修訂的 instruction 假設，不因單次重製較好就宣稱普遍有效。",
+    "以新素材或保留案例重測，記錄適用範圍、反例、取捨及版本；只有可重現的規則才納入後續 Prompt 或 Workflow。"
   ],
   "exampleRefs": [
     {
@@ -42,7 +43,7 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "保存 Prompt、輸入、模型環境與實際輸出配對，控制條件比較差異並轉成可測規則，而非只收藏好結果。",
+  "definition": "將 Prompt、輸入、模型版本、設定與實際輸出綁定，再於盡可能一致的條件下比較單一或明確記錄的變因，萃取可測試的提示規則。保存成功案例不是因果證明；模型隨機性、素材差異與未控制設定皆可能影響輸出。",
   "tradeoffs": [
     "配對提升歸因性但模型非決定性影響重現。",
     "控制變因提高可信度卻增加實驗成本。"
@@ -52,16 +53,19 @@
     "已有原作品、再製輸出與可評分指標。"
   ],
   "antiPatterns": [
-    "只保留成品並事後虛構 Prompt。",
-    "同時換模型和素材卻聲稱單句 Prompt 有效。"
+    "只收藏漂亮輸出、不保存 Prompt、素材與模型設定。",
+    "同時更換多個條件卻將效果全部歸因於一句指令。",
+    "只挑成功樣本，忽略生成隨機性、失敗與人工評估偏差。"
   ],
   "applicationScenarios": [
     "示意：UI 團隊比較相同素材下的 Prompt 與截圖。",
     "示意：資料摘要比較版本間的事實正確率。"
   ],
   "validationQuestions": [
-    "是否保留原 Prompt、輸入、環境與實際輸出？",
-    "是否保留失敗樣本並控制重要變因？"
+    "每個比較結果能否回查 Prompt、輸入、版本、設定與實際輸出？",
+    "是否區分受控變因、未控制差異及單次結果？",
+    "評估規則是否在比較前確定，且保留失敗、成本與反例？",
+    "歸納出的指令規則是否在未使用過的素材或保留案例重新驗證？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -99,10 +103,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

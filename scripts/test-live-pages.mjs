@@ -7,7 +7,7 @@ const targets=[
  ['catalog-style.css','css',text=>text.includes('.detail{width:100%;max-width:none;margin:28px 0 65px}')],
  ['learning-detail.css','css',text=>text.includes('.learn-decision-check')&&text.includes('.learn-decision-scroll')&&text.includes('.learn-module-inline')],
  ['catalog-app.js','javascript',text=>text.includes('function learningGuideHtml')&&text.includes('三個判斷原則')&&text.includes('learn-principle-check')&&!text.includes('<div class="learn-header">')],
- ['knowledge.html','text/html',text=>text.includes('knowledge-learning.js?v=20261118')&&text.includes('knowledge-app.js?v=20261118-recovery')],
+ ['knowledge.html','text/html',text=>text.includes('knowledge-learning.js?v=20261118')&&/knowledge-app\.js\?v=[^"']+/.test(text)],
  ['ask.html','text/html',text=>text.includes('knowledge-answer-app.mjs?v=1')&&text.includes('從收藏找答案')],
  ['knowledge-answer-app.mjs','javascript',text=>text.includes('createAnswer')&&text.includes('ask-form')],
  ['knowledge-answer-core.mjs','javascript',text=>text.includes('export function createAnswer')&&text.includes('searchKnowledge')],
@@ -25,6 +25,17 @@ const targets=[
  ['playground-app.js','javascript',text=>text.includes('PG_RECIPES')],
  ['index.html','text/html',text=>text.includes('id="topics"')&&text.includes('#/browse/all')&&text.includes('ask.html')&&text.includes('catalog-style.css?v=')&&text.includes('learning-detail.css?v=')&&text.includes('catalog-app.js?v=')]
 ];
+// The main-branch release wait verifies exact bytes. PRs still check the current live site,
+ // which may legitimately be the preceding release.
+if(process.env.REQUIRE_CURRENT_DIAGRAMS==='1'){
+ targets.push(
+  ['knowledge-diagrams.js','javascript',text=>text.includes('KnowledgeDiagrams')&&text.includes('renderDiagram')],
+  ['knowledge-diagrams.css','css',text=>text.includes('.kd-figure')&&text.includes('.kd-connector')],
+  ['data/knowledge-diagrams.json','json',text=>{const d=JSON.parse(text);return d.schemaVersion===1&&d.diagrams?.some(x=>x.id==='skill-contract')}],
+  ['index.html','text/html',text=>text.includes('knowledge-diagrams.js')&&text.includes('knowledge-diagrams.css')],
+  ['knowledge.html','text/html',text=>text.includes('knowledge-diagrams.js')&&text.includes('knowledge-diagrams.css')]
+ );
+}
 async function fetchWithTransientRetry(url){
  let lastError;
  for(let attempt=1;attempt<=4;attempt++){

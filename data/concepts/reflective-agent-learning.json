@@ -5,11 +5,12 @@
   "title": "Reflective Agent Learning",
   "coreProblem": "只會 recall 過去片段的 Agent 仍然只是『記得』，不會把多次 episodic experience 整理成更穩定的觀點、偏好、規則或 domain model，因此長期使用後知識仍然碎片化。",
   "solutionMethods": [
-    "把 memory lifecycle 拆成 retain、recall、reflect，而不是只有 store / search",
-    "從 episodic memories 與 observations 生成持續更新的 mental models",
-    "用 knowledge pages 把 mental models 組織成可直接閱讀與注入的長期知識",
-    "增量 refresh 只處理新 facts，避免每次重新摘要整份歷史",
-    "將不同 user / project / agent memory 放進獨立 banks，同時允許匯出與移轉"
+    "保留任務目標、實際輸入、工具行為、結果、失敗及驗收；區分使用者確認、原始觀察、模型推論及未驗證反思。",
+    "在任務結案或取得新證據時提取可遷移的原因與候選規則，指出適用條件、反例及原始來源；避免每次重寫整份歷史。",
+    "將候選規則與既有知識、政策及矛盾證據比較；未確認的反思標記假設，敏感或高風險變更需人工審查。",
+    "使用未參與歸納的案例及可判定的結果，測試規則是否降低錯誤、返工或改善品質；記錄成本與負面影響。",
+    "核准後以版本化方式保存、按任務召回，持續監測實際效果；失效、矛盾或退化時撤回或修訂，不覆寫原始觀察。",
+    "保持專案、使用者、Agent 及權限範圍隔離；模型反思不能自行放寬執行權限或把猜測當成使用者偏好。"
   ],
   "tradeoffs": [
     "反思提高可重用性但可能過度概括。",
@@ -20,15 +21,18 @@
     "已有來源與結果可供跨案例分析。"
   ],
   "antiPatterns": [
-    "把模型猜測的偏好標成使用者確認。",
-    "只留最新規則而丟失原始事件。"
+    "將模型自我反思直接寫成已確認事實或使用者政策。",
+    "只依成功案例歸納，沒有保留反例及獨立測試。",
+    "反覆改寫歷史來源或無條件保存所有推論，導致記憶污染。",
+    "用反思功能、記憶數量或摘要生成宣稱 Agent 已持續學習。"
   ],
   "examples": [
-    "Hindsight"
+    "局部機制支持：Microsoft TokenEconomizer 的跨任務環境事實提煉、after_task 與後續提示契約；未證長期策略成效。",
+    "部分支持：Hindsight 的 retain／recall／reflect 及記憶更新；尚缺實際成敗回饋、獨立比較及長期改善證據。"
   ],
   "status": "active",
   "addedAt": "2026-09-29",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "agent-memory",
     "learning",
@@ -48,14 +52,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "由多次可追溯經驗歸納可修訂的決策規則與領域模型；模型反思屬推論，不能冒充使用者確認。",
+  "definition": "由可追溯的任務、實際結果與失敗經驗提出可修訂的行動規則，透過獨立驗證及必要人工審查決定是否納入長期知識，之後檢查規則在新任務的效果。反思與記憶整理可產生假設，不等於策略已改善，也不得自行改寫安全或使用者政策。",
   "applicationScenarios": [
     "示意：客服從已核實工單歸納常見根因。",
     "示意：開發 Agent 從失敗修復提出回歸案例。"
   ],
   "validationQuestions": [
-    "規則是否能追溯支持和反對的事件？",
-    "衝突出現時能否回滾或標待審？"
+    "每條候選規則能否追溯原始任務、觀察、結果及反例？",
+    "是否清楚區分候選推論、已核准知識及不可自動變更的政策？",
+    "規則是否在新案例與基準比較，且保留失敗、成本與適用範圍？",
+    "若新證據推翻規則，是否能撤回、修訂並避免後續召回舊值？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -93,10 +99,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

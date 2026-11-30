@@ -17,7 +17,26 @@ jobs:
           node-version: '22'
       - name: Verify public GitHub Pages assets and collection contracts
         run: node scripts/test-live-pages.mjs
-      - name: Run full Chromium browser tests against public site
+      - name: Run full Chromium browser tests against PR candidate (local)
+        if: github.event_name == 'pull_request'
+        run: node scripts/test-knowledge-browser.mjs
+      - name: Checkout base release for public-site baseline
+        if: github.event_name == 'pull_request'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: live-baseline
+      - name: Run full Chromium browser tests against public site (base release)
+        if: github.event_name == 'pull_request'
+        working-directory: live-baseline
+        env:
+          LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
+        run: node scripts/test-knowledge-browser.mjs
+      - name: Wait for dispatched checkout's exact Pages release
+        if: github.event_name != 'pull_request'
+        run: node scripts/wait-playground-release.mjs
+      - name: Run full Chromium browser tests against current public release
+        if: github.event_name != 'pull_request'
         env:
           LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
         run: node scripts/test-knowledge-browser.mjs
@@ -26,5 +45,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: live-intent-knowledge-qa
-          path: artifacts/*.png
+          path: |
+            artifacts/*.png
+            live-baseline/artifacts/*.png
           if-no-files-found: ignore
