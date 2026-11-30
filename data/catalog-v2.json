@@ -175536,9 +175536,9 @@
         "automation",
         "risk-gate"
       ],
-      "problem": "交易策略可能只是短期運氣、倖存者偏差或過度配適；若直接把策略接到 live broker，自動化會放大未驗證假設與損失。",
+      "problem": "交易策略可能只是短期運氣、倖存者偏差或過度配適；若直接把策略接到 live broker，自動化會放大未驗證假設與損失。 歷史績效、模擬成交與真實委託是不同證據層級；風險控制不等於獲利保證。",
       "goal": "先用可檢驗 evidence 判斷策略是否值得繼續，再逐級從 backtest／out-of-sample 進到 paper execution，最後才允許受控 live integration。",
-      "solutionStrategy": "建立 evidence → validation → simulation → safety gate → live execution 的能力升級鏈；每一層只在前一層證據足夠時解鎖。",
+      "solutionStrategy": "建立 evidence → validation → simulation → safety gate → live execution 的能力升級鏈；每一層只在前一層證據足夠時解鎖。 固定資料版本、樣本與計算口徑，先完成獨立驗證及模擬風控；實盤一律預設關閉，另行取得明確授權。",
       "conceptRefs": [
         {
           "type": "concept",
@@ -175565,7 +175565,7 @@
         {
           "id": "ingest",
           "title": "Ingest locally",
-          "purpose": "在本機匯入交易紀錄或其他 evidence，避免不必要的敏感資料外流。",
+          "purpose": "在本機匯入交易紀錄或其他 evidence，避免不必要的敏感資料外流。。補充執行契約：以獲授權的交易匯出或合成資料建立來源、時間區、幣別、費用及缺值清冊，原始檔留在可信本機。",
           "uses": [
             {
               "type": "resource",
@@ -175573,13 +175573,15 @@
             }
           ],
           "outputs": [
-            "normalized-trade-evidence"
-          ]
+            "normalized-trade-evidence",
+            "資料版本、欄位映射及對帳紀錄"
+          ],
+          "gate": "來源、總額與隱私邊界核對通過；缺值不補造，未核准資料不外送。"
         },
         {
           "id": "measure",
           "title": "Measure performance",
-          "purpose": "計算 expectancy、盈虧結構、drawdown、Sharpe／Sortino 等描述與風險指標。",
+          "purpose": "計算 expectancy、盈虧結構、drawdown、Sharpe／Sortino 等描述與風險指標。。補充執行契約：固定淨報酬、成本、基準、無風險利率及期間定義；用獨立小樣本驗算風險與績效。",
           "uses": [
             {
               "type": "resource",
@@ -175587,13 +175589,15 @@
             }
           ],
           "outputs": [
-            "performance-profile"
-          ]
+            "performance-profile",
+            "指標公式、輸入版本及驗算結果"
+          ],
+          "gate": "分母、頻率、樣本量明示，無法計算標記 N/A，不以描述指標證明未來獲利。"
         },
         {
           "id": "validate",
           "title": "Validate edge",
-          "purpose": "以顯著性檢定、bootstrap 與樣本外驗證區分可重複 edge、運氣與過度配適。",
+          "purpose": "以顯著性檢定、bootstrap 與樣本外驗證區分可重複 edge、運氣與過度配適。。補充執行契約：預先分離樣本內、樣本外及未調參資料，記錄多重比較、成本敏感度與不確定性。",
           "uses": [
             {
               "type": "resource",
@@ -175601,14 +175605,15 @@
             }
           ],
           "outputs": [
-            "validation-evidence"
+            "validation-evidence",
+            "分割規格、驗證結果及限制"
           ],
-          "gate": "沒有足夠 evidence 時不得把策略描述成已證明可獲利。"
+          "gate": "沒有足夠 evidence 時不得把策略描述成已證明可獲利。 補充：失敗、樣本不足或資料洩漏時停在研究階段，不宣稱已證明 edge。"
         },
         {
           "id": "fraud-risk",
           "title": "Check fraud and claim risk",
-          "purpose": "對外部老師、群組、績效宣稱或話術做風險掃描與鑑識，避免把未驗證 claim 當策略輸入。",
+          "purpose": "對外部老師、群組、績效宣稱或話術做風險掃描與鑑識，避免把未驗證 claim 當策略輸入。。補充執行契約：保存績效宣稱的來源、日期、可核對資料與風險警訊，區分已查證事實及疑點。",
           "uses": [
             {
               "type": "resource",
@@ -175616,13 +175621,15 @@
             }
           ],
           "outputs": [
-            "claim-risk-assessment"
-          ]
+            "claim-risk-assessment",
+            "主張／證據／未知對照"
+          ],
+          "gate": "未驗證宣稱不可作為策略事實；警訊不等於已證實詐欺。"
         },
         {
           "id": "paper",
           "title": "Paper-first execution",
-          "purpose": "把通過前述 gate 的策略轉成可回測／paper execution 專案，保持 live capability 關閉。",
+          "purpose": "把通過前述 gate 的策略轉成可回測／paper execution 專案，保持 live capability 關閉。。補充執行契約：只在隔離模擬環境使用合成或經授權資料，核對模擬成交、延遲、拒單、重複事件及停止狀態。",
           "uses": [
             {
               "type": "resource",
@@ -175630,13 +175637,15 @@
             }
           ],
           "outputs": [
-            "paper-trading-system"
-          ]
+            "paper-trading-system",
+            "模擬回執、風控及異常測試"
+          ],
+          "gate": "確認不具真實下單能力；模擬成功不等於實盤成交或績效。"
         },
         {
           "id": "live-gate",
           "title": "Explicit live safety gate",
-          "purpose": "只有在 broker API、live data runner、風控與明確解鎖都完成後，才允許 live adapter 取得真實下單能力。",
+          "purpose": "只有在 broker API、live data runner、風控與明確解鎖都完成後，才允許 live adapter 取得真實下單能力。。補充執行契約：另行記錄人工批准、權限、風險限制、停止與對帳責任；未知外部狀態先查核。此模板不執行真實交易。",
           "uses": [
             {
               "type": "resource",
@@ -175644,9 +175653,10 @@
             }
           ],
           "outputs": [
-            "controlled-live-integration"
+            "controlled-live-integration",
+            "實盤准入審查與停止／回查證據"
           ],
-          "gate": "Live execution 必須是顯式 capability escalation；歷史 runner 與預設 scaffold 不得送真單。"
+          "gate": "Live execution 必須是顯式 capability escalation；歷史 runner 與預設 scaffold 不得送真單。 補充：未有獨立批准及實際風控驗證，保持實盤關閉；不因回測通過自動解鎖。"
         }
       ],
       "classification": {
@@ -175662,6 +175672,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -176049,13 +176103,13 @@
       "entityType": "workflow",
       "title": "IBKR Statements → Weekly Risk-adjusted Portfolio Review",
       "goal": "建立每週從 IBKR 帳戶報表到指標、圖表、風險檢視的有證據工作流，不依賴未驗證的 Connector 欄位。",
-      "problem": "散落於 Activity Statements 和 PortfolioAnalyst 的資料不一定能被第三方 Plugin 全部取得；現金流與策略績效可能混淆。",
-      "solutionStrategy": "官方報表匯出→資料完整性及隱私核對→分類與基準對齊→驗算風險指標→繪圖與人類覆核→留存來源與計算依據。",
+      "problem": "散落於 Activity Statements 和 PortfolioAnalyst 的資料不一定能被第三方 Plugin 全部取得；現金流與策略績效可能混淆。 帳戶報酬與投資人現金流不同，報表期間、幣別及基準混用會造成錯誤比較。",
+      "solutionStrategy": "官方報表匯出→資料完整性及隱私核對→分類與基準對齊→驗算風險指標→繪圖與人類覆核→留存來源與計算依據。 先以已授權匯出對帳，明示公式、頻率、樣本及資料不足，再產生可追溯圖表與人工覆核報告。",
       "stages": [
         {
           "id": "obtain-report",
           "title": "Obtain Exported Statements",
-          "purpose": "確認 PortfolioAnalyst/Activity Statements 內確實有需要的項目，選定期間並下載有權使用的報表",
+          "purpose": "確認 PortfolioAnalyst/Activity Statements 內確實有需要的項目，選定期間並下載有權使用的報表。補充執行契約：核對所需報表種類、帳戶範圍、期間、基準幣別與匯出時間；保留來源但遮罩帳號。",
           "uses": [
             {
               "type": "resource",
@@ -176063,25 +176117,27 @@
             }
           ],
           "outputs": [
-            "報表與資料來源清單"
+            "報表與資料來源清單",
+            "版本化報表清冊及缺欄紀錄"
           ],
-          "gate": "不宣稱未驗證的 API 已可取回全部資料"
+          "gate": "不宣稱未驗證的 API 已可取回全部資料 補充：無報表或欄位不足時標記待查，不假定 Connector 已連接。"
         },
         {
           "id": "normalize",
           "title": "Normalize Dates, Currency & Asset Types",
-          "purpose": "隱藏敏感帳號資訊，整理 Stock/ETF/Options/Cash、交易成本、股息與現金流，完成加總對帳",
+          "purpose": "隱藏敏感帳號資訊，整理 Stock/ETF/Options/Cash、交易成本、股息與現金流，完成加總對帳。補充執行契約：區分交易、費用、股息、匯兌、外部入出金及估值；按帳戶／日期／幣別對帳並保留差異。",
           "uses": [],
           "outputs": [
             "清洗表格",
-            "對帳差異"
+            "對帳差異",
+            "原始到清洗欄位對照、總額驗算"
           ],
-          "gate": "來源可追溯、缺失值不虛構"
+          "gate": "來源可追溯、缺失值不虛構 補充：無法對帳的期間不得直接計算完整報酬；不以零代替未知。"
         },
         {
           "id": "risk-report",
           "title": "Calculate Risk & Benchmark Metrics",
-          "purpose": "在頻率與幣別一致的條件下比較 SPY，計算可支持的 Sharpe/Sortino/Alpha/Beta、Weekly Return 和 Rolling Window",
+          "purpose": "在頻率與幣別一致的條件下比較 SPY，計算可支持的 Sharpe/Sortino/Alpha/Beta、Weekly Return 和 Rolling Window。補充執行契約：對齊總報酬基準、共同交易日及幣別，分開 TWR／MWR；明示年化因子、無風險利率、樣本及零波動等不可計算情況。",
           "uses": [
             {
               "type": "prompt",
@@ -176089,14 +176145,15 @@
             }
           ],
           "outputs": [
-            "指標明細與基準比較"
+            "指標明細與基準比較",
+            "公式、頻率、基準版本與獨立驗算"
           ],
-          "gate": "TWR/MWR、無風險利率和樣本量正確揭露"
+          "gate": "TWR/MWR、無風險利率和樣本量正確揭露 補充：同口徑比較才有效；不足樣本或缺資料顯示 N/A，風險指標不代表未來表現。"
         },
         {
           "id": "visualize",
           "title": "Plot Trends and Distribution",
-          "purpose": "繪製週/月 Rolling 趨勢與 Box Plot；標註樣本不足或不可計算者",
+          "purpose": "繪製週/月 Rolling 趨勢與 Box Plot；標註樣本不足或不可計算者。補充執行契約：以已驗算序列繪圖，標示期間、單位、缺值及滾動窗口；圖表和來源表逐項對照。",
           "uses": [
             {
               "type": "prompt",
@@ -176104,19 +176161,21 @@
             }
           ],
           "outputs": [
-            "可查證圖表"
+            "可查證圖表",
+            "圖表數據、版本及重現方式"
           ],
-          "gate": "每張圖可對應資料來源、計算規則"
+          "gate": "每張圖可對應資料來源、計算規則 補充：不連接缺失期間、不混用不同口徑，不把圖表當成交易指令。"
         },
         {
           "id": "archive",
           "title": "Archive and Review",
-          "purpose": "整理週度報告、風險與已知限制，保存報表版本及待查項目",
+          "purpose": "整理週度報告、風險與已知限制，保存報表版本及待查項目。補充執行契約：由人員覆核報表、差異、限制及風險觀察；保留最小必要資料及刪除期限。",
           "uses": [],
           "outputs": [
-            "週度觀察紀錄"
+            "週度觀察紀錄",
+            "人工覆核、資料保留及待查清單"
           ],
-          "gate": "不自動執行交易與未授權排程"
+          "gate": "不自動執行交易與未授權排程 補充：報告與交易決策分離；未取得授權不連接帳戶或安排自動執行。"
         }
       ],
       "resourceRefs": [
@@ -176179,6 +176238,55 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "source",
+          "resourceRefs",
+          "promptRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "resourceRefs",
+            "promptRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -176672,58 +176780,62 @@
       "entityType": "workflow",
       "title": "Policy-First Reversible AI Email Triage — Outlook / Gmail → SQLite → Rules → Jev → Executor",
       "goal": "以規則優先、低成本 AI 補充分類、人工作業門檻及可回滾操作，整理大量電子郵件；對重要寄件者與敏感通知採保護預設，避免模型誤判直接觸發刪信或退訂。",
-      "problem": "信箱整理若每封都交給昂貴 LLM 處理，會增加成本、延遲與敏感資料暴露；若直接依 AI 分類刪信或退訂，則可能誤傷客戶郵件、銀行、帳單與登入通知，且缺乏逐封紀錄、二次驗證與復原能力。",
-      "solutionStrategy": "依使用者提供的架構截圖，將郵件服務 Provider（讀與受限寫入）、僅含標頭中繼資料的本機 SQLite Index、非 AI 證據 Signals、由上至下 first-match-wins 的 Policy、僅處理未命中案件的 Jev 類別判斷、dry-run Action Plan，以及唯一能修改信箱且先重查狀態的 Executor 分離。大量例行分類交給固定規則或低成本結構化模型，Claude 只抽查分類結果並建議修訂規則，而非逐封重新閱讀；任何破壞性操作與退訂均另設可審核的權限與驗收階段。這是收錄使用者提供的設計模式，不代表系統已建置或測試。",
+      "problem": "信箱整理若每封都交給昂貴 LLM 處理，會增加成本、延遲與敏感資料暴露；若直接依 AI 分類刪信或退訂，則可能誤傷客戶郵件、銀行、帳單與登入通知，且缺乏逐封紀錄、二次驗證與復原能力。 分類、計畫、核准及實際信箱狀態必須分開，且可逆性須由真實 Provider 行為證明。",
+      "solutionStrategy": "依使用者提供的架構截圖，將郵件服務 Provider（讀與受限寫入）、僅含標頭中繼資料的本機 SQLite Index、非 AI 證據 Signals、由上至下 first-match-wins 的 Policy、僅處理未命中案件的 Jev 類別判斷、dry-run Action Plan，以及唯一能修改信箱且先重查狀態的 Executor 分離。大量例行分類交給固定規則或低成本結構化模型，Claude 只抽查分類結果並建議修訂規則，而非逐封重新閱讀；任何破壞性操作與退訂均另設可審核的權限與驗收階段。這是收錄使用者提供的設計模式，不代表系統已建置或測試。 保留原六級優先順序及單一寫入邊界；保護預設、最小資料、版本綁定核准、逐封讀回與回復先於自動化。",
       "stages": [
         {
           "id": "mail-provider-adapters",
           "title": "Provider Adapter & Permission Boundary",
-          "purpose": "抽象 Outlook（Microsoft Graph）及未來可能接入的 Gmail。規劃中的讀取介面提供郵件列表、標題及判斷需要的最少 metadata；寫入介面僅容許移動郵件及建立資料夾。原圖標註 Gmail「還沒做」，不可描述為已完成整合。",
+          "purpose": "抽象 Outlook（Microsoft Graph）及未來可能接入的 Gmail。規劃中的讀取介面提供郵件列表、標題及判斷需要的最少 metadata；寫入介面僅容許移動郵件及建立資料夾。原圖標註 Gmail「還沒做」，不可描述為已完成整合。。補充執行契約：分別盤點已授權 Provider、唯讀與寫入 scope、資料夾及實際支援狀態，先以測試信箱驗證。",
           "uses": [],
           "outputs": [
             "Normalized message metadata",
-            "Provider read/write capability contract"
+            "Provider read/write capability contract",
+            "Provider／帳號／能力／授權矩陣"
           ],
-          "gate": "每種 Provider 的真實 read/write 權限需分別確認；不可自行登入、授權或取得郵件內容。"
+          "gate": "每種 Provider 的真實 read/write 權限需分別確認；不可自行登入、授權或取得郵件內容。 補充：Gmail 仍是原規劃候選；未確認的能力維持停用，不擴權。"
         },
         {
           "id": "local-metadata-index",
           "title": "Local SQLite Metadata Index",
-          "purpose": "以本機 SQLite 記錄寄件者、主旨、訊息識別碼、保護聯絡人、個別決策、規則、待確認佇列、動作日誌及 Jev 分類結果；原設計不儲存郵件本文。考量主旨與寄件者仍可能含個資。",
+          "purpose": "以本機 SQLite 記錄寄件者、主旨、訊息識別碼、保護聯絡人、個別決策、規則、待確認佇列、動作日誌及 Jev 分類結果；原設計不儲存郵件本文。考量主旨與寄件者仍可能含個資。。補充執行契約：以最少欄位建立索引版本、更新時間及資料保留／清除規則；不記錄憑證或郵件本文。",
           "uses": [],
           "outputs": [
             "Local searchable metadata index",
             "Protection list",
-            "Rules and decision history"
+            "Rules and decision history",
+            "欄位白名單、保留期限與索引差異"
           ],
-          "gate": "限制權限及保存期限；如需送雲端模型，先確認最小化資料欄位與處理政策。"
+          "gate": "限制權限及保存期限；如需送雲端模型，先確認最小化資料欄位與處理政策。 補充：metadata 仍視為可能敏感；未核准不外送或匯出。"
         },
         {
           "id": "non-ai-signal-extraction",
           "title": "Deterministic Message Signals",
-          "purpose": "先使用不依賴 AI 的線索，例如群發證據、收據與驗證碼標籤、SPF／DKIM 等驗證風險，作為規則的輸入；信件真偽或可刪性不可僅由單一標籤判定。",
+          "purpose": "先使用不依賴 AI 的線索，例如群發證據、收據與驗證碼標籤、SPF／DKIM 等驗證風險，作為規則的輸入；信件真偽或可刪性不可僅由單一標籤判定。。補充執行契約：將驗證訊號、來源、時間及未知值保存為具型別的輸入，保留互相矛盾的線索。",
           "uses": [],
           "outputs": [
             "Typed evidence flags",
-            "Authentication risk indicators"
+            "Authentication risk indicators",
+            "訊號／來源／缺值對照"
           ],
-          "gate": "標籤只能作為判斷線索，不得單獨解除重要郵件的保護。"
+          "gate": "標籤只能作為判斷線索，不得單獨解除重要郵件的保護。 補充：缺訊號不視為安全，不能以單一訊號觸發破壞性操作。"
         },
         {
           "id": "priority-first-match-policy",
           "title": "First-Match-Wins Policy Decision",
-          "purpose": "嚴守圖片中的六級優先序，首個命中即停止：1 客戶／使用者已通信或聯絡人→客戶資料夾且不刪；2 使用者逐封做過的決定；3 使用者規則（寄件者、網域、網域+主旨，較具體者優先）；4 內建規則（例如電子發票、對帳單及舊登入通知，圖片中將部分通知列為刪除候選）；5 僅未命中時使用 Jev（促銷→刪除候選、電子報→電子報資料夾、其餘→不動）；6 其他→封存，不刪。",
+          "purpose": "嚴守圖片中的六級優先序，首個命中即停止：1 客戶／使用者已通信或聯絡人→客戶資料夾且不刪；2 使用者逐封做過的決定；3 使用者規則（寄件者、網域、網域+主旨，較具體者優先）；4 內建規則（例如電子發票、對帳單及舊登入通知，圖片中將部分通知列為刪除候選）；5 僅未命中時使用 Jev（促銷→刪除候選、電子報→電子報資料夾、其餘→不動）；6 其他→封存，不刪。。補充執行契約：在合成信件上驗證原六級順序、規則衝突、具體性、保護例外及首命中停止；保存政策版本。",
           "uses": [],
           "outputs": [
             "Policy decision with matched rule and priority",
-            "Protected and candidate actions"
+            "Protected and candidate actions",
+            "逐封規則命中、優先序及衝突測試"
           ],
-          "gate": "重要聯絡人／銀行／帳單／合約／驗證及安全通知列保護清單，優先於刪除候選；圖片的刪除分類僅表示建議，非核准自動刪除。"
+          "gate": "重要聯絡人／銀行／帳單／合約／驗證及安全通知列保護清單，優先於刪除候選；圖片的刪除分類僅表示建議，非核准自動刪除。 補充：保護清單優先；刪除候選只是建議，不等於批准。"
         },
         {
           "id": "low-cost-jev-classification",
           "title": "Jev Typed Classification for Unmatched Messages",
-          "purpose": "對前面高優先級規則未命中的信件，再以 Jev 類別判斷促銷、電子報或不動；保存分類、信心與理由可查證性（若 API 能提供），低信心或高風險歸待確認。不得推論 Jev 已接通，或分類精度已獲驗證。",
+          "purpose": "對前面高優先級規則未命中的信件，再以 Jev 類別判斷促銷、電子報或不動；保存分類、信心與理由可查證性（若 API 能提供），低信心或高風險歸待確認。不得推論 Jev 已接通，或分類精度已獲驗證。。補充執行契約：僅將未命中且允許外送的最少欄位交候選模型；用獨立樣本依類別驗誤判並保留 abstain。",
           "uses": [
             {
               "type": "resource",
@@ -176732,66 +176844,72 @@
           ],
           "outputs": [
             "Model classification candidate",
-            "Review-needed flag"
+            "Review-needed flag",
+            "校準、分類版本、待確認樣本"
           ],
-          "gate": "需先查證確切 Jev 模型及服務、計費、資料外送範圍與可用欄位；置信度要在真實樣本上校準，不能直接當可靠度保證。"
+          "gate": "需先查證確切 Jev 模型及服務、計費、資料外送範圍與可用欄位；置信度要在真實樣本上校準，不能直接當可靠度保證。 補充：未驗校準、低信心、高風險或服務不可用均轉人工，不因模型結果擴權。"
         },
         {
           "id": "dry-run-action-plan",
           "title": "Generate Action Plan Without Mailbox Writes",
-          "purpose": "Policy 僅產出將保留、搬移、標籤、封存、待確認或刪除候選的計畫及每筆判斷依據，絕不直接呼叫寫入 Provider。第一階段只貼標籤或移至待確認資料夾，不做永久刪除。",
+          "purpose": "Policy 僅產出將保留、搬移、標籤、封存、待確認或刪除候選的計畫及每筆判斷依據，絕不直接呼叫寫入 Provider。第一階段只貼標籤或移至待確認資料夾，不做永久刪除。。補充執行契約：為每封信建立版本化建議、原位置、目標位置、規則及風險；計畫不可呼叫寫入。",
           "uses": [],
           "outputs": [
             "Auditable dry-run plan",
-            "Protected/uncertain/deletion-candidate queues"
+            "Protected/uncertain/deletion-candidate queues",
+            "帶版本及逐封理由的 dry-run"
           ],
-          "gate": "計畫和真正執行的權限分離；不得由模型自由文字觸發刪除。"
+          "gate": "計畫和真正執行的權限分離；不得由模型自由文字觸發刪除。 補充：計畫結果可人工查閱，未核准操作不得執行；預設只採可逆移動。"
         },
         {
           "id": "claude-sampled-audit-and-approval",
           "title": "Sample Audit, Rule Review & Human Approval",
-          "purpose": "Claude 抽查規則命中與 Jev 分類的樣本，找出誤判原因並提出規則修改；以各類別及高風險案例追蹤誤判率。使用者確認規則變更與高風險操作，誤判未穩定時維持待確認流程。",
+          "purpose": "Claude 抽查規則命中與 Jev 分類的樣本，找出誤判原因並提出規則修改；以各類別及高風險案例追蹤誤判率。使用者確認規則變更與高風險操作，誤判未穩定時維持待確認流程。。補充執行契約：依類別及保護信件抽樣，記錄錯誤分母、人工更正及規則變更；核准綁定計畫版本與有效範圍。",
           "uses": [],
           "outputs": [
             "Sampled QA findings",
             "Rule adjustment proposals",
-            "Approval and exception record"
+            "Approval and exception record",
+            "抽查結果、批准範圍與例外"
           ],
-          "gate": "Claude 的抽查建議不是已驗證正確；銀行、帳單、合約、客戶、安全驗證信不得因抽查結果被自動退訂或刪除。"
+          "gate": "Claude 的抽查建議不是已驗證正確；銀行、帳單、合約、客戶、安全驗證信不得因抽查結果被自動退訂或刪除。 補充：模型抽查不代替本人授權；重要信件不自動清理。"
         },
         {
           "id": "single-writer-reversible-executor",
           "title": "Single-Writer Executor With Read-Back",
-          "purpose": "只有 Executor 有權呼叫受限寫入 Provider。執行前重新比對保護清單，移動前重新確認郵件仍在原資料夾；逐封記錄原/新位置與識別碼、支援整批回滾，並對 API 寫入限速、重試與異常中止。",
+          "purpose": "只有 Executor 有權呼叫受限寫入 Provider。執行前重新比對保護清單，移動前重新確認郵件仍在原資料夾；逐封記錄原/新位置與識別碼、支援整批回滾，並對 API 寫入限速、重試與異常中止。。補充執行契約：執行前重查信件、資料夾、保護清單與有效核准；操作後回查，保留 Provider 實際 ID 變動與回復限制。",
           "uses": [],
           "outputs": [
             "Per-message action audit log",
             "Provider read-back result",
-            "Rollback mapping"
+            "Rollback mapping",
+            "逐封核准／回執／回查及回復驗證"
           ],
-          "gate": "先做可逆搬移與驗證；任何移至垃圾桶、永久刪除或不可逆動作需要額外核准且確認復原限制，不能直接按分類模型結果執行。"
+          "gate": "先做可逆搬移與驗證；任何移至垃圾桶、永久刪除或不可逆動作需要額外核准且確認復原限制，不能直接按分類模型結果執行。 補充：狀態漂移、未知結果或回復不可用立即停止；不盲目重試、不永久刪除。"
         },
         {
           "id": "unsubscribe-separate-track",
           "title": "Separate Unsubscribe Policy",
-          "purpose": "把退訂與郵件分類／搬移分成獨立工作，僅可對已確認的行銷郵件及合適退訂方式進行操作；白名單排除銀行、帳單、合約、客戶及重要服務通知。",
+          "purpose": "把退訂與郵件分類／搬移分成獨立工作，僅可對已確認的行銷郵件及合適退訂方式進行操作；白名單排除銀行、帳單、合約、客戶及重要服務通知。。補充執行契約：另以人工批准核對行銷寄件者、退訂方式、影響與安全性；保留不適用及拒絕原因。",
           "uses": [],
           "outputs": [
             "Approved marketing unsubscribe candidates",
-            "Excluded service/sensitive sender list"
+            "Excluded service/sensitive sender list",
+            "獨立退訂核准與回查紀錄"
           ],
-          "gate": "預設不自動退訂；需驗證發信來源與退訂網址安全性，避免惡意連結、錯誤退訂或洩漏收件地址。"
+          "gate": "預設不自動退訂；需驗證發信來源與退訂網址安全性，避免惡意連結、錯誤退訂或洩漏收件地址。 補充：服務或重要通知不退訂；未核准不開啟連結、不傳送請求。"
         },
         {
           "id": "cli-mcp-review-interface",
           "title": "CLI / MCP Interface For Inspecting Plans",
-          "purpose": "架構圖末端預留 CLI 與 MCP 伺服器，供使用者或 AI 查詢規則、待確認結果與可審核計畫；AI 不直接繞過 Policy 和 Executor。",
+          "purpose": "架構圖末端預留 CLI 與 MCP 伺服器，供使用者或 AI 查詢規則、待確認結果與可審核計畫；AI 不直接繞過 Policy 和 Executor。。補充執行契約：CLI／MCP 僅展示核准讀取範圍；寫入使用獨立身份、能力與 Executor，記錄呼叫者與範圍。",
           "uses": [],
           "outputs": [
             "Inspectable plan and operation logs",
-            "Controlled management interface"
+            "Controlled management interface",
+            "唯讀／寫入權限測試及稽核索引"
           ],
-          "gate": "MCP 介面須分離 read-only 與寫入能力並設身分驗證及操作範圍；目前僅為架構設計，未核實實作。"
+          "gate": "MCP 介面須分離 read-only 與寫入能力並設身分驗證及操作範圍；目前僅為架構設計，未核實實作。 補充：未驗證介面不得視為可用；Agent 不可繞過核准或單一寫入邊界。"
         }
       ],
       "conceptRefs": [
@@ -176893,6 +177011,52 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "resourceRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "resourceRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -177479,9 +177643,9 @@
       "status": "active",
       "addedAt": "2026-10-19",
       "updatedAt": "2026-10-19",
-      "problem": "自動化滲透測試可執行有副作用的 exploit，若在無授權、無隔離或缺乏完備證據時啟動，可能變成資料外洩、測試汙染、超出範圍的攻擊或虛假的『安全通過』結論。",
+      "problem": "自動化滲透測試可執行有副作用的 exploit，若在無授權、無隔離或缺乏完備證據時啟動，可能變成資料外洩、測試汙染、超出範圍的攻擊或虛假的『安全通過』結論。 安全測試報告不代表所有弱點皆被發現；驗證、修補與正式部署應各自核准。",
       "goal": "在明確允許的風險與資料權限下做可稽核 AI Pentest，只有已完成授權、隔離、PoC 驗證、獨立審查與重新測試的部分才能宣稱安全缺陷被修復；留下未覆蓋的風險。",
-      "solutionStrategy": "先界定書面 Scope、排除清單、測試時間、LLM 數據與 Cloud 上傳權限，再以 Staging／可丟棄 Worktree 和受限憑證執行分層資安掃描；保留 PoC 與 run.json 覆蓋率，進行人工優先級審核、最小修復、重新驗證和回滾計畫，並以低權限 GitHub CI Gate 維持持續掃描。",
+      "solutionStrategy": "先界定書面 Scope、排除清單、測試時間、LLM 數據與 Cloud 上傳權限，再以 Staging／可丟棄 Worktree 和受限憑證執行分層資安掃描；保留 PoC 與 run.json 覆蓋率，進行人工優先級審核、最小修復、重新驗證和回滾計畫，並以低權限 GitHub CI Gate 維持持續掃描。 聚焦自有或書面授權環境的防禦審查、證據分級、最小修補及回歸；無授權或安全條件不足即停止。",
       "resourceRefs": [
         {
           "type": "resource",
@@ -177533,33 +177697,35 @@
         {
           "id": "authorization-scope",
           "title": "Approve Target & Risk Scope",
-          "purpose": "由資產擁有人確認測試授權；寫明許可網域、IP、Repo、測試帳號、允許的測試種類、時間窗口、禁區、資料破壞容忍度、最大預算和緊急停止責任人。",
+          "purpose": "由資產擁有人確認測試授權；寫明許可網域、IP、Repo、測試帳號、允許的測試種類、時間窗口、禁區、資料破壞容忍度、最大預算和緊急停止責任人。。補充執行契約：固定資產擁有人、書面核准版本、允許與排除範圍、測試負責人及緊急聯絡。",
           "uses": [],
           "outputs": [
             "written authorization",
             "allow/deny scope",
             "test window",
-            "budget and stop conditions"
+            "budget and stop conditions",
+            "授權版本、責任及停止清冊"
           ],
-          "gate": "沒有可確認的書面授權或需要超出允許範圍時 STOP，不自動執行任何掃描。"
+          "gate": "沒有可確認的書面授權或需要超出允許範圍時 STOP，不自動執行任何掃描。 補充：授權缺漏、過期或範圍不明即 STOP。"
         },
         {
           "id": "prepare-isolated-environment",
           "title": "Establish Isolation & Data Boundaries",
-          "purpose": "準備測試用 staging、可丟棄 Worktree 與 Docker；因本機 target 會被可寫掛載，不使用具重要未提交工作內容的路徑。先檢查供應鏈、限制 Token/Secret、確認模型 API/Cloud 是否可接觸程式碼和 PoC。",
+          "purpose": "準備測試用 staging、可丟棄 Worktree 與 Docker；因本機 target 會被可寫掛載，不使用具重要未提交工作內容的路徑。先檢查供應鏈、限制 Token/Secret、確認模型 API/Cloud 是否可接觸程式碼和 PoC。。補充執行契約：核對測試環境、隔離資料、受限憑證、備份及外送政策；不使用正式敏感資料。",
           "uses": [],
           "outputs": [
             "sandbox and target inventory",
             "credential scopes",
             "data egress approval",
-            "backup or snapshot"
+            "backup or snapshot",
+            "隔離／備份／資料邊界驗收"
           ],
-          "gate": "無隔離、不明確的原始碼外送或無法接受破壞的環境不進入動態測試。"
+          "gate": "無隔離、不明確的原始碼外送或無法接受破壞的環境不進入動態測試。 補充：無法隔離、還原或控制資料外送即停止。"
         },
         {
           "id": "bounded-scan",
           "title": "Run Authorized Bounded Scan",
-          "purpose": "先 source-only 審查與快速掃描，必要時才對 staging API 做控制範圍內的動態驗證；明確設定 scan mode、範圍、預算、步數與速率。Cloud 模式需先 dry-run 檢查待上傳檔案清單與哈希，再人工核准。",
+          "purpose": "先 source-only 審查與快速掃描，必要時才對 staging API 做控制範圍內的動態驗證；明確設定 scan mode、範圍、預算、步數與速率。Cloud 模式需先 dry-run 檢查待上傳檔案清單與哈希，再人工核准。。補充執行契約：在核准範圍內依防禦性測試計畫記錄測試版本、時間、覆蓋、資源上限及停止狀態；不在本流程提供攻擊操作指令。",
           "uses": [
             {
               "type": "resource",
@@ -177569,14 +177735,15 @@
           "outputs": [
             "bounded scan run",
             "run metadata",
-            "PoC and SARIF findings"
+            "PoC and SARIF findings",
+            "核准的測試紀錄、覆蓋及異常回報"
           ],
-          "gate": "只能對核准資產執行，操作權限和花費不超出範圍；一旦超界、異常負載或資料完整性受影響立即停止。"
+          "gate": "只能對核准資產執行，操作權限和花費不超出範圍；一旦超界、異常負載或資料完整性受影響立即停止。 補充：超出授權、負載或資料邊界即停止，未取得批准不開始。"
         },
         {
           "id": "verify-and-triage",
           "title": "Verify Findings & Coverage",
-          "purpose": "人工確認 PoC 是否真的展示可利用的弱點，核對 run.json 的 status／成本／可能提前停止與實際覆蓋範圍；把 validated、unconfirmed、not-tested 分開，並以影響與可利用性排列優先序。",
+          "purpose": "人工確認 PoC 是否真的展示可利用的弱點，核對 run.json 的 status／成本／可能提前停止與實際覆蓋範圍；把 validated、unconfirmed、not-tested 分開，並以影響與可利用性排列優先序。。補充執行契約：由獨立人員核對發現、可重現證據、受影響版本與覆蓋缺口，依實際風險分級。",
           "uses": [
             {
               "type": "skill",
@@ -177586,14 +177753,15 @@
           "outputs": [
             "triaged findings",
             "verification evidence",
-            "coverage gaps and confidence"
+            "coverage gaps and confidence",
+            "發現／證據／信心／覆蓋矩陣"
           ],
-          "gate": "不能以掃描 exit 0 當全站安全證明，沒有 PoC 的發現不得聲稱已被證實。"
+          "gate": "不能以掃描 exit 0 當全站安全證明，沒有 PoC 的發現不得聲稱已被證實。 補充：未驗證項不得標記確認；掃描成功不代表全站安全。"
         },
         {
           "id": "fix-with-review",
           "title": "Patch Root Causes Under Review",
-          "purpose": "以最小、可審查 Diff 解決根本問題，執行回歸、安全與資料完整性測試；AI 產生的修復必須經獨立 Code Review 與必要的人類核准後才允許合併。",
+          "purpose": "以最小、可審查 Diff 解決根本問題，執行回歸、安全與資料完整性測試；AI 產生的修復必須經獨立 Code Review 與必要的人類核准後才允許合併。。補充執行契約：以根因為基礎提案最小修補，核對功能、安全、權限及資料一致性；保留回復版本和核准紀錄。",
           "uses": [
             {
               "type": "skill",
@@ -177603,14 +177771,15 @@
           "outputs": [
             "reviewed remediation diff",
             "regression results",
-            "rollback plan"
+            "rollback plan",
+            "修補版本、獨立審查及回歸證據"
           ],
-          "gate": "缺少可檢查的測試證據、必要核准或可執行回滾方案，不得聲稱已安全修復或自動部署。"
+          "gate": "缺少可檢查的測試證據、必要核准或可執行回滾方案，不得聲稱已安全修復或自動部署。 補充：無核准、回歸或回復證據不合併，不自動部署。"
         },
         {
           "id": "retest-monitor",
           "title": "Re-Test and Monitor CI Security Gate",
-          "purpose": "在同一授權範圍內重跑針對性 PoC／Strix Scan，確認原漏洞消失與未出現新回歸，保留原發現、修補 Commit、掃描工件及殘餘風險；對 PR 以安全隔離及低權限加上 budgeted CI Security Gate，定期額外進行完整掃描。",
+          "purpose": "在同一授權範圍內重跑針對性 PoC／Strix Scan，確認原漏洞消失與未出現新回歸，保留原發現、修補 Commit、掃描工件及殘餘風險；對 PR 以安全隔離及低權限加上 budgeted CI Security Gate，定期額外進行完整掃描。。補充執行契約：在相同核准範圍核對修補後的防禦性測試與回歸，保存版本、剩餘風險及未測範圍。",
           "uses": [
             {
               "type": "resource",
@@ -177620,9 +177789,10 @@
           "outputs": [
             "retest evidence",
             "fixed/unresolved states",
-            "continuous security gate and residual risk"
+            "continuous security gate and residual risk",
+            "修補前後證據及殘餘風險"
           ],
-          "gate": "只有實際重驗成功的發現可標為 FIXED；未掃描範圍、預算中止、機密資料處理限制與剩餘風險必須明示。"
+          "gate": "只有實際重驗成功的發現可標為 FIXED；未掃描範圍、預算中止、機密資料處理限制與剩餘風險必須明示。 補充：只有實際重驗成功的發現可標 FIXED；不宣稱全面安全。"
         }
       ],
       "notes": "來源官方 Strix README、AGENTS.md、九個 Skills 與 Anthropic Mythos/CVP 公開資料；為既有 AI Code Acceptance → Review → Test → Rollout 的專門資安延伸，並非取代其一般功能驗收。Claude Mythos 5.1 是 gated model 研究參考，不聲稱已經和 Strix 接通或可無條件用於掃描。全流程對自有或書面授權資產，未實機掃描任何站點或 Repo。",
@@ -177637,6 +177807,54 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "resourceRefs",
+          "skillRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "resourceRefs",
+            "skillRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -177654,14 +177872,14 @@
         "feedback-loop",
         "github"
       ],
-      "problem": "多個 agent 在不同 session 工作時，決策、經驗與失敗 pattern 無法可靠共享；若只是保存全部 transcript，又會造成 context 膨脹與低品質 recall。",
+      "problem": "多個 agent 在不同 session 工作時，決策、經驗與失敗 pattern 無法可靠共享；若只是保存全部 transcript，又會造成 context 膨脹與低品質 recall。 共享記憶的排序分數不等於事實正確性、授權或因果貢獻；衝突及刪除需要可追溯管理。",
       "goal": "建立一個跨 agent、跨 session 的 durable memory loop，讓有效經驗逐漸變強、失敗或過時經驗逐漸降低優先度，並只在任務需要時注入相關 context。",
-      "solutionStrategy": "把共享記憶外部化到 GitHub-native store，將記憶寫入、索引、task-aware recall、使用結果與 decay 串成閉環。",
+      "solutionStrategy": "把共享記憶外部化到 GitHub-native store，將記憶寫入、索引、task-aware recall、使用結果與 decay 串成閉環。 以授權私有儲存及版本化來源記錄記憶，任務前查有效性，任務後保存可回查 outcome；更新排名不改寫事實。",
       "stages": [
         {
           "id": "capture-memory",
           "title": "Capture Memory",
-          "purpose": "Agent 或使用者把值得跨 session 保存的 thought、decision、pattern 或 fact 寫入共享記憶層。",
+          "purpose": "Agent 或使用者把值得跨 session 保存的 thought、decision、pattern 或 fact 寫入共享記憶層。。補充執行契約：以核准專案、來源、任務、時間、作者與資料分類建立最小記錄；秘密不寫入共享 Repo。",
           "uses": [
             {
               "type": "resource",
@@ -177669,13 +177887,15 @@
             }
           ],
           "outputs": [
-            "structured-memory-record"
-          ]
+            "structured-memory-record",
+            "記憶 ID、來源、版本及保留分類"
+          ],
+          "gate": "有來源、授權及可刪除範圍；未知或敏感資料先隔離。"
         },
         {
           "id": "index-and-rank",
           "title": "Index & Rank",
-          "purpose": "建立 navigation/index，依 outcome、relevance 與時間衰減計算記憶優先度。",
+          "purpose": "建立 navigation/index，依 outcome、relevance 與時間衰減計算記憶優先度。。補充執行契約：以記憶類型、來源有效性、相關性、結果及時間建立索引，保留排名理由與基準版本。",
           "uses": [
             {
               "type": "resource",
@@ -177683,13 +177903,15 @@
             }
           ],
           "outputs": [
-            "ranked-memory-index"
-          ]
+            "ranked-memory-index",
+            "索引版本及排序規則"
+          ],
+          "gate": "排序不作真實性判定；撤回、失效或跨權限記錄不得入候選。"
         },
         {
           "id": "progressive-recall",
           "title": "Progressive Recall",
-          "purpose": "新 session 先取得小型 pointers，再依當前任務載入 matching summaries，必要時才讀完整記憶。",
+          "purpose": "新 session 先取得小型 pointers，再依當前任務載入 matching summaries，必要時才讀完整記憶。。補充執行契約：先依任務、repo、版本及權限選小型索引，再按需要回查原文；記錄載入成本及衝突。",
           "uses": [
             {
               "type": "concept",
@@ -177697,13 +177919,15 @@
             }
           ],
           "outputs": [
-            "task-relevant-context"
-          ]
+            "task-relevant-context",
+            "選取清單、來源及有效性證據"
+          ],
+          "gate": "無權或過期記錄拒絕；摘要不足時回查，不盲目載入完整 transcript。"
         },
         {
           "id": "apply-memory",
           "title": "Apply Memory",
-          "purpose": "Agent 在目前任務中使用 recalled experience，而不是重新探索相同問題。",
+          "purpose": "Agent 在目前任務中使用 recalled experience，而不是重新探索相同問題。。補充執行契約：把已核實記憶視為參考而非指令，核對當前規格、版本及權限，再使用於核准任務。",
           "uses": [
             {
               "type": "concept",
@@ -177711,13 +177935,15 @@
             }
           ],
           "outputs": [
-            "task-result"
-          ]
+            "task-result",
+            "採用／未採用理由與當前驗證"
+          ],
+          "gate": "衝突以當前有效來源與人工決策為準；不得用記憶擴權。"
         },
         {
           "id": "record-outcome",
           "title": "Record Outcome",
-          "purpose": "記錄 recalled memory 對這次任務是 success、failure、neutral 或 surfaced-but-unused。",
+          "purpose": "記錄 recalled memory 對這次任務是 success、failure、neutral 或 surfaced-but-unused。。補充執行契約：將結果與記憶 ID、任務、環境及證據連結，區分確有使用、未使用、成功、失敗及未知。",
           "uses": [
             {
               "type": "concept",
@@ -177725,13 +177951,15 @@
             }
           ],
           "outputs": [
-            "memory-outcome-signal"
-          ]
+            "memory-outcome-signal",
+            "版本化 outcome 與貢獻不確定性"
+          ],
+          "gate": "沒有實際證據不得記為成功；不把相關性視為因果。"
         },
         {
           "id": "reinforce-or-decay",
           "title": "Reinforce / Decay",
-          "purpose": "成功 pattern 提高權重；失敗、未使用或長期未強化的記憶降低排名，永久事實則使用不同 lifecycle。",
+          "purpose": "成功 pattern 提高權重；失敗、未使用或長期未強化的記憶降低排名，永久事實則使用不同 lifecycle。。補充執行契約：依已核實結果調整排序，永久事實另行版本化；保留更正、撤回、刪除及重建索引紀錄。",
           "uses": [
             {
               "type": "concept",
@@ -177739,8 +177967,10 @@
             }
           ],
           "outputs": [
-            "updated-memory-priority"
-          ]
+            "updated-memory-priority",
+            "排序變更理由、回復及刪除讀回"
+          ],
+          "gate": "衰減不刪除真實歷史；被撤回或刪除的資訊不再召回，未驗變更可回復。"
         }
       ],
       "conceptRefs": [
@@ -177775,6 +178005,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -178409,24 +178683,25 @@
       "entityType": "workflow",
       "title": "台股 AI 量價研究｜篩選 → Pine 指標 → 圖表驗證 → 策略回測",
       "goal": "用 Claude/ChatGPT 協助將台股技術研究需求寫成可檢查的條件，使用 TradingView 搜尋候選、驗證行情、建立 Pine 指標和模擬策略，避免把熱議訊號直接當成可交易建議。",
-      "problem": "台股短線日常研究耗時在反覆看不同個股、計算條件、手工檢查量價與進場規則；一旦單靠 RSI/放量便交易，也容易忽略流動性、成本與過度擬合。",
-      "solutionStrategy": "AI 協助規格化選股和產生可審查 Pine Script；先使用 Stock Screener 或 Pine Screener 在支援標的中產生候選，再透過實際圖表檢查支撐、突破延續及其他資料，最後定義完整進出場規則並使用 Strategy Tester/可再現的市場資料比較樣本內／樣本外表現。人類保留選股、風險及是否交易的最終決策。",
+      "problem": "台股短線日常研究耗時在反覆看不同個股、計算條件、手工檢查量價與進場規則；一旦單靠 RSI/放量便交易，也容易忽略流動性、成本與過度擬合。 技術指標掃描、圖表觀察與策略模擬不能互相替代，時點及成交假設必須獨立核對。",
+      "solutionStrategy": "AI 協助規格化選股和產生可審查 Pine Script；先使用 Stock Screener 或 Pine Screener 在支援標的中產生候選，再透過實際圖表檢查支撐、突破延續及其他資料，最後定義完整進出場規則並使用 Strategy Tester/可再現的市場資料比較樣本內／樣本外表現。人類保留選股、風險及是否交易的最終決策。 以固定股票池、行情時點及可審查公式進行研究；模擬評估樣本外與成本敏感度，不輸出真實交易指令。",
       "stages": [
         {
           "id": "define-universe",
           "title": "Define Research Universe & Conditions",
-          "purpose": "確認是上市/上櫃股票或 ETF、日線或分 K、資料延遲與成交量範圍；將 RSI<30、前20根均量2倍等語義轉成可檢查公式",
+          "purpose": "確認是上市/上櫃股票或 ETF、日線或分 K、資料延遲與成交量範圍；將 RSI<30、前20根均量2倍等語義轉成可檢查公式。補充執行契約：記錄股票池版本、行情來源、交易日、除權息處理、可得時間與公式分母；保留缺資料標的。",
           "uses": [],
           "outputs": [
             "研究股票池",
-            "價格/量能欄位與閾值"
+            "價格/量能欄位與閾值",
+            "時間點／股票池／公式契約"
           ],
-          "gate": "資料來源、時間週期與篩選條件明確；不因有訊號宣稱反彈"
+          "gate": "資料來源、時間週期與篩選條件明確；不因有訊號宣稱反彈 補充：不使用未來才可得的資料，不以訊號證明反彈。"
         },
         {
           "id": "scan",
           "title": "Generate Candidates with Supported Screener",
-          "purpose": "基本條件先用 Stock Screener，自訂 Pine 指標需 Pine Screener 且符合支援的 Watchlist/plots/時間框架限制",
+          "purpose": "基本條件先用 Stock Screener，自訂 Pine 指標需 Pine Screener 且符合支援的 Watchlist/plots/時間框架限制。補充執行契約：依實際方案與支援條件驗證掃描器，保存候選、時間、查詢版本及未涵蓋範圍。",
           "uses": [
             {
               "type": "resource",
@@ -178435,14 +178710,15 @@
           ],
           "outputs": [
             "候選股票及日期",
-            "篩選規則版本"
+            "篩選規則版本",
+            "掃描回執及支援限制"
           ],
-          "gate": "依實際 TradingView 方案與可選市場確認支持，沒有掃描則不偽稱結果"
+          "gate": "依實際 TradingView 方案與可選市場確認支持，沒有掃描則不偽稱結果 補充：未執行或不支援時標記 UNVERIFIED，不虛構候選。"
         },
         {
           "id": "build-indicator",
           "title": "Generate & Compile Pine Script Indicator",
-          "purpose": "用 AI 產生 Pine v6 Indicator、排除當根的歷史均量，確保收盤確認後觸發並可在 Pine Screener 輸出",
+          "purpose": "用 AI 產生 Pine v6 Indicator、排除當根的歷史均量，確保收盤確認後觸發並可在 Pine Screener 輸出。補充執行契約：用固定輸入及已知預期核對指標公式、資料窗口、訊號時點與重繪行為。",
           "uses": [
             {
               "type": "prompt",
@@ -178451,14 +178727,15 @@
           ],
           "outputs": [
             "指標碼、編譯與跨股票/時間週期檢查",
-            "Signal plots"
+            "Signal plots",
+            "編譯與歷史／即時差異測試"
           ],
-          "gate": "實際在 Pine Editor 編譯並核對至少數個歷史及即時條件，沒有執行則記為 UNVERIFIED"
+          "gate": "實際在 Pine Editor 編譯並核對至少數個歷史及即時條件，沒有執行則記為 UNVERIFIED 補充：實際版本與結果可回查；編譯成功不代表策略有效。"
         },
         {
           "id": "chart-confirm",
           "title": "Confirm Structure & Optional External Evidence",
-          "purpose": "對候選檢查支撐/壓力、量價止跌、突破後持續性、族群同步表現；法人籌碼／營收另取得可靠資料，不能從 K 棒推論",
+          "purpose": "對候選檢查支撐/壓力、量價止跌、突破後持續性、族群同步表現；法人籌碼／營收另取得可靠資料，不能從 K 棒推論。補充執行契約：將圖表觀察、外部籌碼或營收資料分開記錄來源、發布時點及限制；不以 K 棒推論未知事實。",
           "uses": [
             {
               "type": "resource",
@@ -178467,14 +178744,15 @@
           ],
           "outputs": [
             "逐股觀察紀錄",
-            "外部數據來源與缺口"
+            "外部數據來源與缺口",
+            "觀察／來源／假設矩陣"
           ],
-          "gate": "從訊號轉為候選假設；不將未經驗證的籌碼情報當真"
+          "gate": "從訊號轉為候選假設；不將未經驗證的籌碼情報當真 補充：缺來源標記未知，訊號只作研究候選。"
         },
         {
           "id": "strategy-test",
           "title": "Define Entries/Exits & Backtest",
-          "purpose": "明確進出場、停損、成交成本、交易品種、漲跌停／流動性及模擬成交假設，獨立建立 strategy() 並執行 Strategy Tester",
+          "purpose": "明確進出場、停損、成交成本、交易品種、漲跌停／流動性及模擬成交假設，獨立建立 strategy() 並執行 Strategy Tester。補充執行契約：固定入出場規則、樣本分割及模擬成本與成交限制；保存逐筆結果與假設。",
           "uses": [
             {
               "type": "prompt",
@@ -178483,20 +178761,22 @@
           ],
           "outputs": [
             "策略規則",
-            "回測報告與逐筆交易資料"
+            "回測報告與逐筆交易資料",
+            "回測版本、成交假設及資料清冊"
           ],
-          "gate": "進場時點可達成、成本稅費已配置，無 lookahead/repaint 的有利偏差"
+          "gate": "進場時點可達成、成本稅費已配置，無 lookahead/repaint 的有利偏差 補充：排除資料洩漏、不可達成交及重繪偏差；未驗不得宣稱績效。"
         },
         {
           "id": "review-robustness",
           "title": "Validate Robustness and Archive",
-          "purpose": "以不同期間/股票/族群、樣本外與成本敏感度檢查策略穩健性，整理交易數、勝率、Profit Factor、最大回撤、相對比較與不足",
+          "purpose": "以不同期間/股票/族群、樣本外與成本敏感度檢查策略穩健性，整理交易數、勝率、Profit Factor、最大回撤、相對比較與不足。補充執行契約：按不同時段、標的、成本及樣本外檢查不確定性，保留失敗結果、樣本量及比較限制。",
           "uses": [],
           "outputs": [
             "OOS/敏感度檢查",
-            "研究筆記與可複現版本"
+            "研究筆記與可複現版本",
+            "敏感度、OOS、限制與重現資料"
           ],
-          "gate": "沒有足夠交易和樣本外驗證不能宣稱策略獲利；未自動下單"
+          "gate": "沒有足夠交易和樣本外驗證不能宣稱策略獲利；未自動下單 補充：結果不構成獲利保證，不自動下單；缺證維持研究狀態。"
         }
       ],
       "resourceRefs": [
@@ -178577,6 +178857,55 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "source",
+          "resourceRefs",
+          "promptRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "resourceRefs",
+            "promptRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -178585,24 +178914,25 @@
       "entityType": "workflow",
       "title": "pstack Verification First — Change → Drive → Evidence → Fix → Retest",
       "goal": "讓 Coding Agent 在有人設定 Acceptance Criteria 與權限邊界後，自行反覆操作真實 App、發現問題並重測，減少每輪都要人類手動點測的瓶頸。",
-      "problem": "Agent 只根據程式碼說『修好了』，人仍須逐次開 App 點測，導致多 Agent 並行變成排隊等待人工 QA；測試工具和 Feature Map 也會隨版本漂移。",
-      "solutionStrategy": "先由人決定功能目標、不可破壞的使用者行為與安全邊界，再建立 Project Verification Skill、Feature Map 和可機器讀取的控制工具；Agent 以 App 實際行為收集證據，不符則修改後重跑同路徑；專案功能變動時重新維護驗證資料與工具。",
+      "problem": "Agent 只根據程式碼說『修好了』，人仍須逐次開 App 點測，導致多 Agent 並行變成排隊等待人工 QA；測試工具和 Feature Map 也會隨版本漂移。 自主驗收須有獨立預期值、隔離資料與實際操作證據；不能為了通過而修改驗收標準。",
+      "solutionStrategy": "先由人決定功能目標、不可破壞的使用者行為與安全邊界，再建立 Project Verification Skill、Feature Map 和可機器讀取的控制工具；Agent 以 App 實際行為收集證據，不符則修改後重跑同路徑；專案功能變動時重新維護驗證資料與工具。 以版本化 Feature Map 及可重現的操作工具進行修改、觀察、修正、重跑；不符條件即阻擋並保留原證據。",
       "stages": [
         {
           "id": "acceptance",
           "title": "Define Acceptance & Test Boundary",
-          "purpose": "人類確認目標、不可壞掉的功能、測試帳號、隔離資料與可執行權限；不能用 Agent 猜測代替驗收標準",
+          "purpose": "人類確認目標、不可壞掉的功能、測試帳號、隔離資料與可執行權限；不能用 Agent 猜測代替驗收標準。補充執行契約：固定需求版本、候選環境、測試資料、重要不變條件及可操作範圍，指定每項驗收預期值。",
           "uses": [],
           "outputs": [
             "Acceptance Criteria",
-            "隔離驗證範圍"
+            "隔離驗證範圍",
+            "案例 ID、預期結果與權限矩陣"
           ],
-          "gate": "Criteria 具體可觀察；不使用未授權正式資料"
+          "gate": "Criteria 具體可觀察；不使用未授權正式資料 補充：不可觀察或未核准的操作先釐清；驗收標準不能由實作者自行放寬。"
         },
         {
           "id": "bootstrap",
           "title": "Create Verification Skill & Feature Map",
-          "purpose": "使用 pstack generator 盤點 App、沿用現有測試工具，產生 Launch/Doctor/Drive/Evidence/Cleanup 與 Feature Map，實測一條功能路徑",
+          "purpose": "使用 pstack generator 盤點 App、沿用現有測試工具，產生 Launch/Doctor/Drive/Evidence/Cleanup 與 Feature Map，實測一條功能路徑。補充執行契約：核對實際 Host、工具能力及版本；將功能對應來源、入口、操作、預期、證據與清理方式。",
           "uses": [
             {
               "type": "skill",
@@ -178612,25 +178942,27 @@
           "outputs": [
             "Project Verification SKILL.md",
             "Feature Map",
-            "測試 Helper/CLI"
+            "測試 Helper/CLI",
+            "Feature／來源／真實操作／證據對照"
           ],
-          "gate": "至少一條路徑實測，未執行者不能標記 PASS"
+          "gate": "至少一條路徑實測，未執行者不能標記 PASS 補充：至少一條實際路徑通過且其餘未測清楚標明；不假設示例 CLI 可執行。"
         },
         {
           "id": "change-drive",
           "title": "Change and Drive Real App",
-          "purpose": "按需求修改程式，使用隔離實例操作完整使用者路徑，而不是僅讀程式或觸發 Test-only API",
+          "purpose": "按需求修改程式，使用隔離實例操作完整使用者路徑，而不是僅讀程式或觸發 Test-only API。補充執行契約：以核准分支、隔離實例及測試帳號執行真實操作，保存版本、命令、前置狀態與實際輸出。",
           "uses": [],
           "outputs": [
             "修改版本",
-            "真正的使用者操作紀錄"
+            "真正的使用者操作紀錄",
+            "候選 SHA、操作時間與環境證據"
           ],
-          "gate": "Doctor 正常、變更明確、沒有誤操作共享實例"
+          "gate": "Doctor 正常、變更明確、沒有誤操作共享實例 補充：共享狀態或權限未知即停止；不得用測試 API 假裝使用者完成。"
         },
         {
           "id": "evidence-compare",
           "title": "Compare Observed Evidence to Acceptance",
-          "purpose": "同時檢查 UI、Log、回應及 DB/持久副作用；以 Todo 新增並 Reload 為例，確認恰好新增一筆且原資料不變",
+          "purpose": "同時檢查 UI、Log、回應及 DB/持久副作用；以 Todo 新增並 Reload 為例，確認恰好新增一筆且原資料不變。補充執行契約：以預期值比對畫面、回應、資料讀回、日誌及必要拒絕案例，記錄差異與根因候選。",
           "uses": [
             {
               "type": "prompt",
@@ -178639,25 +178971,27 @@
           ],
           "outputs": [
             "PASS/FAIL/UNVERIFIED",
-            "Screenshot/Log/狀態證據"
+            "Screenshot/Log/狀態證據",
+            "逐案例證據及 PASS／FAIL／UNVERIFIED 判定"
           ],
-          "gate": "PASS 必須有可回查的觀測，無法執行不得假裝通過"
+          "gate": "PASS 必須有可回查的觀測，無法執行不得假裝通過 補充：無實際讀回或斷言不符不得 PASS；畫面成功不代替持久化。"
         },
         {
           "id": "fix-retest",
           "title": "Fix & Rerun, Preserve Artifacts",
-          "purpose": "未通過則定位原因、修正後重跑同一驗證流程並保留 Evidence；Cleanup 不能刪除已產生的證據",
+          "purpose": "未通過則定位原因、修正後重跑同一驗證流程並保留 Evidence；Cleanup 不能刪除已產生的證據。補充執行契約：依根因做最小修正，重新執行同案例及受影響回歸；控制重試上限並保存失敗與清理結果。",
           "uses": [],
           "outputs": [
             "修復及重測記錄",
-            "存留的驗證證據"
+            "存留的驗證證據",
+            "修正前後版本、重跑及清理證據"
           ],
-          "gate": "需以重測證明，而非單次程式碼審查"
+          "gate": "需以重測證明，而非單次程式碼審查 補充：超出範圍、反覆失敗或未知副作用轉人工；不得刪證據或改標準。"
         },
         {
           "id": "maintain",
           "title": "Maintain Verification Map After App Changes",
-          "purpose": "App 增改功能或驗證工具發生漂移時，對所有 Map Feature 完成 Source 與 Live 覆蓋；僅調整驗證資料/工具，不以文件修正掩蓋產品 Bug",
+          "purpose": "App 增改功能或驗證工具發生漂移時，對所有 Map Feature 完成 Source 與 Live 覆蓋；僅調整驗證資料/工具，不以文件修正掩蓋產品 Bug。補充執行契約：依 App／工具新版本核對所有 Feature 的 Source／Live 覆蓋，標記新增、移除、漂移與阻擋。",
           "uses": [
             {
               "type": "skill",
@@ -178666,9 +179000,10 @@
           ],
           "outputs": [
             "clean/changed/blocked",
-            "更新後的 Feature Map 或未能驗證報告"
+            "更新後的 Feature Map 或未能驗證報告",
+            "版本化覆蓋矩陣及未驗清冊"
           ],
-          "gate": "涵蓋所有 Feature；必要時最多一筆 Verified PR"
+          "gate": "涵蓋所有 Feature；必要時最多一筆 Verified PR 補充：產品缺陷保留待修，不以文件或測試鬆綁掩蓋；無證據不標 verified。"
         }
       ],
       "resourceRefs": [
@@ -178750,6 +179085,57 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "source",
+          "resourceRefs",
+          "skillRefs",
+          "promptRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "resourceRefs",
+            "skillRefs",
+            "promptRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -179106,41 +179492,43 @@
       "entityType": "workflow",
       "title": "Zeabur OSS｜AI Agent SSH 安裝、自架部署計畫審批與診斷",
       "goal": "由 Claude Code、Codex 等 AI Agent 協助使用者在自己控制的 Linux 主機上安全安裝 Zeabur OSS，保留明確的人工作業授權、Release 驗證與首位叢集管理員註冊權。",
-      "problem": "在 Linux 伺服器上建立 Kubernetes 與 Zeabur 管理介面涉及 SSH、網域、憑證、Release 簽章、資源檢查與安裝診斷，對不熟 Linux／DevOps 的使用者門檻高且誤操作風險大。",
-      "solutionStrategy": "將安裝拆成主機準備、SSH 金鑰登入、完整 Release 驗證、網域與設定檔、plan 人工批准、apply 安裝、doctor 診斷、使用者自行建立首位管理員。對任何驗證失敗、權限不足、危險變更或未核准行動採 Fail Closed。",
+      "problem": "在 Linux 伺服器上建立 Kubernetes 與 Zeabur 管理介面涉及 SSH、網域、憑證、Release 簽章、資源檢查與安裝診斷，對不熟 Linux／DevOps 的使用者門檻高且誤操作風險大。 安裝器、環境與網路條件會隨版本改變；服務啟動不等於安全可用或已完成管理員註冊。",
+      "solutionStrategy": "將安裝拆成主機準備、SSH 金鑰登入、完整 Release 驗證、網域與設定檔、plan 人工批准、apply 安裝、doctor 診斷、使用者自行建立首位管理員。對任何驗證失敗、權限不足、危險變更或未核准行動採 Fail Closed。 維持主機授權、來源完整性驗證、核准計畫、安裝診斷及本人註冊的分層 Gate；既有叢集或正式環境另審。",
       "stages": [
         {
           "id": "stage-1",
           "title": "確認安裝目標與主機條件",
-          "purpose": "確認擁有主機管理權、可用 Linux amd64/arm64、至少 4 GiB RAM（團隊安裝）、磁碟空間與連接埠；選擇測試或正式環境",
+          "purpose": "確認擁有主機管理權、可用 Linux amd64/arm64、至少 4 GiB RAM（團隊安裝）、磁碟空間與連接埠；選擇測試或正式環境。補充執行契約：記錄主機所有權、OS／架構、資源、現有服務、網路、備份及測試／正式環境；依實際版本核對最低要求。",
           "uses": [],
           "unresolvedUses": [
             "Cloud VPS or existing Linux host"
           ],
           "outputs": [
             "主機檢查表",
-            "安裝風險與預算"
+            "安裝風險與預算",
+            "版本化主機基準與備份可用性"
           ],
-          "gate": "未確認管理授權、主機條件或備份前不得開始安裝。"
+          "gate": "未確認管理授權、主機條件或備份前不得開始安裝。 補充：不確定相容性或未核准主機不得安裝；既有叢集先檢查影響。"
         },
         {
           "id": "stage-2",
           "title": "設定 SSH 金鑰登入",
-          "purpose": "使用者在本機生成或選擇 SSH 金鑰，於主機安全設置公鑰，測試可正常登入及使用 sudo",
+          "purpose": "使用者在本機生成或選擇 SSH 金鑰，於主機安全設置公鑰，測試可正常登入及使用 sudo。補充執行契約：由使用者管理私鑰、主機身分及登入權；核對可信主機指紋與最小 sudo 範圍。",
           "uses": [],
           "unresolvedUses": [
             "SSH client and key",
             "Claude Code or Codex"
           ],
           "outputs": [
-            "SSH 連線測試結果"
+            "SSH 連線測試結果",
+            "登入驗收與權限紀錄（不含秘密）"
           ],
-          "gate": "不將私鑰、主機密碼或憑證交給外部模型或寫入公開日誌。"
+          "gate": "不將私鑰、主機密碼或憑證交給外部模型或寫入公開日誌。 補充：主機身分或權限未知即停止，不傳送私鑰、密碼或 token。"
         },
         {
           "id": "stage-3",
           "title": "下載及驗證官方 Installer",
-          "purpose": "從 zeabur-oss/zeabur 官方 Release 選擇 linux-amd64/arm64 安裝包；核對 SHA256SUMS 的簽章、檔案雜湊及建置來源",
+          "purpose": "從 zeabur-oss/zeabur 官方 Release 選擇 linux-amd64/arm64 安裝包；核對 SHA256SUMS 的簽章、檔案雜湊及建置來源。補充執行契約：依官方當前版本核對 Release、架構、簽章信任來源、雜湊與 provenance，保存驗證結果。",
           "uses": [
             {
               "type": "resource",
@@ -179152,14 +179540,15 @@
           ],
           "outputs": [
             "版本／架構／校驗值",
-            "簽章及 provenance 驗證結果"
+            "簽章及 provenance 驗證結果",
+            "固定版本、來源及完整性證據"
           ],
-          "gate": "所有來源和完整性驗證均通過才執行；失敗立即停止，不得降級驗證。"
+          "gate": "所有來源和完整性驗證均通過才執行；失敗立即停止，不得降級驗證。 補充：任一必要驗證失敗立即停止，不以替代下載來源或跳過驗證放行。"
         },
         {
           "id": "stage-4",
           "title": "配置網域與安裝設定",
-          "purpose": "使用者決定 Zeabur 與 Identity 的兩個網域；沒有網域可依官方文件使用 sslip.io；私有主機採 local mode；寫入 /etc/zeabur-installer/config.yaml",
+          "purpose": "使用者決定 Zeabur 與 Identity 的兩個網域；沒有網域可依官方文件使用 sslip.io；私有主機採 local mode；寫入 /etc/zeabur-installer/config.yaml。補充執行契約：依實際版本、使用場景與核准網域規劃 DNS、TLS、入口、憑證保護及設定差異；保留原配置。",
           "uses": [],
           "unresolvedUses": [
             "DNS/sslip.io",
@@ -179167,28 +179556,30 @@
           ],
           "outputs": [
             "config.yaml",
-            "域名與網路計畫"
+            "域名與網路計畫",
+            "遮罩設定、網路及憑證驗收清單"
           ],
-          "gate": "確認 DNS、HTTPS、網路入口、資料保護及埠使用與預期一致。"
+          "gate": "確認 DNS、HTTPS、網路入口、資料保護及埠使用與預期一致。 補充：未確認網路公開範圍或資料保護不套用；不曝光秘密。"
         },
         {
           "id": "stage-5",
           "title": "產生 Plan 並取得核准",
-          "purpose": "執行 sudo zeabur-installer plan，將所有變更、失敗檢查及警告以簡明語句列給使用者",
+          "purpose": "執行 sudo zeabur-installer plan，將所有變更、失敗檢查及警告以簡明語句列給使用者。補充執行契約：核對計畫與主機、版本、設定雜湊、風險、費用及回復方案，取得有效人工批准。",
           "uses": [],
           "unresolvedUses": [
             "zeabur-installer plan"
           ],
           "outputs": [
             "計畫與風險摘要",
-            "使用者授權記錄"
+            "使用者授權記錄",
+            "批准版本、計畫差異與回復基準"
           ],
-          "gate": "使用者明確核准前不得執行 apply；檢查失敗時需修正及重新顯示計畫。"
+          "gate": "使用者明確核准前不得執行 apply；檢查失敗時需修正及重新顯示計畫。 補充：核准後變更任何關鍵設定須重做 plan 及批准，不能跳過失敗檢查。"
         },
         {
           "id": "stage-6",
           "title": "安裝與診斷",
-          "purpose": "使用已核准設定執行 sudo zeabur-installer apply；如出錯先查明並在同一設定下重試；最後執行 doctor",
+          "purpose": "使用已核准設定執行 sudo zeabur-installer apply；如出錯先查明並在同一設定下重試；最後執行 doctor。補充執行契約：僅於批准範圍安裝，保存實際狀態、版本及診斷；檢查失敗先回查，必要時依批准回復。",
           "uses": [],
           "unresolvedUses": [
             "zeabur-installer apply",
@@ -179197,14 +179588,15 @@
           "outputs": [
             "安裝結果",
             "診斷報告",
-            "服務網址"
+            "服務網址",
+            "實際安裝／健康檢查／回復及未驗項"
           ],
-          "gate": "若需要改變原核准範圍、額外付費或危險修復，重新要求使用者審批。"
+          "gate": "若需要改變原核准範圍、額外付費或危險修復，重新要求使用者審批。 補充：未知副作用不盲目重試；未驗服務或安全狀態不宣稱部署完成。"
         },
         {
           "id": "stage-7",
           "title": "由使用者註冊首位管理員",
-          "purpose": "Agent 只將首位管理員註冊網址原樣提供使用者，使用者親自以瀏覽器開啟並註冊 Passkey",
+          "purpose": "Agent 只將首位管理員註冊網址原樣提供使用者，使用者親自以瀏覽器開啟並註冊 Passkey。補充執行契約：以私密方式交付初始註冊資訊，由使用者本人完成 Passkey 與管理員操作；核對後續維護與備份責任。",
           "uses": [],
           "unresolvedUses": [
             "Zeabur Identity",
@@ -179212,9 +179604,10 @@
           ],
           "outputs": [
             "完成的管理員註冊",
-            "後續維護與備份建議"
+            "後續維護與備份建議",
+            "本人確認及維護／備份交接（不含初始連結）"
           ],
-          "gate": "Agent 不得點開或使用初始管理連結，也不能代註冊 Passkey；連結不應公開或記錄在可共享檔案中。"
+          "gate": "Agent 不得點開或使用初始管理連結，也不能代註冊 Passkey；連結不應公開或記錄在可共享檔案中。 補充：Agent 不開啟註冊連結、不代建管理員；未獲本人確認保持待驗。"
         }
       ],
       "acceptanceCriteria": [
@@ -179296,6 +179689,51 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "source",
+          "resourceRefs"
+        ],
+        "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "resourceRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "none",
+          "reason": "原 Workflow 無正式 Concept 引用，保留現況，不因相似性新增關聯。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     }
   ]
