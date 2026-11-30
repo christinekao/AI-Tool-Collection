@@ -103,11 +103,11 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 8 | `IMG_0995.JPG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
 | 9 | `IMG_1056.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 10 | `IMG_1058.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 11 | `IMG_1059.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
+| 11 | `IMG_1059.JPG` | Context、Skill 與記憶 | 記憶保存稱呼、偏好與背景；Skill 保存完成任務的步驟、範例與輸出格式。見 [Context Governance](../data/concepts/context-governance.json)。 |
 | 12 | `IMG_1088.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 13 | `IMG_1096.JPG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 14 | `IMG_1169.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 15 | `IMG_1170.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
+| 13 | `IMG_1096.JPG` | 程式庫索引、Git 與驗收 | 圖中兩個 worktree 各有分支與工作目錄；另一例中多個 Session 共用同一工作目錄。平行修改前先確認各 Session 指向的路徑，以免互相覆寫。 |
+| 14 | `IMG_1169.PNG` | Agent 工作環境與 Harness | 以報表規則、資料檢索、模型判讀及動態工具選擇說明選型。見 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。 |
+| 15 | `IMG_1170.PNG` | Agent 工作環境與 Harness | 同組四層應用對照表，與第 14 張合併收錄於 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。 |
 | 16 | `IMG_1196.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 17 | `IMG_1197.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 18 | `IMG_1198.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
