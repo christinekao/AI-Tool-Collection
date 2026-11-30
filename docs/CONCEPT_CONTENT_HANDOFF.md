@@ -1,3 +1,11 @@
+# Workflow Quality Review 01（2026-11-30）
+
+- #179 主線全部成功；#180 四項 CI 成功、合併 573ffdf14ad395623a34ca426b4559f513797a95；#181 已對齊 main 至 b7a1d835565a635ca9de3a523b311e81f708953a 待重驗；#182 docs-only 暫疊 #181。
+- [第一批](WORKFLOW_QUALITY_REVIEW_01_20261130.md)：六筆、27階段，補 problem／strategy／purpose／outputs／gate，原 stage ID／順序／uses／正式引用保留；新增結構與18頁瀏覽器驗收，待 CI。Workflow 6/36提交（PR建立後）、0/36合併；Combination 15/17合併。
+- 下一批 B 四筆：generative-ui-stack、ai-vector-asset-code-stack、reference-agent-implementation、agentic-video-production-stack。依序合併前批；第三方工具、獨立閱讀與正式站另驗，19圖、733雙向證據、443候選不變。
+
+---
+
 # Combination Final Review（2026-11-30）
 
 - #178 主線 P1／Live 與 Pages 成功；#179 四項 CI 成功並合併 6a232ef7e376bf478402ae7385b1c1b433fbc4f1；#180 對齊 main 至 259086be9edcdd135edb11e93183962f1a940836，新 unit 待驗；#181 修正後四項 CI 成功，待前批合併。

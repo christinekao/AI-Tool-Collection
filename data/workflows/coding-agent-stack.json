@@ -4,44 +4,57 @@
   "entityType": "workflow",
   "title": "低成本 Coding Agent Stack",
   "goal": "降低 coding agent 的模型與 context 成本，同時保留 fallback 與可用性。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "模型選擇、重複讀取程式碼及大量命令輸出會增加成本，但降價或縮短輸入也可能損害正確性並導致更多返工。",
+  "solutionStrategy": "固定可重現的任務集與品質基線，依序控制模型選型、讀取範圍及命令輸出；最後以同任務實際費用、延遲與驗收結果比較，不預設節省。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Route Cost-aware Models",
-      "purpose": "OmniRoute：優先路由到低成本／免費模型並處理 quota fallback",
+      "purpose": "輸入代表性 coding 任務、基準模型、版本、驗收標準及成本限制；OmniRoute 為候選，核對模型工具能力、quota、價格及備援。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "固定任務與 baseline 設定",
+        "候選路由及預算／fallback 表"
+      ],
+      "gate": "候選須可處理相同任務與工具，價格及授權未確認不宣稱免費；超預算或備援不可用則停止。"
     },
     {
       "id": "stage-2",
       "title": "Reduce Code Context",
-      "purpose": "Graft：避免把整份大型程式碼塞入 context",
+      "purpose": "依任務與 repo SHA 列必要檔案、符號、相關測試及讀取範圍；Graft 為 scoped view 候選，保留原文回查位置。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "Context 讀取清單與來源定位",
+        "讀取量／截斷／缺失紀錄"
+      ],
+      "gate": "摘要與 outline 不得省略錯誤路徑、限制或關鍵程式碼；缺失時回讀原文，不依摘要猜測。"
     },
     {
       "id": "stage-3",
       "title": "Compress Shell Output",
-      "purpose": "RTK：壓縮 shell output",
+      "purpose": "對 lint、test、git 等命令使用核准的輸出過濾方式（RTK 候選），保留完整原始 stdout/stderr、退出碼及版本。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "原始命令紀錄及精簡輸出",
+        "過濾前後量測與失敗斷言對照"
+      ],
+      "gate": "精簡結果可回查原文且不隱藏錯誤、退出碼或必要證據；不符時改用完整輸出。"
     },
     {
       "id": "stage-4",
       "title": "Execute Coding Task",
-      "purpose": "Codex / coding agent：執行實際任務",
+      "purpose": "使用 Codex 或核准 coding Host 執行相同任務集，保存 diff、測試、模型實際帳單、重試、延遲及人工作業量。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "可重現 baseline／candidate 結果",
+        "費用、品質、重試與延遲比較",
+        "採用或回復決策"
+      ],
+      "gate": "必要品質不得退化；只有實測同口徑成本才可宣稱節省，缺帳單或失敗結果標未證，保留基準方案。"
     }
   ],
   "combinationRefs": [
@@ -82,5 +95,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：capability-cost-routing、context-governance、progressive-context-recall；原正式引用保留，不新增 Graph Edge。"
+    },
+    "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+    }
   }
 }

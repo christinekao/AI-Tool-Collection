@@ -4,49 +4,62 @@
   "entityType": "workflow",
   "title": "Cross-Agent Continuity Stack",
   "goal": "讓 Claude Code、Codex、OpenCode 等不同 coding agents 可以自由切換，仍保留 project memory、handoff、模型 routing 與平行執行能力，不需要人類手動搬 context。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "切換 Agent、機器或 Session 後，工作目錄、權限、決策、尚未完成的任務與有效證據可能不同步，模型備援無法自行解決狀態交接。",
+  "solutionStrategy": "維護有版本的專案狀態及工作區識別，先回查當前有效交接才接手，再於收尾更新並由接收者確認；工具、模型及權限分別核對，不承諾全自動跨 Host 接續。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Capture Shared Memory",
-      "purpose": "ai-memory：自動 capture 工作脈絡並建立跨 Agent / 跨機器的 shared project memory",
+      "purpose": "從核准 repo、當前任務、決策、改動、失敗與實測證據建立最小共享記憶；ai-memory 為 capture/recall 候選，跨機同步另驗。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "版本化專案記憶與來源索引",
+        "任務／決策／失敗／證據清單"
+      ],
+      "gate": "原文可回查且記憶與當前 commit 對應；敏感資料不得未經核准外送，過期或衝突標記待解。"
     },
     {
       "id": "stage-2",
       "title": "Manage Agent Sessions",
-      "purpose": "Orca：管理多個 Agent session、worktree 與長時間執行狀態",
+      "purpose": "使用 Orca 或核准工作區管理方式列 Session、worktree、branch、owner、執行與副作用狀態；回查是否有未結束任務。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "Session／工作區／owner 清冊",
+        "執行中／未知副作用清單"
+      ],
+      "gate": "確認接手位置及所有權；未結束或未知外部操作先回查，避免重跑或覆寫。"
     },
     {
       "id": "stage-3",
       "title": "Route Model Providers",
-      "purpose": "OmniRoute：依成本、quota 與可用性切換模型 / provider",
+      "purpose": "按任務與核准預算選 Host/模型，OmniRoute 為模型路由候選；核對實際模型能力、quota、工具、資料政策與權限。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "Host／模型選擇及備援記錄",
+        "工具與權限差異表"
+      ],
+      "gate": "模型切換不代表 Session 或工具權限移轉；未確認接手 Host 的能力時保留人工處理或停止。"
     },
     {
       "id": "stage-4",
       "title": "Execute Agent Work",
-      "purpose": "Claude / Codex / OpenCode：依角色執行 implementation、analysis 或 review",
+      "purpose": "Claude、Codex、OpenCode 等僅為原記錄的 Host 選項；接手時依實際入口讀取最新交接、核對 repo SHA、任務範圍及未完成證據，再執行已核准 implementation／analysis／review。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "接收確認及基準版本",
+        "實際操作、diff 與測試紀錄",
+        "阻擋事項與接續位置"
+      ],
+      "gate": "接手者可說明目前目標、有效狀態與下一步；不相符先回查或請求核准，不依聊天摘要直接執行。"
     },
     {
       "id": "stage-5",
       "title": "Handoff Context",
-      "purpose": "在每次 session 收尾或切換 Agent 前，將目前目標、已完成工作、改動檔案、驗證證據、尚未解決問題及下一步寫入版本化交接文件（例如 handoff.md）。由對應 Agent 的實際入口指令／專案規則明確要求讀取，必要時用具權限的 hook 更新；下一 Agent 僅讀取與任務相關的最新狀態，不依賴聊天歷史。",
+      "purpose": "在 Session 收尾或切換前更新版本化 handoff.md 或等價文件，保存目標、已完成、改動檔案、證據、失敗嘗試、open questions 及下一步。以對應 Host 實際入口規則明確要求讀取；具權限的 hook 僅在確認事件時更新，保留封存索引並按需讀取。",
       "uses": [],
       "unresolvedUses": [],
       "outputs": [
@@ -55,7 +68,7 @@
         "verification evidence",
         "next-step checklist"
       ],
-      "gate": "交接記錄包含來源時間／目前 Git commit／實測狀態；更新成功後重讀確認，避免過期狀態覆蓋新進度或把舊 session 當成目前狀態。",
+      "gate": "交接含來源時間、目前 Git commit 與實測狀態；寫入後重讀，接收者核對有效版本，防止重複 hook 或舊狀態覆蓋；缺接收證據不得宣稱自動續作成功。",
       "legacyPurpose": "handoff：下一個 Agent 直接接續架構、失敗嘗試、open questions 與目前工作狀態"
     }
   ],
@@ -97,5 +110,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：cross-agent-memory-portability、file-first-memory-source-of-truth、long-running-agent-operations；原正式引用保留，不新增 Graph Edge。"
+    },
+    "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+    }
   }
 }

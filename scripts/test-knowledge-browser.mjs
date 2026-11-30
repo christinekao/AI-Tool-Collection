@@ -313,6 +313,20 @@ try{
  }
  console.log('PASS: seventeen rebuilt Combination records show problem, rationale and alternatives in all three detail routes');
 
+ // Rebuilt workflow reading: preserve each stage's purpose, outputs and gate in all detail routes.
+ for(const id of ["agent-stack","coding-agent-stack","codebase-agent-context-stack","cross-agent-continuity-stack","long-running-agent-foundation-stack","spec-multi-agent-delivery-evidence-qa-stack"]){
+  const flow=JSON.parse(fs.readFileSync(path.join(root,'data/workflows',id+'.json'),'utf8'));
+  for(const [entry,route] of [['index.html','#/workflows/'],['v2.html','#/workflows/'],['knowledge.html','#/node/workflow/']]){
+   await send('Page.navigate',{url:origin+'/'+entry+route+id});
+   await waitFor('document.body.innerText.includes('+JSON.stringify(flow.solutionStrategy)+')','Workflow strategy '+entry+' '+id);
+   const read=await evaluate('document.body.innerText');
+   for(const stage of flow.stages){
+    for(const value of [stage.purpose,...stage.outputs,stage.gate])assert.ok(read.includes(value),entry+' '+id+' '+stage.id+' missing '+value);
+   }
+  }
+ }
+ console.log('PASS: six rebuilt Workflow records show all stage purposes, outputs and gates across three detail routes');
+
  // Knowledge source handoff must go to a separate Playground rather than embedding a builder.
  await send('Page.navigate',{url:origin+'/knowledge.html#/node/skill/frontend-design'});
  await waitFor('document.querySelector("#kg-playground-link")?.href.includes("seed=skill%3Afrontend-design")','Source to Playground deep link');

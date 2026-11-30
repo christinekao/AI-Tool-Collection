@@ -4,44 +4,57 @@
   "entityType": "workflow",
   "title": "大型 Codebase Agent Context Stack",
   "goal": "讓 coding agent 在大型專案中少重讀、少塞無關內容，又保有結構理解與持續記憶。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "大型 Repo 中符號關係、檔案內容及 CLI 證據分散且可能不同步，容易以舊索引或局部摘要推斷目前程式行為。",
+  "solutionStrategy": "以固定 Git 版本為主軸建立最小讀取範圍，利用圖譜定位再核對原始碼，以完整日誌及實際測試驗證修改；索引僅供候選定位。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Scope Code Context",
-      "purpose": "Graft：縮小結構化 code view",
+      "purpose": "輸入任務、repo 根目錄、commit、允許路徑與測試入口，使用 scoped read（Graft 候選）建立符號及檔案定位。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "repo／commit／path／symbol 範圍表",
+        "原文讀取 receipt 及未覆蓋清單"
+      ],
+      "gate": "確認工作區與版本；讀取超出權限、路徑不符或原文缺失時停止或回查，不用過期摘要。"
     },
     {
       "id": "stage-2",
       "title": "Recall Codebase Knowledge",
-      "purpose": "Codebase Memory MCP：保留 code graph / memory",
+      "purpose": "以 Codebase Memory MCP 候選查詢索引、符號依賴與變更影響，逐項對照當前 commit 原始碼及索引狀態。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "符號／依賴候選及原文證據",
+        "索引版本、狀態及缺漏清單"
+      ],
+      "gate": "queued/running 不視為索引完成；不支援語言、缺符號或過期時改用原文／靜態分析；圖譜不證實 runtime。"
     },
     {
       "id": "stage-3",
       "title": "Compress CLI Output",
-      "purpose": "RTK：壓縮高噪音 CLI output",
+      "purpose": "執行必要唯讀命令及測試，RTK 可候選精簡輸出；保存命令、工作目錄、退出碼、完整 stdout/stderr 與摘要映射。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "原始 CLI 日誌與精簡對照",
+        "失敗斷言及待查路徑"
+      ],
+      "gate": "摘要可定位原始證據；錯誤、截斷或退出碼不一致時回讀全文。"
     },
     {
       "id": "stage-4",
       "title": "Implement & Verify",
-      "purpose": "Codex：執行修改與驗證",
+      "purpose": "在已確認範圍內由 Codex 或核准 Host 修改；針對依賴、例外與回歸執行實際測試，再核對新 commit 及索引更新。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "diff、commit 與測試報告",
+        "影響範圍／未驗 runtime 清單",
+        "更新索引或失效紀錄"
+      ],
+      "gate": "必要測試與版本核對通過才採用；索引過期標失效，未驗部署或跨層行為保留未知。"
     }
   ],
   "combinationRefs": [
@@ -82,5 +95,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：codebase-knowledge-graph、context-governance、evidence-backed-agent-investigation；原正式引用保留，不新增 Graph Edge。"
+    },
+    "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+    }
   }
 }

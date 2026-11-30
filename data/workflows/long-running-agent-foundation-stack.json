@@ -4,44 +4,57 @@
   "entityType": "workflow",
   "title": "Long-running Agent Foundation Stack",
   "goal": "補齊長期運行 Agent 所需的三個基礎面：記憶可觀測、安全治理、以及可重現的歷史研究，讓 Agent 不只是會呼叫更多工具，而是能被檢查、被約束、被回溯。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "長時間執行的 Agent 可能累積錯誤記憶、忽略安全風險，或在歷史研究中混入當時不可得的資料。",
+  "solutionStrategy": "以任務風險與需求決定哪些治理檢查必須執行，將記憶、掃描及時點證據分開驗收，最後才確認 Runtime 整合與恢復；可不適用的階段須記理由。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Inspect Persistent Memory",
-      "purpose": "Memory Wiki：檢查 session history 與 Persistent Memory，確認 Agent 到底記得什麼",
+      "purpose": "輸入核准 profile、Session 範圍、記憶來源及版本，檢視持久記憶、來源與衝突。Hermes Memory Wiki 原庫已封存，遷移版待核對。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "記憶來源及 profile 清冊",
+        "過期／衝突／缺來源紀錄"
+      ],
+      "gate": "確認隔離與資料權限；未知記憶不得當權威，封存版不可視為現行相容，不能存取時記阻擋。"
     },
     {
       "id": "stage-2",
       "title": "Run Security Scans",
-      "purpose": "Snyk Plugin：在 code / dependency / container / IaC / SBOM 階段加入 security scan",
+      "purpose": "依目標 commit、核准路徑及風險選 code/dependency/container/IaC/SBOM 掃描；Snyk Plugin 為候選，先驗版本、掃描類型及資料外送政策。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "掃描範圍、版本及核准紀錄",
+        "實際 findings 與未覆蓋範圍"
+      ],
+      "gate": "必要掃描須有實際結果及人工裁決；未核准外送、重大未解風險或未知結果則停止，不以掃描完成證全面安全。"
     },
     {
       "id": "stage-3",
       "title": "Retrieve Point-in-time Evidence",
-      "purpose": "BackSearch：需要歷史研究或 backtest 時，以 as_of cutoff 取得當時可見的資料，避免未來資訊污染",
+      "purpose": "需要歷史研究時，以核准研究問題、as_of cutoff、來源及當時可得時間使用 BackSearch 候選檢索；保存原始版本及日期。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "時點查詢及來源清冊",
+        "截止條件與缺失／修訂紀錄"
+      ],
+      "gate": "核對資料當時可得，排除未來資訊；無法確認時保留未知；不適用時明列理由而非虛報通過。"
     },
     {
       "id": "stage-4",
       "title": "Integrate Hermes Runtime",
-      "purpose": "Hermes Agent：把這些能力放進同一個長期 Agent runtime / plugin workflow",
+      "purpose": "依前三階段結果確認 Hermes Agent 或其他核准 Runtime 的插件版本、schema、資料及工具權限，先用合成任務驗接入、取消、狀態恢復及失敗回查。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "Host／插件相容性與權限表",
+        "合成測試、恢復及停止證據",
+        "採用／阻擋與待驗限制"
+      ],
+      "gate": "必要安全、記憶及時間證據缺失或 Host 未實測，不得宣稱已整合；僅通過的範圍可採用，失敗回復或停用。"
     }
   ],
   "combinationRefs": [
@@ -81,5 +94,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：memory-observability、security-as-workflow-gate、point-in-time-retrieval、long-running-agent-operations；原正式引用保留，不新增 Graph Edge。"
+    },
+    "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+    }
   }
 }
