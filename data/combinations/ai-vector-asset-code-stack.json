@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "AI Vector Asset → Code Stack",
   "goal": "把 AI 產生的視覺資產保留成真正可編輯、可程式化與可動畫的 SVG，而不是停在一次性的 PNG。",
-  "problem": "",
-  "rationale": "",
+  "problem": "生成圖像可能只保留像素或難以修改的路徑；可縮放、局部可編輯、可動畫及符合 UI 契約須分別驗收。",
+  "rationale": "Arrow 2 的公開文件描述 SVG 生成、向量化及編輯；Codex 可在受控專案修改 SVG 或 React 元件；Motion.dev 提供必要動畫及 reduced motion；Stitch 可選作整體介面草稿與視覺對照，不等於 SVG 匯入支援。共同資產契約包含來源與使用權、viewBox、path／group ID、色彩角色、尺寸、可及名稱及外部依賴。原生 SVG 與點陣描摹的語意保真不同；匯入前檢查腳本、外部 URL、事件與字型，移除未核准內容。Motion 動效另定觸發、取消、清理及靜態替代。可重用於 Logo、Icon、Illustration 與響應式前端；生成品質、往返格式、Stitch 接入及費用未實測。",
   "members": [
     {
       "type": "resource",
@@ -64,5 +64,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "alternatives": [
+    "已有授權的 SVG 或人工向量工具可替代生成，須保留結構、來源及局部修改能力。",
+    "單純位移或淡入可用 CSS／原生動畫替代 Motion.dev；驗取消、清理及 reduced motion。",
+    "直接在既有 React 或 Web 頁面整合資產，不要求 Stitch；須核對實際縮放、互動與可及性。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "沿用同名 Workflow 及本庫已保存的成員局部來源；產品／Host 版本、格式、授權與跨工具實際整合尚未驗證。詳見第二批審查報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "與同名 Workflow、第一批及本批組合比對，僅補互補能力、資料格式、限制及候選替代，不複製 stages。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "保留原始 Tags；以現行受控詞彙核對，未新增或刪除。"
+    },
+    "classificationReason": "維持既有 Domain、用途及候選分類，不因相似名稱新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Combination 欄位，說明元件互補、相容性與替代，不重述執行順序。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "跨工具能力尚無實測契約，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關原理候選：editable-generative-assets、motion-interaction-layer、evidence-preserving-visual-abstraction、design-to-code-loop。保留正式 Typed References，不新增 Graph Edge。"
+    },
+    "riskNotes": "未實測第三方、未安裝、未外送資料或執行付費服務；素材、產品與格式授權及安全需獨立核對。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：合成 SVG 驗局部色彩及 path 修改、原結構保留、安全、縮放、動畫取消、靜態替代及實際瀏覽器渲染。 本庫 CI 與正式站另驗，不代表工具互通。"
+    }
   }
 }

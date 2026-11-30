@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "Generative UI Stack",
   "goal": "讓 Agent 不只輸出文字，而是依既有 design system 產生受控、可串流、可互動的 UI。",
-  "problem": "",
-  "rationale": "",
+  "problem": "設計草稿、可重用元件與模型產生的介面描述是不同產物；若直接渲染不可信輸出，可能出現未知元件、非法屬性、串流中斷或越權操作。",
+  "rationale": "OpenUI 提供元件定義、library、Prompt 與串流 parser 契約；shadcn/ui 是可納入自有 React 專案的元件原始碼候選。frontend-design 提供視覺設計規則，Stitch 可供草稿迭代，兩者不必同時使用，也不是執行期依賴。共用介面須定義 registry 名稱、型別化 props、root、事件、資料來源、錯誤與焦點狀態，將模型描述映射到實際元件；元件的 API、版本、樣式及授權須核對，不能直接假設 OpenUI 與 shadcn/ui 已接好。獨立應用 API 驗證副作用權限；合法 schema 不代表可信操作。適合動態表單、儀表板與 Agent 回應，不需生成時可用固定 UI。Stitch 匯出、串流 renderer 全鏈及整合未實測。",
   "members": [
     {
       "type": "resource",
@@ -61,5 +61,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "alternatives": [
+    "固定表單或既有元件庫可替代模型生成，保留相同資料及事件契約。",
+    "OpenUI 可候選替換為型別化描述與自有 renderer；須驗未知元件、非法 props、不完整串流及安全 fallback。",
+    "Stitch 與 frontend-design 可依是否需要視覺草稿或實作規則擇用；實際可及性及操作另驗。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "沿用同名 Workflow 及本庫已保存的成員局部來源；產品／Host 版本、格式、授權與跨工具實際整合尚未驗證。詳見第二批審查報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "與同名 Workflow、第一批及本批組合比對，僅補互補能力、資料格式、限制及候選替代，不複製 stages。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "保留原始 Tags；以現行受控詞彙核對，未新增或刪除。"
+    },
+    "classificationReason": "維持既有 Domain、用途及候選分類，不因相似名稱新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Combination 欄位，說明元件互補、相容性與替代，不重述執行順序。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "跨工具能力尚無實測契約，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關原理候選：constrained-generative-ui、component-primitives-design-system、explicit-visual-system、design-to-code-loop。保留正式 Typed References，不新增 Graph Edge。"
+    },
+    "riskNotes": "未實測第三方、未安裝、未外送資料或執行付費服務；素材、產品與格式授權及安全需獨立核對。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：合成元件 registry 測正常、未知元件、非法事件、串流取消、fallback、鍵盤及權限拒絕。 本庫 CI 與正式站另驗，不代表工具互通。"
+    }
   }
 }

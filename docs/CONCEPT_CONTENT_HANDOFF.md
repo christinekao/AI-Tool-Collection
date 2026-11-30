@@ -1,3 +1,11 @@
+# Combination Quality Review 02（2026-11-30）
+
+- #177 主線 P1、Live、Pages 成功，228圖解交叉驗收通過。#178 兩項原始 CI 失敗已修正，head 73a2fa2ad1ab4ed9b09a2993e2256cac87c414e8 待重驗，未合併。
+- [第二批](COMBINATION_QUALITY_REVIEW_02_20261130.md)：四筆 Combination、四筆同名 Workflow、17個不同 Resource 局部證據；累計10/17已提交（本批 PR 建立後），0/17合併；全保留原 goal 與正式引用，30頁閱讀測試待驗。先合併 #178，再無衝突對齊本批並重驗。
+- 下一批 C 五筆：stack、web-research-agent-stack、local-pii-ai-processing-loop、system-1-system-2-agent-routing-stack、stateful-repository-agent-automation-stack。Workflow 0/36，19圖、733雙向證據、443候選不變；獨立閱讀、正式站及第三方整合另驗。
+
+---
+
 # Combination 第一批 CI 修正（2026-11-30）
 
 - #177 主線 P1 46384962122、Live 46384962195、Pages 46384960713 均成功，228項正式站圖解矩陣通過。
