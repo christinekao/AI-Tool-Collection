@@ -4,7 +4,7 @@
   "entityType": "concept",
   "title": "AI Coding Tool Stack｜Coding Agent × ADE × Model Gateway × OpenSpec × ADR 的責任分層",
   "coreProblem": "AI 開發工具容易被全部稱為 Agent、Orchestrator 或 Harness，難以分辨誰實際修改程式、誰啟動和監督平行工作區、誰提供模型 API、誰管理需求與任務、誰保留架構決策理由，導致重複導入與責任混淆。",
-  "definition": "以五種互補責任理解 AI Coding 工具：Coding Agent／Harness 執行模型及工具；ADE／Workspace 管理會話、工作樹與協作；Model Gateway 管理模型 API 及已配置的路由；Spec／SDD 定義需求與驗收；Architecture Knowledge／ADR 保存重要決策背景與取捨。這是責任分類而非強制五層架構或固定執行順序，產品可能跨多種責任，亦不代表彼此相容。",
+  "definition": "以需求、架構決策、實際執行、協作工作區及模型存取五種互補責任理解 AI Coding 工具；這不是固定執行順序或強制五層架構。",
   "layers": [
     {
       "id": "coding-agent",
@@ -64,12 +64,12 @@
   ],
   "suggestedIntegration": "示意而非已驗證工具整合：需求 → 用 OpenSpec 撰寫 proposal/specs/design/tasks → Orca 建立多個 Git worktrees 並啟動 OMP/OpenCode/Codex/Claude Code → Coding Agent 執行改動與測試（可選擇透過 OpenRouter 接入模型，也可能直接連模型提供者）→ Orca 檢視 diff 並整合 → 將重要設計取捨記成 ADR，並以測試與交付驗收完成。",
   "solutionMethods": [
-    "由專案實際問題出發選擇必要責任；小型改動可只需 Agent、Spec 及測試，不為湊齊工具而增加 Gateway 或 ADE。",
-    "以 Spec 定義需求、限制、輸入輸出及 Definition of Done；ADR 另記重大設計選擇、替代方案、原因、後果及修訂狀態。",
-    "由 Coding Agent／Harness 處理推理、工具及受控程式修改；ADE 管理 workspace、Session、並行 worktree、交接與 Diff，不以活動狀態判定成果。",
-    "Model Gateway 按實際支援契約處理模型存取、Provider routing、fallback 或模型選擇；這些能力須分別確認，不能假設所有 Gateway 皆具備。",
-    "核對責任重疊、版本、模型認證、CLI、工作區、權限與資料外送；只在實際可互操作時宣稱整合成功。",
-    "以可回查的 Spec、ADR、Commit、Diff、獨立測試及回歸驗收交付；多 Agent 的數量、工具品牌或使用同一 Gateway 不等於品質。"
+    "由專案問題選必要責任；小型改動可只用 Agent、Spec 與測試，不強制加入 Gateway 或 ADE。",
+    "Spec 定義需求、限制、輸入輸出與 Definition of Done；ADR 保存重大選擇、替代方案、原因、後果及修訂狀態。",
+    "由 Coding Agent／Harness 受控執行；ADE 管理 Workspace、Session、並行 Worktree、交接及 Diff，活動狀態不代表成果。",
+    "按實際支援契約選用模型存取、Provider routing、fallback 或模型選擇，逐項核對 Gateway 能力。",
+    "核對責任重疊、版本、模型認證、CLI、工作區、權限及資料外送；產品跨責任不證相容。",
+    "交付時以 Spec、ADR、Commit、Diff、獨立測試及回歸驗收為據，不以 Agent 數量、品牌或共用 Gateway 判品質。"
   ],
   "tradeoffs": [
     "Orchestration 及多 Worktree 提高平行度，但帶來資源成本、衝突與整合審查負擔。",
@@ -187,10 +187,10 @@
     "示意：大型功能透過 Spec、隔離 Worktree 與 ADR 分別管理需求、執行和決策。"
   ],
   "validationQuestions": [
-    "是否依專案問題區分需求、決策、協作、模型存取與實際執行責任？",
-    "各產品實際支援的能力、重疊與不支援部分是否有來源及版本？",
-    "整合時是否核對工作區、模型、工具、資料政策與授權，而非只依分類？",
-    "是否能從 Spec 與 ADR 追到實際 Diff、驗收、測試及可回復版本？"
+    "是否依專案問題選擇必要責任，而非強制配置五種工具？",
+    "各產品的實際能力、責任重疊及不支援部分是否有來源及版本？",
+    "整合是否核對 Connector、CLI、工作區、模型認證、工具契約、資料政策及授權，並有實際互操作證據？",
+    "能否從 Spec 與 ADR 追到實際 Commit、Diff、獨立測試、回歸驗收及可回復版本？"
   ],
   "intakeReview": {
     "policyVersion": "1.0",
@@ -202,9 +202,12 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "validationQuestions"
       ],
-      "reason": "比對現存 Concept ID／標題，補充同一筆既有資料而非建立重複紀錄。"
+      "reason": "比對 Agent Architecture 六個 Concept 的獨立責任及既有圖解，整合重述並保留技術契約、正式身分與來源；逐項對照見第五批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
