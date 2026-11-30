@@ -173149,44 +173149,56 @@
       "entityType": "workflow",
       "title": "Agentic Video Production Stack",
       "goal": "把腳本、素材、剪輯與後製變成可由 Agent 編排的端到端影片工作流。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "腳本、付費素材工作、轉錄與剪輯工程缺乏一致版本及時間碼時，容易重複付費、誤刪字幕、無法匯入或交付不可播放的成片。",
+      "solutionStrategy": "以版本化腳本、素材 manifest、費用回執及時間碼管理媒體相依；分階段驗收素材、轉錄、剪輯工程及最終輸出，不推定工具可直接往返。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Orchestrate Video Production",
-          "purpose": "OpenMontage：research / script / media / edit / review / render orchestration",
+          "purpose": "以影片目的、腳本、受眾、交付格式、預算和素材權利建立分鏡及工作相依；OpenMontage 為編排候選。付費或外送前核准報價及資料範圍。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "腳本／分鏡版本及素材 manifest",
+            "預算、工作 ID、狀態及回執"
+          ],
+          "gate": "每項媒體任務有來源、權利與成本上限；逾時或未知狀態先回查，不重送付費工作。"
         },
         {
           "id": "stage-2",
           "title": "Design B-roll Concepts",
-          "purpose": "gbro-collage-broll：腳本拆 B-roll / collage 概念",
+          "purpose": "從核准腳本拆分 B-roll／collage 概念、鏡頭長度、畫面連續性與素材規格；gbro-collage-broll 為候選，可用自有素材替代。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "鏡頭清單及素材 ID／URI",
+            "首尾影格、時長、採用版本與權利紀錄"
+          ],
+          "gate": "素材可取得且與分鏡對應；缺權利、錯誤尺寸或未完成生成不得進入剪輯，保留替代方案。"
         },
         {
           "id": "stage-3",
           "title": "Validate Transcription",
-          "purpose": "Whisper Guard：語音轉錄品質防護",
+          "purpose": "以既有轉錄、原始音訊及時間碼為輸入，Whisper Guard 為靜音與重複規則候選而非完整轉錄器；人工複查疑似誤刪、專名與時間對齊。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "原始與修訂後轉錄",
+            "時間碼字幕及差異／人工覆核紀錄"
+          ],
+          "gate": "重要語句與時間碼可回查；未解誤刪或字幕偏移須修正，原始轉錄不得覆蓋。"
         },
         {
           "id": "stage-4",
           "title": "Polish & Deliver Video",
-          "purpose": "DaVinci Resolve：人工精修、調色、音訊與最終輸出",
+          "purpose": "以核准素材、剪輯清單及字幕組裝 NLE 工程；DaVinci Resolve 為候選，先驗交換格式、版本與 codec，再人工精修、調色、混音及渲染。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可重開的剪輯工程或已驗交換檔",
+            "成片、字幕、輸出規格與播放驗收紀錄"
+          ],
+          "gate": "重開工程並確認素材連結、字幕同步、音畫、幀率及成片播放；未核准素材或不相容格式阻擋交付，不宣稱自動匯入。"
         }
       ],
       "combinationRefs": [
@@ -173223,6 +173235,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination 及 Audit06 階段候選重構；沿用前次已保存局部來源審查，未重新實測產品、版本或整合。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段身份、順序與正式引用，將工具摘要改成執行、產物與驗收，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "保留既有 Tags，不增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途與分類證據；本輪僅完善執行階段、產物與驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用原 schema，以 purpose 說明輸入及執行，以 outputs、gate 記錄可回查產物與停止條件。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具未實測，不新增 Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：agentic-media-pipeline、editable-agentic-timeline、quality-gates-verification；不新增正式引用。"
+        },
+        "riskNotes": "第三方工具、費用、格式、權限、實際渲染及交付未實測；此為規劃驗收而非運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "先以自有或合成測試素材逐階段驗證正常、異常、回復及最終交付；本庫 CI 與正式站另驗。"
+        }
       }
     },
     {
@@ -173347,44 +173403,56 @@
       "entityType": "workflow",
       "title": "AI Vector Asset → Code Stack",
       "goal": "把 AI 產生的視覺資產保留成真正可編輯、可程式化與可動畫的 SVG，而不是停在一次性的 PNG。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "點陣圖或不安全的 SVG 即使外觀看似正確，也可能無法局部編輯、縮放、動畫或安全整合至產品。",
+      "solutionStrategy": "以授權來源與向量結構為起點，先檢查可編輯性與安全，再修改程式、選擇必要動效並在產品畫面驗收；維持原始及交付版本可追溯。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Generate Editable SVG",
-          "purpose": "Arrow 2：text/image → editable SVG",
+          "purpose": "根據自有或授權素材、尺寸、色彩與圖形需求產生或取得 SVG；Arrow 2 為候選。保留原始版本，辨識原生向量與點陣描摹差異。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "原始 SVG 與來源授權紀錄",
+            "viewBox、path/group 與依賴清冊"
+          ],
+          "gate": "可解析且關鍵元素可獨立選取；檢查腳本、事件、外部 URL 與嵌入資產，未核准內容不得匯入。"
         },
         {
           "id": "stage-2",
           "title": "Refine SVG in Code",
-          "purpose": "Codex：直接修改 SVG path、色彩、尺寸或轉成 React component",
+          "purpose": "以安全 SVG 和修改需求為輸入，由 Codex 或人工修改 path、尺寸、色彩角色，必要時轉 React 元件；保留原版及 diff。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可編輯的 SVG 或 React 元件",
+            "局部修改 diff 與前後畫面"
+          ],
+          "gate": "指定局部修改成功且無非預期結構變更；縮放、可及名稱及必要字型依賴可驗，失敗回復原版。"
         },
         {
           "id": "stage-3",
           "title": "Add Motion & Interaction",
-          "purpose": "Motion.dev：需要時加入 interaction / animation",
+          "purpose": "依互動需求決定是否需要動效；Motion.dev 或 CSS 為候選，定義觸發、結束、取消、清理與 reduced motion。無動效需求記錄不適用理由。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "動效規格及實作或不適用紀錄",
+            "靜態替代與取消測試"
+          ],
+          "gate": "動效不阻礙核心操作、可取消且無殘留；reduced motion 可用，否則退回靜態資產。"
         },
         {
           "id": "stage-4",
           "title": "Integrate & Review UI",
-          "purpose": "Stitch / 前端專案：把向量資產放入完整 UI 並做視覺驗收",
+          "purpose": "在目標頁面整合已驗資產；Stitch 只作設計對照候選，不假定 SVG 匯入支援。測多尺寸、背景、互動與實際渲染。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "整合版本與資產路徑",
+            "多尺寸截圖及安全／可及性結果"
+          ],
+          "gate": "目標瀏覽器無破圖、裁切或未授權外部請求；可重現局部修改及縮放，未驗格式不宣稱互通。"
         }
       ],
       "combinationRefs": [
@@ -173427,6 +173495,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination 及 Audit06 階段候選重構；沿用前次已保存局部來源審查，未重新實測產品、版本或整合。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段身份、順序與正式引用，將工具摘要改成執行、產物與驗收，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "保留既有 Tags，不增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途與分類證據；本輪僅完善執行階段、產物與驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用原 schema，以 purpose 說明輸入及執行，以 outputs、gate 記錄可回查產物與停止條件。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具未實測，不新增 Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：editable-generative-assets、motion-interaction-layer、design-to-code-loop；不新增正式引用。"
+        },
+        "riskNotes": "第三方工具、費用、格式、權限、實際渲染及交付未實測；此為規劃驗收而非運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "先以自有或合成測試素材逐階段驗證正常、異常、回復及最終交付；本庫 CI 與正式站另驗。"
+        }
       }
     },
     {
@@ -175187,44 +175299,58 @@
       "entityType": "workflow",
       "title": "Generative UI Stack",
       "goal": "讓 Agent 不只輸出文字，而是依既有 design system 產生受控、可串流、可互動的 UI。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "動態介面若只依模型文字或設計草稿生成，會缺少產品行為、元件型別、串流錯誤與副作用的信任邊界。",
+      "solutionStrategy": "先確定使用情境與設計規格，再建立可控元件及描述契約，最後在實際 renderer 驗證正常、異常與授權拒絕；不需要動態介面時保留固定 UI。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Define Visual Direction",
-          "purpose": "frontend-design / Stitch：定義視覺方向與介面品質",
+          "purpose": "以產品任務、真實資料欄位、品牌規則及裝置尺寸為輸入，使用 frontend-design 或 Stitch 作視覺草稿候選；明定空白、載入、錯誤與成功狀態。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "視覺規格與畫面狀態表",
+            "裝置尺寸及互動驗收案例"
+          ],
+          "gate": "關鍵任務、產品事實與設計方向可對照；缺資料或核准時不生成假功能。"
         },
         {
           "id": "stage-2",
           "title": "Select UI Primitives",
-          "purpose": "shadcn/ui：提供可控 component primitives",
+          "purpose": "依畫面狀態表選擇既有元件或 shadcn/ui 候選，建立受控 registry；定義名稱、props、可及名稱、焦點及事件的實作契約。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "元件 registry 與 props 型別",
+            "元件狀態及鍵盤測試案例"
+          ],
+          "gate": "每個允許元件有可執行的對應實作；未知元件或不支援的屬性不得渲染。"
         },
         {
           "id": "stage-3",
           "title": "Constrain UI Schema",
-          "purpose": "OpenUI：限制模型只能使用允許的 component schema 並串流 render",
+          "purpose": "以 registry 為輸入建立模型可輸出的 schema、根節點、資料綁定及事件白名單；OpenUI 作候選，明定串流分段、取消、解析失敗與 fallback。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "版本化 UI schema 與 renderer mapping",
+            "合法／非法／截斷輸出 fixtures",
+            "事件授權邊界"
+          ],
+          "gate": "合法描述可解析；非法 props、未知事件及不完整輸出安全降級；schema 合法仍須獨立檢查操作權限。"
         },
         {
           "id": "stage-4",
           "title": "Generate Dynamic UI",
-          "purpose": "Agent：依需求動態產生 UI",
+          "purpose": "用受控測試資料讓 Agent 依 schema 生成 UI，透過實際 renderer 檢查互動、鍵盤、手機、串流取消及 API 授權拒絕；失敗時採固定介面或回到前階段。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可重現的 UI 描述與畫面",
+            "正常與異常互動測試證據",
+            "fallback 與權限拒絕紀錄"
+          ],
+          "gate": "核對正常及異常案例均符合預期，未授權副作用不得執行；沒有瀏覽器和 API 證據不得宣稱 runtime 通過。"
         }
       ],
       "combinationRefs": [
@@ -175264,6 +175390,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination 及 Audit06 階段候選重構；沿用前次已保存局部來源審查，未重新實測產品、版本或整合。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段身份、順序與正式引用，將工具摘要改成執行、產物與驗收，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "保留既有 Tags，不增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途與分類證據；本輪僅完善執行階段、產物與驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用原 schema，以 purpose 說明輸入及執行，以 outputs、gate 記錄可回查產物與停止條件。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具未實測，不新增 Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：constrained-generative-ui、component-primitives-design-system、explicit-visual-system；不新增正式引用。"
+        },
+        "riskNotes": "第三方工具、費用、格式、權限、實際渲染及交付未實測；此為規劃驗收而非運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "先以自有或合成測試素材逐階段驗證正常、異常、回復及最終交付；本庫 CI 與正式站另驗。"
+        }
       }
     },
     {
@@ -176230,53 +176400,68 @@
       "entityType": "workflow",
       "title": "Reference → Agent → Implementation",
       "goal": "把設計 reference 當成 prompt evidence，先抽取可觀察的設計原則，再交給 Agent 實作，並用可重現的設計 vocabulary 與 browser / deterministic checks 驗收。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "只提供參考圖或抽象風格指令，容易造成照抄、產品內容失真、互動規格不清與無法重現的設計驗收。",
+      "solutionStrategy": "將參考拆解為可觀察規則，獨立保存產品事實與視覺方向，再依核准規格實作，最後以真實瀏覽器與可重現測試驗收。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Select Design References",
-          "purpose": "Reference：選定 visual / interaction / motion / typography 參考",
+          "purpose": "從自有作品或 Inspora、Landing Love、MaxiBestOf、Bencho 等候選入口選擇與任務相關參考；Wellmade 身分未確認，先回查原作者。記錄來源、時間及授權。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "參考來源清冊與觀察目的",
+            "授權、不可複製內容及未知事項"
+          ],
+          "gate": "來源可追溯，參考用途明確；無授權不搬用素材或程式，未知來源不作事實依據。"
         },
         {
           "id": "stage-2",
           "title": "Extract Design Signals",
-          "purpose": "Extract：拆出 typography、spacing、layout、motion timing、interaction pattern 等 design signals",
+          "purpose": "針對核准參考拆解字級、留白、格線、色彩、動效、互動及狀態，分開可觀察事實與推測，轉為可檢查設計規則。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "設計 signals 與來源對照表",
+            "可重用規則及不可直接移植的細節"
+          ],
+          "gate": "每項規則有對應證據或標記為提案；不以單張截圖推定未觀察的互動。"
         },
         {
           "id": "stage-3",
           "title": "Establish Product & Visual Context",
-          "purpose": "Impeccable init / shape：保存 durable product truth，將 visual direction 與產品事實分離，先規劃 UX/UI 再寫 code",
+          "purpose": "以產品需求、真實功能與已提取規則建立產品事實、DESIGN.md 或等價視覺規格；Impeccable init/shape 為候選。列出狀態、尺寸、可及性及驗收。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "產品事實與視覺規格",
+            "頁面／狀態／互動驗收矩陣"
+          ],
+          "gate": "產品需求與風格偏好分離；衝突先決策，不得因風格改變未核准功能。"
         },
         {
           "id": "stage-4",
           "title": "Implement & Iterate",
-          "purpose": "Implementation：Stitch / frontend-design / Codex 實作；Impeccable craft / live 做 browser iteration 與 visual variants",
+          "purpose": "以核准規格及現行程式版本實作；Stitch、frontend-design、Codex、Impeccable craft/live 僅為候選。按畫面差異與實際互動迭代，保存 diff。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可執行實作與基準 commit",
+            "瀏覽器截圖、互動結果及修改紀錄"
+          ],
+          "gate": "目標頁面可執行，功能及資料未失真；失敗定位至規則或程式並修正，不以草稿替代產品。"
         },
         {
           "id": "stage-5",
           "title": "Audit & Accept",
-          "purpose": "Acceptance：Impeccable deterministic rules + audit / critique / polish，再用實際畫面與 interaction 對照 reference 原則驗收",
+          "purpose": "以規格及參考原則驗收真實瀏覽器的桌面、手機、鍵盤、對比、動效與功能回歸；Impeccable audit/critique/polish 及 deterministic checks 僅作候選輔助。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "逐條設計與功能驗收報告",
+            "多尺寸畫面、測試結果及未解問題"
+          ],
+          "gate": "關鍵任務、功能與核准視覺規格均有證據；自動規則不替代人工視覺判斷，重大缺陷退回實作。"
         }
       ],
       "combinationRefs": [
@@ -176319,6 +176504,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination 及 Audit06 階段候選重構；沿用前次已保存局部來源審查，未重新實測產品、版本或整合。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段身份、順序與正式引用，將工具摘要改成執行、產物與驗收，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "保留既有 Tags，不增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途與分類證據；本輪僅完善執行階段、產物與驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用原 schema，以 purpose 說明輸入及執行，以 outputs、gate 記錄可回查產物與停止條件。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具未實測，不新增 Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：reference-as-prompt-evidence、explicit-visual-system、design-to-code-loop；不新增正式引用。"
+        },
+        "riskNotes": "第三方工具、費用、格式、權限、實際渲染及交付未實測；此為規劃驗收而非運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "先以自有或合成測試素材逐階段驗證正常、異常、回復及最終交付；本庫 CI 與正式站另驗。"
+        }
       }
     },
     {
