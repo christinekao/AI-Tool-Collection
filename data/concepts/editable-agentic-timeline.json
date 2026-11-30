@@ -5,11 +5,12 @@
   "title": "Editable Agentic Timeline",
   "coreProblem": "許多 AI 影片工具直接輸出最終 MP4；一旦需要人工精修、調色、混音或修改細節，就失去原本的時間軸結構與可編輯性，AI 與專業後製之間形成斷點。",
   "solutionMethods": [
-    "讓 Agent 直接修改真正的 clips、tracks、captions 與 timeline，而不是只生成扁平 render",
-    "把 AI rough cut 與 transcript-based edit 保留成可人工調整的 project state",
-    "使用 XML / XMEML 等 interchange format 把 timeline 交給專業 NLE",
-    "無法透過 timeline interchange 保留的 motion graphics，可另外輸出帶 alpha 的中介素材",
-    "AI 負責高頻初剪與生成，專業 NLE 負責 color、audio、effects、finishing 與 mastering"
+    "定義工程所需時間基準、幀率、音訊取樣、素材 ID、來源、Clip in／out、Track、字幕及效果；固定原始素材與相依版本。",
+    "把粗剪、逐字稿剪輯、字幕及時間軸修改記錄成可檢查的操作與工程狀態；分開預覽、可編輯原始工程與最終 render。",
+    "對操作驗證素材存在、時間範圍、重疊、同步、版本與權限；保留快照、undo／redo、採用版本及人工修改，避免 Agent 無聲覆寫。",
+    "若交接專業 NLE，明列目標版本與實際支援的 XML／XMEML 或其他交換格式；對不支援的效果、字型、速度與動畫提供降級清單及必要中介素材。",
+    "局部修改後核對未修改片段、字幕、音訊與時間碼是否維持；驗證工程重開、素材 relink、匯出再匯入及實際播放。",
+    "保留來源及權利、修改歷史、渲染規格與批准版本；AI 負責初剪或提案，專業後製及人工覆核依實際品質和格式要求進行。"
   ],
   "tradeoffs": [
     "可編輯工程方便精修與局部重製，但需管理 NLE 版本、素材路徑與交換格式差異。",
@@ -20,16 +21,20 @@
     "更換字幕或音樂時需要保留舊剪輯決策與時間軸。"
   ],
   "antiPatterns": [
-    "只輸出 MP4 卻標示可供專業剪輯軟體完整編輯。",
-    "未檢查素材參照與時間碼就宣稱 XML 匯入會精確還原。"
+    "輸出 MP4 或平坦化影片卻承諾完整可編輯工程。",
+    "未核對素材連結、幀率與時間碼就宣稱交換格式無損還原。",
+    "Agent 修改工程時覆寫人工修剪或未採用素材，沒有快照與回復。",
+    "將效果中介渲染、產品宣傳或剪輯任務狀態當成原生可編輯證據。"
   ],
   "examples": [
-    "ChatCut",
-    "DaVinci Resolve"
+    "局部機制支持：ChatCut 的 Clip、音軌、字幕與可回復快照產品契約；未實測完整 Agent 讀寫與跨 NLE 往返。",
+    "部分支持：EditKin 公開舊版的編輯圖驗證及增量更新，FilmCraft 的時間軸說明與快照復原，Concat 的剪輯工作事件及輸出；未證完整 Agent 控制。",
+    "DaVinci Resolve 可作專業後製選項；未證上述工具與其交換格式完全相容。",
+    "反例：只交付 MP4、可重新生成或顯示剪輯任務狀態，不能證明可編輯時間軸。"
   ],
   "status": "active",
   "addedAt": "2026-09-28",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "video-editing",
     "timeline",
@@ -49,14 +54,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.3-semantic-audit"
   },
-  "definition": "AI 影音工作以真正可編輯的 Clip、Track、字幕和時間碼作為交付介面；渲染檔只是其中一種輸出，不能取代時間軸工程。",
+  "definition": "將 AI 影音剪輯的操作及交付建立在可修改、可回查的 Clip、Track、素材、時間碼、字幕及工程狀態上，而非只交付渲染影片。真正的可編輯性要驗證 Agent 或使用者能局部變更及回復，且素材與時間語意保留；交換格式不保證跨 NLE 全部效果互通。",
   "applicationScenarios": [
     "示意：自動剪輯產生帶字幕 Track 的工程，交由 DaVinci Resolve 人工精修。",
     "示意：訪談短片以語音轉錄調整 Clip，保留原始影音來源與手動修剪。"
   ],
   "validationQuestions": [
-    "時間軸重開後 Clip、字幕、音訊與素材連結是否仍正確？",
-    "匯入不同 NLE 時有哪些效果不支援，是否有明確降級清單？"
+    "工程重開後，Clip、Track、字幕、音訊、素材連結與時間碼是否符合規格？",
+    "局部修改及撤回是否保留未修改內容、人工變更與採用版本？",
+    "在目標 NLE 實際匯入與往返時，哪些結構及效果能保留，哪些需要降級？",
+    "可編輯工程、最終播放品質、來源權利及 Agent 讀寫是否分別驗收？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -94,10 +101,10 @@
       "decision": "reused",
       "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
     },
-    "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
