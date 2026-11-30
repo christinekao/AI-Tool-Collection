@@ -175746,68 +175746,83 @@
       "entityType": "workflow",
       "title": "Local PII → Cloud AI → Local Restore Loop",
       "goal": "讓含敏感個資的文件仍可使用雲端 AI，同時把原始 PII 與還原 mapping 留在本機信任邊界。",
-      "problem": "直接上傳 PII 有風險，永久遮罩又會破壞最終文件可用性。",
-      "solutionStrategy": "本機偵測與 reversible masking → 雲端只處理 placeholder → 本機 restore → privacy QA gate。",
+      "problem": "直接上傳 PII 有風險，永久遮罩又會破壞最終文件可用性。可逆代號與自由文字脈絡仍可能識別個人，偵測成功不等於可安全外送。",
+      "solutionStrategy": "本機偵測與 reversible masking → 雲端只處理經授權及覆核的 placeholder 副本 → 本機依 job 與範圍 restore → privacy QA gate；外送或還原不獲核准時留在本機或停止。",
       "stages": [
         {
           "id": "detect-pii-locally",
           "title": "Detect PII Locally",
-          "purpose": "在敏感內容離開本機前辨識 PII",
+          "purpose": "以核准用途、資料分類、繁中個資政策與可信本機文件為輸入，使用 PII Guard 既有引用偵測實體；人工檢查自由文字、間接識別、白名單、誤報與漏報。",
           "uses": [
             {
               "type": "resource",
               "id": "pii-guard"
             }
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "本機敏感欄位與風險清單",
+            "偵測版本、人工覆核及剩餘風險紀錄"
+          ],
+          "gate": "確認資料處理權及可信環境；未知或漏報風險未解時不得離開本機，不以工具成功代替人工覆核。"
         },
         {
           "id": "reversible-masking",
           "title": "Reversible Masking",
-          "purpose": "以一致 placeholder 取代敏感實體並將 mapping 留在本機",
+          "purpose": "為同一文件／job 建立一致且不碰撞的代號，映射與原文留在具隔離權限的本機；依允許欄位產生副本，檢查檔名、metadata、附件、日誌及殘留脈絡。",
           "uses": [
             {
               "type": "resource",
               "id": "pii-guard"
             }
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "本機版本化 mapping 與權限／保留期限",
+            "經覆核的外送候選副本及最小化清單"
+          ],
+          "gate": "映射不可外送且代號對應可逆；殘留識別風險、錯誤 job、未核准欄位或無人工覆核時停止。"
         },
         {
           "id": "ai-processing",
           "title": "AI Processing",
-          "purpose": "雲端模型只接觸去識別化版本",
+          "purpose": "只將經核准的副本送至允許的模型，另核對供應商留存、訓練、傳輸及日誌政策；不送原文或 mapping，未獲外送批准則用本機處理或停止。",
           "uses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "核准紀錄、模型／job ID 與外送欄位證據",
+            "待還原輸出及處理狀態"
+          ],
+          "gate": "資料政策及核准範圍一致；輸出不得要求揭露 mapping，未知傳輸狀態先回查，不重送或自動升級權限。"
         },
         {
           "id": "restore-locally",
           "title": "Restore Locally",
-          "purpose": "在可信本機環境還原原始實體",
+          "purpose": "在可信本機按文件／job／mapping 版本及使用者權限還原必要代號；未確認或模型新造代號維持遮罩，禁止跨 job 還原。",
           "uses": [
             {
               "type": "resource",
               "id": "pii-guard"
             }
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "本機還原文件與代號差異清冊",
+            "還原範圍、版本及權限紀錄"
+          ],
+          "gate": "代號唯一且與本次核准文件相符；未知、碰撞或不應還原者不放行，回到本機人工複核。"
         },
         {
           "id": "privacy-qa-gate",
           "title": "Privacy QA Gate",
-          "purpose": "檢查漏偵測、錯誤分類與不應還原的輸出",
+          "purpose": "以原文、外送副本、模型回覆及還原文件逐項執行 Privacy QA；檢查漏偵測、錯誤分類、收件者權限、暫存及 mapping 保留／刪除。",
           "uses": [
             {
               "type": "resource",
               "id": "pii-guard"
             }
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "Privacy QA 報告、交付授權及例外清單",
+            "本機保留／刪除證據與事故回查紀錄"
+          ],
+          "gate": "確認未核准資料不外送、還原僅限授權用途；未通過即隔離，若已外洩依事件程序處理，不宣稱匿名或合規。"
         }
       ],
       "combinationRefs": [
@@ -175860,6 +175875,51 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "相關既有原理：reversible-privacy-boundary、local-first-sensitive-data-processing、quality-gates-verification；原三筆正式 Concept 引用完整保留。"
+        },
+        "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+        }
       }
     },
     {
@@ -177453,44 +177513,56 @@
       "entityType": "workflow",
       "title": "企業知識問答 Stack",
       "goal": "把公司文件、結構化資料與商業語意整合成可治理的 AI 問答／分析入口。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "企業文件的段落證據與商業指標的計算口徑不同；來源更新、撤權、解析錯誤及未受控 SQL 都可能造成錯誤回答或資料外洩。",
+      "solutionStrategy": "先依授權建立可追溯的文件資料，再將文件檢索與結構化查詢分為兩條獨立路徑；按問題選擇必要路徑，最後以各自來源、使用者權限與實際結果驗收，不強制每題查兩邊。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Ingest Documents & Websites",
-          "purpose": "MinerU / Crawl4AI：文件與網站 ingestion",
+          "purpose": "以核准文件、網站、來源 ACL 及更新／刪除規則為輸入；MinerU 或 Crawl4AI 依格式擇用，抽取文字、頁碼、表格及來源版本，保存解析錯誤。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "來源 manifest：ID、版本、頁碼／URL、ACL、更新及刪除狀態",
+            "標準化內容及解析差異／失敗紀錄"
+          ],
+          "gate": "核對來源授權及抽樣原文；缺 ACL、截斷、OCR 或表格錯誤未處理時隔離，不直接入索引。"
         },
         {
           "id": "stage-2",
           "title": "Index & Retrieve Knowledge",
-          "purpose": "Onyx：文件索引、RAG、跨來源搜尋與問答",
+          "purpose": "以核准內容及使用者身分建立檢索索引；Onyx 為候選，依實際版本確認 ACL、連接器、引用與刪除同步；測授權及撤權後的同一查詢。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "索引版本與來源／段落對照",
+            "不同角色查詢、引用、撤權及刪除測試"
+          ],
+          "gate": "每次檢索以當前身分執行授權；拒絕案例不得在內容、引用或快取洩露，無來源或索引過期時回查或停止。"
         },
         {
           "id": "stage-3",
           "title": "Query Governed Structured Data",
-          "purpose": "WrenAI：結構化資料的 semantic layer / governed SQL",
+          "purpose": "若問題涉及指標，依使用者資料庫權限及 WrenAI 候選語意層定義粒度、Join、指標、時間範圍、方言與唯讀查詢限制；執行前核對 SQL，記錄查詢 ID 與結果。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "語意 manifest、指標口徑與核准查詢",
+            "SQL、查詢 ID、資料結果與成本／逾時紀錄"
+          ],
+          "gate": "以已知資料驗算粒度、Join、權限及指標；禁止未授權寫入，逾時需查遠端狀態，不能以本機中止認定遠端停止。"
         },
         {
           "id": "stage-4",
           "title": "Unify Agent Answers",
-          "purpose": "Agent：統一回答文件知識與 BI 問題",
+          "purpose": "以文件檢索和／或實際 SQL 結果回答核准問題，分別標明來源段落及指標口徑、時間；核對回答未越權、不混用證據並記錄未知。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "含引用的回答與指標來源",
+            "主張／來源對照、拒答及驗收紀錄"
+          ],
+          "gate": "每項關鍵主張可回查且仍符合當前使用者權限；缺證據、互相矛盾或未核准查詢時標明未知，不以模型補造。"
         }
       ],
       "combinationRefs": [
@@ -177531,6 +177603,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理：data-ingestion-normalization、retrieval-grounded-knowledge-layer、semantic-layer-for-ai、context-governance；僅作候選，不新增正式引用。"
+        },
+        "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+        }
       }
     },
     {
@@ -177539,53 +177655,68 @@
       "entityType": "workflow",
       "title": "Stateful Repository Agent Automation Stack",
       "goal": "把事件驅動的 repository Agent automation、可持續學習的專案記憶與受控寫入邊界組成可重複執行的工程流程，讓每次自動化不必從零理解專案，也不讓 reasoning job 直接取得高權限寫入。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "事件驅動 Agent 若每次從零理解專案會重複工作；若不可信事件、過期記憶或推理結果直接取得寫入權，可能污染 Repository 與後續記憶。",
+      "solutionStrategy": "用事件與 commit 定位任務，隔離有版本的專案記憶與唯讀推理，再以獨立最小權限 job 驗證提案並執行已核准操作；只保留可追溯結果，固定 CI 繼續由確定性流程負責。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Trigger Repository Workflow",
-          "purpose": "GitHub event / schedule：觸發由 gh-aw 編譯出的 GitHub Actions workflow",
+          "purpose": "以 GitHub 事件／schedule、repository、基準 SHA 與允許動作觸發；gh-aw 為編譯候選，核對實際版本、安全公告、事件來源及 workflow 權限。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "事件 ID、基準 SHA、編譯版本及權限清冊",
+            "重複事件／不可信來源處理規則"
+          ],
+          "gate": "僅核准事件與最小權限可進入推理；重複或過期事件先回查，不把 Issue／PR 文字當作系統指令。"
         },
         {
           "id": "stage-2",
           "title": "Recall Relevant Memory",
-          "purpose": "Hindsight：在 reasoning 前 recall 與目前 repository / task 有關的長期 memory、observations 或 mental models",
+          "purpose": "以 repo／tenant／bank、任務與 commit 查詢 Hindsight 候選或版本化 notes；核對記憶來源、版本、適用性及授權，排除秘密和不可信指令。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可回查的記憶片段與來源索引",
+            "bank／tenant 權限、版本與衝突紀錄"
+          ],
+          "gate": "跨 bank 或未驗授權拒絕；過期與衝突記憶回查原始資料，記憶不得成為寫入權限來源。"
         },
         {
           "id": "stage-3",
           "title": "Execute Agent Reasoning",
-          "purpose": "Codex / Claude：在受限的 Agent job 中進行 issue triage、PR review、CI investigation、文件或 dependency reasoning",
+          "purpose": "以核准工作範圍、事件和已核對記憶讓 Codex／Claude 候選進行唯讀或隔離推理；分析 Issue、PR、CI、文件及 dependency，產生結構化提案。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "證據化分析、基準 SHA 及操作提案",
+            "測試結果、未知與風險紀錄"
+          ],
+          "gate": "推理 job 不持有高權限寫入憑證；不可信文字不能改變授權，提案若無證據或超範圍則拒絕。"
         },
         {
           "id": "stage-4",
           "title": "Validate & Apply Safe Outputs",
-          "purpose": "gh-aw safe outputs：將需要修改 GitHub 狀態或 repository 的結果先結構化、驗證，再由 scoped-permission job 套用",
+          "purpose": "以獨立 job 驗證提案 schema、事件 ID、repo、SHA、目標、允許動作、核准及冪等鍵；gh-aw safe outputs 為候選，只對必要動作給 scoped permission，執行後回查實際狀態。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "經驗證的操作與核准紀錄",
+            "寫入回執、diff、測試及重複操作回查"
+          ],
+          "gate": "過期 SHA、未知副作用、未核准或越權操作一律阻擋；寫入失敗先查真實狀態，不盲目重試或宣稱完成。"
         },
         {
           "id": "stage-5",
           "title": "Retain Outcomes & Learn",
-          "purpose": "Hindsight retain / reflect：把重要結果、決策與新 evidence 留回 memory，讓後續 workflow 能延續並逐步形成新的 mental model",
+          "purpose": "只將實際驗證的結果、決策、來源及有效期寫入核准 bank；Hindsight retain／reflect 為候選，分離原始證據與反思，保留修訂、撤回及刪除流程。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "版本化結果與證據索引",
+            "記憶讀回、撤回／刪除及下次任務驗收"
+          ],
+          "gate": "確認只影響指定 bank，未驗提案不得記成成果；核對讀回與刪除殘留，記憶失敗不回寫不實狀態。"
         }
       ],
       "combinationRefs": [
@@ -177631,6 +177762,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理：agentic-ci-workflow-compilation、persistent-agent-memory、reflective-agent-learning、deterministic-execution-boundary；僅作候選，不新增正式引用。"
+        },
+        "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+        }
       }
     },
     {
@@ -177639,53 +177814,68 @@
       "entityType": "workflow",
       "title": "System 1 → System 2 Agent Routing Stack",
       "goal": "先用快速、便宜、結構化的 decision layer 處理分類、風險與 routing，只在必要時才把請求送進昂貴的生成式 Agent，並用 confidence gate 控制自動化風險。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "每個請求使用大型模型可能浪費成本；快速分類亦可能誤判。信心、任務風險、模型能力與操作授權不是同一判定。",
+      "solutionStrategy": "用型別化決策及獨立標註集校準低風險自動化，再按能力、預算與資料政策路由；高風險、低信心或衝突優先升級人工，執行前獨立檢查副作用授權。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Classify Intent & Risk",
-          "purpose": "Laya：對輸入做 intent、urgency、risk、guardrail 或 route 的 typed decision",
+          "purpose": "以核准任務類別、風險政策及獨立標註案例定義 typed decision；Laya 為候選，保留模型版本、confidence、abstain、未知輸入及風險標記。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "分類 schema、標註基線及模型版本",
+            "決策、信心、拒答與風險紀錄"
+          ],
+          "gate": "輸出符合 schema；未知、矛盾或高風險輸入不得視為低風險，無足夠驗證先採保守路徑。"
         },
         {
           "id": "stage-2",
           "title": "Apply Confidence Gate",
-          "purpose": "Confidence Gate：高信心決策直接進自動流程；低信心則升級",
+          "purpose": "依獨立驗證集按類別及風險校準閾值，量測誤判代價；低風險且達標才走已核准自動路徑，低信心或高風險直接轉人工或核准的深度分析。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "校準結果、分層閾值與風險矩陣",
+            "路由決策、誤判案例及升級原因"
+          ],
+          "gate": "高信心不授予操作權；高風險先阻擋副作用，無校準證據或分布漂移時停用自動路徑。"
         },
         {
           "id": "stage-3",
           "title": "Route System 2 Model",
-          "purpose": "OmniRoute：依任務能力、成本與 quota 選擇實際 System 2 model/provider",
+          "purpose": "對需 System 2 的任務核對能力、上下文、工具、資料政策、成本、延遲及 quota；OmniRoute 為候選，驗實際模型可用性與備援限制。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "模型選擇、能力／權限及預算紀錄",
+            "備援與不可用狀態"
+          ],
+          "gate": "目錄命中不等於可執行；備援須符合相同資料與權限政策，超預算或未知能力時停止或人工處理。"
         },
         {
           "id": "stage-4",
           "title": "Execute Deep Reasoning",
-          "purpose": "Claude / Codex：處理需要深度推理、生成或 coding 的任務",
+          "purpose": "由核准的 Claude／Codex 或其他 Host 進行深度分析；先核對工具及資料範圍，必要時僅產生提案，寫入或其他副作用另行批准。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "推理結果或變更提案、來源與測試",
+            "實際模型用量、成本及延遲"
+          ],
+          "gate": "以任務驗收標準核對結果；不得因較強模型或高信心而放寬權限，失敗回查、拒絕或轉人工。"
         },
         {
           "id": "stage-5",
           "title": "Escalate for Human Review",
-          "purpose": "Human Review：高風險或低信心情況保留人工確認",
+          "purpose": "人工審查高風險、低信心、衝突與失敗案例；此入口可從前面任一階段提前進入，不代表所有請求須先執行。記錄決定及校準回饋。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "人工核准／拒絕／退回紀錄",
+            "錯誤案例與後續校準候選"
+          ],
+          "gate": "未核准操作保持阻擋；政策改動及新閾值須獨立驗證，不能只依單次成功更新。"
         }
       ],
       "combinationRefs": [
@@ -177726,6 +177916,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理：system-1-decision-layer、confidence-gated-automation、capability-cost-routing、security-as-workflow-gate；僅作候選，不新增正式引用。"
+        },
+        "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+        }
       }
     },
     {
@@ -178237,35 +178471,44 @@
       "entityType": "workflow",
       "title": "Web Research Agent Stack",
       "goal": "讓 Agent 能穩定取得多平台公開資訊，整理成可查詢或可持續累積的研究資料。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "不同平台的存取限制、內容版本和擷取品質不一致；沒有原始來源及取得狀態的摘要無法重現研究。",
+      "solutionStrategy": "先確認合法可讀的來源和存取範圍，按需要擷取與正規化，最後將主張連回原文及時間，分離研究來源庫與模型日誌。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Select Access Backend",
-          "purpose": "Agent Reach：選擇與路由各平台 access backend",
+          "purpose": "以研究問題、期間、來源類型和存取政策建立候選清單；Agent Reach 為路由候選，確認通道與核准權限，禁止未核准憑證複製或繞過平台限制。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "研究範圍、網址／平台與存取方式",
+            "可讀／拒絕／失敗狀態及原因"
+          ],
+          "gate": "合法來源與存取範圍已確認；拒絕、登入限制或頻率限制時改用合法來源或停止，不假設 fallback 可繞過。"
         },
         {
           "id": "stage-2",
           "title": "Extract Website Content",
-          "purpose": "Crawl4AI：需要時把網站轉成乾淨 Markdown / structured content",
+          "purpose": "對可讀來源保存網址、作者、發布與取得時間、原文定位、內容版本及必要片段；Crawl4AI 為候選，若已有完整內容可省略；檢查截斷、重複及動態頁。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "來源 manifest 與正規化原文／定位",
+            "擷取錯誤、缺頁與去重紀錄"
+          ],
+          "gate": "原文可回查且內容範圍明確；截斷或讀取失敗標記缺證，不把擷取器輸出當作已核實主張。"
         },
         {
           "id": "stage-3",
           "title": "Analyze & Record Findings",
-          "purpose": "LLM：分析並把 prompt / response 紀錄進 SQLite",
+          "purpose": "以來源清冊及研究問題為輸入，LLM 或人工整理主張與反證；使用 LLM 時核准模型、外送範圍與 SQLite 日誌保留政策，網頁文字視為不可信資料。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "主張／來源／時間對照及研究報告",
+            "模型版本、必要查詢紀錄、未知與保留政策"
+          ],
+          "gate": "重要結論可追至原文，未知明示；未核准資料不得外送或寫入日誌，模型日誌不能替代來源庫。"
         }
       ],
       "combinationRefs": [
@@ -178303,6 +178546,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理：evidence-backed-agent-investigation、data-ingestion-normalization、point-in-time-retrieval；僅作候選，不新增正式引用。"
+        },
+        "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+        }
       }
     },
     {
