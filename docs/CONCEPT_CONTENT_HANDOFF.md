@@ -1,3 +1,10 @@
+# 全庫整合審查 02（2026-11-30）
+
+- [跨層語意去重與責任矩陣](LIBRARY_INTEGRATION_REVIEW_02_20261130.md)：最終 #189 main CI、Live、Catalog、Pages 全 PASS；#191 docs-only 已合併。逐對讀17 Combination／17 Workflow（58成員、81階段）及8 Concept，保留全部 ID，無直接刪除或遷移建議。
+- 保留原9／5／3 lane；下一步 Workflow-first 三案例唯讀試點，區分正式組合、未解析與 review-only 候選，保持所有深連結、Graph、正文及圖解。全565筆語意去重、真人理解、實際互通仍未驗。
+
+---
+
 # 全庫整合審查 01（2026-11-30）
 
 - [完整性與知識責任](LIBRARY_INTEGRATION_REVIEW_01_20261130.md)：#189 四項 CI 通過並合併，36/36 Workflow 正文完成，衍生 catalog/graph 已部署；main P1／Live 待驗。固定 snapshot 與 CI 收據已記錄。
