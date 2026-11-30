@@ -4,6 +4,12 @@ on:
     branches: [main]
     paths:
       - 'scripts/test-live-pages.mjs'
+      - 'data/knowledge-diagrams.json'
+      - 'knowledge-diagrams.js'
+      - 'knowledge-diagrams.css'
+      - 'index.html'
+      - 'v2.html'
+      - 'catalog-app.js'
       - 'knowledge-app.js'
       - 'knowledge-learning.js'
       - 'knowledge.html'
@@ -37,13 +43,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check deployed GitHub Pages HTTP assets and JSON contracts
+      - name: Check existing deployed GitHub Pages HTTP assets (PR baseline)
+        if: github.event_name == 'pull_request'
         run: node scripts/test-live-pages.mjs
       - name: Check Audit 07 review-only UI in local Chromium (PR and main checkout)
         run: node scripts/test-playground-review-browser.mjs
       - name: Wait for the current Pages release before deployed Chromium
         if: github.event_name != 'pull_request'
         run: node scripts/wait-playground-release.mjs
+      - name: Check current deployed GitHub Pages HTTP assets and diagram contracts
+        if: github.event_name != 'pull_request'
+        env:
+          REQUIRE_CURRENT_DIAGRAMS: '1'
+        run: node scripts/test-live-pages.mjs
       - name: Check actual deployed site in Chromium (not local preview)
         if: github.event_name != 'pull_request'
         env:
