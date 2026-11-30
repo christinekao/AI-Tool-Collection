@@ -21,6 +21,10 @@
 6. **Review Concept and Capability relationships**：先找現有 Concept，記錄重用、候選或不新增的原因；只在能說明相容性和 I/O、版本、風險後建立正式 Typed Reference。Combination 只有跨 Workflow 有獨立重用價值才新增。
 7. **Verify & Deliver**：檢查來源完整性、Schema、分類、引用、內容、Prompt 原文、敏感資料、構建、知識圖譜、頁面回歸；分開記錄 Source Reviewed、Build／Runtime／Security／Integration 的真實測試狀態。不能把 Commit 或 GitHub Actions 通過當作 Pages 已部署。
 
+## 視覺知識交付（2026-11-30）
+
+所有 AI 協作者在整理或實質改善知識時，若圖解能說清楚原理、角色責任、結構、資料流、決策或驗收，應將圖解與原理一併留於知識庫，不只出現在聊天回報中。先讀 [Knowledge Diagram Spec](KNOWLEDGE_DIAGRAM_SPEC.md)。圖解依適用情境選用，不要求每筆有圖、不重複文字或以裝飾代替解釋；正式知識、原始來源與 Typed References 不因示意圖而更動。候選組合／流程及未實測效果須明標，圖形本身不構成新的 Canonical Entity 或 Graph Edge。新增圖解需通過資料、來源 ID、兩種詳情入口及響應式驗收。
+
 ## 新增與實質內容修改：必留 `intakeReview`
 
 對**新建、實質改寫或增加 Tags**的 `data/{resources,skills,concepts,prompts,combinations,workflows}/<id>.json`，加入下列不會覆蓋原欄位的審查契約。純分類補標、只刪除舊 Tags、等價別名替換或更新日期不會強制追溯補寫舊資料；新增 Tag（包含重複別名）則必須審查。所有人使用同一份 contract。

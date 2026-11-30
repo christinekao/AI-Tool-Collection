@@ -1,0 +1,525 @@
+{
+  "schemaVersion": 1,
+  "description": "由 Concept 改善過程中的教學圖解整理而成；圖解是既有知識的閱讀衍生資料，不是新 Entity 或 Graph Edge。",
+  "diagrams": [
+    {
+      "id": "skill-contract",
+      "owner": "reusable-agent-skills",
+      "sourceConceptIds": [
+        "reusable-agent-skills",
+        "agent-native-tool-abstraction"
+      ],
+      "kind": "principle",
+      "title": "Skill、Tool、Plugin 與 Resource 的責任",
+      "groups": [
+        {
+          "title": "四種能力的差異",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Resource",
+                  "detail": "提供參考知識與來源"
+                },
+                {
+                  "title": "Tool",
+                  "detail": "提供可呼叫的操作能力"
+                },
+                {
+                  "title": "Plugin",
+                  "detail": "整合或分發能力"
+                },
+                {
+                  "title": "Skill",
+                  "detail": "定義如何完成特定任務",
+                  "role": "primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "title": "可重用 Skill 的工作契約",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Trigger",
+                  "detail": "何時啟用／不啟用"
+                }
+              ],
+              "connection": "選定適用技能"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Input",
+                  "detail": "必要輸入與權限"
+                }
+              ],
+              "connection": "依契約準備"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Method",
+                  "detail": "專業操作方法"
+                }
+              ],
+              "connection": "受控執行"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Output",
+                  "detail": "預期產物"
+                }
+              ],
+              "connection": "核對結果"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Verification",
+                  "detail": "驗收、負例及回歸",
+                  "role": "primary"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "Skill 教 Agent 如何完成任務，Tool 提供實際操作能力。兩者互補但不等價。",
+      "boundary": "工作契約示意；不代表 Skill 已安全安裝或執行成功。"
+    },
+    {
+      "id": "agent-core-responsibilities",
+      "owner": "agent-runtime-harness",
+      "sourceConceptIds": [
+        "persistent-agent-memory",
+        "context-governance",
+        "agent-runtime-harness",
+        "security-as-workflow-gate"
+      ],
+      "kind": "principle",
+      "title": "四個 Agent 核心概念的責任邊界",
+      "groups": [
+        {
+          "title": "各自解決的問題（非固定順序）",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Persistent Agent Memory",
+                  "detail": "哪些知識長期保存？事實、決策、來源、進度及未完成事項。"
+                },
+                {
+                  "title": "Context Governance",
+                  "detail": "本次任務讀什麼？依需要檢索、壓縮及控制預算。"
+                },
+                {
+                  "title": "Agent Runtime Harness",
+                  "detail": "如何實際執行？工具呼叫、工作狀態、停止及恢復。",
+                  "role": "primary"
+                },
+                {
+                  "title": "Security as Workflow Gate",
+                  "detail": "哪些操作獲准？由獨立政策強制檢查權限及安全條件。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "持久記憶、當前 Context、執行框架與安全治理是不同責任。安全檢查貫穿所有階段。",
+      "boundary": "責任比較示意，不是四個元件必須依序執行的架構。"
+    },
+    {
+      "id": "reliable-historical-analysis",
+      "owner": "point-in-time-retrieval",
+      "sourceConceptIds": [
+        "point-in-time-retrieval",
+        "robust-backtest-validation"
+      ],
+      "kind": "candidate",
+      "title": "Reliable Historical Analysis",
+      "groups": [
+        {
+          "title": "概念互補",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Point-in-Time Retrieval",
+                  "detail": "限定歷史決策當時實際可得的資料與版本。"
+                }
+              ],
+              "connection": "取得無後見資訊的研究輸入"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Robust Backtest Validation",
+                  "detail": "以獨立樣本外、交易成本、穩定性及偏誤檢查驗證策略。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "資料時間邊界是穩健回測的必要前提，不是績效保證。",
+      "boundary": "Combination 候選，非正式 Combination；未實測工具整合或投資績效。"
+    },
+    {
+      "id": "consistent-ai-video-production",
+      "owner": "episodic-character-asset-consistency",
+      "sourceConceptIds": [
+        "episodic-character-asset-consistency",
+        "continuity-driven-motion-design"
+      ],
+      "kind": "candidate",
+      "title": "Consistent AI Video Production",
+      "groups": [
+        {
+          "title": "兩種一致性各自驗收",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Episodic Character Asset Consistency",
+                  "detail": "角色、服裝、道具、聲音及場景版本。"
+                },
+                {
+                  "title": "Continuity-Driven Motion Design",
+                  "detail": "動作、空間、時序、攝影機與敘事連續性。"
+                }
+              ],
+              "connection": "共同核對"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "跨鏡頭驗收",
+                  "detail": "身份與故事狀態、動作因果及音畫同步；素材權利另驗。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "角色身分一致不代表鏡頭連續；兩者需要不同證據。",
+      "boundary": "Combination 候選，非正式 Combination；未實測工具互通、影片品質或商用授權。"
+    },
+    {
+      "id": "heterogeneous-review",
+      "owner": "heterogeneous-model-review",
+      "sourceConceptIds": [
+        "heterogeneous-model-review",
+        "quality-gates-verification"
+      ],
+      "kind": "principle",
+      "title": "Heterogeneous Model Review",
+      "groups": [
+        {
+          "title": "平行獨立審查與裁決",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "需求與原始證據",
+                  "detail": "相同驗收準則、授權與可核對資料。"
+                }
+              ],
+              "connection": "分配獨立上下文"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Model A",
+                  "detail": "產製與實作。",
+                  "role": "primary"
+                },
+                {
+                  "title": "Model B",
+                  "detail": "使用不同模型，獨立分析與覆核。"
+                }
+              ],
+              "connection": "比較差異與反例"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "實際測試・反例・證據比對",
+                  "detail": "有歧見時由可重現測試或人工裁決。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "修正與重驗"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "驗收與修正",
+                  "detail": "保留 finding、修正版本及驗收證據。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "不同模型可能降低共同盲點，但兩個模型同意不是事實證明。",
+      "boundary": "概念示意；實際異質模型及審查獨立性仍須驗證。"
+    },
+    {
+      "id": "semantic-layer-query",
+      "owner": "semantic-layer-for-ai",
+      "sourceConceptIds": [
+        "semantic-layer-for-ai"
+      ],
+      "kind": "principle",
+      "title": "Semantic Layer for AI",
+      "groups": [
+        {
+          "title": "讓 AI 使用一致商業定義",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "使用者",
+                  "detail": "目前有多少在職員工？"
+                }
+              ],
+              "connection": "自然語言問題"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "AI Agent",
+                  "detail": "辨識指標及必要澄清；不自行編造口徑。"
+                }
+              ],
+              "connection": "映射至受控語意契約"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "指標定義",
+                  "detail": "公式、分母與排除條件。",
+                  "role": "primary"
+                },
+                {
+                  "title": "資料粒度",
+                  "detail": "一筆資料代表什麼。"
+                },
+                {
+                  "title": "Join 規則",
+                  "detail": "關聯與重複計數。"
+                },
+                {
+                  "title": "時間口徑",
+                  "detail": "統計日期與歷史快照。"
+                },
+                {
+                  "title": "語意版本",
+                  "detail": "可回查核准定義。"
+                },
+                {
+                  "title": "存取規則",
+                  "detail": "受資料服務強制授權。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "經核准查詢"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Data Sources",
+                  "detail": "Workday、SQL、Data Warehouse（示意來源）；資料服務仍強制權限。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "在相同定義、資料版本、時間與權限下，AI、SQL 與 BI 報表的指標結果應一致。",
+      "boundary": "架構示意，非已完成第三方整合或實際人資資料。"
+    },
+    {
+      "id": "enterprise-knowledge-system",
+      "owner": "retrieval-grounded-knowledge-layer",
+      "sourceConceptIds": [
+        "data-ingestion-normalization",
+        "retrieval-grounded-knowledge-layer",
+        "context-governance",
+        "quality-gates-verification"
+      ],
+      "kind": "candidate",
+      "title": "Reliable Enterprise AI Knowledge System",
+      "groups": [
+        {
+          "title": "由原始資料到有證據的回答",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Data Ingestion & Normalization",
+                  "detail": "解析 PDF、網頁及 API，統一欄位並保留來源。"
+                }
+              ],
+              "connection": "保留來源與版本"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Retrieval-Grounded Knowledge Layer",
+                  "detail": "索引、權限過濾、檢索及引用追溯。",
+                  "role": "primary"
+                }
+              ],
+              "connection": "按任務檢索"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Context Governance",
+                  "detail": "選取必要資訊，控制範圍及預算。"
+                }
+              ],
+              "connection": "生成受來源支持的回答"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Quality Gates & Verification",
+                  "detail": "驗收回答、引用支持性及權限。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "擷取、檢索、Context 選擇與驗收應分層；資料權限與安全治理貫穿各階段。",
+      "boundary": "Combination 候選，非正式 Combination 或已驗證的企業系統。"
+    },
+    {
+      "id": "cross-agent-project-continuity",
+      "owner": "cross-agent-memory-portability",
+      "sourceConceptIds": [
+        "persistent-agent-memory",
+        "memory-observability",
+        "cross-agent-memory-portability",
+        "long-running-agent-operations"
+      ],
+      "kind": "candidate",
+      "title": "Cross-Agent Project Continuity",
+      "groups": [
+        {
+          "title": "跨 Session 專案接續",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Persistent Agent Memory",
+                  "detail": "保存決策、進度及原始證據。"
+                }
+              ],
+              "connection": "核對有效知識"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Memory Observability",
+                  "detail": "確認來源、有效版本及使用紀錄。"
+                }
+              ],
+              "connection": "建立有界 Handoff Pack"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Cross-Agent Memory Portability",
+                  "detail": "移轉必要知識與任務狀態；檢查目標 Host、權限與衝突。",
+                  "role": "primary"
+                }
+              ],
+              "connection": "確認交接與恢復條件"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Long-Running Agent Operations",
+                  "detail": "核對最新 Git、工作所有權及外部結果，再安全恢復。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "共用知識、跨 Host 移植和實際任務恢復是不同契約。",
+      "boundary": "跨 Claude、Codex、ChatGPT 協作架構候選；尚未建立正式 Combination 或實測互通。"
+    },
+    {
+      "id": "file-first-source-of-truth",
+      "owner": "file-first-memory-source-of-truth",
+      "sourceConceptIds": [
+        "file-first-memory-source-of-truth"
+      ],
+      "kind": "principle",
+      "title": "File-First Memory Source of Truth",
+      "groups": [
+        {
+          "title": "內容權威與衍生視圖",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Human / AI Agent",
+                  "detail": "依權限受控讀寫。"
+                }
+              ],
+              "connection": "修改正式來源"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Canonical Knowledge",
+                  "detail": "Markdown / JSON / Files：來源、版本、內容、權限。",
+                  "role": "primary"
+                }
+              ],
+              "connection": "由同一正式來源衍生或重建"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "HTML",
+                  "detail": "閱讀介面"
+                },
+                {
+                  "title": "FTS",
+                  "detail": "全文搜尋"
+                },
+                {
+                  "title": "Vector",
+                  "detail": "語意檢索"
+                },
+                {
+                  "title": "Graph",
+                  "detail": "關係圖譜"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "知識與閱讀、搜尋及檢索工具分離；更換工具後，衍生資料可從正式來源重建。",
+      "boundary": "架構示意；尚未完成第三方索引重建、版本一致性與權限實測。"
+    }
+  ]
+}

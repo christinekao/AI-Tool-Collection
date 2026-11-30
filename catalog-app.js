@@ -314,6 +314,7 @@ function detail(x){
   }
  }else if(x.entityType==='concept'){
   body+=section('概念定義',para(x.definition));
+  body+=globalThis.KnowledgeDiagrams?.render(x.id)||'';
   body+=section('解決方法',bullets(x.solutionMethods));
   body+=section('取捨',bullets(x.tradeoffs));
   body+=section('適用訊號',bullets(x.signals));
@@ -502,7 +503,7 @@ function wire(){
 }
 async function init(){
  try{
-  const [res,taxRes]=await Promise.all([fetch('data/catalog-v2.json',{cache:'no-store'}),fetch('data/taxonomy-v1.json',{cache:'no-store'})]);
+  const [res,taxRes]=await Promise.all([fetch('data/catalog-v2.json',{cache:'no-store'}),fetch('data/taxonomy-v1.json',{cache:'no-store'}),globalThis.KnowledgeDiagrams?.load()]);
   if(!res.ok||!taxRes.ok)throw Error('HTTP catalog '+res.status+' taxonomy '+taxRes.status);
   const taxonomy=await taxRes.json();
   TOPICS=[...taxonomy.domains,...taxonomy.purposeFacets.filter(f=>f.showInTopics!==false)];

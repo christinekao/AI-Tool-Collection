@@ -255,6 +255,33 @@ try{
  }
  console.log('PASS: Concept Batch 04 real Knowledge/Catalog 375/430/768/1440px');
 
+ // Learning diagrams: both detail entrypoints, all responsive sizes; preserve candidate labels.
+ const diagramData=JSON.parse(fs.readFileSync(path.join(root,'data/knowledge-diagrams.json'),'utf8')).diagrams;
+ for(const d of diagramData){
+  await send('Page.navigate',{url:origin+'/index.html#/concepts/'+d.owner});
+  const selector='.kd-figure[data-diagram-id="'+d.id+'"]';
+  await waitFor('!!document.querySelector('+JSON.stringify(selector)+')','Learning diagram '+d.id);
+  const probe=await evaluate('({title:document.querySelector('+JSON.stringify(selector)+')?.textContent.includes('+JSON.stringify(d.title)+'),boundary:document.querySelector('+JSON.stringify(selector)+')?.textContent.includes('+JSON.stringify(d.boundary)+'),nodes:document.querySelector('+JSON.stringify(selector)+')?.querySelectorAll(".kd-node").length})');
+  assert.ok(probe.title&&probe.boundary&&probe.nodes>1,'Missing diagram content '+d.id);
+ }
+ for(const [entry,route] of [['index.html','#/concepts/'],['knowledge.html','#/node/concept/'],['v2.html','#/concepts/']]){
+  await send('Page.navigate',{url:origin+'/'+entry+route+'file-first-memory-source-of-truth'});
+  await waitFor('!!document.querySelector(".kd-figure[data-diagram-id=file-first-source-of-truth]")','Learning diagram entry '+entry);
+  for(const width of [375,430,768,1440]){
+   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+   await pause(125);
+   const measure=await evaluate('(()=>{const d=document.querySelector(".kd-figure");return {client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,diagramWidth:d.clientWidth,diagramScroll:d.scrollWidth}})()');
+   assert.ok(measure.scroll<=measure.client+3&&measure.diagramScroll<=measure.diagramWidth+3,'Diagram overflow '+entry+' '+width+': '+JSON.stringify(measure));
+   if(entry==='index.html'&&(width===375||width===1440)){
+    await evaluate('document.querySelector(".kd-figure").scrollIntoView({block:"start",behavior:"instant"})');
+    await pause(100);
+    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    fs.writeFileSync(path.join(screenshotDir,'learning-diagram-'+width+'.png'),Buffer.from(shot.data,'base64'));
+   }
+  }
+ }
+ console.log('PASS: all learning diagrams, both catalog routes and Knowledge Explorer at 375/430/768/1440px');
+
  // Knowledge source handoff must go to a separate Playground rather than embedding a builder.
  await send('Page.navigate',{url:origin+'/knowledge.html#/node/skill/frontend-design'});
  await waitFor('document.querySelector("#kg-playground-link")?.href.includes("seed=skill%3Afrontend-design")','Source to Playground deep link');

@@ -1,3 +1,12 @@
+# Phase 4｜Concept Improvement 09 + Visual Knowledge（2026-11-30）
+
+- #158 已合併 `c63cc2f91efcc3789432921d64d679c62626ccb5`，PR P1 46343340175、V2 46343340289、Intake 46343340113 均成功。
+- #159 已合併 `672a113d15e38b2ce313f1058cac29d709ff5111`，PR P1 46343999227、V2 46343999178、Intake 46343999258 均成功。[第九批改善](CONCEPT_CONTENT_IMPROVEMENT_09_20261130.md) 已入主線；累計 54/68。第九批主線部署另驗。
+- 使用者確認保留教學圖解。#160 [Visual Knowledge 規格](KNOWLEDGE_DIAGRAM_SPEC.md) 與 `data/knowledge-diagrams.json` 已提交：九張先前的圖解（五原理、四組合候選）以結構化來源重建，Concept 詳情由共用 renderer 顯示；不改 Canonical schema、分類或 Graph 關聯。P1、實際瀏覽器與 Pages 尚待驗收。已改善 54 個 Concept 後續逐項檢查是否需要額外圖解，不強制每篇放圖；Resource、Combination、Workflow 的圖解顯示尚未實作。
+- 下一輪先確認 #160 CI 及合併／發布，再續剩餘 14 個 Concept：progressive-context-recall、prompt-to-output-comparative-learning、reflective-agent-learning、agentic-ci-workflow-compilation、ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge、cognitive-skill-transfer-loop、constrained-generative-ui、constraint-bounded-editing、cross-agent-harness-portability、eval-gated-subagent-consolidation、outcome-weighted-agent-memory、source-first-job-intelligence、system-1-decision-layer、web-to-desktop-application-shell。每筆內容改善同步判斷圖解教學價值。733 條雙向關聯及 443 個修正候選維持，未實測第三方，不重做 Resource 審查或自動改正式 refs。
+
+---
+
 # Phase 4｜Concept Improvement 08（2026-11-30）
 
 - #156 主線 P1 46341978322、V2 46341978231、Intake 46341978237、Catalog Sync 46341978242 及更新後 Pages 46341999424 均成功。
