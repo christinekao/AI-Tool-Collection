@@ -54,3 +54,7 @@
 ## 後續
 
 六個 Concept 已修改，累計 60/68；已新增五張結構化圖解及教學價值 Gate，待讀回與 CI、合併及發布驗收。剩餘八個 Concept 續作，不重複 Resource 審查，不自動修改正式 refs。
+
+## 正式發布缺口及修正
+
+#160 Pages 46345521374 成功，主線 P1／V2 成功；Live Pages Smoke 46345521918 的 deployed Chromium 找不到 skill-contract。舊 HTTP gate 仍匹配舊版 knowledge-app query version，原 wait gate 只核對 Catalog 及 Playground marker，不能確認 UI-only release 已同步。此為已確認的驗收缺口，尚不能斷言是唯一根因。本批強化 release wait 以精確比較七個 UI assets 與 diagram JSON，再檢查 HTTP 及真實 Chromium；PR 維持既有站 baseline，不降低瀏覽器要求。待 CI 及正式網站實證。
