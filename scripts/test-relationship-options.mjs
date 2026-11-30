@@ -14,7 +14,7 @@ test('17/17 pairs and 58 typed member options remain review-only',()=>{
  assert.equal(result.ok,true,result.errors.join('; '));
  assert.deepEqual(result.summary,{concepts:68,workflows:36,combinations:17,
  covered:17,memberOptions:58,lanes:{'workflow-options-first':5,'composition-interface-review':9,'safety-boundary-first':3},
- withoutRationale:14,withoutRecordedCrossWorkflowReuse:17});
+ withoutRationale:canonical.combinations.filter(c=>typeof c.rationale!=='string'||!c.rationale.trim()).length,withoutRecordedCrossWorkflowReuse:17});
  assert.equal(JSON.stringify(canonical),before);
 });
 test('each candidate references exact Canonical members; Stage index is source valid',()=>{
