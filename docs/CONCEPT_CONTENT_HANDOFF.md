@@ -1,3 +1,11 @@
+# Combination Final Review（2026-11-30）
+
+- #178 主線 P1／Live 與 Pages 成功；#179 四項 CI 成功並合併 6a232ef7e376bf478402ae7385b1c1b433fbc4f1；#180 對齊 main 至 259086be9edcdd135edb11e93183962f1a940836，新 unit 待驗；#181 修正後四項 CI 成功，待前批合併。
+- [全庫審查與 Workflow 預檢](COMBINATION_FINAL_REVIEW_20261130.md)：17筆正文、58成員引用、51替代、17同名配對、0正式跨流程重用；沿用9 composition／3 safety／5 workflow-options-first，保留17 ID。全36 Workflow 結構預檢；14空 problem/strategy、16配對全無 outputs/gate。未升格或刪除。
+- 本審查暫疊 #181，待依序合併及正式站驗收；17/17 提交、10/17 合併。下一步 A 六筆 Workflow（報告列完整36個ID與DoD）。Workflow 0/36 重建；19圖、733雙向證據、443候選不變；獨立閱讀及第三方運行未驗。
+
+---
+
 # Combination 第四批 Intake 修正（2026-11-30）
 
 - #181 初次 Intake job 141744989515：Social PASS，Learning FAIL（notes 非合規 sourceEvidenceFields 路徑，原空 members 不可作非空 dedupe checkedField）。
