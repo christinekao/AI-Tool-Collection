@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import {webcrypto} from 'node:crypto';
 const payload=JSON.parse(fs.readFileSync('data/knowledge-diagrams.json','utf8'));
 const ids=new Set(fs.readdirSync('data/concepts').filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)));
 const sandbox={};vm.createContext(sandbox);vm.runInContext(fs.readFileSync('knowledge-diagrams.js','utf8'),sandbox);
@@ -57,6 +58,43 @@ test('all detail entrypoints load the shared renderer before the main app',()=>{
   assert.ok(html.indexOf('knowledge-diagrams.js')>=0&&html.indexOf('knowledge-diagrams.js')<html.indexOf(main),path);
  }
  for(const file of ['catalog-app.js','knowledge-app.js']){
-  const code=fs.readFileSync(file,'utf8');assert.ok(code.includes('KnowledgeDiagrams?.load()')&&code.includes('KnowledgeDiagrams?.render('));
+  const code=fs.readFileSync(file,'utf8');assert.ok(code.includes('KnowledgeDiagrams?.load()')&&code.includes('KnowledgeDiagrams?.renderConcept('));
+ }
+});
+
+test('reviewed diagram coverage is exact and fail-closed in all detail views',async()=>{
+ const record=JSON.parse(fs.readFileSync('data/concepts/system-1-decision-layer.json','utf8'));
+ const expected=record.solutionMethods[3];
+ const original=JSON.stringify(record);
+ const diagram=payload.diagrams.find(d=>d.id==='system1-escalation-gate');
+ assert.ok(diagram,'pilot diagram exists');
+ const boot=async(data,crypto=webcrypto,fail=false)=>{
+  const s={crypto,TextEncoder,console:{warn(){}},fetch:async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>data}}};
+  vm.createContext(s);vm.runInContext(fs.readFileSync('knowledge-diagrams.js','utf8'),s);
+  await s.KnowledgeDiagrams.load();return s.KnowledgeDiagrams;
+ };
+ const good=await boot(payload);
+ const view=good.renderConcept(record);
+ assert.ok(view.html.includes('system1-escalation-gate'));
+ assert.deepEqual(Array.from(view.methods),record.solutionMethods.filter(m=>m!==expected));
+ assert.equal(JSON.stringify(record),original,'canonical record not mutated');
+ const changed={...record,solutionMethods:record.solutionMethods.map((m,i)=>i===3?m+' 新限制。':m)};
+ assert.deepEqual(Array.from(good.renderConcept(changed).methods),changed.solutionMethods);
+ const repeated={...record,solutionMethods:[...record.solutionMethods,expected]};
+ assert.deepEqual(Array.from(good.renderConcept(repeated).methods),repeated.solutionMethods);
+ const other={...record,id:'unreviewed-concept'};
+ assert.deepEqual(Array.from(good.renderConcept(other).methods),other.solutionMethods);
+ for(const data of [
+  {...payload,diagrams:payload.diagrams.filter(d=>d.id!==diagram.id)},
+  {...payload,diagrams:payload.diagrams.map(d=>d.id===diagram.id?{...d,takeaway:d.takeaway+' 新版本'}:d)},
+  {...payload,diagrams:payload.diagrams.map(d=>d.id===diagram.id?{...d,groups:[]}:d)},
+  {...payload,diagrams:[...payload.diagrams,diagram]},
+  {...payload,schemaVersion:99}
+ ]){
+  const fallback=await boot(data);
+  assert.deepEqual(Array.from(fallback.renderConcept(record).methods),record.solutionMethods);
+ }
+ for(const fallback of [await boot(payload,null),await boot(payload,webcrypto,true)]){
+  assert.deepEqual(Array.from(fallback.renderConcept(record).methods),record.solutionMethods);
  }
 });

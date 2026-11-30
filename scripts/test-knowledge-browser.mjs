@@ -281,6 +281,15 @@ try{
   }
  }
  console.log('PASS: all learning diagrams, both catalog routes and Knowledge Explorer at 375/430/768/1440px');
+ const coverageRecord=JSON.parse(fs.readFileSync(path.join(root,'data/concepts/system-1-decision-layer.json'),'utf8'));
+ for(const [entry,route] of [['index.html','#/concepts/'],['v2.html','#/concepts/'],['knowledge.html','#/node/concept/']]){
+  await send('Page.navigate',{url:origin+'/'+entry+route+coverageRecord.id});
+  await waitFor('!!document.querySelector(".kd-figure[data-diagram-id=system1-escalation-gate]")','Reviewed coverage '+entry);
+  const read=await evaluate('document.body.innerText');
+  assert.ok(!read.includes(coverageRecord.solutionMethods[3]),'Duplicate method displayed '+entry);
+  for(const [i,m] of coverageRecord.solutionMethods.entries())if(i!==3)assert.ok(read.includes(m),'Uncovered method lost '+entry+' '+i);
+ } 
+ console.log('PASS: reviewed method suppressed, uncovered methods retained in all three detail entrypoints');
 
  // Knowledge source handoff must go to a separate Playground rather than embedding a builder.
  await send('Page.navigate',{url:origin+'/knowledge.html#/node/skill/frontend-design'});

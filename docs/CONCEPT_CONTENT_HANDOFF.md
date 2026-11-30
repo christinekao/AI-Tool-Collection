@@ -1,3 +1,11 @@
+# Knowledge Quality Review 02（2026-11-30）
+
+- #162 已合併，Pages 46348737381 成功；#163 validate/unit 通過且合併（4e05f66260f376cb386f23261b6bde063a8ccc91），19 張圖進入 main，正式站另驗。
+- [第二批](CONCEPT_QUALITY_REVIEW_02_20261130.md)：System-1 的一項精確覆蓋試行；兩個 app／三入口共用 renderer，新增 fallback 和真實入口 regression。七個記憶 Concept 邊界初審，未合併或刪除知識。
+- 下一步：確認本批 CI、部署與畫面，再逐主張重構其餘重疊文字與覆蓋；尚未完成全量 68 筆審查。733 條雙向證據與 443 候選保持；Combination/Workflow 尚未重建。
+
+---
+
 # Knowledge Quality Review 01（2026-11-30）
 
 - #161 已合併，更新後 Pages 46348225337 成功；#162 尚未合併，V2 與 Intake 通過，P1 查核時仍在執行。

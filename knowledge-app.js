@@ -247,9 +247,10 @@ function renderKnowledge(){
   workflow:[['目標',rec.goal],['主要問題',rec.problem],['流程策略',rec.solutionStrategy],['適用情境',rec.useCases],['備註',rec.notes]],
   combination:[['組合目標',rec.goal],['要解決的問題',rec.problem],['為什麼一起使用',rec.rationale],['適用情境',rec.useCases],['已記錄的替代方式',rec.alternatives]]
  };
+ const diagramView=node.type==='concept'?(globalThis.KnowledgeDiagrams?.renderConcept(rec)||{html:'',methods:rec.solutionMethods}):null;
  for(const [heading,value] of byType[node.type]||[]){
-  block+=knowledgeSection(heading,value);
-  if(node.type==='concept'&&heading==='概念定義')block+=globalThis.KnowledgeDiagrams?.render(rec.id)||'';
+  block+=knowledgeSection(heading,diagramView&&heading==='解決方法'?diagramView.methods:value);
+  if(diagramView&&heading==='概念定義')block+=diagramView.html;
  }
  if(node.type==='workflow')block+=renderWorkflowStages(rec);
  if(node.type==='combination')block+=knowledgeSection('組合成員（無固定順序）',rec.members);
