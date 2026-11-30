@@ -16,3 +16,6 @@
 
 ## 驗收與限制
 保留原 Diagram Audit 五項交付、acceptanceCriteria、statusVocabulary 及唯讀限制；Harness 僅核准 Codex 端且不複製秘密；PythonAnywhere 不盲貼指令；Subagent 對照逐任務變化與真實成本，未核准付費不執行；Reconstruction 只限自有或明確授權目標。Graph、Audit06 與既有19圖不變。只擴充 Workflow 的結構及三入口瀏覽器驗收（新增21頁，累計72頁）；Combination 仍17筆，不把獨立 Workflow 加入組合測試。CI／正式站／獨立閱讀與第三方實際運行另驗。下一批 F：Data, Operations & Security（8筆）。
+
+## CI 追蹤
+#187 原 V2／Intake／Live 成功，P1 run 46416004141 job 141838740173 在 Combination detail 的 waitFor Runtime.evaluate 報 Uncaught；#186 主線 Live run 46415477937 類似例外。日誌未含具體 JS exception，不能確認根因。補強 body 未就緒時的等待條件與 exception description／expression／等待項目診斷，不吞掉其他例外、不改正文斷言、不降低驗收標準；待新 CI。

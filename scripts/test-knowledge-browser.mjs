@@ -78,13 +78,13 @@ try{
  await send('Page.enable');await send('Runtime.enable');
  const evaluate=async expression=>{
   const obj=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
-  if(obj.exceptionDetails)throw Error('Browser evaluate failed: '+obj.exceptionDetails.text);
+  if(obj.exceptionDetails)throw Error('Browser evaluate failed: '+(obj.exceptionDetails.exception?.description||obj.exceptionDetails.text)+'; expression='+expression);
   return obj.result?.value;
  };
  async function waitFor(expr,description){
   let value;
   for(let i=0;i<90;i++){
-   value=await evaluate(expr);
+   try{value=await evaluate(expr);}catch(error){throw new Error('Wait failed: '+description,{cause:error});}
    if(value)return value;
    await pause(110);
   }
@@ -305,7 +305,7 @@ try{
   const combo=JSON.parse(fs.readFileSync(path.join(root,'data/combinations',id+'.json'),'utf8'));
   for(const [entry,route] of [['index.html','#/combinations/'],['v2.html','#/combinations/'],['knowledge.html','#/node/combination/']]){
    await send('Page.navigate',{url:origin+'/'+entry+route+id});
-   await waitFor('document.body.innerText.includes('+JSON.stringify(combo.problem)+')','Combination problem '+entry+' '+id);
+   await waitFor('(document.body?.innerText||"").includes('+JSON.stringify(combo.problem)+')','Combination problem '+entry+' '+id);
    const read=await evaluate('document.body.innerText');
    assert.ok(read.includes(combo.rationale),entry+' '+id+' rationale missing');
    for(const option of combo.alternatives)assert.ok(read.includes(option),entry+' '+id+' alternative missing');
@@ -318,7 +318,7 @@ try{
   const flow=JSON.parse(fs.readFileSync(path.join(root,'data/workflows',id+'.json'),'utf8'));
   for(const [entry,route] of [['index.html','#/workflows/'],['v2.html','#/workflows/'],['knowledge.html','#/node/workflow/']]){
    await send('Page.navigate',{url:origin+'/'+entry+route+id});
-   await waitFor('document.body.innerText.includes('+JSON.stringify(flow.solutionStrategy)+')','Workflow strategy '+entry+' '+id);
+   await waitFor('(document.body?.innerText||"").includes('+JSON.stringify(flow.solutionStrategy)+')','Workflow strategy '+entry+' '+id);
    const read=await evaluate('document.body.innerText');
    for(const stage of flow.stages){
     for(const value of [stage.purpose,...stage.outputs,stage.gate])assert.ok(read.includes(value),entry+' '+id+' '+stage.id+' missing '+value);
