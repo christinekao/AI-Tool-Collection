@@ -5,11 +5,10 @@
   "title": "Component Primitives as Design Constraints",
   "coreProblem": "自由生成前端 UI 容易造成元件不一致、可及性問題、樣式漂移與難以維護；需要一組可重用 primitives 作為實作邊界。",
   "solutionMethods": [
-    "定義產品共用的色彩、字級、間距及語意角色，並將 Token 對應元件狀態及使用範圍。",
-    "為按鈕、輸入、表格、Dialog、卡片等 Primitive 定義 props、資料、事件、focus、disabled、loading、empty 與 error；以可組合介面避免每頁重造。",
-    "以 registry 或可查詢元件文件提供名稱、版本、依賴、允許組合及範例；選用既有元件前核對實際能力，不假設不同框架可互換。",
-    "對 Agent 生成介面採允許的元件與 props schema，驗證輸出和狀態；禁止任意高權限動作，實際操作仍由應用執行層授權。",
-    "在共用元件與真實頁面分別檢查鍵盤、焦點、可及名稱、錯誤提示、響應式、重入與 reduced motion；保留例外及升級回歸。"
+    "定義共用色彩、字級、間距及語意角色，將 Token 對應元件狀態與使用範圍。",
+    "為按鈕、輸入、表格、Dialog、卡片等定義 props、資料、事件、focus、disabled、loading、empty 與 error；提供可組合介面。",
+    "以 registry 或元件文件記錄名稱、版本、相依、允許組合及範例；選用前核對實際能力與框架相容性。",
+    "限制 Agent 可生成的元件及 props schema，驗證輸出與狀態；禁止任意高權限動作，實際操作由執行層獨立授權。"
   ],
   "tradeoffs": [
     "有限元件提高一致性，但可能限制特殊介面創作。",
@@ -20,9 +19,9 @@
     "AI 生成頁面常重複 CSS 並造成樣式漂移。"
   ],
   "antiPatterns": [
-    "只有視覺 Token，沒有鍵盤、disabled、loading 及錯誤狀態契約。",
+    "只有視覺 Token 或元件庫，便宣稱完整設計系統，忽略鍵盤、資料及錯誤狀態。",
     "為單頁樣式任意繞過共用元件，造成操作不一致。",
-    "把元件 registry 或 schema 驗證當成真實互動、安全與權限驗收。"
+    "把 registry 或 schema 驗證當成真實互動、安全與權限驗收。"
   ],
   "examples": [
     "局部機制支持：Ant Design 的共用表單與表格狀態、Chakra UI 的 Provider 與 recipe、shadcn/ui 的 registry 與元件原始碼交付。",
@@ -50,16 +49,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "先建立具明確屬性、語意、互動狀態與可及性契約的基礎元件，再用共同設計 Token 與組合規則形成頁面。元件層使 Agent 能在受限語彙內組裝介面；視覺樣式一致不代表操作、鍵盤與資料狀態已一致，元件庫也不等於完整設計系統。",
+  "definition": "以具語意、屬性、互動狀態及可及性契約的基礎元件，搭配共用 Token 與組合規則，約束頁面實作及 Agent 生成。",
   "applicationScenarios": [
     "示意：管理後臺共用表格、篩選器和表單元件。",
     "示意：旅行網站沿用共用卡片與時間軸，保留插畫風格。"
   ],
   "validationQuestions": [
-    "每個 Primitive 是否定義語意、props、事件、狀態及可及性契約？",
-    "是否在元件與實際頁面測試鍵盤、焦點、手機、錯誤與 loading？",
-    "Agent 生成時是否限制元件及屬性，且實際動作仍有獨立授權？",
-    "元件升級或例外使用是否可追溯並重跑受影響頁面？"
+    "Primitive 是否定義語意、props、事件、狀態及可及性契約？",
+    "是否分別在共用元件與實際頁面驗鍵盤、焦點、可及名稱、錯誤提示、響應式、loading、重入與 reduced motion？",
+    "Agent 生成是否限制元件及屬性，實際動作是否獨立授權？",
+    "例外與元件升級是否可追溯並重跑受影響頁面？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -75,9 +74,13 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "antiPatterns",
+        "validationQuestions"
       ],
-      "reason": "比對現有 68 筆 Concept ID 與標題，更新原有紀錄，不新增重複概念。"
+      "reason": "依視覺規則、元件契約、設計實作回饋、動態狀態、成果 Brief 與桌面權限區分獨立責任；整合重述並保留原始身分、來源與引用，逐項對照見第十一批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",

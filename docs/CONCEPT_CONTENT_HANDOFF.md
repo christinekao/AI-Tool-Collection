@@ -1,3 +1,11 @@
+# Knowledge Quality Review 11（2026-11-30）
+
+- #170 更新後 Pages 46373292577、P1 46373270268 成功；#171 已通過三項 CI 並合併。#172 原 head 三項 CI 通過，八個變更路徑以 Git blob identity 核對無衝突，非強制合併 commit b2c809096a312f8f803031883775f797048ec22f 已對齊 main，新 head 尚未全部通過；本批暫疊於此，不得先合併。
+- [第十一批](CONCEPT_QUALITY_REVIEW_11_20261130.md)：六筆正文整合，累計 55/68 提交、43/68 合併；正文字符 6932→6182；原始來源、案例、情境、ID、分類、Tags、正式引用、第三方分享原文與 Prompt、19 圖保留。
+- 本批 CI／正式站／獨立閱讀審查待驗。下一批先核對68筆與已審查 ID 差集，優先 Media & Content，餘13筆；733 雙向證據、443 候選維持；Combination 0/17、Workflow 0/36。
+
+---
+
 # Knowledge Quality Review 10（2026-11-30）
 
 - #169 更新後 Pages 46370148751、P1 46370104695 成功；#170 已通過三項 CI 並合併。#171 原 head 三項 CI 通過，八個變更路徑以 Git blob identity 核對無衝突，非強制合併 commit 1dde0cae29a299031fbdab60810bf037cc7ceb2b 已對齊 main，新 head 尚未全部通過；本批暫疊於此，不得先合併。

@@ -5,12 +5,11 @@
   "title": "Motion & Interaction as a Product Layer",
   "coreProblem": "靜態 UI 無法完整描述 loading、hover、scroll、state transition 與 micro-interaction；互動節奏若沒有獨立設計，產品容易顯得生硬或不一致。",
   "solutionMethods": [
-    "先確認使用者動作及需要回饋的狀態，例如 hover、focus、loading、success、error 與 disabled；動效應表達狀態而非遮掩問題。",
-    "為每項互動定義 trigger、duration、easing、位移或透明度、重入、取消與結束條件；避免僅描述好看或流暢。",
-    "以狀態機、可重用 motion token 或 timeline 實作必要轉換；區分介面互動與影片的固定時間軸。",
-    "處理重複觸發、快速切換、頁面離開、元件卸載與非同步結果；清理動畫、事件及計時器，避免殘留狀態。",
-    "提供 reduced motion、鍵盤操作、焦點保留及適當靜態回饋；對低效能與不同視窗尺寸設立可測條件。",
-    "在真實瀏覽器驗收觸發、狀態、取消、重入、響應式及效能；產品影片參考須回到實際互動驗證，不以錄影或單張畫面替代。"
+    "確認使用者動作及回饋目的，包括 hover、focus、scroll、loading、success、error 與 disabled，不以動效遮掩問題。",
+    "定義 trigger、初始與目標狀態、duration、easing、位移／透明度、重入、取消與結束條件。",
+    "用狀態機、motion token 或 timeline 實作必要轉換；區分即時介面互動與影片固定時間軸。",
+    "處理重複觸發、快速切換、離頁、元件卸載及非同步結果，清理動畫、事件與計時器。",
+    "提供 reduced motion、鍵盤、焦點保留及靜態回饋；為低效能及不同視窗尺寸定義可測條件。"
   ],
   "tradeoffs": [
     "一致的動態節奏增強回饋，但增加效能與維護負擔。",
@@ -21,9 +20,9 @@
     "靜態稿漂亮，實際互動卻迷失方向。"
   ],
   "antiPatterns": [
-    "用固定影片或漂亮截圖代替可操作介面驗收。",
-    "所有元件套同一動畫，忽略狀態目的、重入、取消與 reduced motion。",
-    "元件卸載後未清理事件或動畫，或讓動效阻塞真實錯誤提示。"
+    "用影片、動畫函式庫、模板或漂亮截圖代替真實可操作介面驗收。",
+    "所有元件套同一動畫，忽略狀態目的、重入、取消及 reduced motion。",
+    "卸載後不清理事件或動畫，或讓動效阻塞真實錯誤提示。"
   ],
   "examples": [
     "局部機制支持：Motion.dev 的 scoped animation、cleanup、reduced motion；Anime.js 的時序與 scope；Hairline 的互動與動畫契約。",
@@ -52,16 +51,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "將互動動效視為產品狀態轉換的可執行設計規格，明確定義觸發、初始與目標狀態、時序、取消、恢復、效能及可及性。動效函式庫、模板與影片參考各支援局部能力，不能直接證明介面在真實使用情境下可操作。",
+  "definition": "將動效作為產品狀態轉換的可執行規格，用動態回饋表達使用者操作及系統狀態，而非裝飾性動畫。",
   "applicationScenarios": [
     "示意：Dashboard 以短動畫提示資料更新。",
     "示意：教育網站用可取消轉場保留章節脈絡。"
   ],
   "validationQuestions": [
-    "每項動效是否對應具體觸發、狀態、時序及結束條件？",
-    "快速重複觸發、取消、頁面切換或非同步失敗時，是否恢復正確狀態？",
-    "鍵盤、焦點、reduced motion、手機與低效能情境是否有實際驗收？",
-    "是否區分可觀察的視覺效果、實際互動及影片時間軸的證據？"
+    "真實瀏覽器中，每個動效是否符合觸發、狀態、時序及結束條件？",
+    "快速重複觸發、取消、頁面切換或非同步失敗時是否恢復正確狀態？",
+    "鍵盤、焦點、reduced motion、響應式、手機及低效能情境是否實際驗收？",
+    "是否區分視覺效果、實際操作及影片時間軸證據，並以實際互動核對影片參考？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -77,9 +76,13 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "antiPatterns",
+        "validationQuestions"
       ],
-      "reason": "確認既有 Canonical ID 與標題，僅補強原資料。"
+      "reason": "依視覺規則、元件契約、設計實作回饋、動態狀態、成果 Brief 與桌面權限區分獨立責任；整合重述並保留原始身分、來源與引用，逐項對照見第十一批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
