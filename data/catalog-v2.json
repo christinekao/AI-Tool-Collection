@@ -155486,10 +155486,11 @@
       "title": "Generative UI under Constraints",
       "coreProblem": "如果模型可以任意輸出 UI 結構與元件，容易產生不一致、不可維護、無法符合 design system 的介面。",
       "solutionMethods": [
-        "限制模型只能使用允許的 component schema",
-        "以既有 design system / primitives 作為生成邊界",
-        "使用 streaming renderer 把結構逐步轉成 UI",
-        "把視覺品質與互動行為納入 acceptance"
+        "建立允許的元件 registry 與型別化 Props、資料、事件契約，對應設計系統的 Primitive；明確限制未知元件、任意 HTML、腳本、URL 與操作。",
+        "模型只產生描述，Renderer 先驗 schema 與語意，再使用受信任的元件映射組裝；拒絕非法屬性，不將字串解譯成程式。",
+        "串流時處理不完整結構、無效資料、更新順序、焦點與中斷；提供可預期的 loading、error、取消與靜態 fallback。",
+        "讀寫資料及有副作用事件透過獨立應用 API 驗證身份、資源、參數、狀態與授權；生成的按鈕不會自動取得權限。",
+        "以正常、未知元件、惡意內容、非法事件、串流中斷及手機／鍵盤情境驗收資料契約、實際行為與可及性。"
       ],
       "tradeoffs": [
         "有限 Schema 提高一致性，卻限制特殊需求的表達。",
@@ -155500,18 +155501,17 @@
         "產品希望動態組裝介面但仍守住 Design System。"
       ],
       "antiPatterns": [
-        "把模型字串直接當作可執行 HTML 插入。",
-        "只驗視覺，不驗鍵盤、狀態與資料契約。"
+        "將模型輸出的 HTML 或事件字串直接執行。",
+        "只檢查元件 schema，未檢查資料來源、實際事件授權及錯誤狀態。",
+        "用畫面預覽取代可操作性、鍵盤及中斷回歸。"
       ],
       "examples": [
-        "OpenUI",
-        "shadcn/ui",
-        "Google Stitch",
-        "frontend-design skill"
+        "局部機制支持：OpenUI 的 defineComponent、Library.toJSONSchema 與 StreamParser 契約；尚未實測完整 Renderer 與事件授權。",
+        "shadcn/ui 提供元件來源，Google Stitch 提供設計生成切面，frontend-design Skill 提供設計指引；各自不能證明受限生成與執行邊界。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "generative-ui",
         "design-system",
@@ -155529,14 +155529,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "讓模型產生受 Schema 與白名單限制的 UI 描述，再由受控 Renderer 組裝元件；不允許任意 HTML 或可執行指令。",
+      "definition": "模型輸出受限的介面描述（元件類型、Props、資料與事件），由應用程式的受控 Renderer 驗證及組裝。此機制把模型的版面選擇與應用程式實際操作權限分開；Schema 合法不代表內容正確、操作獲准或介面可用。",
       "applicationScenarios": [
         "示意：客服分析介面從核准的 Chart、Table、Filter 中選擇。",
         "示意：多步驟表單由 Schema 決定 UI，提交走獨立受控 API。"
       ],
       "validationQuestions": [
-        "生成輸出是否只能使用白名單元件與 Props？",
-        "串流中斷或 Schema 無效時，介面能否安全降級？"
+        "未知元件、非法 Props、腳本或不允許事件是否被拒絕？",
+        "不完整串流、取消、失敗及無資料時是否能保持可操作狀態？",
+        "讀寫事件是否由應用 API 獨立檢查有效身份、資料範圍及權限？",
+        "是否用真實瀏覽器核對視覺、鍵盤、焦點、手機及實際互動？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -155574,10 +155576,10 @@
           "decision": "reused",
           "reason": "重用現存 Concept，正式 Typed References 不修改。"
         },
-        "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
@@ -155588,11 +155590,11 @@
       "title": "Constraint-Bounded Editing",
       "coreProblem": "要求模型『改自然一點』『去 AI 味』時，模型常順便重寫未要求修改的內容、改變文章結構或作者立場，使 editing 變成不可控的 regeneration。",
       "solutionMethods": [
-        "用明確 whitelist / rule set 定義允許修改的問題類型",
-        "未命中規則的文字預設保持原樣，避免無關變更",
-        "把 editing 當成 post-processing pass，而不是重新生成整篇內容",
-        "每個修改應能指出觸發的規則或可觀察問題，讓變更可審核",
-        "在語氣清理與內容／結構決策之間建立明確權限邊界"
+        "先讀完整原文，依目標辨識修改候選；列出允許的措辭、重複、語氣或格式規則，以及必須原樣保留的事實與區塊。",
+        "對每個候選提供原文位置、命中規則及建議；需要改寫結構或觀點時先升級範圍，不擅自套用。",
+        "以局部替換或 diff 進行 post-processing；未命中規則的內容維持原樣，避免整篇重新生成。",
+        "用前後差異檢查名稱、數字、來源、指令、警告、立場及未授權段落；若去重須保留所有獨立資訊，不能只因句子相似就刪除。",
+        "交付完整可閱讀的新版本及必要變更紀錄；若有額外改動，回復或經明確核准再修改。"
       ],
       "tradeoffs": [
         "最小改動易追溯，卻不利大幅結構性重寫。",
@@ -155603,15 +155605,16 @@
         "合規或履歷文件要求非指定段落不能更動。"
       ],
       "antiPatterns": [
-        "以模糊的「更專業」授權任意重寫。",
-        "只看流暢度，不比對未要求修改的文字。"
+        "用「更專業」或「更自然」作為任意重寫的授權。",
+        "只看改後文是否順暢，不核對原文事實及非指定段落。",
+        "把語意相近但具獨立限制或例外的知識直接刪除。"
       ],
       "examples": [
-        "lieflat-less-ai-tone"
+        "局部機制支持：lieflat-less-ai-tone 的 diagnose、人工確認範圍及 diff 審查，重點是有限語氣修改與事實、結構保留；未實測所有編輯品質。"
       ],
       "status": "active",
       "addedAt": "2026-09-30",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "editing",
         "constraints",
@@ -155631,14 +155634,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "編輯應是遵循明確白名單的最小修改；每處差異對應可檢查的問題，不以改語氣為由重生整篇內容。",
+      "definition": "把編輯視為原文上的有限差異：先界定允許修正的問題類型、文字範圍與不可變內容，再只修改有可核對理由的位置。大幅重構需另行確定範圍，不因文字流暢而默許改動事實、數字、作者立場或技術指令。",
       "applicationScenarios": [
         "示意：履歷英文只修措辭，不改原有工作成果和數字。",
         "示意：技術操作文件只去重語句，不動指令和安全警告。"
       ],
       "validationQuestions": [
-        "每個 Diff 是否能說明命中的編輯規則？",
-        "不在編輯範圍內的數據和段落是否保持一致？"
+        "每處改動能否回到原文位置與獲准的編輯規則？",
+        "是否維持數字、事實、來源、作者立場、指令及未指定內容？",
+        "去重是否保留每個獨立知識點、例外及限制？",
+        "超出原範圍時是否停止、回復或取得明確核准？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -155676,10 +155681,10 @@
           "decision": "reused",
           "reason": "重用現存 Concept，正式 Typed References 不修改。"
         },
-        "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
@@ -156021,7 +156026,7 @@
       "title": "Cross-Agent Harness Portability",
       "status": "active",
       "addedAt": "2026-10-10",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "agent",
         "harness",
@@ -156031,10 +156036,11 @@
       ],
       "coreProblem": "不同 coding-agent 的 instruction、skills、hooks、MCP 與 memory surfaces 不同；直接複製設定會造成語意不相容、失效或秘密外洩。",
       "solutionMethods": [
-        "先盤點來源與目標 harness，辨識可移植與不可直接移植的設定。",
-        "依風險分類：低風險變更須確認、高風險語意轉換須人工協助、秘密資訊由使用者自行處理。",
-        "以目標平台原生形式轉譯設定，保留來源設定不變。",
-        "定期比較 drift 並驗證目標設定有效性。"
+        "盤點來源與目標 Host 的規則優先序、觸發、工具、Hook、MCP、記憶、權限與支援版本；建立逐項能力對照。",
+        "分類可原樣重用、需原生轉譯、不支援及敏感／高風險項目；低風險依已確認範圍處理，語意或權限變更另經人工核准。",
+        "秘密、Token、個人記憶及認證狀態不直接同步；由使用者或受控憑證服務依目標 Host 重新配置。",
+        "保留原始設定、備份與差異；將共用規則轉譯成目標原生格式並保留平台特有規則，不覆寫未授權內容。",
+        "逐項以目標 Host 正負觸發、Hook 執行、工具 schema、權限拒絕及記憶查詢驗證有效性；定期比較 drift，失敗可回復。"
       ],
       "exampleRefs": [
         {
@@ -156053,7 +156059,7 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "跨 Coding Agent 的設定移植應先比較規則、Skill、Hook、MCP 和記憶的實際語意，再轉成目標平台原生設定並驗證。",
+      "definition": "將 Coding Agent 的規則、Skill、Hook、MCP 與記憶設定依語意轉譯至另一 Host 的原生介面，保留可比較的來源與目標版本。相同檔名或格式不證執行語意等價；設定移植、記憶可攜與 Session 恢復各需獨立驗收。",
       "tradeoffs": [
         "共用規範方便遷移，但仍須保留平台專屬差異。",
         "同步可減少漂移，卻可能傳播錯誤設定或 Secret。"
@@ -156063,16 +156069,19 @@
         "希望共用專案不可推知的限制而保留各工具原生格式。"
       ],
       "antiPatterns": [
-        "直接複製 CLAUDE.md，假設各平台語意相同。",
-        "同步設定檔時將 API Key 或 Secret 提交到 Repo。"
+        "直接複製 CLAUDE.md、Hook 或 MCP 設定便宣稱其他 Host 完全相容。",
+        "把 API Key、Secret、私有記憶或原有執行權限寫入 Repo。",
+        "為追求同步一致移除平台特有政策或不支援能力的限制。"
       ],
       "applicationScenarios": [
         "示意：不同 Coding Agent 共用驗收標準，但各自維護原生 Hook。",
         "示意：工具遷移先產差異報告，只同步明確批准的非敏感規則。"
       ],
       "validationQuestions": [
-        "每項規則是否記錄來源語意和目標支援差異？",
-        "是否可備份、排除 Secrets 並回滾遷移？"
+        "是否逐項記錄來源語意、目標版本、支援差異與不移植項目？",
+        "高風險設定、秘密及私人記憶是否有獨立授權及隔離？",
+        "是否實測目標原生規則、Hook、Skill、工具及權限，而非只比較檔案？",
+        "是否保留備份、差異、drift 檢查及可回滾版本？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -156110,10 +156119,10 @@
           "decision": "reused",
           "reason": "重用現存 Concept，正式 Typed References 不修改。"
         },
-        "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
@@ -157125,12 +157134,12 @@
       "title": "Eval-Gated Subagent Consolidation",
       "coreProblem": "多 Agent 架構隨團隊擴張容易產生過度路由、重複 Agent、額外延遲與 Context 在 Handoff 時流失；但一味刪除 Subagents 也可能讓重要的獨立驗證、平行作業或業務規則失效。缺少端到端證據時，無法判斷最適切的 Agent 邊界。",
       "solutionMethods": [
-        "先蒐集完整流量、上下游耦合關係與業務規則，建立可重跑的端到端 Task Completion Baseline，包括負面條件、關鍵 Agent Chain 及重複執行",
-        "依共享資料、依賴路徑與頻繁連用關係辨識可合併的 Subagents；按 Context 需求而非部門或職稱劃分邊界",
-        "將可依需求載入的專業程序轉為 Skills，將讀寫即時資料、API 操作與硬性權限檢查放到 Tool／MCP，避免把整套規則常駐 System Prompt",
-        "一次只遷移一個 Agent／一組緊密耦合 Agent，對比每項任務由 Pass→Fail 或 Fail→Pass 的變化，以及成本、延遲、Token 和 Tool Calls",
-        "保留真正有價值的獨立 Context、平行研究或第二意見；必要時讓主 Agent 將 Subagent 當成有結構化輸出的 Tool 呼叫",
-        "以明確的人類核准、寫入門檻、成本限制、回滾計畫與跨團隊的共同 Eval 治理調整架構，不因平均分數改善忽略重大失敗"
+        "先盤點實際流量、Agent Chain、上下游耦合、共享資料、業務規則及必要獨立性；固定端到端 Baseline，包含正常、負例、關鍵路徑、重複執行與保留案例。",
+        "找出頻繁串接、共享 Context 且沒有獨立權限或成果價值的候選；依工作契約與 Context 需求分割，不依部門或職稱。",
+        "把可按需載入的專業程序改為 Skill，固定資料存取、API 與強制權限放至 Tool／MCP；不要把所有指引移到常駐 System Prompt。",
+        "一次只改一個 Agent 或緊密耦合群組，以同一案例比較逐項 PASS→FAIL、FAIL→PASS、成本、延遲、Token、Tool Calls 與 Handoff 遺漏。",
+        "保留真正需要獨立 Context、平行研究、第二意見及安全審查的 Subagent；必要時以有結構化輸出及受限權限的 Tool 呼叫。",
+        "以共同 Eval、必要人審、寫入門檻、預算、重大任務阻擋及可回復版本裁決；平均改善不得抵銷關鍵任務回歸。"
       ],
       "tradeoffs": [
         "單一主 Agent 可減少跨 Agent 的有損摘要與多次模型呼叫，但過長 Context、Tool 選擇負荷或指令衝突仍可能拖垮品質",
@@ -157144,13 +157153,13 @@
         "端到端評估能辨認重構前後任務是否成功"
       ],
       "antiPatterns": [
-        "把每個部門、功能或提示詞都做成獨立 Subagent",
-        "尚無可驗證的任務完成定義就直接重構",
-        "只看平均得分或通過率，不檢查 critical-task regressions",
-        "為精簡數量而移除真正需要平行 Context／獨立驗證的 Agent"
+        "把每個部門、功能或 Prompt 建成獨立 Subagent。",
+        "未建立可重跑任務 Baseline 即刪減 Agent。",
+        "只比較平均成本或通過率，掩蓋重大任務 PASS→FAIL。",
+        "為減少數量而移除獨立安全審查、權限隔離或必要平行 Context。"
       ],
       "examples": [
-        "Anthropic Single Agent Loop Kit (2026-10-22 technical guidance; reference implementation, not maintained)"
+        "局部機制支持：Anthropic Single Agent Loop Kit（2026-10-22 技術指引與未維護參考實作）的 trace 盤點、候選折疊、compare.py 與 chain coverage；未實測實際遷移效果。"
       ],
       "exampleRefs": [
         {
@@ -157164,7 +157173,7 @@
       ],
       "status": "active",
       "addedAt": "2026-10-26",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "agent-architecture",
         "subagents",
@@ -157188,14 +157197,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "多 Agent 架構縮減必須先有可重跑的端到端任務 Baseline，再按 Context、工具權限與協作成本調整邊界；每次整併須證明核心功能未退步。",
+      "definition": "在可重跑的端到端任務評估下，縮減沒有獨立價值的 Subagent 邊界，並保留必要的隔離 Context、平行作業與獨立驗收。是否整併由逐項任務品質、重大回歸、成本及協作負荷決定，而不是 Agent 數量或平均分數。",
       "applicationScenarios": [
         "示意：程式 Agent 整併多個重複規劃子流程，仍保留獨立 Security Review。",
         "示意：客服分類 Agent 將共用規則改成 Skill，但人工升級 Gate 保留。"
       ],
       "validationQuestions": [
-        "候選架構在相同 Held-out Case 上是否不低於 Baseline？",
-        "有沒有任務從 PASS 轉 FAIL，尤其在安全與例外情境？"
+        "是否固定可重跑的端到端 Baseline、關鍵 Chain、負例及 Held-out Cases？",
+        "候選是否逐項比較重大回歸、成本、延遲、Token 與 Tool Calls？",
+        "必要隔離、平行 Context、獨立驗收及硬性業務規則是否仍有效？",
+        "是否有共同裁決、核准、成本限制、停止條件及可回復版本？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -157233,10 +157244,10 @@
           "decision": "reused",
           "reason": "沿用同 ID 既有 Concept，完整保留 Typed References，不建立推測關聯。"
         },
-        "riskNotes": "新增的跨域情境只是未實測示意；外部 Runtime、效果、作者來源及授權未核實。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只有 Canonical 內容整理；外部模型、Runtime、工具整合與授權未實測，Repo CI 需另驗收。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
@@ -158702,7 +158713,7 @@
       "title": "Outcome-Weighted Agent Memory",
       "status": "active",
       "addedAt": "2026-10-04",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "agent-memory",
         "feedback-loop",
@@ -158712,11 +158723,11 @@
       ],
       "coreProblem": "Agent memory 若只是不斷累積歷史內容，成功與失敗的經驗會被同等保存，舊資訊也會持續佔據 recall，最後形成大量但低品質的 context。",
       "solutionMethods": [
-        "把 memory 使用後的結果明確記錄為 success、failure 或 neutral，而不是只保存內容本身",
-        "成功經驗提高權重、失敗經驗降低權重，讓被驗證有效的 pattern 更容易再次被 recall",
-        "對長時間沒有被強化的非永久記憶加入 decay，使過時經驗逐漸降低優先度",
-        "將 recall 是否真正被使用納入 relevance feedback，避免被反覆 surfaced 但沒有價值的記憶永久佔據高排名",
-        "把需要永久保留的穩定事實與會衰減的工作經驗分成不同 memory lifecycle"
+        "記錄任務、實際召回與使用的記憶 ID、版本、適用條件及結果證據，將 success、failure、neutral 與未知結果分開。",
+        "依可核對的結果、實際使用與情境相關性調整經驗優先度；不能從共同出現直接推論某條記憶造成成功或失敗。",
+        "為易過時經驗定義適當 decay、更新與停止使用條件；穩定事實依來源有效性更新，失敗與反例保留供回歸，不因低權重刪除。",
+        "若結果標籤錯誤、規則失效或來源變更，撤銷或修正權重及有效狀態；記錄舊值、依據與生效版本。",
+        "在新案例比較原排序與結果加權策略的召回、回答品質、失敗與偏差；不足或混雜的結果不自動強化，保留人工裁決。"
       ],
       "tradeoffs": [
         "Outcome 標記若錯誤，可能強化錯誤 pattern 或過早壓低仍有價值的記憶",
@@ -158739,22 +158750,25 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "以記憶被使用後的可驗證結果調整召回權重，對易過時經驗衰減；權重不等於事實可信度。",
+      "definition": "根據記憶被召回及使用後的可追溯任務結果，調整經驗性記憶在後續相似任務的排序優先度。權重描述實用性訊號，不等於事實可信度、內容正確性或操作授權；穩定事實、失敗證據及易過時經驗有不同生命週期。",
       "signals": [
         "過時經驗被反覆召回。",
         "可觀測任務結果並連回使用的記憶。"
       ],
       "antiPatterns": [
-        "把模型自評成功當成事實驗證。",
-        "刪除失敗記錄而不保留回歸案例。"
+        "以模型自評的成功直接強化事實或改寫安全政策。",
+        "將高權重等同可信，或讓易過時經驗無條件取代來源。",
+        "刪除失敗紀錄、永久事實及必要限制以追求較高平均權重。"
       ],
       "applicationScenarios": [
         "示意：客服依人工核實結果調整檢索排序。",
         "示意：開發 Agent 對失敗修復策略降低權重。"
       ],
       "validationQuestions": [
-        "結果標籤是否有外部證據？",
-        "永久事實與失敗案例是否免於 decay？"
+        "結果標籤、實際使用的記憶及任務情境是否有可回查的證據？",
+        "是否區分實用性權重、事實有效性及不確定的因果歸屬？",
+        "永久事實、易過時經驗及失敗案例是否有各自生命週期與撤銷方式？",
+        "是否以新案例與原排序比較品質、召回及錯誤強化，而非只看權重變化？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -158792,10 +158806,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
@@ -160676,13 +160690,14 @@
       "title": "Source-First Job Intelligence: ATS Provenance, Dedup & Evidence-Gated Applications",
       "coreProblem": "傳統求職入口常將同一職缺跨網站重發、重新上架與第三方中介轉載，搜尋者不易判斷來源、招聘是否仍進行、工作地點與技能標籤是否正確，造成重複、過期或錯誤投遞；資料量大並不代表高可信度與高匹配度。",
       "solutionMethods": [
-        "將 Employer ATS／官方 Careers、第三方 Job Aggregators、公司直連 RSS／feeds 分類並附來源 Link 與收錄時間；當來源混合時避免對外宣稱全部是一手職缺",
-        "以標準 Job Schema（company identity、board id、source id、posting url、remote/country/city、salary、last seen）清理異構資料，再用 stable identity/dedup fingerprint 合併跨版貼文但保留來源與原始連結",
-        "維護 open／closed／last-seen 的 soft-close lifecycle；提交前驗證 Employer ATS 原頁面是否仍接受申請，而非只相信第三方聚合站時間戳記",
-        "以 curated dictionary 或可信的結構化抽取處理 seniority、salary currency、work-mode 和 skills；不確定時保留未知、不要猜測薪資／遠端政策",
-        "LLM 協助匹配和 CV tailoring 必須回溯到候選人已確認的真實證據，不得生成不存在的經歷；Agent 的搜尋應 read-only by default，申請／帳戶修改需另行批准",
-        "將查詢條件（地理 OR/AND 語意、未知 Filter 被忽略、remote 跨境合法性與薪資幣別）列入檢查，保留 JSON 查詢、取得日期與結果 URL，便於自動化去重",
-        "將過期風險、Evergreen/ghost-like signal 作可解釋的指標而非雇主欺詐判定，最後以回覆率、有效職缺、投遞成本與申請轉換驗證系統效益"
+        "分類雇主 ATS／官方 Careers、公司直連 RSS／feed 與第三方聚合來源，保存原 URL、來源類型、取得及更新時間；混合來源不得全稱一手。",
+        "建立 Job Schema：公司身分、board/source/job ID、posting URL、職級、工作模式、國家／城市、薪資及幣別、last seen；保留缺失與原始資料。",
+        "用穩定 ID 或可追溯 fingerprint 找重複候選，核對雇主、地點、職級與重新上架差異後合併；保留所有來源，避免誤合併不同職位。",
+        "管理 open、closed、unknown、last seen 及 soft-close；投遞前重新核對官方申請頁是否有效及仍接受申請，避免只信聚合時間戳。",
+        "以 curated dictionary 或可驗證結構化抽取正規化職級、薪資幣別、工作模式及技能；不確定時標未知，遠端可否跨境另驗。",
+        "保存查詢與條件，核對地理 OR／AND、無效或被忽略 filter、薪資幣別及日期，確認回傳結果符合實際需求；未支援條件不宣稱精準。",
+        "以已確認履歷證據對照 JD 必要條件、優勢及缺口；搜尋預設唯讀，未授權不得編造經歷、修改帳號、上傳個資或送出申請。",
+        "以可解釋的過期、evergreen／ghost-like 訊號供人工排序，非欺詐裁決；以有效職缺、回覆率、投遞成本與申請轉換衡量成效。"
       ],
       "tradeoffs": [
         "企業 ATS 一手來源減少部分轉載與重複，卻無法覆蓋全市場（部分公司仍只用代理招聘或封閉平台）",
@@ -160697,11 +160712,10 @@
         "以多市場招聘職缺建立求職 CRM、履歷 Evidence Bank 或職缺推薦服務"
       ],
       "antiPatterns": [
-        "將聚合平台報告的多百萬職缺數直接當作完全即時、全數雇主一手、完全去重保證",
-        "根據工作名稱一樣就合併不同國家、職級及分店的職缺",
-        "忽略 query 被服務端拒絕或略過的 filter，卻以為查詢精準",
-        "把 ghost-job 風險訊號描述成雇主已經確實造假",
-        "讓 Agent 在未審閱的情況下修改履歷、上傳個資或送出真實工作申請"
+        "將聚合筆數視為完全即時、全數一手且去重的有效職缺。",
+        "僅依職稱合併不同地點、職級、雇主或分店。",
+        "忽略不支援的搜尋條件或猜測薪資與跨境遠端資格。",
+        "把 ghost-job 訊號當成已證實欺詐，或讓 Agent 未經審閱上傳個資與投遞。"
       ],
       "exampleRefs": [
         {
@@ -160715,7 +160729,7 @@
       ],
       "status": "active",
       "addedAt": "2026-10-23",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "ats",
         "job-discovery",
@@ -160743,14 +160757,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "將職缺視為有來源、身份、更新時間與狀態生命週期的資料紀錄，優先核對雇主 ATS／官方公告、保留第三方轉載證據，並把匹配與履歷客製化限制在真實可追溯的求職素材之內。",
+      "definition": "以雇主與職位的穩定身分、原始發布來源、可得時間及申請狀態管理職缺資料，再用已確認的個人經歷進行匹配與履歷客製化。第三方轉載、搜尋命中、重複上架及風險訊號均不證招聘仍開放或雇主欺詐。",
       "applicationScenarios": [
         "示意：個人求職 CRM 匯入官方 ATS 與聚合站貼文，以雇主／職位 ID 合併重複紀錄並保留所有來源。",
         "示意：內部人才情報系統建立可核對的職缺關閉與重新上架紀錄，不把推定 ghost job 當成已證實造假。"
       ],
       "validationQuestions": [
-        "投遞前是否重新開啟雇主原始申請頁，確認職位、地點、薪資幣別與申請狀態？",
-        "相同職稱但不同地點或職級是否分開保留，且 CV 主張都能回溯至已確認的個人經歷？"
+        "投遞前是否核對原始雇主頁、職位身分、地點、薪資幣別與接受申請狀態？",
+        "去重、重發及關閉是否保留來源與不同地點／職級，並明示未知？",
+        "查詢的 OR／AND、工作模式、薪資、日期及未支援 filter 是否實際核對？",
+        "CV 每個主張能否回溯已確認經歷，且個資外送、修改與投遞分別獲准？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -160788,10 +160804,10 @@
           "decision": "reused",
           "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
         },
-        "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
@@ -160908,11 +160924,11 @@
       "title": "System 1 Decision Layer",
       "coreProblem": "很多 Agent 流程會把每個分類、路由、guardrail、風險判斷都丟給生成式 LLM；這會增加 latency、token 成本，也讓原本只需要固定結構答案的決策變成難以解析的自由文字生成。",
       "solutionMethods": [
-        "把高頻、低歧義的決策拆成獨立 typed decision layer",
-        "輸出固定 primitive，例如 choice、score、boolean / probability，而不是自然語言",
-        "一次 forward pass 同時回答多個結構化問題",
-        "只把需要深度推理或生成的工作升級給 System 2 LLM",
-        "為不同語言、domain 或 task 選擇專用 checkpoint，而不是期待單一模型萬能"
+        "定義高頻任務的固定輸出及錯誤代價，例如 choice、boolean、score 或 probability；先判斷是否可由確定性規則直接處理。",
+        "依任務、語言、領域及分布選擇合適模型或 checkpoint；若支援單次 forward pass 回答多個結構化問題，另驗各輸出品質與相依。",
+        "以獨立標註樣本比較準確、召回、校準、分布外與未知類別，避免把 score 直接當正確率。",
+        "設定低信心、資料缺失、衝突或高風險案例的 abstain／升級條件；較大模型或人工判斷仍需驗收，高風險行為由獨立政策核准。",
+        "量測各分流的誤判、coverage、升級率、延遲、Token、返工及總成本；模型、語言或資料分布改變後重測門檻。"
       ],
       "tradeoffs": [
         "快速分類可降低延遲與費用，但小模型在分布外輸入或多語情境可能誤判。",
@@ -160923,17 +160939,17 @@
         "成本與延遲主要來自不必要的每次大型模型推理。"
       ],
       "antiPatterns": [
-        "用分類模型的高信心分數替代高風險事件的真實核准。",
-        "只報告平均延遲降低，不評估誤判、未知輸入與升級成本。"
+        "把信心分數當成高風險行為的核准或已驗證正確率。",
+        "只報平均延遲，忽略未知類別、多語誤判及升級成本。",
+        "為節省成本將高歧義或權限敏感任務強制交給分類器。"
       ],
       "examples": [
-        "Laya",
-        "small classifier before frontier LLM",
-        "intent / risk / routing layer"
+        "局部機制支持：Laya 的型別化選項、CheckDistinct、CheckBudget 與 ClampTemperature；Jev 的 Choice／Boolean／Score；Needle 的受限評分及閾值篩選。皆未實測決策校準與實際節省。",
+        "示意：客服 intent／risk／routing 的型別化判斷，未知類別及高風險案件轉深度推理或人工。"
       ],
       "status": "active",
       "addedAt": "2026-09-22",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "system-1",
         "decision-layer",
@@ -160954,14 +160970,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "將高頻、低歧義、輸出型別固定的判斷交給可量測的小型決策層，只有模糊或高風險案例才升級至較昂貴的生成式推理；快速不等於可跳過信心校準和人工核准。",
+      "definition": "將高頻、低歧義、輸出型別固定的判斷交給較輕量且可量測的決策層，必要時升級至較深推理或人工。它不是單純小模型路由：型別化答案、信心校準、錯誤代價、端到端成本及獨立執行授權均須各自驗收。",
       "applicationScenarios": [
         "示意：招募流程先由小型分類器辨識履歷文件類型，不確定時交給人工覆核。",
         "示意：客服查詢以 typed intent 判斷入口流程，遇到退款或身份風險則升級完整推理和核准。"
       ],
       "validationQuestions": [
-        "是否在不同語言、未知類別與分布漂移情況下測過校準和召回率？",
-        "快速決策與升級流程的總成本、失誤率及不可執行邊界是否可量測？"
+        "哪些任務可由確定性規則或型別化輕量模型判斷，哪些必須升級？",
+        "是否用獨立樣本驗證多語、未知類別、分布外與分數校準？",
+        "低信心與高風險時是否真正 abstain 或轉人工，且不繞過授權？",
+        "整體成本、延遲、錯誤、coverage 及升級率是否可量測並回歸？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -160999,10 +161017,10 @@
           "decision": "reused",
           "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
         },
-        "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
@@ -161234,10 +161252,11 @@
       "title": "Web-to-Desktop Application Shell",
       "coreProblem": "Web 技術開發速度快，但瀏覽器本身無法完整、安全地使用桌面 OS 能力；跨平台桌面 App 需要同時兼顧 Web UI 與 privileged native capability。",
       "solutionMethods": [
-        "把 Web UI 放在 renderer process，把檔案系統、視窗、系統整合等高權限能力留在 main process",
-        "透過 preload / context bridge / IPC 建立窄而明確的 capability boundary",
-        "避免讓不受信任的 renderer 直接取得完整 Node / OS 權限",
-        "用單一 Web codebase 打包成多平台桌面應用"
+        "區分 UI 與高權限檔案、視窗、通知、選單及系統整合；Renderer 預設不得直接取得完整 Node／OS 權限。",
+        "以 preload／context bridge 或目標 Host 原生機制暴露最小必要 API，固定方法、資料型別、來源、錯誤及副作用；不用通用任意命令入口。",
+        "Main／Native 端獨立驗證呼叫者、參數、實際路徑與資源授權；將不可信網頁、導覽、外部連結及子程序與高權限功能隔離。",
+        "以共用 Web codebase 配合各平台的封裝、簽署、更新、視窗及離線儲存契約；權限、資料與相依版本分別核對。",
+        "測試實際桌面環境的檔案選擇、拒絕、越權、錯誤、關閉視窗、離線、更新與回復；Web 預覽成功不代表原生 IPC 或跨平台運作。"
       ],
       "tradeoffs": [
         "共享 Web 技術降低跨平台 UI 開發成本，但增加桌面封裝、更新和 Runtime 的維護負擔。",
@@ -161248,15 +161267,16 @@
         "有既有前端程式碼，想提供跨平台桌面體驗而不直接開放 OS 權限。"
       ],
       "antiPatterns": [
-        "將 Node Integration 開放給不可信網頁 Renderer，直接讀寫 OS。",
-        "IPC Handler 未驗證來源與參數，讓任何畫面都能觸發高權限命令。"
+        "對不可信 Renderer 開放完整 Node Integration 或 OS 權限。",
+        "IPC handler 不驗來源與參數，或接受任意 Shell、路徑及命令。",
+        "將網頁預覽或單平台打包成功視為所有桌面安全、離線及更新已驗。"
       ],
       "examples": [
-        "Electron"
+        "局部機制支持：Electron 的主程序、Renderer 與受控 IPC 文件；pywebview 的原生視窗、HTML Renderer 與 Python Bridge 契約。未實測完整桌面 sandbox、權限與跨平台部署。"
       ],
       "status": "active",
       "addedAt": "2026-09-27",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "desktop",
         "web-runtime",
@@ -161278,14 +161298,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "以 Web Renderer 承載介面，將檔案、系統通知及視窗等高權限功能保留在獨立桌面程序，透過有限的 IPC／Bridge API 提供必要能力並驗證來源與參數。",
+      "definition": "以 Web Renderer 提供介面，由獨立桌面程序承擔受控的 OS 能力，兩者透過有限且具契約的 Bridge／IPC 通訊。共享 Web 程式碼可降低跨平台 UI 重工，但桌面權限、更新及本機資料治理仍需依實際 Host 驗證。",
       "applicationScenarios": [
         "示意：個人知識桌面 App 以 Web UI 瀏覽資料，本機匯入經限定的檔案選擇 IPC。",
         "示意：離線報表閱讀器由主程序控制讀取目錄及儲存權限，前端只取得明確允許的內容。"
       ],
       "validationQuestions": [
-        "Renderer 能否僅呼叫最小 IPC API，且 Main Process 驗證發送來源與輸入？",
-        "打包、更新、權限、離線資料與跨平台回歸是否在真實環境驗證？"
+        "Renderer 是否只取得必要 Bridge API，Main／Native 端能否獨立驗證身份與資源？",
+        "不可信頁面、越權路徑、非法參數及任意命令是否受到實際拒絕？",
+        "是否保留離線資料、更新、簽署、錯誤及回復政策？",
+        "目標桌面 OS 是否實測封裝、IPC、檔案權限與跨平台回歸？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -161323,10 +161345,10 @@
           "decision": "reused",
           "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
         },
-        "riskNotes": "新增應用情境全屬未實測示意，不代表第三方工具、原始作者授權或實際整合效果已核實。",
+        "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成現有 Canonical 內容改善；外部模型、第三方 Runtime、整合與授權均未實際驗證，Repo CI 獨立檢查。"
+          "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
         }
       }
     },
