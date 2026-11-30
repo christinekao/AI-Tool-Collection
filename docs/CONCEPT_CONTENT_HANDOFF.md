@@ -1,3 +1,11 @@
+# Combination Quality Review 01（2026-11-30）
+
+- #176 P1／Live／Pages 成功；#177 PR unit及baseline live-site成功並合併 5b0f2a270b814c9ac81cc5eac23b2656f82360fc；主線 Pages 46384960713 成功，228項新版正式站與主線 P1 初查尚未完成。
+- [第一批](COMBINATION_QUALITY_REVIEW_01_20261130.md)：六筆組合、六筆同名 Workflow、13 Resource 來源核對；6/17 提交，0/17 合併；新增既有 schema 建議 alternatives，Catalog 補問題／替代方案／notes，三入口瀏覽器測試待驗。正式引用、成員、來源與其他資料保留；第三方未實測。
+- 下一批 B 四筆：generative-ui-stack、ai-vector-asset-code-stack、reference-agent-implementation、agentic-video-production-stack。Workflow 0/36，733雙向證據、443候選與19圖保持。獨立閱讀及主線發布／瀏覽器驗收另驗。
+
+---
+
 # Concept Production Acceptance（2026-11-30）
 
 - 68/68 Concept 已合併及發布；#175 主線全部四項檢查成功，Pages 46378665293 成功。#176 unit 46378662903 通過並合併 6ddcc6ceac3cbd7da882dd164e2ea725104b9a7c；主線 P1 46380900912、Pages 46380900133、Live 46380901349 初查執行中。
