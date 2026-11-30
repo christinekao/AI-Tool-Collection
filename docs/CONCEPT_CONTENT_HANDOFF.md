@@ -1,3 +1,11 @@
+# Concept Final Review｜第一階段（2026-11-30）
+
+- 68/68 已提交，63/68 已合併；#174 合併 27689b10afe9481e07872a01fb19c3c1ca4e950b，Pages 46377905275 成功；#175 已對齊 main，新 head f2e811ca63359ba118a31ad31f49625eca7b7f44 的 unit 待驗。
+- [全庫最終審查第一階段](CONCEPT_FINAL_REVIEW_20261130.md)：68個 definition/coreProblem、八筆方法及驗收精讀、19圖靜態覆蓋。未核准 ID 合併，不新增正式關聯；修復 raw duplicate ID 的 fallback，新增三項負例，保留 System-1 唯一覆蓋與19圖。
+- 本修正暫疊 #175，待 #175 合併後對齊 main 並重驗。獨立閱讀及正式站驗收未完成。Combination 0/17、Workflow 0/36；733雙向證據、443候選不變。
+
+---
+
 # Knowledge Quality Review 13（2026-11-30）
 
 - #172 主線 P1 46374932197 及更新後 Pages 46374957753 成功；#173 三項 CI 通過並合併。#174 原 head 三項 CI 通過，十個變更路徑以 Git blob identity 核對無衝突，非強制合併 commit ac4eddbf8e7623bfb528e09019fae2b621fdaaf6 已對齊 main，新 head 尚未全部通過；本批暫疊於此，不得先合併。

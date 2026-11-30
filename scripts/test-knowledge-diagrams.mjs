@@ -89,6 +89,9 @@ test('reviewed diagram coverage is exact and fail-closed in all detail views',as
   {...payload,diagrams:payload.diagrams.map(d=>d.id===diagram.id?{...d,takeaway:d.takeaway+' 新版本'}:d)},
   {...payload,diagrams:payload.diagrams.map(d=>d.id===diagram.id?{...d,groups:[]}:d)},
   {...payload,diagrams:[...payload.diagrams,diagram]},
+  {...payload,diagrams:[...payload.diagrams,{...diagram,groups:[]}]},
+  {...payload,diagrams:[...payload.diagrams,{...payload.diagrams.find(d=>d.owner!==diagram.owner),id:diagram.id}]},
+  {...payload,diagrams:[...payload.diagrams,{...diagram,kind:'candidate'}]},
   {...payload,schemaVersion:99}
  ]){
   const fallback=await boot(data);
