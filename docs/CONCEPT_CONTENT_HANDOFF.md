@@ -1,3 +1,12 @@
+# Phase 4｜知識整合與圖文去重（2026-11-30）
+
+- 使用者明確要求圖解須有實際教學價值，且底層完整知識也不能每輪追加同義內容。已新增共用 [知識整合與去重 Gate](UNIFIED_INTAKE_POLICY.md) 及 [圖文分工規格](KNOWLEDGE_DIAGRAM_SPEC.md)：先讀完整紀錄，整合／改寫現行正文，獨立知識點與來源保留；歷史留在 Git 或來源記錄，不重複堆疊。
+- 此次先落實政策。選擇性圖文去重 renderer、68 Concept 全量語意去重及實際畫面核對仍待做，不能標成完成。後續剩餘八筆應採合併重構而非追加；驗收時核對每個獨立主張，保留限制、例外及證據。無法確認涵蓋時不隱藏文字。
+- #161 舊 head 36c6e820dc23e6ddd204cd56c7ca6b82daa91694 的 P1、V2、Intake、Live Pages Smoke 通過；Live Intent Knowledge QA 46346279363 失敗於要求正式站顯示 PR 尚未發布的 progressive-recall-depth。先前九張圖的 catalog 路由已通過該次檢查，但兩個詳情入口完整部署驗收仍未完成。PR 改為分開驗證 base 正式站及本地候選，發布後仍須完整真實網站驗收，不降低 gate。
+- #161 本次更新後須重驗完整 CI，合併與發布另驗。累計 60/68 已實作、54/68 已合併；14 張圖已提交（九張已入主線）。正式 references 不變。
+
+---
+
 # Phase 4｜Concept Improvement 10 + purposeful visual knowledge（2026-11-30）
 
 - #159 已確認主線 P1、V2、Intake、Catalog Sync、Pages 46344910503 成功。
