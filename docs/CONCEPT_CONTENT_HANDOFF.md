@@ -1,3 +1,11 @@
+# Knowledge Quality Review 01（2026-11-30）
+
+- #161 已合併，更新後 Pages 46348225337 成功；#162 尚未合併，V2 與 Intake 通過，P1 查核時仍在執行。
+- [本輪圖解補齊](CONCEPT_QUALITY_REVIEW_01_20261130.md)：基於 #162 五筆 Concept 原文新增五張教學圖（總 19），原十四張保留；無 Canonical、Graph、refs 更動。必須等待 #162 合併及本批 CI／Pages／瀏覽器驗收。
+- 下一步：圖文精確覆蓋與 fallback 實作、68 筆語意去重逐組審查；尚未完成，不開啟 Combination／Workflow 重建。原 733 條雙向證據及 443 候選維持。
+
+---
+
 # Phase 4｜知識整合與圖文去重（2026-11-30）
 
 - 使用者明確要求圖解須有實際教學價值，且底層完整知識也不能每輪追加同義內容。已新增共用 [知識整合與去重 Gate](UNIFIED_INTAKE_POLICY.md) 及 [圖文分工規格](KNOWLEDGE_DIAGRAM_SPEC.md)：先讀完整紀錄，整合／改寫現行正文，獨立知識點與來源保留；歷史留在 Git 或來源記錄，不重複堆疊。
