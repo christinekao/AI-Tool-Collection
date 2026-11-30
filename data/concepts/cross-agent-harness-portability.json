@@ -5,7 +5,7 @@
   "title": "Cross-Agent Harness Portability",
   "status": "active",
   "addedAt": "2026-10-10",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "agent",
     "harness",
@@ -15,10 +15,11 @@
   ],
   "coreProblem": "不同 coding-agent 的 instruction、skills、hooks、MCP 與 memory surfaces 不同；直接複製設定會造成語意不相容、失效或秘密外洩。",
   "solutionMethods": [
-    "先盤點來源與目標 harness，辨識可移植與不可直接移植的設定。",
-    "依風險分類：低風險變更須確認、高風險語意轉換須人工協助、秘密資訊由使用者自行處理。",
-    "以目標平台原生形式轉譯設定，保留來源設定不變。",
-    "定期比較 drift 並驗證目標設定有效性。"
+    "盤點來源與目標 Host 的規則優先序、觸發、工具、Hook、MCP、記憶、權限與支援版本；建立逐項能力對照。",
+    "分類可原樣重用、需原生轉譯、不支援及敏感／高風險項目；低風險依已確認範圍處理，語意或權限變更另經人工核准。",
+    "秘密、Token、個人記憶及認證狀態不直接同步；由使用者或受控憑證服務依目標 Host 重新配置。",
+    "保留原始設定、備份與差異；將共用規則轉譯成目標原生格式並保留平台特有規則，不覆寫未授權內容。",
+    "逐項以目標 Host 正負觸發、Hook 執行、工具 schema、權限拒絕及記憶查詢驗證有效性；定期比較 drift，失敗可回復。"
   ],
   "exampleRefs": [
     {
@@ -37,7 +38,7 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "跨 Coding Agent 的設定移植應先比較規則、Skill、Hook、MCP 和記憶的實際語意，再轉成目標平台原生設定並驗證。",
+  "definition": "將 Coding Agent 的規則、Skill、Hook、MCP 與記憶設定依語意轉譯至另一 Host 的原生介面，保留可比較的來源與目標版本。相同檔名或格式不證執行語意等價；設定移植、記憶可攜與 Session 恢復各需獨立驗收。",
   "tradeoffs": [
     "共用規範方便遷移，但仍須保留平台專屬差異。",
     "同步可減少漂移，卻可能傳播錯誤設定或 Secret。"
@@ -47,16 +48,19 @@
     "希望共用專案不可推知的限制而保留各工具原生格式。"
   ],
   "antiPatterns": [
-    "直接複製 CLAUDE.md，假設各平台語意相同。",
-    "同步設定檔時將 API Key 或 Secret 提交到 Repo。"
+    "直接複製 CLAUDE.md、Hook 或 MCP 設定便宣稱其他 Host 完全相容。",
+    "把 API Key、Secret、私有記憶或原有執行權限寫入 Repo。",
+    "為追求同步一致移除平台特有政策或不支援能力的限制。"
   ],
   "applicationScenarios": [
     "示意：不同 Coding Agent 共用驗收標準，但各自維護原生 Hook。",
     "示意：工具遷移先產差異報告，只同步明確批准的非敏感規則。"
   ],
   "validationQuestions": [
-    "每項規則是否記錄來源語意和目標支援差異？",
-    "是否可備份、排除 Secrets 並回滾遷移？"
+    "是否逐項記錄來源語意、目標版本、支援差異與不移植項目？",
+    "高風險設定、秘密及私人記憶是否有獨立授權及隔離？",
+    "是否實測目標原生規則、Hook、Skill、工具及權限，而非只比較檔案？",
+    "是否保留備份、差異、drift 檢查及可回滾版本？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -94,10 +98,10 @@
       "decision": "reused",
       "reason": "重用現存 Concept，正式 Typed References 不修改。"
     },
-    "riskNotes": "跨領域情境全為未實測示意，不宣稱工具部署、來源授權或整合已驗證。",
+    "riskNotes": "依既有 Evidence 01–08 的局部機制證據整合原理、操作及限制；示意非實測，未實測第三方 Runtime、整合、授權、安全或品質。",
     "verification": {
       "status": "not-tested",
-      "evidence": "完成概念文字整理但未執行模型、工具整合或授權查核；CI 另驗。"
+      "evidence": "本輪為原有知識整合、正式引用及欄位保留檢查；第三方未實測，Repo CI 及部署另驗。"
     }
   }
 }
