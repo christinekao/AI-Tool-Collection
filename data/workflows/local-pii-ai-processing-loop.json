@@ -4,68 +4,83 @@
   "entityType": "workflow",
   "title": "Local PII → Cloud AI → Local Restore Loop",
   "goal": "讓含敏感個資的文件仍可使用雲端 AI，同時把原始 PII 與還原 mapping 留在本機信任邊界。",
-  "problem": "直接上傳 PII 有風險，永久遮罩又會破壞最終文件可用性。",
-  "solutionStrategy": "本機偵測與 reversible masking → 雲端只處理 placeholder → 本機 restore → privacy QA gate。",
+  "problem": "直接上傳 PII 有風險，永久遮罩又會破壞最終文件可用性。可逆代號與自由文字脈絡仍可能識別個人，偵測成功不等於可安全外送。",
+  "solutionStrategy": "本機偵測與 reversible masking → 雲端只處理經授權及覆核的 placeholder 副本 → 本機依 job 與範圍 restore → privacy QA gate；外送或還原不獲核准時留在本機或停止。",
   "stages": [
     {
       "id": "detect-pii-locally",
       "title": "Detect PII Locally",
-      "purpose": "在敏感內容離開本機前辨識 PII",
+      "purpose": "以核准用途、資料分類、繁中個資政策與可信本機文件為輸入，使用 PII Guard 既有引用偵測實體；人工檢查自由文字、間接識別、白名單、誤報與漏報。",
       "uses": [
         {
           "type": "resource",
           "id": "pii-guard"
         }
       ],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "本機敏感欄位與風險清單",
+        "偵測版本、人工覆核及剩餘風險紀錄"
+      ],
+      "gate": "確認資料處理權及可信環境；未知或漏報風險未解時不得離開本機，不以工具成功代替人工覆核。"
     },
     {
       "id": "reversible-masking",
       "title": "Reversible Masking",
-      "purpose": "以一致 placeholder 取代敏感實體並將 mapping 留在本機",
+      "purpose": "為同一文件／job 建立一致且不碰撞的代號，映射與原文留在具隔離權限的本機；依允許欄位產生副本，檢查檔名、metadata、附件、日誌及殘留脈絡。",
       "uses": [
         {
           "type": "resource",
           "id": "pii-guard"
         }
       ],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "本機版本化 mapping 與權限／保留期限",
+        "經覆核的外送候選副本及最小化清單"
+      ],
+      "gate": "映射不可外送且代號對應可逆；殘留識別風險、錯誤 job、未核准欄位或無人工覆核時停止。"
     },
     {
       "id": "ai-processing",
       "title": "AI Processing",
-      "purpose": "雲端模型只接觸去識別化版本",
+      "purpose": "只將經核准的副本送至允許的模型，另核對供應商留存、訓練、傳輸及日誌政策；不送原文或 mapping，未獲外送批准則用本機處理或停止。",
       "uses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "核准紀錄、模型／job ID 與外送欄位證據",
+        "待還原輸出及處理狀態"
+      ],
+      "gate": "資料政策及核准範圍一致；輸出不得要求揭露 mapping，未知傳輸狀態先回查，不重送或自動升級權限。"
     },
     {
       "id": "restore-locally",
       "title": "Restore Locally",
-      "purpose": "在可信本機環境還原原始實體",
+      "purpose": "在可信本機按文件／job／mapping 版本及使用者權限還原必要代號；未確認或模型新造代號維持遮罩，禁止跨 job 還原。",
       "uses": [
         {
           "type": "resource",
           "id": "pii-guard"
         }
       ],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "本機還原文件與代號差異清冊",
+        "還原範圍、版本及權限紀錄"
+      ],
+      "gate": "代號唯一且與本次核准文件相符；未知、碰撞或不應還原者不放行，回到本機人工複核。"
     },
     {
       "id": "privacy-qa-gate",
       "title": "Privacy QA Gate",
-      "purpose": "檢查漏偵測、錯誤分類與不應還原的輸出",
+      "purpose": "以原文、外送副本、模型回覆及還原文件逐項執行 Privacy QA；檢查漏偵測、錯誤分類、收件者權限、暫存及 mapping 保留／刪除。",
       "uses": [
         {
           "type": "resource",
           "id": "pii-guard"
         }
       ],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "Privacy QA 報告、交付授權及例外清單",
+        "本機保留／刪除證據與事故回查紀錄"
+      ],
+      "gate": "確認未核准資料不外送、還原僅限授權用途；未通過即隔離，若已外洩依事件程序處理，不宣稱匿名或合規。"
     }
   ],
   "combinationRefs": [
@@ -118,5 +133,50 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "相關既有原理：reversible-privacy-boundary、local-first-sensitive-data-processing、quality-gates-verification；原三筆正式 Concept 引用完整保留。"
+    },
+    "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+    }
   }
 }

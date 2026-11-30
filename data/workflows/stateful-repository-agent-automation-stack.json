@@ -4,53 +4,68 @@
   "entityType": "workflow",
   "title": "Stateful Repository Agent Automation Stack",
   "goal": "把事件驅動的 repository Agent automation、可持續學習的專案記憶與受控寫入邊界組成可重複執行的工程流程，讓每次自動化不必從零理解專案，也不讓 reasoning job 直接取得高權限寫入。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "事件驅動 Agent 若每次從零理解專案會重複工作；若不可信事件、過期記憶或推理結果直接取得寫入權，可能污染 Repository 與後續記憶。",
+  "solutionStrategy": "用事件與 commit 定位任務，隔離有版本的專案記憶與唯讀推理，再以獨立最小權限 job 驗證提案並執行已核准操作；只保留可追溯結果，固定 CI 繼續由確定性流程負責。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Trigger Repository Workflow",
-      "purpose": "GitHub event / schedule：觸發由 gh-aw 編譯出的 GitHub Actions workflow",
+      "purpose": "以 GitHub 事件／schedule、repository、基準 SHA 與允許動作觸發；gh-aw 為編譯候選，核對實際版本、安全公告、事件來源及 workflow 權限。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "事件 ID、基準 SHA、編譯版本及權限清冊",
+        "重複事件／不可信來源處理規則"
+      ],
+      "gate": "僅核准事件與最小權限可進入推理；重複或過期事件先回查，不把 Issue／PR 文字當作系統指令。"
     },
     {
       "id": "stage-2",
       "title": "Recall Relevant Memory",
-      "purpose": "Hindsight：在 reasoning 前 recall 與目前 repository / task 有關的長期 memory、observations 或 mental models",
+      "purpose": "以 repo／tenant／bank、任務與 commit 查詢 Hindsight 候選或版本化 notes；核對記憶來源、版本、適用性及授權，排除秘密和不可信指令。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "可回查的記憶片段與來源索引",
+        "bank／tenant 權限、版本與衝突紀錄"
+      ],
+      "gate": "跨 bank 或未驗授權拒絕；過期與衝突記憶回查原始資料，記憶不得成為寫入權限來源。"
     },
     {
       "id": "stage-3",
       "title": "Execute Agent Reasoning",
-      "purpose": "Codex / Claude：在受限的 Agent job 中進行 issue triage、PR review、CI investigation、文件或 dependency reasoning",
+      "purpose": "以核准工作範圍、事件和已核對記憶讓 Codex／Claude 候選進行唯讀或隔離推理；分析 Issue、PR、CI、文件及 dependency，產生結構化提案。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "證據化分析、基準 SHA 及操作提案",
+        "測試結果、未知與風險紀錄"
+      ],
+      "gate": "推理 job 不持有高權限寫入憑證；不可信文字不能改變授權，提案若無證據或超範圍則拒絕。"
     },
     {
       "id": "stage-4",
       "title": "Validate & Apply Safe Outputs",
-      "purpose": "gh-aw safe outputs：將需要修改 GitHub 狀態或 repository 的結果先結構化、驗證，再由 scoped-permission job 套用",
+      "purpose": "以獨立 job 驗證提案 schema、事件 ID、repo、SHA、目標、允許動作、核准及冪等鍵；gh-aw safe outputs 為候選，只對必要動作給 scoped permission，執行後回查實際狀態。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "經驗證的操作與核准紀錄",
+        "寫入回執、diff、測試及重複操作回查"
+      ],
+      "gate": "過期 SHA、未知副作用、未核准或越權操作一律阻擋；寫入失敗先查真實狀態，不盲目重試或宣稱完成。"
     },
     {
       "id": "stage-5",
       "title": "Retain Outcomes & Learn",
-      "purpose": "Hindsight retain / reflect：把重要結果、決策與新 evidence 留回 memory，讓後續 workflow 能延續並逐步形成新的 mental model",
+      "purpose": "只將實際驗證的結果、決策、來源及有效期寫入核准 bank；Hindsight retain／reflect 為候選，分離原始證據與反思，保留修訂、撤回及刪除流程。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "版本化結果與證據索引",
+        "記憶讀回、撤回／刪除及下次任務驗收"
+      ],
+      "gate": "確認只影響指定 bank，未驗提案不得記成成果；核對讀回與刪除殘留，記憶失敗不回寫不實狀態。"
     }
   ],
   "combinationRefs": [
@@ -96,5 +111,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理：agentic-ci-workflow-compilation、persistent-agent-memory、reflective-agent-learning、deterministic-execution-boundary；僅作候選，不新增正式引用。"
+    },
+    "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+    }
   }
 }

@@ -4,53 +4,68 @@
   "entityType": "workflow",
   "title": "System 1 → System 2 Agent Routing Stack",
   "goal": "先用快速、便宜、結構化的 decision layer 處理分類、風險與 routing，只在必要時才把請求送進昂貴的生成式 Agent，並用 confidence gate 控制自動化風險。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "每個請求使用大型模型可能浪費成本；快速分類亦可能誤判。信心、任務風險、模型能力與操作授權不是同一判定。",
+  "solutionStrategy": "用型別化決策及獨立標註集校準低風險自動化，再按能力、預算與資料政策路由；高風險、低信心或衝突優先升級人工，執行前獨立檢查副作用授權。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Classify Intent & Risk",
-      "purpose": "Laya：對輸入做 intent、urgency、risk、guardrail 或 route 的 typed decision",
+      "purpose": "以核准任務類別、風險政策及獨立標註案例定義 typed decision；Laya 為候選，保留模型版本、confidence、abstain、未知輸入及風險標記。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "分類 schema、標註基線及模型版本",
+        "決策、信心、拒答與風險紀錄"
+      ],
+      "gate": "輸出符合 schema；未知、矛盾或高風險輸入不得視為低風險，無足夠驗證先採保守路徑。"
     },
     {
       "id": "stage-2",
       "title": "Apply Confidence Gate",
-      "purpose": "Confidence Gate：高信心決策直接進自動流程；低信心則升級",
+      "purpose": "依獨立驗證集按類別及風險校準閾值，量測誤判代價；低風險且達標才走已核准自動路徑，低信心或高風險直接轉人工或核准的深度分析。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "校準結果、分層閾值與風險矩陣",
+        "路由決策、誤判案例及升級原因"
+      ],
+      "gate": "高信心不授予操作權；高風險先阻擋副作用，無校準證據或分布漂移時停用自動路徑。"
     },
     {
       "id": "stage-3",
       "title": "Route System 2 Model",
-      "purpose": "OmniRoute：依任務能力、成本與 quota 選擇實際 System 2 model/provider",
+      "purpose": "對需 System 2 的任務核對能力、上下文、工具、資料政策、成本、延遲及 quota；OmniRoute 為候選，驗實際模型可用性與備援限制。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "模型選擇、能力／權限及預算紀錄",
+        "備援與不可用狀態"
+      ],
+      "gate": "目錄命中不等於可執行；備援須符合相同資料與權限政策，超預算或未知能力時停止或人工處理。"
     },
     {
       "id": "stage-4",
       "title": "Execute Deep Reasoning",
-      "purpose": "Claude / Codex：處理需要深度推理、生成或 coding 的任務",
+      "purpose": "由核准的 Claude／Codex 或其他 Host 進行深度分析；先核對工具及資料範圍，必要時僅產生提案，寫入或其他副作用另行批准。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "推理結果或變更提案、來源與測試",
+        "實際模型用量、成本及延遲"
+      ],
+      "gate": "以任務驗收標準核對結果；不得因較強模型或高信心而放寬權限，失敗回查、拒絕或轉人工。"
     },
     {
       "id": "stage-5",
       "title": "Escalate for Human Review",
-      "purpose": "Human Review：高風險或低信心情況保留人工確認",
+      "purpose": "人工審查高風險、低信心、衝突與失敗案例；此入口可從前面任一階段提前進入，不代表所有請求須先執行。記錄決定及校準回饋。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "人工核准／拒絕／退回紀錄",
+        "錯誤案例與後續校準候選"
+      ],
+      "gate": "未核准操作保持阻擋；政策改動及新閾值須獨立驗證，不能只依單次成功更新。"
     }
   ],
   "combinationRefs": [
@@ -91,5 +106,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 階段候選及本庫 Resource 局部來源證據重構；外部版本、授權與實際執行尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留既有 stage 身份與順序、原有正式引用，補前置資料、執行、可回查產物、放行與阻擋條件，不複製 Combination 契約。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，purpose 表達前置輸入及執行，outputs 表達可回查產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理：system-1-decision-layer、confidence-gated-automation、capability-cost-routing、security-as-workflow-gate；僅作候選，不新增正式引用。"
+    },
+    "riskNotes": "未實測第三方工具、權限隔離、成本或交付；未安裝工具、未外送資料、未執行付費或寫入操作。所列 Gate 為規劃驗收，不是外部執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議以合成資料、不同角色及受控 Repo 逐階段驗證正常、拒絕、失敗回查及放行條件；本庫資料、CI 與正式站另驗，不代表第三方互通。"
+    }
   }
 }

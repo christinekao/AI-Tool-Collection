@@ -1,3 +1,10 @@
+# Workflow Quality Review 03（2026-11-30）
+
+- [第三批](WORKFLOW_QUALITY_REVIEW_03_20261130.md)：五筆、22 階段；累計15/36 正文重建（本批 PR 建立後）。保留 stage ID、順序、正式引用，新增15頁閱讀驗收待 CI。
+- #183 主線及部署通過；#184 原三項 CI 通過、Intake 分類理由過短，已修正待重驗。本批先疊於 #184，待上游合併後再對齊 main。下一批 D：學習與回饋兩筆。第三方運行未驗，Graph 及圖解不變。
+
+---
+
 # Workflow Quality Review 02（2026-11-30）
 
 - [第二批](WORKFLOW_QUALITY_REVIEW_02_20261130.md)：四筆、17 階段；累計 10/36 正文重建（本批 PR 建立後），保留 stage ID、順序、正式引用，新增12頁閱讀驗收待 CI。
