@@ -173964,40 +173964,42 @@
       "entityType": "workflow",
       "title": "Claude Code 動畫 Reels｜從風格、Fish Audio 配音到 9:16 MP4 的六步驟 Workflow",
       "goal": "以一個痛點和一個解法為主題，使用 Claude Code 協調原創風格設計、腳本、Fish Audio 配音、時間戳、分鏡、動態畫面與 MP4 驗收，並將格式與流程規則重用於下一支 Reels。",
-      "problem": "手動分散建立專案、風格圖、TTS、時間軸、分鏡和輸出規格，容易遺漏依賴安裝審核、授權、對時與最終成片驗收。",
-      "solutionStrategy": "先建立單一專案資料夾並確認工具與原創風格，再以腳本和時間戳串聯 TTS、分鏡、動畫渲染；將 9:16、安全區、文字行數、每卡停留、輸出與驗收作為明確交付條件；僅在確有可執行、可測試的 SKILL.md 後才另建 Skill 實作。",
+      "problem": "手動分散建立專案、風格圖、TTS、時間軸、分鏡和輸出規格，容易遺漏依賴安裝審核、授權、對時與最終成片驗收。 原創風格、實際可渲染的素材、授權與音畫對時必須各自驗收。",
+      "solutionStrategy": "先建立單一專案資料夾並確認工具與原創風格，再以腳本和時間戳串聯 TTS、分鏡、動畫渲染；將 9:16、安全區、文字行數、每卡停留、輸出與驗收作為明確交付條件；僅在確有可執行、可測試的 SKILL.md 後才另建 Skill 實作。 保留準備階段及六步驟，依版本化素材、腳本、音軌與分鏡交付；未確認 renderer、費用或授權時停止，不以工具安裝當成影片完成。",
       "stages": [
         {
           "id": "stage-0",
           "title": "準備主題與環境",
-          "purpose": "安裝 Claude Desktop Code 功能、建立獨立專案資料夾；選擇一個痛點及一個解法",
+          "purpose": "安裝 Claude Desktop Code 功能、建立獨立專案資料夾；選擇一個痛點及一個解法。補充執行契約：先由使用者確認主題、觀眾、時長、畫面比例及可用專案位置；唯讀盤點 Host、渲染器和既有素材，不假設已安裝或授權。",
           "uses": [],
           "unresolvedUses": [
             "Claude Code Desktop"
           ],
           "outputs": [
             "專案資料夾",
-            "主題描述"
+            "主題描述",
+            "版本化 creative brief、環境及權限清冊"
           ],
-          "gate": "確認本次影片主題、目標觀眾、Reels 時長與專案位置"
+          "gate": "確認本次影片主題、目標觀眾、Reels 時長與專案位置 補充：主題及工作範圍確認才進入準備；未核准不安裝、不登入。"
         },
         {
           "id": "stage-1",
           "title": "初始化影片專案",
-          "purpose": "在指定資料夾建立 assets、script、audio、storyboard、frames、render 等工作結構",
+          "purpose": "在指定資料夾建立 assets、script、audio、storyboard、frames、render 等工作結構。補充執行契約：在核准目錄建立素材、腳本、音訊、分鏡、渲染與 QA 的版本及路徑規則，保留原始檔與候選輸出。",
           "uses": [],
           "unresolvedUses": [
             "Claude Code"
           ],
           "outputs": [
-            "專案結構與檔案命名規則"
+            "專案結構與檔案命名規則",
+            "素材 manifest、路徑與版本紀錄"
           ],
-          "gate": "檢查所有檔案僅在指定專案資料夾內，不改動其他專案"
+          "gate": "檢查所有檔案僅在指定專案資料夾內，不改動其他專案 補充：路徑及寫入範圍可回查；禁止覆寫未核准原檔或其他專案。"
         },
         {
           "id": "stage-2",
           "title": "檢查及核准依賴",
-          "purpose": "檢查 Node.js、FFmpeg 與 Fish Audio API/CLI 可用性；缺少軟體時先提安裝方案及成本，再經使用者允許安裝",
+          "purpose": "檢查 Node.js、FFmpeg 與 Fish Audio API/CLI 可用性；缺少軟體時先提安裝方案及成本，再經使用者允許安裝。補充執行契約：核對 Node.js、FFmpeg、TTS、實際動畫 renderer 的版本、來源、功能、成本及相依；先做最小無副作用能力檢查，再由本人批准必要安裝。",
           "uses": [],
           "unresolvedUses": [
             "Node.js",
@@ -174007,14 +174009,15 @@
           "outputs": [
             "依賴版本表",
             "驗證結果",
-            "待核准安裝或服務費用清單"
+            "待核准安裝或服務費用清單",
+            "工具能力矩陣與安裝／費用核准"
           ],
-          "gate": "不得自行安裝、貼出 API 金鑰或在未確認授權下使用聲音複製功能"
+          "gate": "不得自行安裝、貼出 API 金鑰或在未確認授權下使用聲音複製功能 補充：缺 renderer、授權或核准即阻擋製作；秘密由使用者管理，不因工具名稱推定相容。"
         },
         {
           "id": "stage-3",
           "title": "建立原創視覺風格",
-          "purpose": "從參考圖片萃取色彩、排版、線條和情緒，生成原創設計示意圖並等待使用者核准後才製作整支動畫",
+          "purpose": "從參考圖片萃取色彩、排版、線條和情緒，生成原創設計示意圖並等待使用者核准後才製作整支動畫。補充執行契約：以具權利的參考抽取色彩、形狀、構圖等抽象原則，產出自有角色與風格板，記錄比例、配色、線條及禁止模仿元素。",
           "uses": [],
           "unresolvedUses": [
             "Pinterest 或自有合法設計參考",
@@ -174023,14 +174026,15 @@
           "outputs": [
             "參考資料授權備註",
             "風格板或示意圖",
-            "風格核准"
+            "風格核准",
+            "原創角色／風格規格與素材權利清冊"
           ],
-          "gate": "勿直接複製原作畫面；須確認參考素材和生成素材可用於預計的商業用途"
+          "gate": "勿直接複製原作畫面；須確認參考素材和生成素材可用於預計的商業用途 補充：使用者核准樣張及授權才進入批次生成；未確認參考權利不得上傳或直接改編。"
         },
         {
           "id": "stage-4",
           "title": "撰寫台詞、配音和對時",
-          "purpose": "台詞保存為純文字；使用合法授權的聲音模型產出配音、逐句時間戳及音訊檔",
+          "purpose": "台詞保存為純文字；使用合法授權的聲音模型產出配音、逐句時間戳及音訊檔。補充執行契約：固定台詞版本、語言、合法音色與服務條件；取得實際音訊後驗聽並以可靠對齊校正起訖時間，記錄缺值、重錄與音軌長度。",
           "uses": [],
           "unresolvedUses": [
             "Fish Audio TTS"
@@ -174038,14 +174042,15 @@
           "outputs": [
             "script.txt",
             "narration.wav 或 mp3",
-            "timestamps.json"
+            "timestamps.json",
+            "腳本雜湊、音軌版本、逐句對齊差異"
           ],
-          "gate": "核對發音與逐句時間戳；若 API 缺少對齊值需另做校正，不可虛構時間"
+          "gate": "核對發音與逐句時間戳；若 API 缺少對齊值需另做校正，不可虛構時間 補充：沒有真實音訊或可靠時間戳不得聲稱已配音；未經同意不複製聲音。"
         },
         {
           "id": "stage-5",
           "title": "分鏡及動畫",
-          "purpose": "將時間戳對齊大標題、痛點情境、解法三點和 CTA；製作可重現的動態畫面",
+          "purpose": "將時間戳對齊大標題、痛點情境、解法三點和 CTA；製作可重現的動態畫面。補充執行契約：以已驗音軌與角色規格建立逐鏡 shot ID、時間碼、動態、文字卡及素材版本；先渲染代表片段再擴展，保存可編輯來源。",
           "uses": [],
           "unresolvedUses": [
             "Video renderer and motion framework (to be selected)"
@@ -174053,14 +174058,15 @@
           "outputs": [
             "storyboard.json",
             "畫面素材",
-            "可編輯動畫原始檔"
+            "可編輯動畫原始檔",
+            "逐鏡時間軸、試渲染與音畫差異"
           ],
-          "gate": "逐鏡核對音畫同步和實際素材授權，避免字詞溢出與畫面過度擁擠"
+          "gate": "逐鏡核對音畫同步和實際素材授權，避免字詞溢出與畫面過度擁擠 補充：無法對時、字卡不足兩秒、超過兩行或角色漂移須修正，未核准成本不新增生成。"
         },
         {
           "id": "stage-6",
           "title": "影片驗收、修正與輸出",
-          "purpose": "完成 9:16 的 MP4，透過實際影片影格和音訊檢驗字幕安全範圍、停留時間、畫面錯誤和語音同步",
+          "purpose": "完成 9:16 的 MP4，透過實際影片影格和音訊檢驗字幕安全範圍、停留時間、畫面錯誤和語音同步。補充執行契約：以實際 MP4 的媒體資訊、完整播放、關鍵影格及音軌核對 9:16、文字安全區、停留時間、音畫、授權及輸出路徑；保存 QA 與可回復版本。",
           "uses": [],
           "unresolvedUses": [
             "FFmpeg",
@@ -174069,9 +174075,10 @@
           "outputs": [
             "final.mp4",
             "QA 檢查紀錄",
-            "可重用規則（待獨立建立 Skill）"
+            "可重用規則（待獨立建立 Skill）",
+            "最終檔版本、播放／影格／音訊驗收證據"
           ],
-          "gate": "手機 9:16，字幕與圖像不超出安全區；每卡最多兩行，至少停留 2 秒；測試結果支持後才宣稱已完成"
+          "gate": "手機 9:16，字幕與圖像不超出安全區；每卡最多兩行，至少停留 2 秒；測試結果支持後才宣稱已完成 補充：只有實際檔案與 QA 通過才標完成；可重用規則仍是構想，未有獨立實作與測試不得標已建立 Skill。"
         }
       ],
       "acceptanceCriteria": [
@@ -174186,6 +174193,51 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "source",
+          "workflowRefs"
+        ],
+        "sourceGap": "依原 Workflow、原始使用者文字／筆記、正式引用與本庫六筆 Resource 用途限制及兩筆 Prompt 規範增量補強；未重新核實上游版本、商用條款、未解析工具與實際運行。詳見第七批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "workflowRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對素材權利、獨立證據、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶及生成能力尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "none",
+          "reason": "原 Workflow 無正式 Concept 引用，保留現況，不因相似性新增關聯。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行生成、配音、安裝、登入、發布、履歷外送、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以自有或合成素材、模擬履歷及合法案例驗證逐階段產物、權利、回復與可重現性；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -176619,27 +176671,28 @@
       "entityType": "workflow",
       "title": "履歷導向模擬面試｜多模型追問比較 → 自主回答 → 弱點回饋",
       "goal": "將履歷與目標職缺 JD 轉成高相關面試問題，透過不同角度的模型提問找出盲點，再讓求職者自行練習回答並獲得具體、可驗證的回饋。",
-      "problem": "只看一次 AI 生成的題庫與標準答案，容易造成背稿式準備，也無法訓練真實面試的追問、即時反應和對 JD 的精準表達。",
-      "solutionStrategy": "先產出履歷／JD 對應的十題及考察重點，再視可用工具及隱私條件分別從 HR、主管、專案技術、反方質疑等角度取得問題；去重、合併後由求職者逐題回答，AI 評估邏輯、具體證據、溝通品質與職務匹配，並重複練習薄弱處。",
+      "problem": "只看一次 AI 生成的題庫與標準答案，容易造成背稿式準備，也無法訓練真實面試的追問、即時反應和對 JD 的精準表達。 多模型回答重疊不代表企業真實題庫；評分必須基於候選人實際回答而非 AI 代答。",
+      "solutionStrategy": "先產出履歷／JD 對應的十題及考察重點，再視可用工具及隱私條件分別從 HR、主管、專案技術、反方質疑等角度取得問題；去重、合併後由求職者逐題回答，AI 評估邏輯、具體證據、溝通品質與職務匹配，並重複練習薄弱處。 先依真實履歷及 JD 建立題目與證據對照，再以角色差異提問、本人作答及明確 rubric 反覆練習；不以評分推估錄取結果。",
       "stages": [
         {
           "id": "stage-1",
           "title": "提供履歷與目標職缺 JD",
-          "purpose": "確認履歷內容、職務要求與已驗證專案素材；不補造實習、工作成果或未提出的需求",
+          "purpose": "確認履歷內容、職務要求與已驗證專案素材；不補造實習、工作成果或未提出的需求。補充執行契約：固定履歷與 JD 版本，整理已確認經歷、職務需求、待查差距及可外送欄位；公司機密、聯絡資料與未確認數字先排除。",
           "uses": [],
           "unresolvedUses": [
             "Resume or sanitized career profile",
             "Job description"
           ],
           "outputs": [
-            "履歷／JD 條目與能力對應"
+            "履歷／JD 條目與能力對應",
+            "版本化能力／經歷／JD 對照與缺口"
           ],
-          "gate": "如使用外部模型，先移除不必要的個資與公司機密。"
+          "gate": "如使用外部模型，先移除不必要的個資與公司機密。 補充：每項經歷有本人確認的來源；未獲外送同意只在允許環境練習。"
         },
         {
           "id": "stage-2",
           "title": "產生 10 個個人化面試題",
-          "purpose": "涵蓋能力、工作／實習、專案以及職位理解，並以履歷證據與 JD 對應，標出考察重點",
+          "purpose": "涵蓋能力、工作／實習、專案以及職位理解，並以履歷證據與 JD 對應，標出考察重點。補充執行契約：從真實經歷與 JD 優先條件設計十個主題、考察理由、可能追問及對應證據；對缺乏經驗的問題明示準備方向。",
           "uses": [
             {
               "type": "prompt",
@@ -176650,14 +176703,15 @@
           "outputs": [
             "10 題面試題",
             "各題考察重點",
-            "履歷經歷的深度追問"
+            "履歷經歷的深度追問",
+            "題目 ID、履歷證據及 JD 條目映射"
           ],
-          "gate": "缺少實習時改用真實工作／專案；不把猜測題目當作企業確定會問的題目。"
+          "gate": "缺少實習時改用真實工作／專案；不把猜測題目當作企業確定會問的題目。 補充：題目覆蓋主要能力且不重複；不補造實習或公司已確定題目。"
         },
         {
           "id": "stage-3",
           "title": "不同模型／角色交叉追問",
-          "purpose": "比較 HR、技術主管、專案審查及 JD 能力落差的提問角度，去除重複題與低價值追問",
+          "purpose": "比較 HR、技術主管、專案審查及 JD 能力落差的提問角度，去除重複題與低價值追問。補充執行契約：依 HR、主管、技術與反方角度分別產生追問，可使用同一核准模型的角色提示；記錄模型／角色、問題差異、資料範圍及合併理由。",
           "uses": [],
           "unresolvedUses": [
             "ChatHub（原始分享列舉工具，未驗證其當期支援模型數或隱私政策）",
@@ -176665,14 +176719,15 @@
           ],
           "outputs": [
             "多視角追問表",
-            "合併後的高價值問題與不同模型觀察"
+            "合併後的高價值問題與不同模型觀察",
+            "去重後追問題庫、角度與來源"
           ],
-          "gate": "每次傳送資料前確認第三方模型和多模型服務之隱私政策與資料處理範圍。"
+          "gate": "每次傳送資料前確認第三方模型和多模型服務之隱私政策與資料處理範圍。 補充：不假設 ChatHub 模型數、功能或隱私政策；未核准不傳送，重複不等於獨立驗證。"
         },
         {
           "id": "stage-4",
           "title": "逐題模擬回答",
-          "purpose": "由求職者自行回答，訓練對追問的即時反應，而非要求 AI 預先寫完可背的全部答案",
+          "purpose": "由求職者自行回答，訓練對追問的即時反應，而非要求 AI 預先寫完可背的全部答案。補充執行契約：一次問一題，等待本人完成回答，再根據內容追問實際決策、限制、成果與證據；記錄原答與必要提示，不預先展示答案。",
           "uses": [
             {
               "type": "prompt",
@@ -176682,22 +176737,24 @@
           "unresolvedUses": [],
           "outputs": [
             "實際口說或文字回答紀錄",
-            "需要補強的履歷證據"
+            "需要補強的履歷證據",
+            "本人回答、追問與提示範圍"
           ],
-          "gate": "評估前須等待真實回答，不能替使用者捏造工作成果、專案例子和量化數字。"
+          "gate": "評估前須等待真實回答，不能替使用者捏造工作成果、專案例子和量化數字。 補充：未回答不評分；本人與 AI 生成文字分開，未證數字不進履歷。"
         },
         {
           "id": "stage-5",
           "title": "找出弱點並迭代",
-          "purpose": "按邏輯結構、表達清晰度、JD 匹配度、具體證據和追問反應提出修改建議，再重練弱題",
+          "purpose": "按邏輯結構、表達清晰度、JD 匹配度、具體證據和追問反應提出修改建議，再重練弱題。補充執行契約：以固定規準逐項評估邏輯、清晰度、證據、匹配及追問反應；提供改寫參考後要求本人再答，記錄進步及仍有缺口。",
           "uses": [],
           "unresolvedUses": [],
           "outputs": [
             "逐題回饋",
             "薄弱點清單",
-            "下一輪練習優先序"
+            "下一輪練習優先序",
+            "逐題 rubric、前後答覆與再練證據"
           ],
-          "gate": "評分只是練習用途，不是錄取機率；若只有文字答案，不能推斷語速或口語聲調。"
+          "gate": "評分只是練習用途，不是錄取機率；若只有文字答案，不能推斷語速或口語聲調。 補充：只有文字不評估聲調或語速；分數僅作訓練，不代表錄取機率，個資留在核准範圍。"
         }
       ],
       "originalSharedText": "2️⃣讓 AI 生成面試問題\n可以直接用這個 Prompt：你現在是一名有豐富招聘經驗的面試官，請根據我提供的個人履歷和職位 JD，模擬一場真實的求職面試。\n要求：\n1. 整理出 10 個最可能被問到的面試問題；\n2. 問題需要涵蓋專業能力、實習經歷、專案經驗和職位理解；\n3. 針對我的每段實習經歷，設計可能出現的深度追問；\n4. 標註每個問題背後的考察重點；\n5. 不要只給常規問題，要結合我的實際經歷進行提問。￼\n\n\n3️⃣多角度模擬，提前準備追問\n我最近會用 ChatHub 做這一步，因為可以把同一個問題同時發給 6 個 AI。有的模型更擅長挖掘履歷裡的細節，有的會從 HR 的角度提問，還有的比較喜歡追問專案中的具體困難和解決方案。把不同模型的問題放在一起比較，就能發現很多自己原本沒想到的面試角度。￼\n\n\n4️⃣進行模擬回答，找出自己的薄弱點\n不要只看 AI 給的問題，最好自己先回答一遍，再讓 AI 從邏輯、表達、職位匹配度等方面評價，看看哪些地方回答得太空泛，哪些經歷還需要補充細節。我覺得這個方法最有用的地方，不是提前背好所有答案，而是讓自己習慣被追問，真正面試的時候不至於一緊張就不知道說什麼。\n希望大家也都能順利拿到自己心儀的 Offer！！🥹￼",
@@ -176772,6 +176829,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "promptRefs"
+        ],
+        "sourceGap": "依原 Workflow、原始使用者文字／筆記、正式引用與本庫六筆 Resource 用途限制及兩筆 Prompt 規範增量補強；未重新核實上游版本、商用條款、未解析工具與實際運行。詳見第七批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "promptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對素材權利、獨立證據、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶及生成能力尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "none",
+          "reason": "原 Workflow 無正式 Concept 引用，保留現況，不因相似性新增關聯。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行生成、配音、安裝、登入、發布、履歷外送、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以自有或合成素材、模擬履歷及合法案例驗證逐階段產物、權利、回復與可重現性；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -177221,13 +177322,13 @@
       "entityType": "workflow",
       "title": "參考素材 → AI 圖片／影片製作 → 後製｜Claude × Google Flow",
       "goal": "將圖片、影片參考、品牌商品或店面照片轉成可製作的圖片或短影音；區分純生圖、有參考影片及無參考影片三種路徑，透過 Claude 協助需求釐清／Prompt／分鏡、Google Flow 生成及可選後製完成。",
-      "problem": "沒有事先確認主題、參考素材權利、分鏡和必須保留的品牌元素，AI 產出的角色、商品、場景、字幕及聲音容易不一致；把參考影片直接交給 AI、修改區段或建立個人分身等功能又可能因實際產品或權限而受限。",
-      "solutionStrategy": "保存使用者貼出的 Notion 操作筆記：先從 Artlist／Higgsfield／Pinterest／MeiGen 尋找參考（或使用既有圖片），圖片可指定風格重新生成；影片有參考時先由 Claude 釐清需求，產生 Gemini Omni／Google Flow 適用的 Prompt 與分鏡，再在 Flow 產生影片，不滿意時可迭代或改以 Claude Code 協調外部影音編修工具；無參考影片時先由 Claude 設計三個候選腳本及影片 Prompt，視需要用 Nano Banana 產出分鏡圖，再交給 Google Flow 製片；另將本人 Avatar 視為可選進階功能。原筆記為使用者的示範方法，非已完成或測試的系統。保留原句，並以獨立注意事項說明可用性、版權和處理限制。",
+      "problem": "沒有事先確認主題、參考素材權利、分鏡和必須保留的品牌元素，AI 產出的角色、商品、場景、字幕及聲音容易不一致；把參考影片直接交給 AI、修改區段或建立個人分身等功能又可能因實際產品或權限而受限。 各製作分支與可選能力不可混成必做步驟；模型輸出、授權及實際剪輯須獨立驗收。",
+      "solutionStrategy": "保存使用者貼出的 Notion 操作筆記：先從 Artlist／Higgsfield／Pinterest／MeiGen 尋找參考（或使用既有圖片），圖片可指定風格重新生成；影片有參考時先由 Claude 釐清需求，產生 Gemini Omni／Google Flow 適用的 Prompt 與分鏡，再在 Flow 產生影片，不滿意時可迭代或改以 Claude Code 協調外部影音編修工具；無參考影片時先由 Claude 設計三個候選腳本及影片 Prompt，視需要用 Nano Banana 產出分鏡圖，再交給 Google Flow 製片；另將本人 Avatar 視為可選進階功能。原筆記為使用者的示範方法，非已完成或測試的系統。保留原句，並以獨立注意事項說明可用性、版權和處理限制。 保留原分支、範例及可選 Avatar；用共用 brief、素材權利、角色規格、時間碼與版本串接，僅選擇適用分支及經核准工具，未實際生成不得標成品。",
       "stages": [
         {
           "id": "source-references",
           "title": "蒐集與篩選參考素材",
-          "purpose": "從 Artlist／Higgsfield／Pinterest／MeiGen 尋找構圖、剪接節奏、角色與配樂的參考，或直接使用自有店外觀照、商品／Logo、現成圖片或授權影片。區分參考風格與真正要上傳／改編的檔案。",
+          "purpose": "從 Artlist／Higgsfield／Pinterest／MeiGen 尋找構圖、剪接節奏、角色與配樂的參考，或直接使用自有店外觀照、商品／Logo、現成圖片或授權影片。區分參考風格與真正要上傳／改編的檔案。。補充執行契約：建立參考素材 ID、來源、用途、權利、可上傳與可改編範圍；抽象分析鏡位、構圖、節奏及配色，區分靈感與實際輸入。",
           "uses": [
             {
               "type": "resource",
@@ -177249,14 +177350,15 @@
           "outputs": [
             "參考圖、參考影片或素材來源連結",
             "風格／鏡位／商品識別條件",
-            "授權及上傳許可確認"
+            "授權及上傳許可確認",
+            "素材 manifest、來源與用途矩陣"
           ],
-          "gate": "公開網站可以當靈感來源，不代表其影片／圖片獲准下載、直接投入第三方模型、仿作或商用。"
+          "gate": "公開網站可以當靈感來源，不代表其影片／圖片獲准下載、直接投入第三方模型、仿作或商用。 補充：權利不明只記靈感，不下載、上傳或改作；缺核准素材先找合法替代。"
         },
         {
           "id": "image-reference-generation",
           "title": "路徑 A｜圖片生成（有參考圖片）",
-          "purpose": "提供參考圖片給支援視覺輸入的 AI，描述希望借鑑的風格、光線、構圖、畫面比例與實際要生成的新內容，並避免直接複製具識別性的第三方作品。",
+          "purpose": "提供參考圖片給支援視覺輸入的 AI，描述希望借鑑的風格、光線、構圖、畫面比例與實際要生成的新內容，並避免直接複製具識別性的第三方作品。。補充執行契約：以選定合法參考及新主題規格固定比例、構圖、品牌必要元素及原創差異，記錄模型版本、生成指令及候選圖片。",
           "uses": [
             {
               "type": "resource",
@@ -177266,9 +177368,10 @@
           "outputs": [
             "生圖指令",
             "AI 生成／編輯的圖片",
-            "與參考圖差異檢查"
+            "與參考圖差異檢查",
+            "圖片候選版本、品牌及原創差異證據"
           ],
-          "gate": "輸入具足夠授權的圖片；圖片文字、Logo、實體外觀和細節需人工檢查。",
+          "gate": "輸入具足夠授權的圖片；圖片文字、Logo、實體外觀和細節需人工檢查。 補充：實際預覽核對文字、Logo、商品及授權；未生成或未核對維持待驗。",
           "appliesTo": [
             "image-only"
           ]
@@ -177276,14 +177379,15 @@
         {
           "id": "video-with-reference-brief",
           "title": "路徑 B｜有參考影片：Claude 釐清需求及分鏡",
-          "purpose": "先請 Claude 確認影片用途、長度、鏡頭、人物、產品置換、旁白、配樂、字幕、格式等條件，再寫給 Gemini Omni／Google Flow 的 Prompt 和分鏡圖指令。原筆記案例把參考影片內的車子替換為圖一吐司照片。",
+          "purpose": "先請 Claude 確認影片用途、長度、鏡頭、人物、產品置換、旁白、配樂、字幕、格式等條件，再寫給 Gemini Omni／Google Flow 的 Prompt 和分鏡圖指令。原筆記案例把參考影片內的車子替換為圖一吐司照片。。補充執行契約：確認用途、目標時長、素材置換、權利及模型可接受輸入；如不能直接分析影片，使用獲准影格或分鏡，標明時間定位及缺口。",
           "uses": [],
           "outputs": [
             "經使用者確認的 Creative Brief",
             "Prompt 與分鏡／Shot List",
-            "置換主體和時間軸指令"
+            "置換主體和時間軸指令",
+            "版本化 brief、參考時間碼與 shot list"
           ],
-          "gate": "Claude 一般上傳支援清單只明列文件與圖片，未確認所有 Claude 客戶端可以直接分析影片檔；必要時先轉為獲授權的影格、分鏡或逐字稿。確認用途、人物與商品置換的授權。",
+          "gate": "Claude 一般上傳支援清單只明列文件與圖片，未確認所有 Claude 客戶端可以直接分析影片檔；必要時先轉為獲授權的影格、分鏡或逐字稿。確認用途、人物與商品置換的授權。 補充：未確認影片輸入能力不得假裝已讀全片；置換及人物權利需先核准。",
           "appliesTo": [
             "video-with-reference"
           ]
@@ -177291,13 +177395,14 @@
         {
           "id": "video-no-reference-concepts",
           "title": "路徑 C｜無參考影片：三個腳本候選",
-          "purpose": "依使用者提供的角色與場景資訊，請 Claude 提出三個可選的短影音腳本，以及包含配樂、字幕、旁白與鏡位的生成 Prompt；原例為騎車吐司人搭配店外觀照片。「爆紅」屬創作目標，不能保證觀看量或社群成效。",
+          "purpose": "依使用者提供的角色與場景資訊，請 Claude 提出三個可選的短影音腳本，以及包含配樂、字幕、旁白與鏡位的生成 Prompt；原例為騎車吐司人搭配店外觀照片。「爆紅」屬創作目標，不能保證觀看量或社群成效。。補充執行契約：以自有商品／角色與場景、受眾、平台、目標及限制提出三個差異清楚的創意方案，選一個後固定腳本、聲音及分鏡。",
           "uses": [],
           "outputs": [
             "三個腳本提案",
-            "選定腳本與完整拍攝／影片生成 Prompt"
+            "選定腳本與完整拍攝／影片生成 Prompt",
+            "候選比較、選擇理由與腳本版本"
           ],
-          "gate": "使用者確認腳本、視覺元素、實際服務或商品宣稱後再開始生成。",
+          "gate": "使用者確認腳本、視覺元素、實際服務或商品宣稱後再開始生成。 補充：不承諾爆紅，未核准商品宣稱、角色及腳本不生成。",
           "appliesTo": [
             "video-without-reference"
           ]
@@ -177305,7 +177410,7 @@
         {
           "id": "optional-nano-banana-storyboards",
           "title": "可省略｜Nano Banana 視覺分鏡",
-          "purpose": "將選定腳本／Prompt 轉成具有場景和主體一致性的分鏡圖，用於後續 Google Flow 的 Images、Ingredients 或 Frames；不做此步也可以只提供文字指令。",
+          "purpose": "將選定腳本／Prompt 轉成具有場景和主體一致性的分鏡圖，用於後續 Google Flow 的 Images、Ingredients 或 Frames；不做此步也可以只提供文字指令。。補充執行契約：按選定分支建立角色、道具、場景及鏡頭規格；如需分鏡圖，先生成代表鏡頭並驗角色一致性，保留可回復版本。",
           "uses": [
             {
               "type": "resource",
@@ -177314,9 +177419,10 @@
           ],
           "outputs": [
             "可選分鏡圖",
-            "Characters／Props／Location 一致性參考"
+            "Characters／Props／Location 一致性參考",
+            "角色／道具規格、分鏡差異與版本"
           ],
-          "gate": "角色與商品特徵需人工核對；同一角色在跨鏡頭生成時可能仍有漂移。",
+          "gate": "角色與商品特徵需人工核對；同一角色在跨鏡頭生成時可能仍有漂移。 補充：可省略分鏡但須有可查規格；素材漂移先修正，不能以參考存在保證一致。",
           "appliesTo": [
             "video-without-reference",
             "video-with-reference"
@@ -177325,7 +177431,7 @@
         {
           "id": "google-flow-generate",
           "title": "Google Flow｜Omni／Veo 影片生成與迭代",
-          "purpose": "將 Prompt、分鏡、參考圖片或合規影片交給 Flow；根據可用模型選 Omni Flash、Veo 與 Inputs，產生影片並檢查主體是否正確被替換。對可修改的段落嘗試 Flow 原生對話修改／Scenebuilder，並保留可回復的歷史版本。",
+          "purpose": "將 Prompt、分鏡、參考圖片或合規影片交給 Flow；根據可用模型選 Omni Flash、Veo 與 Inputs，產生影片並檢查主體是否正確被替換。對可修改的段落嘗試 Flow 原生對話修改／Scenebuilder，並保留可回復的歷史版本。。補充執行契約：依核准方案、地區、模型、輸入格式、成本及實際能力選擇生成路徑；逐鏡保存 prompt、素材版本、候選及失敗理由，對局部改動保留舊版。",
           "uses": [
             {
               "type": "resource",
@@ -177334,9 +177440,10 @@
           ],
           "outputs": [
             "影片候選及歷史版本",
-            "鏡頭連續性／字幕／音效問題清單"
+            "鏡頭連續性／字幕／音效問題清單",
+            "模型／輸入／費用／輸出版本及逐鏡 QA"
           ],
-          "gate": "生成前確認功能、區域、模型、點數與權限；Google Flow 各模型並非同時具備相同工具與聲音能力。音樂、旁白與字幕即使列於 Prompt 也不保證所有模型一次產出。",
+          "gate": "生成前確認功能、區域、模型、點數與權限；Google Flow 各模型並非同時具備相同工具與聲音能力。音樂、旁白與字幕即使列於 Prompt 也不保證所有模型一次產出。 補充：未核准點數不呼叫，未知或不支援能力不假設；逐鏡查核音畫、主體與連續性。",
           "appliesTo": [
             "video-with-reference",
             "video-without-reference"
@@ -177345,14 +177452,15 @@
         {
           "id": "optional-post-production-claude-code",
           "title": "可選｜Claude Code 協調時間碼後製",
-          "purpose": "若生成影片需要重新配音、特定秒數加入 Logo、字幕、文字等，依明確時間碼與原始素材提供可執行編修規格，再由獲授權的程式／FFmpeg／影音編輯器完成並檢查；原筆記表示可交 Claude Code 處理。",
+          "purpose": "若生成影片需要重新配音、特定秒數加入 Logo、字幕、文字等，依明確時間碼與原始素材提供可執行編修規格，再由獲授權的程式／FFmpeg／影音編輯器完成並檢查；原筆記表示可交 Claude Code 處理。。補充執行契約：以已取得的媒體檔、實際時間碼與核准編修範圍建立 EDL，使用可用影音工具產生候選，保留原檔及回復版本。",
           "uses": [],
           "outputs": [
             "Timecode Edit Decision List",
             "重配音／字幕／Logo 時間表",
-            "經實際工具編碼輸出的影片（僅真正執行才有）"
+            "經實際工具編碼輸出的影片（僅真正執行才有）",
+            "編修前後媒體版本、時間碼及實際輸出"
           ],
-          "gate": "Claude Code 並非預設可直接在聊天中完成任意秒數影片剪輯；需有受支援的檔案讀取、影音工具及可寫入工作目錄。不可假設需要固定一種付費方案或所有功能都內建，執行需另行授權。",
+          "gate": "Claude Code 並非預設可直接在聊天中完成任意秒數影片剪輯；需有受支援的檔案讀取、影音工具及可寫入工作目錄。不可假設需要固定一種付費方案或所有功能都內建，執行需另行授權。 補充：未確認影音工具及檔案權限不執行；檢查實際播放、同步與內容，不把編修規格當成已編碼。",
           "appliesTo": [
             "video-with-reference",
             "optional-video-revision"
@@ -177361,7 +177469,7 @@
         {
           "id": "avatar-optional",
           "title": "進階可選｜Google Flow 本人 Avatar",
-          "purpose": "若要在影片中出現創作者本人，先使用 Google Flow 官方建立 Avatar 流程並在支援的提示框用 @me 引用，增加同一角色與聲線一致性。",
+          "purpose": "若要在影片中出現創作者本人，先使用 Google Flow 官方建立 Avatar 流程並在支援的提示框用 @me 引用，增加同一角色與聲線一致性。。補充執行契約：只有本人自願且具平台資格時評估 Avatar；核對當前官方政策、資料處理、權限與撤回方式，未核准不蒐集臉部或聲音。",
           "uses": [
             {
               "type": "resource",
@@ -177370,9 +177478,10 @@
           ],
           "outputs": [
             "本人同意並建立的 Avatar",
-            "含本人 Avatar 的影片場景（若已執行）"
+            "含本人 Avatar 的影片場景（若已執行）",
+            "本人同意、功能適用性與撤回範圍"
           ],
-          "gate": "必須是本人自願建立，且須符合官方年齡／地區／身分與肖像政策。官方說明 EEA、英國及瑞士不支援，建立需手機流程；未執行或驗證實際效果。",
+          "gate": "必須是本人自願建立，且須符合官方年齡／地區／身分與肖像政策。官方說明 EEA、英國及瑞士不支援，建立需手機流程；未執行或驗證實際效果。 補充：未確認資格、同意或能力即省略此分支；不冒用他人肖像或聲音。",
           "appliesTo": [
             "optional-avatar"
           ]
@@ -177380,14 +177489,15 @@
         {
           "id": "final-qa-and-rights",
           "title": "發布前品質／權利檢查",
-          "purpose": "核對畫面比例、Logo、商品正確性、配音時間碼、字幕錯字、聲音來源、音樂著作權、來源素材與模型輸出的商用許可，避免把尚未跑出的輸出標記為已完成。",
+          "purpose": "核對畫面比例、Logo、商品正確性、配音時間碼、字幕錯字、聲音來源、音樂著作權、來源素材與模型輸出的商用許可，避免把尚未跑出的輸出標記為已完成。。補充執行契約：依所選分支驗實際圖片或影片的比例、品牌／角色一致性、字幕、音軌、連續性、檔案完整及各素材用途權利；記錄未測項與版本。",
           "uses": [],
           "outputs": [
             "輸出 QA 清單",
             "未通過與待查事項",
-            "允許發布的最終檔案（若實際完成）"
+            "允許發布的最終檔案（若實際完成）",
+            "最終檔案版本、預覽／播放與權利驗收"
           ],
-          "gate": "未經產物預覽、播放與授權核對，不可宣稱影片品質、商業權利或社群成效已驗證。"
+          "gate": "未經產物預覽、播放與授權核對，不可宣稱影片品質、商業權利或社群成效已驗證。 補充：所有必要 Gate 通過才可提請發布核准；品質合格不代表已公開發布或取得商業成效。"
         }
       ],
       "resourceRefs": [
@@ -177528,6 +177638,52 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "resourceRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、原始使用者文字／筆記、正式引用與本庫六筆 Resource 用途限制及兩筆 Prompt 規範增量補強；未重新核實上游版本、商用條款、未解析工具與實際運行。詳見第七批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "resourceRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對素材權利、獨立證據、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶及生成能力尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行生成、配音、安裝、登入、發布、履歷外送、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以自有或合成素材、模擬履歷及合法案例驗證逐階段產物、權利、回復與可重現性；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
@@ -177544,9 +177700,9 @@
         "prompt-analysis",
         "workflow"
       ],
-      "problem": "看到大量 AI 影片案例時，很容易只收藏作品或照抄 prompt，卻沒有形成下一次仍可使用的方法。",
+      "problem": "看到大量 AI 影片案例時，很容易只收藏作品或照抄 prompt，卻沒有形成下一次仍可使用的方法。 案例庫通常缺少固定模型版本、生成設定與失敗樣本，單一成功展示不足以支持通用模式或效能比較。",
       "goal": "把案例庫轉成可重用的影片製作知識：知道它解決什麼問題、用了什麼方法與工具、哪些條件真正影響輸出。",
-      "solutionStrategy": "從代表案例抽樣，連結 prompt 與 output，拆解 goal／stack／constraints／result，再跨案例歸納 pattern；只有穩定模式才升級成 Concept、Combination、Workflow 或 Prompt。",
+      "solutionStrategy": "從代表案例抽樣，連結 prompt 與 output，拆解 goal／stack／constraints／result，再跨案例歸納 pattern；只有穩定模式才升級成 Concept、Combination、Workflow 或 Prompt。 以有來源的多案例觀察與可重現比較區分已觀察、作者宣稱、推論及候選模式；只有具有獨立用途及足夠證據的內容才提議分類，未經審核不寫入正式關聯。",
       "conceptRefs": [
         {
           "type": "concept",
@@ -177561,7 +177717,7 @@
         {
           "id": "select-reference",
           "title": "Select representative reference",
-          "purpose": "依目標類型挑選代表案例，而非盲目收藏全部內容。",
+          "purpose": "依目標類型挑選代表案例，而非盲目收藏全部內容。。補充執行契約：依目標、畫面類型、來源權利、可取得 prompt/output 與可比條件選代表案例，記錄選取理由與排除樣本。",
           "uses": [
             {
               "type": "resource",
@@ -177569,13 +177725,15 @@
             }
           ],
           "outputs": [
-            "reference-case"
-          ]
+            "reference-case",
+            "案例清冊、來源、選樣及權利紀錄"
+          ],
+          "gate": "來源與用途可追溯；缺權利時只記合法觀察，不下載或改作原始作品。"
         },
         {
           "id": "inspect-prompt-output",
           "title": "Inspect prompt and output",
-          "purpose": "同時查看 creator prompt、original 與 remake，建立 instruction-to-result evidence。",
+          "purpose": "同時查看 creator prompt、original 與 remake，建立 instruction-to-result evidence。。補充執行契約：在合法可讀範圍對照作者 prompt、原始輸出與 remake，記錄模型、版本、素材、設定、時間及觀察範圍；缺失不補造。",
           "uses": [
             {
               "type": "resource",
@@ -177583,22 +177741,26 @@
             }
           ],
           "outputs": [
-            "prompt-output-observations"
-          ]
+            "prompt-output-observations",
+            "prompt／output 觀察矩陣與缺值"
+          ],
+          "gate": "未取得完整輸入輸出時標記部分證據；作者聲稱不等於獨立重現。"
         },
         {
           "id": "decompose",
           "title": "Decompose the solution",
-          "purpose": "拆出 goal、視覺策略、工具、素材、節奏、限制、驗證方式與可觀察結果。",
+          "purpose": "拆出 goal、視覺策略、工具、素材、節奏、限制、驗證方式與可觀察結果。。補充執行契約：將案例拆成問題、目的、素材、構圖、動態、節奏、工具角色、限制及結果，分開可觀察特徵與機制推論。",
           "uses": [],
           "outputs": [
-            "case-pattern"
-          ]
+            "case-pattern",
+            "結構化 case pattern、假設及反例"
+          ],
+          "gate": "每個關鍵推論連回觀察或標未知，不能以單一展示推定模型能力。"
         },
         {
           "id": "cross-case",
           "title": "Cross-case comparison",
-          "purpose": "與其他案例比較，辨識重複模式與只屬於單一作品的細節。",
+          "purpose": "與其他案例比較，辨識重複模式與只屬於單一作品的細節。。補充執行契約：比較同類目標、模型／版本及條件，納入不同結果、失敗及反例；對無法控制的條件記混雜因素，不宣稱因果。",
           "uses": [
             {
               "type": "resource",
@@ -177606,18 +177768,21 @@
             }
           ],
           "outputs": [
-            "reusable-patterns"
-          ]
+            "reusable-patterns",
+            "跨案例比較、支持／反例與候選模式"
+          ],
+          "gate": "重複出現不代表穩定重現；無獨立測試者保持候選，不報成功率。"
         },
         {
           "id": "internalize",
           "title": "Internalize durable knowledge",
-          "purpose": "把穩定模式轉成 Concept／Combination／Workflow；只有可獨立重用的 instruction 才建立 Prompt。",
+          "purpose": "把穩定模式轉成 Concept／Combination／Workflow；只有可獨立重用的 instruction 才建立 Prompt。。補充執行契約：依候選模式判斷是通用原理、工具搭配、執行流程或可獨立重用指令，先查既有資料與獨立用途，再提出有來源的最小更新。",
           "uses": [],
           "outputs": [
-            "collection-updates"
+            "collection-updates",
+            "知識分類提案、去重與證據清冊"
           ],
-          "gate": "不得把單一作者 prompt 直接當成通用 workflow；新知識必須說明其 problem、solution method 與 evidence。"
+          "gate": "不得把單一作者 prompt 直接當成通用 workflow；新知識必須說明其 problem、solution method 與 evidence。 補充：無充分支持或重用價值不新增；正式引用與來源版本另行審查，不將案例直接升格。"
         }
       ],
       "classification": {
@@ -177633,6 +177798,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、原始使用者文字／筆記、正式引用與本庫六筆 Resource 用途限制及兩筆 Prompt 規範增量補強；未重新核實上游版本、商用條款、未解析工具與實際運行。詳見第七批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "conceptRefs"
+          ],
+          "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對素材權利、獨立證據、失敗與回復增量補強，不改正式關聯。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "第三方工具、Host、帳戶及生成能力尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+        },
+        "riskNotes": "本輪僅維護本庫規劃資料，未執行生成、配音、安裝、登入、發布、履歷外送、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以自有或合成素材、模擬履歷及合法案例驗證逐階段產物、權利、回復與可重現性；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+        }
       }
     },
     {
