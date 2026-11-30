@@ -175442,74 +175442,89 @@
       "entityType": "workflow",
       "title": "Goal → Build → Evidence Learning Loop",
       "goal": "把 AI Engineering 學習從零散閱讀與被動觀看，轉成以目標導向、親手實作、可執行證據與持久進度為核心的學習路徑。",
-      "problem": "AI / ML 教學資源往往零散，學習者容易只看解說或複製程式碼；加入 Coding Agent 後又更容易直接取得答案，導致『完成內容』與『真的能解釋、修改、驗證』脫鉤。",
-      "solutionStrategy": "先用目標與程度決定學習路徑，把每一課固定成問題理解 → 概念與預測 → from-scratch build → 實際執行與保存 evidence → production mapping → quiz / review gate；只有能解釋輸出並做出小改動時才往下走，進度則寫入持久 state。",
+      "problem": "AI / ML 教學資源往往零散，學習者容易只看解說或複製程式碼；加入 Coding Agent 後又更容易直接取得答案，導致『完成內容』與『真的能解釋、修改、驗證』脫鉤。閱讀進度、Agent 產物與本人獨立能力必須分開記錄。",
+      "solutionStrategy": "先依任務目標及程度定位學習路徑，保存跨 Session 狀態；每課依召回、問題、心智模型、預測、親手實作、執行證據及 production mapping 進行，再以本人解釋、小變更及未見過的變形題驗收。未通過回到對應缺口，不以閱讀或 Agent 代做計為熟練。",
       "stages": [
         {
           "id": "goal-placement",
           "title": "Goal & Placement",
-          "purpose": "先確定為什麼學、最後想做什麼，以及應該從哪個 phase / focused path 開始，避免從頭掃完整套教材。",
+          "purpose": "以學習者的實際任務、時間預算、已有知識與預期能力為輸入，透過簡短診斷題及本人解釋定位先備缺口；start-learning skill、placement quiz 及路徑 manifest 為原有未解析選項，不假設已安裝。",
           "uses": [],
           "unresolvedUses": [
             "start-learning skill",
             "placement quiz",
             "learning-path manifests"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可驗收的 learning mission、先備能力及缺口表",
+            "起始 lesson／focused path、預期產物與診斷證據"
+          ],
+          "gate": "學習者能說明目標，診斷支持所選起點；先備不足先補缺口，不以完整教材閱讀為必要條件。"
         },
         {
           "id": "persist-learning-state",
           "title": "Persist Learning State",
-          "purpose": "把 mission、entry point、pace、path、progress 與 review queue 固定成可跨 session 延續的 source of truth。",
+          "purpose": "將核准 mission、路徑、lesson ID、教材／程式版本、進度、錯誤、review queue 與證據位置寫入版本化本機紀錄；LEARNING.md 或 route-specific files 為候選。跨 Session 先讀取及核對當前狀態。",
           "uses": [],
           "unresolvedUses": [
             "LEARNING.md",
             "route-specific learning state files"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "版本化 learning state 與 lesson／證據索引",
+            "已完成、待驗、錯誤及下一步清單"
+          ],
+          "gate": "寫入後重讀，lesson 與證據版本一致；過期、衝突或無證據的完成狀態需回查，不自動升格。"
         },
         {
           "id": "warm-up-recall-problem-framing",
           "title": "Warm-up Recall & Problem Framing",
-          "purpose": "先提取上一課記憶，再把本課問題連回 learner 的 mission，避免只被動接收新內容。",
+          "purpose": "以先前學習狀態及本課目標為輸入，先請學習者不看答案召回規則、解釋用途，提出本課要解決的問題及限制；learn skill 與上一課 quiz 為候選。",
           "uses": [],
           "unresolvedUses": [
             "learn skill",
             "previous lesson quiz"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "本人召回答案、錯誤及缺口",
+            "本課問題陳述、最小示例與預期能力"
+          ],
+          "gate": "能用自己的話說明問題；關鍵先備缺口先安排短補課，不直接揭露完整解法。"
         },
         {
           "id": "concept-prediction",
           "title": "Concept & Prediction",
-          "purpose": "在公式、結果或實驗揭露前先建立 mental model 並要求 learner 做 prediction。",
+          "purpose": "建立最小心智模型、必要符號及合成輸入，要求本人預測輸出、失敗情況或修改影響並說明理由；先保存預測，再揭露公式或實驗結果。",
           "uses": [],
           "unresolvedUses": [
             "lesson docs",
             "interactive tutor"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "本人預測及推理理由",
+            "心智模型、假設與待驗案例"
+          ],
+          "gate": "有可比較的預測紀錄；預測錯誤可進入實驗釐清，但不可事後改寫成原本正確。"
         },
         {
           "id": "build-from-scratch",
           "title": "Build from Scratch",
-          "purpose": "親手寫核心實作，把演算法與系統機制從黑盒變成可理解的操作。",
+          "purpose": "以問題、預測與核准隔離環境進行核心 from-scratch 實作；依課程需求選本機 toolchain，Agent 優先提供提示與局部回饋，學習者負責關鍵決策及程式。",
           "uses": [],
           "unresolvedUses": [
             "lesson code",
             "Python / TypeScript / Rust / Julia toolchains"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "本人實作、版本與修改紀錄",
+            "提示／代碼協助範圍及未完成項目"
+          ],
+          "gate": "核心程式可由本人解釋並修改；若由 Agent 代做，標記共同實作或示範，不記成獨立掌握；高風險操作只用合成資料。"
         },
         {
           "id": "run-keep-evidence",
           "title": "Run & Keep Evidence",
-          "purpose": "用真實執行證據確認不是『看懂了』而是真的能跑、能觀察、能修改。",
+          "purpose": "以固定版本、輸入、命令及預期值執行本人實作，保存實際 stdout／測試／產物與錯誤；對照事前預測，定位根因並記錄修正。",
           "uses": [],
           "unresolvedUses": [
             "terminal",
@@ -175517,33 +175532,42 @@
             "tests / verifiers",
             "generated artifacts"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可重跑命令、環境、輸入及版本",
+            "實際輸出、測試結果、預測差異與修正證據"
+          ],
+          "gate": "實際結果可重現且本人能解釋差異；缺執行紀錄、測試失敗或只有範例答案時不得宣稱通過。"
         },
         {
           "id": "map-to-production",
           "title": "Map to Production",
-          "purpose": "把 from-scratch 理解映射到 production library，辨認 library 幫你隱藏的機制與 trade-offs。",
+          "purpose": "以已驗證的核心實作對照目標 production library 的同類功能、API、隱藏機制、效能及限制；檢查相同輸入與邊界條件，不把教學程式直接視為可上線方案。",
           "uses": [],
           "unresolvedUses": [
             "production-library examples",
             "course lesson"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "核心機制與 production API 對照表",
+            "相同輸入比較、差異與取捨說明"
+          ],
+          "gate": "本人能解釋 library 抽象與至少一個適用限制；未實測版本或差異標記待驗，不臆測相容性或效能。"
         },
         {
           "id": "quiz-review-gate",
           "title": "Quiz & Review Gate",
-          "purpose": "以 quiz、review queue 與『能解釋輸出並做一個小變更』作為進度 gate，而不是只用閱讀完成度。",
+          "purpose": "以 lesson 目標、先前錯誤與實際證據設計 quiz、小變更及未見過的變形任務；先由本人作答，再用獨立預期值或人工檢查。更新 learning state、review queue 與下一課。",
           "uses": [],
           "unresolvedUses": [
             "quiz.json",
             "LEARNING.md",
             "check-understanding skill"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "本人作答、獨立修改及變形題證據",
+            "PASS／需複習判定、理由及版本化進度"
+          ],
+          "gate": "本人能解釋輸出、完成小變更且通過新情境驗收才記熟練；Agent 代答、缺證或失敗回到對應階段，保留未完成狀態。"
         }
       ],
       "combinationRefs": [
@@ -175600,6 +175624,52 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 候選及既有 Concept 定義重構；Social Post 使用庫內 Resource 局部來源證據，Learning 未解析成員尚未獨立驗證上游版本。詳見第四批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有 stage 身份與順序、未解析標籤及原正式引用；補前置輸入、實際產物與驗收，不複製 Combination 契約、不補造工具。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙及 Tags，保留現行值與順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，purpose 說明前置輸入與執行，outputs 表達可回查產物，gate 表達放行、阻擋與回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "正式工具成員不足且候選整合未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "相關既有原理：cognitive-skill-transfer-loop、quality-gates-verification、reusable-agent-skills；原三筆正式 Concept 引用完整保留，不新增正式引用。"
+        },
+        "riskNotes": "未執行第三方工具、外送資料、登入、發布、付費服務或真實成效實驗；所列 Gate 為規劃驗收，不是實際運行或學習成果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以合成學習題及合成社群內容、核准與回執測試獨立能力、跨 Session 恢復、錯版本、未知狀態及比較限制；本庫 CI、正式站及真實成效另驗。"
+        }
       }
     },
     {
@@ -178317,97 +178387,118 @@
       "entityType": "workflow",
       "title": "Voice → Publish → Evidence Social Content Loop",
       "goal": "讓社群內容維持個人／品牌聲線並持續從真實成效學習，同時保留人工控制與可驗證的發布邊界。",
-      "problem": "一次性 AI 文案沒有持久 voice 與成效記憶；跨平台直接複製容易忽略平台差異；若生成後直接自動發布，錯誤與未驗證的 browser automation 會直接轉成公開風險。",
-      "solutionStrategy": "把 social content 視為閉環系統：先建立持久 voice 與 current brief，再做規劃與平台化草稿；公開行為前加入 approval / capability gate；發布後把 outcome 轉成結構化 evidence，經比較與 confound-aware analysis 更新下一輪規則。",
+      "problem": "一次性 AI 文案沒有持久 voice 與成效記憶；跨平台直接複製容易忽略平台差異；若生成後直接自動發布，錯誤與未驗證的 browser automation 會直接轉成公開風險。草稿、排程、發布與成效須有不同證據。",
+      "solutionStrategy": "建立具來源的版本化 voice 與 current brief，依平台、目標及可比資料規劃並撰寫。外部操作前獨立核對帳號、內容、範圍、期限、核准及實際 capability；回查實際發布後才收集一致口徑的成效，再以含反例與混雜因素的比較更新規則。",
       "stages": [
         {
           "id": "learn-voice-context",
           "title": "Learn Voice & Context",
-          "purpose": "從真實內容建立可持久重用的聲線與當前內容 brief，避免每次從空白 prompt 開始。",
+          "purpose": "以獲授權的自有貼文、品牌原則、受眾與當前 brief 為輸入，抽取語氣、句型、禁止事項與適用範圍；Social Post P1／voice profile 為原有候選，保留原文定位及規則版本。",
           "uses": [],
           "unresolvedUses": [
             "Social Post P1",
             "voice_quick / style profile",
             "current brief"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "版本化 voice profile、來源及 current brief",
+            "可用／禁止規則、未知與人工核對紀錄"
+          ],
+          "gate": "本人確認聲線與用途，來源有權使用；樣本不足標記假設，私有內容及 Cookie／Session／Token 不進共享紀錄。"
         },
         {
           "id": "plan-content",
           "title": "Plan Content",
-          "purpose": "依目標、既有 comparables 與平台限制安排內容，而不是逐篇臨時生成。",
+          "purpose": "依當前 brief、平台、受眾、目標及已驗 comparables 規劃主題、格式與發布節奏；Social Post P0 為候選，先定義預期指標、觀察期間及可比較條件。",
           "uses": [],
           "unresolvedUses": [
             "Social Post P0",
             "content plan",
             "structured comparables"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "內容計畫、內容 ID、平台／受眾與版本",
+            "實驗假設、指標口徑及比較基準"
+          ],
+          "gate": "目標、素材權利及觀察窗明確；無可比證據時記為探索，不承諾流量或收入。"
         },
         {
           "id": "draft-platform-native-content",
           "title": "Draft Platform-native Content",
-          "purpose": "保留核心訊息與 voice，同時依 FB／IG／Threads／X surface 產生適合的版本。",
+          "purpose": "用核准聲線、核心訊息、事實來源及平台限制撰寫各版本；Social Post P2、Codex／Claude Code 為候選。核對平台格式、連結、素材權利、敏感資訊及聲稱。",
           "uses": [],
           "unresolvedUses": [
             "Social Post P2",
             "Codex / Claude Code"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "平台化草稿、內容 ID／版本及素材清冊",
+            "事實／來源對照與待確認事項"
+          ],
+          "gate": "草稿與 brief 一致且無未核准公開資訊；未查證主張標記或刪除，草稿不記為已排程或已發布。"
         },
         {
           "id": "human-capability-gate",
           "title": "Human & Capability Gate",
-          "purpose": "在公開發布或留言前確認內容、目標帳號／貼文與 runtime capability；未驗證能力 fail closed。",
+          "purpose": "公開前由有權人員核准目標平台、帳號、貼文／留言對象、內容版本、操作種類、範圍與期限；獨立核對實際 runtime capability 及登入／權限狀態，變更需重新核准。",
           "uses": [],
           "unresolvedUses": [
             "Human Approval",
             "capability ledger",
             "browser preflight"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "版本綁定的人工核准及到期資訊",
+            "capability ledger、preflight 與拒絕原因"
+          ],
+          "gate": "帳號、目標、內容與能力皆吻合才放行；過期、未核准、未驗能力或範圍不符時 fail closed，保留人工發布選項。"
         },
         {
           "id": "publish-interact",
           "title": "Publish / Interact",
-          "purpose": "只在已核准 scope 內執行發布或指定互動，避免把草稿能力誤當成全面自動化能力。",
+          "purpose": "只執行有效核准的單一發布或指定互動，使用合法平台入口或人工；Social Post P2／P5 為候選，不假設已具瀏覽器發布能力。操作後回查目標帳號、實際貼文／留言及內容；未知狀態先回查。",
           "uses": [],
           "unresolvedUses": [
             "Logged-in browser capability",
             "Social Post P2 / P5"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "實際貼文／留言 ID、網址、版本、時間與狀態",
+            "核准綁定的操作回執、錯誤及回查紀錄"
+          ],
+          "gate": "回執與真實平台內容一致才記為已發布；草稿、模擬回執或排程不算發布，未知副作用不得盲目重送；留言須獨立授權。"
         },
         {
           "id": "capture-outcome-evidence",
           "title": "Capture Outcome Evidence",
-          "purpose": "把貼文、洞察、時間、平台 scope、correction 與實驗資料保存成可驗證的結構化紀錄。",
+          "purpose": "以回查過的貼文 ID、合法平台洞察或核准匯出記錄成效；保存觀察窗、平台、指標定義、分母、曝光、修正及資料時間。Social Post P3／JSONL 為候選。",
           "uses": [],
           "unresolvedUses": [
             "Social Post P3",
             "JSONL data",
             "validation scripts"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "結構化 outcome evidence 與來源／時間索引",
+            "指標口徑、觀察窗、缺值、correction 及樣本範圍"
+          ],
+          "gate": "資料可回查並對應實際貼文；無洞察、未到觀察窗或無分母不得補造，不匯出憑證與未核准個資。"
         },
         {
           "id": "optimize-patterns",
           "title": "Optimize Patterns",
-          "purpose": "在相同平台與 maturity 下比較 evidence，標示 confound，讓規則從 hypothesis 逐步升級而不是憑單篇爆文下結論。",
+          "purpose": "比較同平台、類似受眾、曝光、成熟度及一致觀察窗的樣本；Social Post P4 為候選，記錄混雜因素、反例、樣本限制、假設與規則版本，將經支持的規則帶入下一輪 brief。",
           "uses": [],
           "unresolvedUses": [
             "Social Post P4",
             "feature matrix",
             "experiments / rules"
           ],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可比樣本與成效分析、反例及混雜因素",
+            "版本化規則變更理由、下一輪實驗與待驗假設"
+          ],
+          "gate": "單篇爆文或樣本提及數不足以證明因果；證據不足保持 hypothesis，規則修改有回復版本，不聲稱已獲收益或成效提升。"
         }
       ],
       "combinationRefs": [
@@ -178463,6 +178554,52 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs",
+          "conceptRefs"
+        ],
+        "sourceGap": "依原 Workflow、同名已重建 Combination、Audit06 候選及既有 Concept 定義重構；Social Post 使用庫內 Resource 局部來源證據，Learning 未解析成員尚未獨立驗證上游版本。詳見第四批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs",
+            "conceptRefs"
+          ],
+          "reason": "保留既有 stage 身份與順序、未解析標籤及原正式引用；補前置輸入、實際產物與驗收，不複製 Combination 契約、不補造工具。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對原始受控詞彙及 Tags，保留現行值與順序，不新增或刪除。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "沿用既有 Workflow schema，purpose 說明前置輸入與執行，outputs 表達可回查產物，gate 表達放行、阻擋與回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "正式工具成員不足且候選整合未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+        },
+        "conceptReview": {
+          "decision": "reused",
+          "reason": "相關既有原理：closed-loop-social-content-system、quality-gates-verification、context-governance；原三筆正式 Concept 引用完整保留，不新增正式引用。"
+        },
+        "riskNotes": "未執行第三方工具、外送資料、登入、發布、付費服務或真實成效實驗；所列 Gate 為規劃驗收，不是實際運行或學習成果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議以合成學習題及合成社群內容、核准與回執測試獨立能力、跨 Session 恢復、錯版本、未知狀態及比較限制；本庫 CI、正式站及真實成效另驗。"
+        }
       }
     },
     {
