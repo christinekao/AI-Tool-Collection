@@ -58,7 +58,7 @@ test('all detail entrypoints load the shared renderer before the main app',()=>{
   assert.ok(html.indexOf('knowledge-diagrams.js')>=0&&html.indexOf('knowledge-diagrams.js')<html.indexOf(main),path);
  }
  for(const file of ['catalog-app.js','knowledge-app.js']){
-  const code=fs.readFileSync(file,'utf8');assert.ok(code.includes('KnowledgeDiagrams?.load()')&&code.includes('KnowledgeDiagrams?.renderConcept('));
+  const code=fs.readFileSync(file,'utf8');assert.ok(code.includes('KnowledgeDiagrams?.load()')&&code.includes('KnowledgeDiagrams?.renderConcept?.('));
  }
 });
 

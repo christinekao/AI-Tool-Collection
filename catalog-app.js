@@ -314,7 +314,7 @@ function detail(x){
   }
  }else if(x.entityType==='concept'){
   body+=section('概念定義',para(x.definition));
-  const diagramView=globalThis.KnowledgeDiagrams?.renderConcept(x)||{html:'',methods:x.solutionMethods};
+  const diagramView=globalThis.KnowledgeDiagrams?.renderConcept?.(x)||{html:globalThis.KnowledgeDiagrams?.render?.(x.id)||'',methods:x.solutionMethods};
   body+=diagramView.html;
   body+=section('解決方法',bullets(diagramView.methods));
   body+=section('取捨',bullets(x.tradeoffs));
