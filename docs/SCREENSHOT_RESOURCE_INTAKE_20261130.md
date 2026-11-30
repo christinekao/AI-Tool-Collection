@@ -12,36 +12,38 @@
 
 「README 可讀」表示已取得上游文件開頭。版本、授權、完整來源審查與執行驗證仍需完成。既有紀錄採 manifest 的確定匹配，其他候選正式建立前仍需用名稱與 URL 查重。方案、折扣和活動的截圖僅供辨識，使用現況需向官方核對。
 
+授權連結指向上游儲存庫的根目錄 LICENSE。截圖、貼文及第三方素材的轉載權須分別確認；本清單使用自撰摘要。
+
 | # | 原圖 | 截圖重點 | 來源／處理 |
 |---:|---|---|---|
-| 1 | `IMG_1227.PNG` | Pydantic AI | 既有 `pydantic-pydantic-ai` · [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/README.md)（README 可讀） |
+| 1 | `IMG_1227.PNG` | Pydantic AI | 既有 `pydantic-pydantic-ai` · [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/README.md)（README 可讀） · [pydantic-ai 根目錄授權 MIT](https://github.com/pydantic/pydantic-ai/blob/main/LICENSE) |
 | 2 | `IMG_1230.PNG` | OpenCodeReview | 候選待審 |
-| 3 | `IMG_1236.PNG` | τ²-Bench；Langfuse | [已建立 Resource](../data/resources/sierra-research-tau2-bench.json)，實作待核 · [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench/blob/main/README.md)（README 可讀） |
+| 3 | `IMG_1236.PNG` | τ²-Bench；Langfuse | [已建立 Resource](../data/resources/sierra-research-tau2-bench.json)，實作待核 · [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench/blob/main/README.md)（README 可讀） · [tau2-bench 根目錄授權 MIT](https://github.com/sierra-research/tau2-bench/blob/main/LICENSE) |
 | 4 | `IMG_1237.PNG` | Prepare Interview Pack | [公開資料摘要](#interview-pack) · [qinkio/prepare-interview-pack](https://github.com/qinkio/prepare-interview-pack/blob/main/README.md)（README 可讀） |
 | 5 | `IMG_1245.PNG` | Hypit | 候選待審 · [hypit-ai/hypit](https://github.com/hypit-ai/hypit/blob/main/README.md)（README 可讀） |
 | 6 | `IMG_1248.PNG` | OpenArch | 候選待審 |
 | 7 | `IMG_1255.PNG` | System Design Interview Practice | 候選待審 · [候選來源](https://algomaster.io) |
 | 8 | `IMG_1264.PNG` | AI Job Search | 候選待審 · [MadsLorentzen/ai-job-search](https://github.com/MadsLorentzen/ai-job-search)（待核對） |
-| 9 | `IMG_1283.PNG` | Cloudflare Security Audit Skill | 候選待審 · [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/blob/main/README.md)（README 可讀） |
-| 10 | `IMG_1284.PNG` | Reactive Resume | 既有 `reactive-resume` · [reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume/blob/main/README.md)（README 可讀） |
+| 9 | `IMG_1283.PNG` | Cloudflare Security Audit Skill | 候選待審 · [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/blob/main/README.md)（README 可讀） · [security-audit-skill 根目錄授權 MIT](https://github.com/cloudflare/security-audit-skill/blob/main/LICENSE) |
+| 10 | `IMG_1284.PNG` | Reactive Resume | 既有 `reactive-resume` · [reactive-resume/reactive-resume](https://github.com/reactive-resume/reactive-resume/blob/main/README.md)（README 可讀） · [reactive-resume 根目錄授權 MIT](https://github.com/reactive-resume/reactive-resume/blob/main/LICENSE) |
 | 11 | `IMG_1293.PNG` | AI Data Extractor | 候選待審 · [kruzovic7/ai-data-extractor](https://github.com/kruzovic7/ai-data-extractor)（待核對） |
-| 12 | `IMG_1297.PNG` | Jev Ultrafast | 候選待審 · [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast/blob/main/README.md)（README 可讀） |
+| 12 | `IMG_1297.PNG` | Jev Ultrafast | 候選待審 · [browser-use/jev-ultrafast](https://github.com/browser-use/jev-ultrafast/blob/main/README.md)（README 可讀） · [jev-ultrafast 根目錄授權 MIT](https://github.com/browser-use/jev-ultrafast/blob/main/LICENSE) |
 | 13 | `IMG_1301.PNG` | Codex Quick Chat | 候選待審 |
-| 14 | `IMG_1304.PNG` | AI Continuity Plugin | 候選待審 · [vikcena01/ai-continuity-plugin](https://github.com/vikcena01/ai-continuity-plugin/blob/main/README.md)（README 可讀） |
-| 15 | `IMG_1306.PNG` | Addy Osmani Agent Skills | 既有 `addyosmani-agent-skills` · [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/main/README.md)（README 可讀） |
-| 16 | `IMG_1312.PNG` | Anthropic Financial Services | 候選待審 · [anthropics/financial-services](https://github.com/anthropics/financial-services/blob/main/README.md)（README 可讀） |
-| 17 | `IMG_7523.PNG` | Playwright MCP；Tavily MCP；Firecrawl MCP | 候選待審 · [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp/blob/main/README.md)（README 可讀）、[tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp/blob/main/README.md)（README 可讀）、[firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/README.md)（README 可讀） |
+| 14 | `IMG_1304.PNG` | AI Continuity Plugin | 候選待審 · [vikcena01/ai-continuity-plugin](https://github.com/vikcena01/ai-continuity-plugin/blob/main/README.md)（README 可讀） · [ai-continuity-plugin 根目錄授權 MIT](https://github.com/vikcena01/ai-continuity-plugin/blob/main/LICENSE) |
+| 15 | `IMG_1306.PNG` | Addy Osmani Agent Skills | 既有 `addyosmani-agent-skills` · [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/main/README.md)（README 可讀） · [agent-skills 根目錄授權 MIT](https://github.com/addyosmani/agent-skills/blob/main/LICENSE) |
+| 16 | `IMG_1312.PNG` | Anthropic Financial Services | 候選待審 · [anthropics/financial-services](https://github.com/anthropics/financial-services/blob/main/README.md)（README 可讀） · [financial-services 根目錄授權 Apache-2.0](https://github.com/anthropics/financial-services/blob/main/LICENSE) |
+| 17 | `IMG_7523.PNG` | Playwright MCP；Tavily MCP；Firecrawl MCP | 候選待審 · [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp/blob/main/README.md)（README 可讀）、[tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp/blob/main/README.md)（README 可讀）、[firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/README.md)（README 可讀） · [playwright-mcp 根目錄授權 Apache-2.0](https://github.com/microsoft/playwright-mcp/blob/main/LICENSE)、[firecrawl-mcp-server 根目錄授權 MIT](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE) |
 | 18 | `IMG_7566.PNG` | Herd Desktop；Herd Gallery | 候選待審 |
-| 19 | `IMG_7594.PNG` | Codex Plugin for Claude Code | 候選待審 · [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc/blob/main/README.md)（README 可讀） |
+| 19 | `IMG_7594.PNG` | Codex Plugin for Claude Code | 候選待審 · [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc/blob/main/README.md)（README 可讀） · [codex-plugin-cc 根目錄授權 Apache-2.0](https://github.com/openai/codex-plugin-cc/blob/main/LICENSE) |
 | 20 | `IMG_7603.PNG` | Claude 專案接手與 Repo 研究筆記 | 候選待審 |
-| 21 | `IMG_7617.PNG` | Mografy | [已建立 Resource](../data/resources/mografy.json)，實作待核 · [mografy/mografy](https://github.com/mografy/mografy/blob/main/README.md)（README 可讀） |
+| 21 | `IMG_7617.PNG` | Mografy | [已建立 Resource](../data/resources/mografy.json)，實作待核 · [mografy/mografy](https://github.com/mografy/mografy/blob/main/README.md)（README 可讀） · [mografy 根目錄授權 MIT](https://github.com/mografy/mografy/blob/main/LICENSE) |
 | 22 | `IMG_7640.PNG` | Harness Relay | 既有 `agentic-system-lab-harness-relay` · [候選來源](https://agentic-system-lab.github.io/harness-relay/) |
 | 23 | `IMG_7653.PNG` | RSSHub | [已建立 Resource](../data/resources/rsshub.json)，實作待核 · [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub/blob/master/README.md)（README 可讀） |
-| 24 | `IMG_7654.PNG` | AI 姿勢參考圖庫 | 候選待審 · [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh/blob/main/README.md)（README 可讀） |
-| 25 | `IMG_7655.PNG` | Kestra | [已建立 Resource](../data/resources/kestra.json)，實作待核 · [kestra-io/kestra](https://github.com/kestra-io/kestra/blob/develop/README.md)（README 可讀） |
-| 26 | `IMG_7657.PNG` | Helicone | 候選待審 · [Helicone/helicone](https://github.com/Helicone/helicone/blob/main/README.md)（README 可讀） |
-| 27 | `IMG_7659.PNG` | Portkey AI Gateway | 候選待審 · [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway/blob/main/README.md)（README 可讀） |
-| 28 | `IMG_7660.PNG` | Dagster | [已建立 Resource](../data/resources/dagster.json)，實作待核 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） |
+| 24 | `IMG_7654.PNG` | AI 姿勢參考圖庫 | 候選待審 · [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh/blob/main/README.md)（README 可讀） · [ai-pose-gallery-zh 根目錄授權 MIT](https://github.com/anhao/ai-pose-gallery-zh/blob/main/LICENSE) |
+| 25 | `IMG_7655.PNG` | Kestra | [已建立 Resource](../data/resources/kestra.json)，實作待核 · [kestra-io/kestra](https://github.com/kestra-io/kestra/blob/develop/README.md)（README 可讀） · [kestra 根目錄授權 Apache-2.0](https://github.com/kestra-io/kestra/blob/develop/LICENSE) |
+| 26 | `IMG_7657.PNG` | Helicone | 候選待審 · [Helicone/helicone](https://github.com/Helicone/helicone/blob/main/README.md)（README 可讀） · [helicone 根目錄授權 Apache-2.0](https://github.com/Helicone/helicone/blob/main/LICENSE) |
+| 27 | `IMG_7659.PNG` | Portkey AI Gateway | 候選待審 · [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway/blob/main/README.md)（README 可讀） · [gateway 根目錄授權 MIT](https://github.com/Portkey-AI/gateway/blob/main/LICENSE) |
+| 28 | `IMG_7660.PNG` | Dagster | [已建立 Resource](../data/resources/dagster.json)，實作待核 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） · [dagster 根目錄授權 Apache-2.0](https://github.com/dagster-io/dagster/blob/master/LICENSE) |
 | 29 | `IMG_7672.PNG` | Agentic Awesome Skills | 候選待審 |
 | 30 | `IMG_7674.PNG` | AstrBot | 候選待審 · [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot/blob/master/README.md)（README 可讀） |
 | 31 | `IMG_7684.PNG` | Editkin | 既有 `hao0321-editkin` · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
