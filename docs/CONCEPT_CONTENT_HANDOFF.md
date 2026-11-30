@@ -4,7 +4,8 @@
 - #160 已合併 `b5745dd49d857a68e32dc06dfcaf6ccae1304f1b`；PR P1 46344979605、V2 46344979601、Intake 46344979584、Live Pages Smoke 46344979557 成功；圖解正式部署另驗。
 - [第十批](CONCEPT_CONTENT_IMPROVEMENT_10_20261130.md)：progressive-context-recall、prompt-to-output-comparative-learning、reflective-agent-learning、agentic-ci-workflow-compilation、ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge、cognitive-skill-transfer-loop。累計 60/68 已實作、54/68 已合併。
 - 使用者確認「圖解要有意義，不是純顯示」。[教學價值 Gate](KNOWLEDGE_DIAGRAM_SPEC.md) 已加入；五張新圖（總 14 張）呈現深度選擇、控制變因、信任邊界、責任並列、具體 SQL 遷移題；Reflective Agent Learning 不另畫，記錄理由。後續逐項判斷、避免硬湊圖。圖解為可編輯閱讀資產，非正式 Graph Edge；第三方未實測。
-- 下一輪確認 #160 Pages 與本批 CI，再續剩餘八個：constrained-generative-ui、constraint-bounded-editing、cross-agent-harness-portability、eval-gated-subagent-consolidation、outcome-weighted-agent-memory、source-first-job-intelligence、system-1-decision-layer、web-to-desktop-application-shell。不得自動增刪正式 refs；完成 68 後回頭審查既有圖解教學價值與必要缺口，再重建 Combination / Workflow。
+- #160 Pages 46345521374 部署成功、主線 P1 46345521812 / V2 46345521863 成功，但 Live Pages Smoke 46345521918 失敗：deployed Chromium timeout「Learning diagram skill-contract」。HTTP 舊版檢查與 catalog equality 先通過，不能排除 UI 資產尚未同步；舊 HTTP 測試仍要求舊 knowledge-app query version。已在本批加強 release gate，主線先等 catalog + 七個 UI assets + diagram JSON 精確匹配再進行 HTTP 與瀏覽器驗收，PR 不要求未發布新資產。不移除真實圖解測試；根因仍需部署實證確認。
+- 下一輪確認 #160 圖解實際可見及本批 CI，再續剩餘八個：constrained-generative-ui、constraint-bounded-editing、cross-agent-harness-portability、eval-gated-subagent-consolidation、outcome-weighted-agent-memory、source-first-job-intelligence、system-1-decision-layer、web-to-desktop-application-shell。不得自動增刪正式 refs；完成 68 後回頭審查既有圖解教學價值與必要缺口，再重建 Combination / Workflow。
 
 ---
 
