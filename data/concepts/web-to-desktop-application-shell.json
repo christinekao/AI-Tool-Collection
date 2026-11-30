@@ -5,11 +5,10 @@
   "title": "Web-to-Desktop Application Shell",
   "coreProblem": "Web 技術開發速度快，但瀏覽器本身無法完整、安全地使用桌面 OS 能力；跨平台桌面 App 需要同時兼顧 Web UI 與 privileged native capability。",
   "solutionMethods": [
-    "區分 UI 與高權限檔案、視窗、通知、選單及系統整合；Renderer 預設不得直接取得完整 Node／OS 權限。",
-    "以 preload／context bridge 或目標 Host 原生機制暴露最小必要 API，固定方法、資料型別、來源、錯誤及副作用；不用通用任意命令入口。",
-    "Main／Native 端獨立驗證呼叫者、參數、實際路徑與資源授權；將不可信網頁、導覽、外部連結及子程序與高權限功能隔離。",
-    "以共用 Web codebase 配合各平台的封裝、簽署、更新、視窗及離線儲存契約；權限、資料與相依版本分別核對。",
-    "測試實際桌面環境的檔案選擇、拒絕、越權、錯誤、關閉視窗、離線、更新與回復；Web 預覽成功不代表原生 IPC 或跨平台運作。"
+    "區分 UI 與高權限檔案、視窗、通知、選單及系統整合；Renderer 預設不具完整 Node／OS 權限。",
+    "以 preload／context bridge 或 Host 原生機制暴露最小 API，定義方法、資料型別、來源、錯誤及副作用，禁止通用任意命令入口。",
+    "Main／Native 端獨立驗證呼叫者、參數、實際路徑與資源授權；隔離不可信網頁、導覽、外部連結及子程序。",
+    "共用 Web codebase 配合各平台封裝、簽署、更新、視窗及離線儲存契約；分別核對權限、資料及相依版本。"
   ],
   "tradeoffs": [
     "共享 Web 技術降低跨平台 UI 開發成本，但增加桌面封裝、更新和 Runtime 的維護負擔。",
@@ -51,16 +50,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "以 Web Renderer 提供介面，由獨立桌面程序承擔受控的 OS 能力，兩者透過有限且具契約的 Bridge／IPC 通訊。共享 Web 程式碼可降低跨平台 UI 重工，但桌面權限、更新及本機資料治理仍需依實際 Host 驗證。",
+  "definition": "以 Web Renderer 提供介面，透過有限 Bridge／IPC 呼叫獨立桌面程序，由原生執行層控制 OS 能力。",
   "applicationScenarios": [
     "示意：個人知識桌面 App 以 Web UI 瀏覽資料，本機匯入經限定的檔案選擇 IPC。",
     "示意：離線報表閱讀器由主程序控制讀取目錄及儲存權限，前端只取得明確允許的內容。"
   ],
   "validationQuestions": [
-    "Renderer 是否只取得必要 Bridge API，Main／Native 端能否獨立驗證身份與資源？",
-    "不可信頁面、越權路徑、非法參數及任意命令是否受到實際拒絕？",
-    "是否保留離線資料、更新、簽署、錯誤及回復政策？",
-    "目標桌面 OS 是否實測封裝、IPC、檔案權限與跨平台回歸？"
+    "Renderer 是否只取得必要 Bridge API，Main／Native 端是否獨立驗身份及資源？",
+    "不可信頁面、越權路徑、非法參數及任意命令是否實際拒絕？",
+    "離線資料、更新、簽署、錯誤及回復是否有明確政策？",
+    "各目標桌面 OS 是否實測封裝、IPC、檔案選擇與拒絕、錯誤、關窗、離線、更新、回復及跨平台回歸？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -76,9 +75,12 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "validationQuestions"
       ],
-      "reason": "先核對既有 Canonical Concept ID 與標題，只在原紀錄補強內容，不建立重複 Concept。"
+      "reason": "依視覺規則、元件契約、設計實作回饋、動態狀態、成果 Brief 與桌面權限區分獨立責任；整合重述並保留原始身分、來源與引用，逐項對照見第十一批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
