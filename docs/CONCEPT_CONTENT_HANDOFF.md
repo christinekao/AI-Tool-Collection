@@ -1,3 +1,13 @@
+# Phase 4｜Concept Improvement 10 + purposeful visual knowledge（2026-11-30）
+
+- #159 已確認主線 P1、V2、Intake、Catalog Sync、Pages 46344910503 成功。
+- #160 已合併 `b5745dd49d857a68e32dc06dfcaf6ccae1304f1b`；PR P1 46344979605、V2 46344979601、Intake 46344979584、Live Pages Smoke 46344979557 成功；圖解正式部署另驗。
+- [第十批](CONCEPT_CONTENT_IMPROVEMENT_10_20261130.md)：progressive-context-recall、prompt-to-output-comparative-learning、reflective-agent-learning、agentic-ci-workflow-compilation、ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge、cognitive-skill-transfer-loop。累計 60/68 已實作、54/68 已合併。
+- 使用者確認「圖解要有意義，不是純顯示」。[教學價值 Gate](KNOWLEDGE_DIAGRAM_SPEC.md) 已加入；五張新圖（總 14 張）呈現深度選擇、控制變因、信任邊界、責任並列、具體 SQL 遷移題；Reflective Agent Learning 不另畫，記錄理由。後續逐項判斷、避免硬湊圖。圖解為可編輯閱讀資產，非正式 Graph Edge；第三方未實測。
+- 下一輪確認 #160 Pages 與本批 CI，再續剩餘八個：constrained-generative-ui、constraint-bounded-editing、cross-agent-harness-portability、eval-gated-subagent-consolidation、outcome-weighted-agent-memory、source-first-job-intelligence、system-1-decision-layer、web-to-desktop-application-shell。不得自動增刪正式 refs；完成 68 後回頭審查既有圖解教學價值與必要缺口，再重建 Combination / Workflow。
+
+---
+
 # Phase 4｜Concept Improvement 09 + Visual Knowledge（2026-11-30）
 
 - #158 已合併 `c63cc2f91efcc3789432921d64d679c62626ccb5`，PR P1 46343340175、V2 46343340289、Intake 46343340113 均成功。
