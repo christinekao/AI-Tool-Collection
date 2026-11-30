@@ -300,6 +300,7 @@ function bringFocusIntoView(){
 }
 function updateSearch(value){
  KG.query=value;KG.limit=24;$('#kg-search').value=value;
+ const ask=$('#kg-ask-link');if(ask){const q=value.trim().slice(0,350);ask.href='ask.html'+(q?'?q='+encodeURIComponent(q):'');}
  if(KG.focusKey){location.hash='#/explore'}else renderExplore();
 }
 function bind(){

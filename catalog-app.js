@@ -347,6 +347,7 @@ function detail(x){
   body+=section('使用情境',bullets(x.useCases));
   body+=globalThis.WorkflowReading?.render(x,state.data,state.workflowReview,globalThis.WorkflowReview)||'';
    body+=section('相關 Combinations',refsHtml(x.combinationRefs));
+   body+=section('開始規劃','<p><a class="workflow-plan-link" href="playground.html?workflow='+encodeURIComponent(x.id)+'">在 Workflow Playground 開啟這個流程</a></p><p>僅供規劃，不會自動安裝或執行外部工具。</p>');
  }
  const urls=[{u:x.url||x.githubUrl,label:'開啟原始收藏'},{u:x.homepage,label:'專案網站／官方 Repo'},{u:x.source?.upstream,label:'上游原始專案'},{u:x.source?.url,label:'查看原始來源'}].filter(a=>url(a.u));
  const unique=[...new Map(urls.map(a=>[a.u,a])).values()];
@@ -423,6 +424,8 @@ function topicCards(){
 function render(){
  if(!state.data)return;
  const hero=$('.hero');if(hero)hero.hidden=Boolean(state.detail||state.detailMissing);
+ const paths=$('#knowledge-paths');if(paths)paths.hidden=Boolean(state.detail||state.detailMissing||location.hash==='#/browse/all'||(location.hash&&location.hash!=='#/explore'));
+ const askLink=$('#catalog-ask-link');if(askLink){const q=state.query.trim().slice(0,350);askLink.href='ask.html'+(q?'?q='+encodeURIComponent(q):'');}
  const view=$('#app');
  if(state.detail){$('#discover').hidden=true;$('#filters').hidden=true;$('#result-header').hidden=true;$('#more').hidden=true;view.innerHTML=detail(state.detail);scheduleLessonDecisionRowAlignment();return}
  if(state.detailMissing){$('#discover').hidden=true;$('#filters').hidden=true;$('#result-header').hidden=true;$('#more').hidden=true;view.innerHTML='<p>找不到這筆收藏。<a href="#/explore">返回全部收藏</a></p>';return}

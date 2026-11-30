@@ -1,3 +1,9 @@
+# 全庫整合審查 05（2026-11-30）
+
+- [需求導覽與接續](LIBRARY_INTEGRATION_REVIEW_05_20261130.md)：首頁三既有入口、搜尋詞傳遞至 ask、Workflow 直達 Playground、修補 v2 feedback 缺失；#195 P1 204 cases PASS，最後 CI 待驗。新導覽為 stacked PR，尚未上線；不更改分類、正式資料與搜尋排名。
+
+---
+
 # 全庫整合審查 04（2026-11-30）
 
 - [17 組 Workflow-first 擴展](LIBRARY_INTEGRATION_REVIEW_04_20261130.md)：#193 正式站實測 PASS、#194 PR CI PASS 並合併；全部17組選型 UI 擴展，58 成員／66 階段候選／1 未定位、三安全 lane，19獨立流程不生成組合。新 CI 與部署待驗；真人成效及互通未驗。
