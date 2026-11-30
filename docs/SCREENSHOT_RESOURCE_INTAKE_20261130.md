@@ -17,7 +17,7 @@
 | 1 | `IMG_1227.PNG` | Pydantic AI | 既有 `pydantic-pydantic-ai` · [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/README.md)（README 可讀） |
 | 2 | `IMG_1230.PNG` | OpenCodeReview | 候選待審 |
 | 3 | `IMG_1236.PNG` | τ²-Bench；Langfuse | [已建立 Resource](../data/resources/sierra-research-tau2-bench.json)，實作待核 · [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench/blob/main/README.md)（README 可讀） |
-| 4 | `IMG_1237.PNG` | Prepare Interview Pack | 候選待審 · [qinkio/prepare-interview-pack](https://github.com/qinkio/prepare-interview-pack/blob/main/README.md)（README 可讀） |
+| 4 | `IMG_1237.PNG` | Prepare Interview Pack | [公開資料摘要](#interview-pack) · [qinkio/prepare-interview-pack](https://github.com/qinkio/prepare-interview-pack/blob/main/README.md)（README 可讀） |
 | 5 | `IMG_1245.PNG` | Hypit | 候選待審 · [hypit-ai/hypit](https://github.com/hypit-ai/hypit/blob/main/README.md)（README 可讀） |
 | 6 | `IMG_1248.PNG` | OpenArch | 候選待審 |
 | 7 | `IMG_1255.PNG` | System Design Interview Practice | 候選待審 · [候選來源](https://algomaster.io) |
@@ -87,3 +87,10 @@
 | 71 | `IMG_7675.PNG` | Perch | 候選待審 · [候選來源](https://perchapp.dev) |
 | 72 | `IMG_7730.PNG` | DIVE into Pondlife（休閒 App） | 其他用途，暫不收錄 |
 | 73 | `IMG_8768.PNG` | Bevel（健康與運動 App） | 其他用途，暫不收錄 |
+
+<a id="interview-pack"></a>
+### IMG_1237.PNG 的公開資料摘要
+
+Prepare Interview Pack 是可在 Codex 或 WorkBuddy 使用的面試準備 Skill。依上游 README，使用者提供職缺說明、履歷、專案經歷及面試輪次，工具將職缺要求對應到可佐證的經歷，再產生口述案例、模擬追問與考前複習卡。個人貢獻、團隊成果和待確認數字應分開標記。可輸出 Markdown；發佈到外部文件服務取決於宿主的連接器與使用者選擇。這項用途可與履歷編輯工具分開檢索。
+
+[上游說明](https://github.com/qinkio/prepare-interview-pack) · 本次核對公開文件，未使用個人履歷執行。再散布授權未確認，僅留自撰摘要及來源連結。仍須以本機原圖確認是否另有值得留存的資訊。
