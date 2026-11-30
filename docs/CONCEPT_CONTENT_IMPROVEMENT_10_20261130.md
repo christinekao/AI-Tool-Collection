@@ -58,3 +58,9 @@
 ## 正式發布缺口及修正
 
 #160 Pages 46345521374 成功，主線 P1／V2 成功；Live Pages Smoke 46345521918 的 deployed Chromium 找不到 skill-contract。舊 HTTP gate 仍匹配舊版 knowledge-app query version，原 wait gate 只核對 Catalog 及 Playground marker，不能確認 UI-only release 已同步。此為已確認的驗收缺口，尚不能斷言是唯一根因。本批強化 release wait 以精確比較七個 UI assets 與 diagram JSON，再檢查 HTTP 及真實 Chromium；PR 維持既有站 baseline，不降低瀏覽器要求。待 CI 及正式網站實證。
+
+## 使用者確認：知識整合而非追加
+
+新增 Unified Intake 的知識整合與去重 Gate 及圖文分工規格；後續改寫先核對獨立知識點，整合進既有欄位，不在正文追加同義解釋。歷史以固定 Git 版本回查。選擇性閱讀層去重尚未實作，68 筆全面語意去重尚待驗收。
+
+#161 舊 head 的 Live Intent Knowledge QA 46346279363 失敗原因為正式站沒有 PR 新圖 progressive-recall-depth。PR 的 live baseline 應對 base checkout，而候選完整測試使用本地 checkout；main 的精確 release gate 及 deployed Chromium 不變。此輪修正 workflow，不將未發布內容當作正式站缺陷。
