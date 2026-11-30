@@ -1,3 +1,11 @@
+# Concept Production Acceptance（2026-11-30）
+
+- 68/68 Concept 已合併及發布；#175 主線全部四項檢查成功，Pages 46378665293 成功。#176 unit 46378662903 通過並合併 6ddcc6ceac3cbd7da882dd164e2ea725104b9a7c；主線 P1 46380900912、Pages 46380900133、Live 46380901349 初查執行中。
+- [正式站驗收與 Combination 預檢](CONCEPT_PRODUCTION_ACCEPTANCE_20261130.md)：補強全19圖×3入口×4尺寸矩陣（228項，尚未執行完成），38張 viewport 截圖，正式站 artifacts；無知識資料變動。
+- 唯讀檢查17 Combination：全數同名 Workflow；14空 rationale、14空 conceptRefs、17未設 alternatives。待 CI／正式站矩陣與獨立閱讀複核；下一批 A 六筆 ID 見報告。Combination 0/17、Workflow 0/36；733雙向證據、443候選保持。
+
+---
+
 # Concept Final Review｜第一階段（2026-11-30）
 
 - 68/68 已提交，63/68 已合併；#174 合併 27689b10afe9481e07872a01fb19c3c1ca4e950b，Pages 46377905275 成功；#175 已對齊 main，新 head f2e811ca63359ba118a31ad31f49625eca7b7f44 的 unit 待驗。

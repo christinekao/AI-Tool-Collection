@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/test-live-pages.mjs'
+      - 'scripts/test-knowledge-browser.mjs'
       - 'data/knowledge-diagrams.json'
       - 'knowledge-diagrams.js'
       - 'knowledge-diagrams.css'
@@ -56,8 +57,22 @@ jobs:
         env:
           REQUIRE_CURRENT_DIAGRAMS: '1'
         run: node scripts/test-live-pages.mjs
+      - name: Ensure Traditional Chinese glyphs for deployed visual QA
+        if: github.event_name != 'pull_request'
+        run: |
+          if ! fc-list :lang=zh family | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq fonts-noto-cjk
+          fi
       - name: Check actual deployed site in Chromium (not local preview)
         if: github.event_name != 'pull_request'
         env:
           LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
         run: node scripts/test-knowledge-browser.mjs
+      - name: Preserve deployed browser screenshots
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-knowledge-browser-check
+          path: artifacts/*.png
+          if-no-files-found: ignore

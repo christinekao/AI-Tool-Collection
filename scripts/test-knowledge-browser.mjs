@@ -255,32 +255,41 @@ try{
  }
  console.log('PASS: Concept Batch 04 real Knowledge/Catalog 375/430/768/1440px');
 
- // Learning diagrams: both detail entrypoints, all responsive sizes; preserve candidate labels.
+ // Learning diagrams: every diagram x all three detail entrypoints x all four widths.
  const diagramData=JSON.parse(fs.readFileSync(path.join(root,'data/knowledge-diagrams.json'),'utf8')).diagrams;
- for(const d of diagramData){
-  await send('Page.navigate',{url:origin+'/index.html#/concepts/'+d.owner});
-  const selector='.kd-figure[data-diagram-id="'+d.id+'"]';
-  await waitFor('!!document.querySelector('+JSON.stringify(selector)+')','Learning diagram '+d.id);
-  const probe=await evaluate('({title:document.querySelector('+JSON.stringify(selector)+')?.textContent.includes('+JSON.stringify(d.title)+'),boundary:document.querySelector('+JSON.stringify(selector)+')?.textContent.includes('+JSON.stringify(d.boundary)+'),nodes:document.querySelector('+JSON.stringify(selector)+')?.querySelectorAll(".kd-node").length})');
-  assert.ok(probe.title&&probe.boundary&&probe.nodes>1,'Missing diagram content '+d.id);
- }
- for(const [entry,route] of [['index.html','#/concepts/'],['knowledge.html','#/node/concept/'],['v2.html','#/concepts/']]){
-  await send('Page.navigate',{url:origin+'/'+entry+route+'file-first-memory-source-of-truth'});
-  await waitFor('!!document.querySelector(".kd-figure[data-diagram-id=file-first-source-of-truth]")','Learning diagram entry '+entry);
-  for(const width of [375,430,768,1440]){
-   await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
-   await pause(125);
-   const measure=await evaluate('(()=>{const d=document.querySelector(".kd-figure");return {client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,diagramWidth:d.clientWidth,diagramScroll:d.scrollWidth}})()');
-   assert.ok(measure.scroll<=measure.client+3&&measure.diagramScroll<=measure.diagramWidth+3,'Diagram overflow '+entry+' '+width+': '+JSON.stringify(measure));
-   if(entry==='index.html'&&(width===375||width===1440)){
-    await evaluate('document.querySelector(".kd-figure").scrollIntoView({block:"start",behavior:"instant"})');
-    await pause(100);
-    const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
-    fs.writeFileSync(path.join(screenshotDir,'learning-diagram-'+width+'.png'),Buffer.from(shot.data,'base64'));
+ let diagramCases=0;
+ for(const [entry,route] of [['index.html','#/concepts/'],['v2.html','#/concepts/'],['knowledge.html','#/node/concept/']]){
+  for(const d of diagramData){
+   await send('Page.navigate',{url:origin+'/'+entry+route+d.owner});
+   const selector='.kd-figure[data-diagram-id="'+d.id+'"]';
+   const query='document.querySelector('+JSON.stringify(selector)+')';
+   await waitFor('!!'+query,'Learning diagram '+entry+' '+d.id);
+   const expectedNodes=d.groups.flatMap(g=>g.rows).reduce((n,row)=>n+row.nodes.length,0);
+   const probe=await evaluate('(()=>{const f='+query+';return {title:f.querySelector(".kd-head h3")?.textContent,boundary:f.querySelector(".kd-boundary")?.textContent,nodes:f.querySelectorAll(".kd-node").length,kind:f.querySelector(".kd-kind")?.textContent,links:[...f.querySelectorAll(".kd-sources a")].map(a=>a.getAttribute("href"))}})()');
+   assert.equal(probe.title,d.title,entry+' '+d.id+' title');
+   assert.equal(probe.boundary,d.boundary,entry+' '+d.id+' boundary');
+   assert.equal(probe.nodes,expectedNodes,entry+' '+d.id+' node count');
+   assert.equal(probe.kind,d.kind==='candidate'?'概念組合候選 · 未實測':'核心原理 · 示意',entry+' '+d.id+' kind');
+   assert.deepEqual(probe.links,d.sourceConceptIds.map(id=>'index.html#/concepts/'+encodeURIComponent(id)),entry+' '+d.id+' source links');
+   for(const width of [375,430,768,1440]){
+    await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
+    await pause(125);
+    const measure=await evaluate('(()=>{const f='+query+';return {viewport:window.innerWidth,client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,diagramWidth:f.clientWidth,diagramScroll:f.scrollWidth,overflowNodes:[...f.querySelectorAll(".kd-node,.kd-row,.kd-connector")].filter(n=>n.scrollWidth>n.clientWidth+3).length}})()');
+    assert.ok(measure.viewport===width&&measure.client>0&&measure.client<=width&&measure.diagramWidth>0&&measure.scroll<=measure.client+3&&measure.diagramScroll<=measure.diagramWidth+3&&measure.overflowNodes===0,'Diagram overflow '+entry+' '+d.id+' '+width+': '+JSON.stringify(measure));
+    diagramCases++;
+    if(entry==='index.html'&&(width===375||width===1440)){
+     await evaluate(query+'.scrollIntoView({block:"start",behavior:"instant"})');
+     await pause(100);
+     const shot=await send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+     fs.writeFileSync(path.join(screenshotDir,'learning-diagram-'+d.id+'-'+width+'.png'),Buffer.from(shot.data,'base64'));
+     if(d.id==='file-first-source-of-truth')fs.writeFileSync(path.join(screenshotDir,'learning-diagram-'+width+'.png'),Buffer.from(shot.data,'base64'));
+    }
    }
+   console.log('PASS: diagram '+entry+' '+d.id+' at 375/430/768/1440px; exact content, kind and source links');
   }
  }
- console.log('PASS: all learning diagrams, both catalog routes and Knowledge Explorer at 375/430/768/1440px');
+ assert.equal(diagramCases,diagramData.length*3*4);
+ console.log('PASS: '+diagramCases+' diagram x entry x viewport cases; '+diagramData.length+' diagrams, 3 detail entrypoints, 4 widths');
  const coverageRecord=JSON.parse(fs.readFileSync(path.join(root,'data/concepts/system-1-decision-layer.json'),'utf8'));
  for(const [entry,route] of [['index.html','#/concepts/'],['v2.html','#/concepts/'],['knowledge.html','#/node/concept/']]){
   await send('Page.navigate',{url:origin+'/'+entry+route+coverageRecord.id});
