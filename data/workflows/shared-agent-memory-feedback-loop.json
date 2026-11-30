@@ -13,14 +13,14 @@
     "feedback-loop",
     "github"
   ],
-  "problem": "多個 agent 在不同 session 工作時，決策、經驗與失敗 pattern 無法可靠共享；若只是保存全部 transcript，又會造成 context 膨脹與低品質 recall。",
+  "problem": "多個 agent 在不同 session 工作時，決策、經驗與失敗 pattern 無法可靠共享；若只是保存全部 transcript，又會造成 context 膨脹與低品質 recall。 共享記憶的排序分數不等於事實正確性、授權或因果貢獻；衝突及刪除需要可追溯管理。",
   "goal": "建立一個跨 agent、跨 session 的 durable memory loop，讓有效經驗逐漸變強、失敗或過時經驗逐漸降低優先度，並只在任務需要時注入相關 context。",
-  "solutionStrategy": "把共享記憶外部化到 GitHub-native store，將記憶寫入、索引、task-aware recall、使用結果與 decay 串成閉環。",
+  "solutionStrategy": "把共享記憶外部化到 GitHub-native store，將記憶寫入、索引、task-aware recall、使用結果與 decay 串成閉環。 以授權私有儲存及版本化來源記錄記憶，任務前查有效性，任務後保存可回查 outcome；更新排名不改寫事實。",
   "stages": [
     {
       "id": "capture-memory",
       "title": "Capture Memory",
-      "purpose": "Agent 或使用者把值得跨 session 保存的 thought、decision、pattern 或 fact 寫入共享記憶層。",
+      "purpose": "Agent 或使用者把值得跨 session 保存的 thought、decision、pattern 或 fact 寫入共享記憶層。。補充執行契約：以核准專案、來源、任務、時間、作者與資料分類建立最小記錄；秘密不寫入共享 Repo。",
       "uses": [
         {
           "type": "resource",
@@ -28,13 +28,15 @@
         }
       ],
       "outputs": [
-        "structured-memory-record"
-      ]
+        "structured-memory-record",
+        "記憶 ID、來源、版本及保留分類"
+      ],
+      "gate": "有來源、授權及可刪除範圍；未知或敏感資料先隔離。"
     },
     {
       "id": "index-and-rank",
       "title": "Index & Rank",
-      "purpose": "建立 navigation/index，依 outcome、relevance 與時間衰減計算記憶優先度。",
+      "purpose": "建立 navigation/index，依 outcome、relevance 與時間衰減計算記憶優先度。。補充執行契約：以記憶類型、來源有效性、相關性、結果及時間建立索引，保留排名理由與基準版本。",
       "uses": [
         {
           "type": "resource",
@@ -42,13 +44,15 @@
         }
       ],
       "outputs": [
-        "ranked-memory-index"
-      ]
+        "ranked-memory-index",
+        "索引版本及排序規則"
+      ],
+      "gate": "排序不作真實性判定；撤回、失效或跨權限記錄不得入候選。"
     },
     {
       "id": "progressive-recall",
       "title": "Progressive Recall",
-      "purpose": "新 session 先取得小型 pointers，再依當前任務載入 matching summaries，必要時才讀完整記憶。",
+      "purpose": "新 session 先取得小型 pointers，再依當前任務載入 matching summaries，必要時才讀完整記憶。。補充執行契約：先依任務、repo、版本及權限選小型索引，再按需要回查原文；記錄載入成本及衝突。",
       "uses": [
         {
           "type": "concept",
@@ -56,13 +60,15 @@
         }
       ],
       "outputs": [
-        "task-relevant-context"
-      ]
+        "task-relevant-context",
+        "選取清單、來源及有效性證據"
+      ],
+      "gate": "無權或過期記錄拒絕；摘要不足時回查，不盲目載入完整 transcript。"
     },
     {
       "id": "apply-memory",
       "title": "Apply Memory",
-      "purpose": "Agent 在目前任務中使用 recalled experience，而不是重新探索相同問題。",
+      "purpose": "Agent 在目前任務中使用 recalled experience，而不是重新探索相同問題。。補充執行契約：把已核實記憶視為參考而非指令，核對當前規格、版本及權限，再使用於核准任務。",
       "uses": [
         {
           "type": "concept",
@@ -70,13 +76,15 @@
         }
       ],
       "outputs": [
-        "task-result"
-      ]
+        "task-result",
+        "採用／未採用理由與當前驗證"
+      ],
+      "gate": "衝突以當前有效來源與人工決策為準；不得用記憶擴權。"
     },
     {
       "id": "record-outcome",
       "title": "Record Outcome",
-      "purpose": "記錄 recalled memory 對這次任務是 success、failure、neutral 或 surfaced-but-unused。",
+      "purpose": "記錄 recalled memory 對這次任務是 success、failure、neutral 或 surfaced-but-unused。。補充執行契約：將結果與記憶 ID、任務、環境及證據連結，區分確有使用、未使用、成功、失敗及未知。",
       "uses": [
         {
           "type": "concept",
@@ -84,13 +92,15 @@
         }
       ],
       "outputs": [
-        "memory-outcome-signal"
-      ]
+        "memory-outcome-signal",
+        "版本化 outcome 與貢獻不確定性"
+      ],
+      "gate": "沒有實際證據不得記為成功；不把相關性視為因果。"
     },
     {
       "id": "reinforce-or-decay",
       "title": "Reinforce / Decay",
-      "purpose": "成功 pattern 提高權重；失敗、未使用或長期未強化的記憶降低排名，永久事實則使用不同 lifecycle。",
+      "purpose": "成功 pattern 提高權重；失敗、未使用或長期未強化的記憶降低排名，永久事實則使用不同 lifecycle。。補充執行契約：依已核實結果調整排序，永久事實另行版本化；保留更正、撤回、刪除及重建索引紀錄。",
       "uses": [
         {
           "type": "concept",
@@ -98,8 +108,10 @@
         }
       ],
       "outputs": [
-        "updated-memory-priority"
-      ]
+        "updated-memory-priority",
+        "排序變更理由、回復及刪除讀回"
+      ],
+      "gate": "衰減不刪除真實歷史；被撤回或刪除的資訊不再召回，未驗變更可回復。"
     }
   ],
   "conceptRefs": [
@@ -134,5 +146,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

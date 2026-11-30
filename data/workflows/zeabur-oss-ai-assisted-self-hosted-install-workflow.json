@@ -4,41 +4,43 @@
   "entityType": "workflow",
   "title": "Zeabur OSS｜AI Agent SSH 安裝、自架部署計畫審批與診斷",
   "goal": "由 Claude Code、Codex 等 AI Agent 協助使用者在自己控制的 Linux 主機上安全安裝 Zeabur OSS，保留明確的人工作業授權、Release 驗證與首位叢集管理員註冊權。",
-  "problem": "在 Linux 伺服器上建立 Kubernetes 與 Zeabur 管理介面涉及 SSH、網域、憑證、Release 簽章、資源檢查與安裝診斷，對不熟 Linux／DevOps 的使用者門檻高且誤操作風險大。",
-  "solutionStrategy": "將安裝拆成主機準備、SSH 金鑰登入、完整 Release 驗證、網域與設定檔、plan 人工批准、apply 安裝、doctor 診斷、使用者自行建立首位管理員。對任何驗證失敗、權限不足、危險變更或未核准行動採 Fail Closed。",
+  "problem": "在 Linux 伺服器上建立 Kubernetes 與 Zeabur 管理介面涉及 SSH、網域、憑證、Release 簽章、資源檢查與安裝診斷，對不熟 Linux／DevOps 的使用者門檻高且誤操作風險大。 安裝器、環境與網路條件會隨版本改變；服務啟動不等於安全可用或已完成管理員註冊。",
+  "solutionStrategy": "將安裝拆成主機準備、SSH 金鑰登入、完整 Release 驗證、網域與設定檔、plan 人工批准、apply 安裝、doctor 診斷、使用者自行建立首位管理員。對任何驗證失敗、權限不足、危險變更或未核准行動採 Fail Closed。 維持主機授權、來源完整性驗證、核准計畫、安裝診斷及本人註冊的分層 Gate；既有叢集或正式環境另審。",
   "stages": [
     {
       "id": "stage-1",
       "title": "確認安裝目標與主機條件",
-      "purpose": "確認擁有主機管理權、可用 Linux amd64/arm64、至少 4 GiB RAM（團隊安裝）、磁碟空間與連接埠；選擇測試或正式環境",
+      "purpose": "確認擁有主機管理權、可用 Linux amd64/arm64、至少 4 GiB RAM（團隊安裝）、磁碟空間與連接埠；選擇測試或正式環境。補充執行契約：記錄主機所有權、OS／架構、資源、現有服務、網路、備份及測試／正式環境；依實際版本核對最低要求。",
       "uses": [],
       "unresolvedUses": [
         "Cloud VPS or existing Linux host"
       ],
       "outputs": [
         "主機檢查表",
-        "安裝風險與預算"
+        "安裝風險與預算",
+        "版本化主機基準與備份可用性"
       ],
-      "gate": "未確認管理授權、主機條件或備份前不得開始安裝。"
+      "gate": "未確認管理授權、主機條件或備份前不得開始安裝。 補充：不確定相容性或未核准主機不得安裝；既有叢集先檢查影響。"
     },
     {
       "id": "stage-2",
       "title": "設定 SSH 金鑰登入",
-      "purpose": "使用者在本機生成或選擇 SSH 金鑰，於主機安全設置公鑰，測試可正常登入及使用 sudo",
+      "purpose": "使用者在本機生成或選擇 SSH 金鑰，於主機安全設置公鑰，測試可正常登入及使用 sudo。補充執行契約：由使用者管理私鑰、主機身分及登入權；核對可信主機指紋與最小 sudo 範圍。",
       "uses": [],
       "unresolvedUses": [
         "SSH client and key",
         "Claude Code or Codex"
       ],
       "outputs": [
-        "SSH 連線測試結果"
+        "SSH 連線測試結果",
+        "登入驗收與權限紀錄（不含秘密）"
       ],
-      "gate": "不將私鑰、主機密碼或憑證交給外部模型或寫入公開日誌。"
+      "gate": "不將私鑰、主機密碼或憑證交給外部模型或寫入公開日誌。 補充：主機身分或權限未知即停止，不傳送私鑰、密碼或 token。"
     },
     {
       "id": "stage-3",
       "title": "下載及驗證官方 Installer",
-      "purpose": "從 zeabur-oss/zeabur 官方 Release 選擇 linux-amd64/arm64 安裝包；核對 SHA256SUMS 的簽章、檔案雜湊及建置來源",
+      "purpose": "從 zeabur-oss/zeabur 官方 Release 選擇 linux-amd64/arm64 安裝包；核對 SHA256SUMS 的簽章、檔案雜湊及建置來源。補充執行契約：依官方當前版本核對 Release、架構、簽章信任來源、雜湊與 provenance，保存驗證結果。",
       "uses": [
         {
           "type": "resource",
@@ -50,14 +52,15 @@
       ],
       "outputs": [
         "版本／架構／校驗值",
-        "簽章及 provenance 驗證結果"
+        "簽章及 provenance 驗證結果",
+        "固定版本、來源及完整性證據"
       ],
-      "gate": "所有來源和完整性驗證均通過才執行；失敗立即停止，不得降級驗證。"
+      "gate": "所有來源和完整性驗證均通過才執行；失敗立即停止，不得降級驗證。 補充：任一必要驗證失敗立即停止，不以替代下載來源或跳過驗證放行。"
     },
     {
       "id": "stage-4",
       "title": "配置網域與安裝設定",
-      "purpose": "使用者決定 Zeabur 與 Identity 的兩個網域；沒有網域可依官方文件使用 sslip.io；私有主機採 local mode；寫入 /etc/zeabur-installer/config.yaml",
+      "purpose": "使用者決定 Zeabur 與 Identity 的兩個網域；沒有網域可依官方文件使用 sslip.io；私有主機採 local mode；寫入 /etc/zeabur-installer/config.yaml。補充執行契約：依實際版本、使用場景與核准網域規劃 DNS、TLS、入口、憑證保護及設定差異；保留原配置。",
       "uses": [],
       "unresolvedUses": [
         "DNS/sslip.io",
@@ -65,28 +68,30 @@
       ],
       "outputs": [
         "config.yaml",
-        "域名與網路計畫"
+        "域名與網路計畫",
+        "遮罩設定、網路及憑證驗收清單"
       ],
-      "gate": "確認 DNS、HTTPS、網路入口、資料保護及埠使用與預期一致。"
+      "gate": "確認 DNS、HTTPS、網路入口、資料保護及埠使用與預期一致。 補充：未確認網路公開範圍或資料保護不套用；不曝光秘密。"
     },
     {
       "id": "stage-5",
       "title": "產生 Plan 並取得核准",
-      "purpose": "執行 sudo zeabur-installer plan，將所有變更、失敗檢查及警告以簡明語句列給使用者",
+      "purpose": "執行 sudo zeabur-installer plan，將所有變更、失敗檢查及警告以簡明語句列給使用者。補充執行契約：核對計畫與主機、版本、設定雜湊、風險、費用及回復方案，取得有效人工批准。",
       "uses": [],
       "unresolvedUses": [
         "zeabur-installer plan"
       ],
       "outputs": [
         "計畫與風險摘要",
-        "使用者授權記錄"
+        "使用者授權記錄",
+        "批准版本、計畫差異與回復基準"
       ],
-      "gate": "使用者明確核准前不得執行 apply；檢查失敗時需修正及重新顯示計畫。"
+      "gate": "使用者明確核准前不得執行 apply；檢查失敗時需修正及重新顯示計畫。 補充：核准後變更任何關鍵設定須重做 plan 及批准，不能跳過失敗檢查。"
     },
     {
       "id": "stage-6",
       "title": "安裝與診斷",
-      "purpose": "使用已核准設定執行 sudo zeabur-installer apply；如出錯先查明並在同一設定下重試；最後執行 doctor",
+      "purpose": "使用已核准設定執行 sudo zeabur-installer apply；如出錯先查明並在同一設定下重試；最後執行 doctor。補充執行契約：僅於批准範圍安裝，保存實際狀態、版本及診斷；檢查失敗先回查，必要時依批准回復。",
       "uses": [],
       "unresolvedUses": [
         "zeabur-installer apply",
@@ -95,14 +100,15 @@
       "outputs": [
         "安裝結果",
         "診斷報告",
-        "服務網址"
+        "服務網址",
+        "實際安裝／健康檢查／回復及未驗項"
       ],
-      "gate": "若需要改變原核准範圍、額外付費或危險修復，重新要求使用者審批。"
+      "gate": "若需要改變原核准範圍、額外付費或危險修復，重新要求使用者審批。 補充：未知副作用不盲目重試；未驗服務或安全狀態不宣稱部署完成。"
     },
     {
       "id": "stage-7",
       "title": "由使用者註冊首位管理員",
-      "purpose": "Agent 只將首位管理員註冊網址原樣提供使用者，使用者親自以瀏覽器開啟並註冊 Passkey",
+      "purpose": "Agent 只將首位管理員註冊網址原樣提供使用者，使用者親自以瀏覽器開啟並註冊 Passkey。補充執行契約：以私密方式交付初始註冊資訊，由使用者本人完成 Passkey 與管理員操作；核對後續維護與備份責任。",
       "uses": [],
       "unresolvedUses": [
         "Zeabur Identity",
@@ -110,9 +116,10 @@
       ],
       "outputs": [
         "完成的管理員註冊",
-        "後續維護與備份建議"
+        "後續維護與備份建議",
+        "本人確認及維護／備份交接（不含初始連結）"
       ],
-      "gate": "Agent 不得點開或使用初始管理連結，也不能代註冊 Passkey；連結不應公開或記錄在可共享檔案中。"
+      "gate": "Agent 不得點開或使用初始管理連結，也不能代註冊 Passkey；連結不應公開或記錄在可共享檔案中。 補充：Agent 不開啟註冊連結、不代建管理員；未獲本人確認保持待驗。"
     }
   ],
   "acceptanceCriteria": [
@@ -194,5 +201,50 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source",
+      "resourceRefs"
+    ],
+    "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "resourceRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "原 Workflow 無正式 Concept 引用，保留現況，不因相似性新增關聯。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

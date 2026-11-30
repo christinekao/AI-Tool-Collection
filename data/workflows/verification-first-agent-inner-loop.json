@@ -4,24 +4,25 @@
   "entityType": "workflow",
   "title": "pstack Verification First — Change → Drive → Evidence → Fix → Retest",
   "goal": "讓 Coding Agent 在有人設定 Acceptance Criteria 與權限邊界後，自行反覆操作真實 App、發現問題並重測，減少每輪都要人類手動點測的瓶頸。",
-  "problem": "Agent 只根據程式碼說『修好了』，人仍須逐次開 App 點測，導致多 Agent 並行變成排隊等待人工 QA；測試工具和 Feature Map 也會隨版本漂移。",
-  "solutionStrategy": "先由人決定功能目標、不可破壞的使用者行為與安全邊界，再建立 Project Verification Skill、Feature Map 和可機器讀取的控制工具；Agent 以 App 實際行為收集證據，不符則修改後重跑同路徑；專案功能變動時重新維護驗證資料與工具。",
+  "problem": "Agent 只根據程式碼說『修好了』，人仍須逐次開 App 點測，導致多 Agent 並行變成排隊等待人工 QA；測試工具和 Feature Map 也會隨版本漂移。 自主驗收須有獨立預期值、隔離資料與實際操作證據；不能為了通過而修改驗收標準。",
+  "solutionStrategy": "先由人決定功能目標、不可破壞的使用者行為與安全邊界，再建立 Project Verification Skill、Feature Map 和可機器讀取的控制工具；Agent 以 App 實際行為收集證據，不符則修改後重跑同路徑；專案功能變動時重新維護驗證資料與工具。 以版本化 Feature Map 及可重現的操作工具進行修改、觀察、修正、重跑；不符條件即阻擋並保留原證據。",
   "stages": [
     {
       "id": "acceptance",
       "title": "Define Acceptance & Test Boundary",
-      "purpose": "人類確認目標、不可壞掉的功能、測試帳號、隔離資料與可執行權限；不能用 Agent 猜測代替驗收標準",
+      "purpose": "人類確認目標、不可壞掉的功能、測試帳號、隔離資料與可執行權限；不能用 Agent 猜測代替驗收標準。補充執行契約：固定需求版本、候選環境、測試資料、重要不變條件及可操作範圍，指定每項驗收預期值。",
       "uses": [],
       "outputs": [
         "Acceptance Criteria",
-        "隔離驗證範圍"
+        "隔離驗證範圍",
+        "案例 ID、預期結果與權限矩陣"
       ],
-      "gate": "Criteria 具體可觀察；不使用未授權正式資料"
+      "gate": "Criteria 具體可觀察；不使用未授權正式資料 補充：不可觀察或未核准的操作先釐清；驗收標準不能由實作者自行放寬。"
     },
     {
       "id": "bootstrap",
       "title": "Create Verification Skill & Feature Map",
-      "purpose": "使用 pstack generator 盤點 App、沿用現有測試工具，產生 Launch/Doctor/Drive/Evidence/Cleanup 與 Feature Map，實測一條功能路徑",
+      "purpose": "使用 pstack generator 盤點 App、沿用現有測試工具，產生 Launch/Doctor/Drive/Evidence/Cleanup 與 Feature Map，實測一條功能路徑。補充執行契約：核對實際 Host、工具能力及版本；將功能對應來源、入口、操作、預期、證據與清理方式。",
       "uses": [
         {
           "type": "skill",
@@ -31,25 +32,27 @@
       "outputs": [
         "Project Verification SKILL.md",
         "Feature Map",
-        "測試 Helper/CLI"
+        "測試 Helper/CLI",
+        "Feature／來源／真實操作／證據對照"
       ],
-      "gate": "至少一條路徑實測，未執行者不能標記 PASS"
+      "gate": "至少一條路徑實測，未執行者不能標記 PASS 補充：至少一條實際路徑通過且其餘未測清楚標明；不假設示例 CLI 可執行。"
     },
     {
       "id": "change-drive",
       "title": "Change and Drive Real App",
-      "purpose": "按需求修改程式，使用隔離實例操作完整使用者路徑，而不是僅讀程式或觸發 Test-only API",
+      "purpose": "按需求修改程式，使用隔離實例操作完整使用者路徑，而不是僅讀程式或觸發 Test-only API。補充執行契約：以核准分支、隔離實例及測試帳號執行真實操作，保存版本、命令、前置狀態與實際輸出。",
       "uses": [],
       "outputs": [
         "修改版本",
-        "真正的使用者操作紀錄"
+        "真正的使用者操作紀錄",
+        "候選 SHA、操作時間與環境證據"
       ],
-      "gate": "Doctor 正常、變更明確、沒有誤操作共享實例"
+      "gate": "Doctor 正常、變更明確、沒有誤操作共享實例 補充：共享狀態或權限未知即停止；不得用測試 API 假裝使用者完成。"
     },
     {
       "id": "evidence-compare",
       "title": "Compare Observed Evidence to Acceptance",
-      "purpose": "同時檢查 UI、Log、回應及 DB/持久副作用；以 Todo 新增並 Reload 為例，確認恰好新增一筆且原資料不變",
+      "purpose": "同時檢查 UI、Log、回應及 DB/持久副作用；以 Todo 新增並 Reload 為例，確認恰好新增一筆且原資料不變。補充執行契約：以預期值比對畫面、回應、資料讀回、日誌及必要拒絕案例，記錄差異與根因候選。",
       "uses": [
         {
           "type": "prompt",
@@ -58,25 +61,27 @@
       ],
       "outputs": [
         "PASS/FAIL/UNVERIFIED",
-        "Screenshot/Log/狀態證據"
+        "Screenshot/Log/狀態證據",
+        "逐案例證據及 PASS／FAIL／UNVERIFIED 判定"
       ],
-      "gate": "PASS 必須有可回查的觀測，無法執行不得假裝通過"
+      "gate": "PASS 必須有可回查的觀測，無法執行不得假裝通過 補充：無實際讀回或斷言不符不得 PASS；畫面成功不代替持久化。"
     },
     {
       "id": "fix-retest",
       "title": "Fix & Rerun, Preserve Artifacts",
-      "purpose": "未通過則定位原因、修正後重跑同一驗證流程並保留 Evidence；Cleanup 不能刪除已產生的證據",
+      "purpose": "未通過則定位原因、修正後重跑同一驗證流程並保留 Evidence；Cleanup 不能刪除已產生的證據。補充執行契約：依根因做最小修正，重新執行同案例及受影響回歸；控制重試上限並保存失敗與清理結果。",
       "uses": [],
       "outputs": [
         "修復及重測記錄",
-        "存留的驗證證據"
+        "存留的驗證證據",
+        "修正前後版本、重跑及清理證據"
       ],
-      "gate": "需以重測證明，而非單次程式碼審查"
+      "gate": "需以重測證明，而非單次程式碼審查 補充：超出範圍、反覆失敗或未知副作用轉人工；不得刪證據或改標準。"
     },
     {
       "id": "maintain",
       "title": "Maintain Verification Map After App Changes",
-      "purpose": "App 增改功能或驗證工具發生漂移時，對所有 Map Feature 完成 Source 與 Live 覆蓋；僅調整驗證資料/工具，不以文件修正掩蓋產品 Bug",
+      "purpose": "App 增改功能或驗證工具發生漂移時，對所有 Map Feature 完成 Source 與 Live 覆蓋；僅調整驗證資料/工具，不以文件修正掩蓋產品 Bug。補充執行契約：依 App／工具新版本核對所有 Feature 的 Source／Live 覆蓋，標記新增、移除、漂移與阻擋。",
       "uses": [
         {
           "type": "skill",
@@ -85,9 +90,10 @@
       ],
       "outputs": [
         "clean/changed/blocked",
-        "更新後的 Feature Map 或未能驗證報告"
+        "更新後的 Feature Map 或未能驗證報告",
+        "版本化覆蓋矩陣及未驗清冊"
       ],
-      "gate": "涵蓋所有 Feature；必要時最多一筆 Verified PR"
+      "gate": "涵蓋所有 Feature；必要時最多一筆 Verified PR 補充：產品缺陷保留待修，不以文件或測試鬆綁掩蓋；無證據不標 verified。"
     }
   ],
   "resourceRefs": [
@@ -169,5 +175,56 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source",
+      "resourceRefs",
+      "skillRefs",
+      "promptRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "resourceRefs",
+        "skillRefs",
+        "promptRefs",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }
