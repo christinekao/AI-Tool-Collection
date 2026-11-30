@@ -1,4 +1,4 @@
-import {createAnswer,indexKnowledge,searchKnowledge,classifyIntent,INTENT_LABEL} from './knowledge-answer-core.mjs?v=1';
+import {createAnswer,indexKnowledge,searchKnowledge,classifyIntent,INTENT_LABEL} from './knowledge-answer-core.mjs?v=20261130-exactflow';
 
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]));
@@ -75,7 +75,9 @@ function render(result){
   $('#ask-output').innerHTML=head+'<div class="ask-gap" role="status"><strong>目前資料不足</strong><p>'+esc(result.missing)+'</p></div>'+
    '<div class="ask-panel"><h3>接下來可以做什麼？</h3><p class="ask-footer-note">改用更具體的技術名稱，或先到全部收藏核對是否有相關來源。未找到的內容不會被當成已收藏知識。</p><a href="index.html#/browse/all">開啟全部收藏</a></div>';
  }else{
-  $('#ask-output').innerHTML=head+result.sections.map(renderSection).join('')+
+  const flow=result.workflow;
+  const workflowLink=flow?.type==='workflow'?'<div class="ask-panel"><h3>接續指定流程</h3><p>直接閱讀完整原始資料與工具選型；或到 Playground 規劃，不會執行工具。</p><p><a class="ask-source" href="'+esc(flow.href)+'">開啟完整 Workflow</a> · <a data-ask-plan href="playground.html?workflow='+encodeURIComponent(flow.id)+'">規劃這個 Workflow</a></p></div>':'';
+  $('#ask-output').innerHTML=head+workflowLink+result.sections.map(renderSection).join('')+
    (result.gap?'<div class="ask-gap"><strong>目前仍有資料缺口</strong><p>'+esc(result.gap)+'</p></div>':'')+
    renderSources(result.sources)+'<p class="ask-footer-note">'+esc(result.notice)+'</p>';
   $('#ask-copy').addEventListener('click',async()=>{
