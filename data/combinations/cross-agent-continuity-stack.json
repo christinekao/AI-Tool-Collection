@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "Cross-Agent Continuity Stack",
   "goal": "讓 Claude Code、Codex、OpenCode 等不同 coding agents 可以自由切換，仍保留 project memory、handoff、模型 routing 與平行執行能力，不需要人類手動搬 context。",
-  "problem": "",
-  "rationale": "",
+  "problem": "模型備援、共享記憶、Session 管理及工作恢復是不同能力；只切換模型或保存聊天摘要不能保證新 Agent 取得最新有效狀態。",
+  "rationale": "ai-memory 的 capture、handoff、recall 契約提供記憶移交候選；Orca 管理工作樹與 worker；OmniRoute 是模型／供應商選擇的候選入口；Codex 是執行 Host。Claude Code 與 OpenCode 仍為未建立正式成員的候選。交接以版本化 handoff 為權威工作契約，含 repo、commit、任務 ID、owner、決策、證據、未完成事項及資料範圍；實際 Host 入口須明確讀取，過期交接、外部副作用與新 Git 狀態須核對。模型切換不會自動移轉工具權限或 Session；未核對跨機同步、外部 embedding、寫入衝突及 Host 相容性前，不承諾無痛切換或免人工。可用於 quota 中斷、跨機與作者／審查者交接；未實測整套整合。",
   "members": [
     {
       "type": "resource",
@@ -65,5 +65,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "alternatives": [
+    "記憶可先採版本化 handoff.md、Git 與各 Host 的明確入口規則；驗來源、有效版本、接收確認與讀取範圍。",
+    "不需模型 Gateway 時直接在核准 Host 選擇模型；確認工具能力及資料政策。",
+    "無需並行時省略工作區協調器；有並行則須有所有權、隔離及回收契約。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "原同名 Workflow 與既有 Resource 的固定版本局部來源支持成員責任；跨工具實際 API、Host、授權、相容性及整合結果尚未核對。詳見第一批 Combination 審查報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "對照同名 Workflow、既有成員與同批組合；只補能力互補、相容性及替代條件，不重述 stages 或新增實體。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "保留原 Tags 與受控詞彙核對結果，未新增或刪除標籤。"
+    },
+    "classificationReason": "保留原 Primary／Secondary Domain，不由組合候選推斷分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "使用既有 Combination 欄位說明成員互補、接口、限制與候選替代，不新增執行順序。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "缺乏跨工具實際整合證據，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：cross-agent-memory-portability、cross-agent-shared-memory、file-first-memory-source-of-truth、long-running-agent-operations。僅供審查，不新增 Typed Reference 或 Graph Edge。"
+    },
+    "riskNotes": "僅重用本庫已保存的局部來源證據；未實測第三方、未安裝、未外送資料或執行付費服務。替代能力皆為待驗候選。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：模擬中斷、接收者不符、過期交接、Git 變更及撤權，核對來源、接手與真實恢復，不僅測摘要。 本庫資料及瀏覽器 CI 另驗，不代表工具互通。"
+    }
   }
 }

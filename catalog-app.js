@@ -332,7 +332,10 @@ function detail(x){
   body+=section('使用限制',bullets(x.constraints));
   }
  }else if(x.entityType==='combination'){
+  body+=section('要解決的問題',para(x.problem));
   body+=section('搭配原因',para(x.rationale));
+  body+=section('已記錄的替代方式（待驗）',bullets(x.alternatives));
+  body+=section('來源與補充說明',para(x.notes));
   body+=section('組合成員 Members',refsHtml(x.members));
   if(list(x.unresolvedMembers).length)body+=section('尚未建立正式收藏的成員',bullets(x.unresolvedMembers));
   body+=section('適用情境',bullets(x.useCases));

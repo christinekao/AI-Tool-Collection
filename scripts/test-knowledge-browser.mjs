@@ -300,6 +300,19 @@ try{
  } 
  console.log('PASS: reviewed method suppressed, uncovered methods retained in all three detail entrypoints');
 
+ // Combination reading: same problem, rationale and alternatives in both reader types.
+ for(const id of ["agent-stack","coding-agent-stack","codebase-agent-context-stack","cross-agent-continuity-stack","long-running-agent-foundation-stack","spec-multi-agent-delivery-evidence-qa-stack"]){
+  const combo=JSON.parse(fs.readFileSync(path.join(root,'data/combinations',id+'.json'),'utf8'));
+  for(const [entry,route] of [['index.html','#/combinations/'],['v2.html','#/combinations/'],['knowledge.html','#/node/combination/']]){
+   await send('Page.navigate',{url:origin+'/'+entry+route+id});
+   await waitFor('document.body.innerText.includes('+JSON.stringify(combo.problem)+')','Combination problem '+entry+' '+id);
+   const read=await evaluate('document.body.innerText');
+   assert.ok(read.includes(combo.rationale),entry+' '+id+' rationale missing');
+   for(const option of combo.alternatives)assert.ok(read.includes(option),entry+' '+id+' alternative missing');
+  }
+ }
+ console.log('PASS: six rebuilt Combination records show problem, rationale and alternatives in all three detail routes');
+
  // Knowledge source handoff must go to a separate Playground rather than embedding a builder.
  await send('Page.navigate',{url:origin+'/knowledge.html#/node/skill/frontend-design'});
  await waitFor('document.querySelector("#kg-playground-link")?.href.includes("seed=skill%3Afrontend-design")','Source to Playground deep link');

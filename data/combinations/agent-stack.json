@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "多 Agent 平行開發 Stack",
   "goal": "把任務分工、Agent 角色、隔離工作區與模型 routing 組成可管理的平行開發流程。",
-  "problem": "",
-  "rationale": "",
+  "problem": "平行開發的角色規則、工作區、模型選擇與實際改碼由不同責任處理；單有多個 Agent 或 terminal 無法防止任務重疊、過期工作與合併衝突。",
+  "rationale": "Agency Agents 提供角色與交付規則，Orca 管理工作樹及 worker，Codex 負責實際執行，OmniRoute 是選配模型入口；這些能力互補而非固定順序。共用契約應包含 Task ID、owner、基準 commit、工作目錄、允許修改範圍、預期 diff 與驗收證據。Orca 的 worktree 與 worker 狀態有局部證據，但 worktree 不是資安沙箱；角色文件不強制授權。OmniRoute 的目錄篩選不證明 Codex 可直接使用、配額備援成功或節省成本，須核對 Host 支援的 API、模型／工具呼叫與憑證政策。適用於獨立 feature、bugfix 與隔離審查；同一檔案或相依任務先協調所有權。整體相容性未實測。",
   "members": [
     {
       "type": "resource",
@@ -61,5 +61,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "alternatives": [
+    "角色文件可改用專案規則與具驗收條件的任務卡；須保留角色及權限責任。",
+    "Orca 可候選替換為受控 Git worktree 與任務協調器；須另驗建立、派工、取消、程序退出及清理。",
+    "若單一 Host 已具模型選擇與備援，可不使用外部 Gateway；須驗模型可用性及失敗行為。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "原同名 Workflow 與既有 Resource 的固定版本局部來源支持成員責任；跨工具實際 API、Host、授權、相容性及整合結果尚未核對。詳見第一批 Combination 審查報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "對照同名 Workflow、既有成員與同批組合；只補能力互補、相容性及替代條件，不重述 stages 或新增實體。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "保留原 Tags 與受控詞彙核對結果，未新增或刪除標籤。"
+    },
+    "classificationReason": "保留原 Primary／Secondary Domain，不由組合候選推斷分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "使用既有 Combination 欄位說明成員互補、接口、限制與候選替代，不新增執行順序。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "缺乏跨工具實際整合證據，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：agent-runtime-harness、lease-based-agent-task-coordination、agent-organization-control-plane、vendor-agnostic-orchestration。僅供審查，不新增 Typed Reference 或 Graph Edge。"
+    },
+    "riskNotes": "僅重用本庫已保存的局部來源證據；未實測第三方、未安裝、未外送資料或執行付費服務。替代能力皆為待驗候選。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：合成 Repo 兩個獨立任務，核對 worktree、owner、重疊修改、停止與回收、模型工具呼叫、整合版本測試。 本庫資料及瀏覽器 CI 另驗，不代表工具互通。"
+    }
   }
 }
