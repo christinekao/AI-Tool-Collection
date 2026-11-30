@@ -869,6 +869,294 @@
       ],
       "takeaway": "真正的學習證據是新條件下的獨立推導，而非跟著 Agent 完成原題。",
       "boundary": "合成教學案例，假設 A 為相同 Join key 且無額外篩選；非實際學習成效研究。"
+    },
+    {
+      "id": "generative-ui-trust-boundary",
+      "owner": "constrained-generative-ui",
+      "sourceConceptIds": [
+        "constrained-generative-ui"
+      ],
+      "kind": "principle",
+      "title": "生成 UI 的合法描述，不等於操作授權",
+      "groups": [
+        {
+          "title": "從模型到可信介面",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "不可信模型輸出",
+                  "detail": "例如提出「刪除檔案」按鈕，僅是元件與事件描述。"
+                }
+              ],
+              "connection": "驗證 registry、Props、資料與事件契約"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "受控 Renderer",
+                  "detail": "使用白名單元件組裝；拒絕任意 HTML、腳本與不合法屬性。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "使用者觸發事件，交給應用 API"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "獨立 API 授權",
+                  "detail": "核對身分、資源、參數、狀態及權限。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "依授權結果分流"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "允許",
+                  "detail": "才執行已授權操作。",
+                  "role": "primary"
+                },
+                {
+                  "title": "拒絕",
+                  "detail": "顯示錯誤；不改動資源。"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "合法 Schema 只證明描述符合介面契約；不能替代操作權限檢查。",
+      "boundary": "合成示例；不代表任何 UI 框架或 API 的實際安全測試。"
+    },
+    {
+      "id": "subagent-eval-comparison",
+      "owner": "eval-gated-subagent-consolidation",
+      "sourceConceptIds": [
+        "eval-gated-subagent-consolidation"
+      ],
+      "kind": "principle",
+      "title": "Subagent 整併：成本改善不能抵銷重大回歸",
+      "groups": [
+        {
+          "title": "相同任務集下的兩個架構（並列比較）",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "改前",
+                  "detail": "主 Agent → 專家 A → 專家 B；保留獨立審查。"
+                },
+                {
+                  "title": "改後候選",
+                  "detail": "主 Agent 按需載入 Skill；API 交由 Tool；保留獨立審查。",
+                  "role": "primary"
+                }
+              ],
+              "connection": "同一模型版本、任務集與驗收條件比較"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "一般案例",
+                  "detail": "兩版皆 PASS，候選減少呼叫。"
+                },
+                {
+                  "title": "關鍵案例",
+                  "detail": "原版 PASS、候選 FAIL。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "重大回歸優先於平均成本改善"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "拒絕整併候選",
+                  "detail": "查明遺漏的 Context 或規則，再重測；保留可回復版本。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "逐項比較 PASS→FAIL，只有重大任務無回歸且整體取捨合理，才考慮整併。",
+      "boundary": "合成反例，沒有實測效能數字；並非所有 Subagent 都適合合併。"
+    },
+    {
+      "id": "job-source-identity-validation",
+      "owner": "source-first-job-intelligence",
+      "sourceConceptIds": [
+        "source-first-job-intelligence"
+      ],
+      "kind": "principle",
+      "title": "職缺去重：同職稱不代表同一職位",
+      "groups": [
+        {
+          "title": "三個搜尋結果（合成案例）",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "雇主 ATS",
+                  "detail": "公司 A／台北／Job 101"
+                },
+                {
+                  "title": "聚合網站",
+                  "detail": "轉載公司 A／台北／原 Job 101"
+                },
+                {
+                  "title": "雇主 ATS",
+                  "detail": "公司 A／東京／Job 205"
+                }
+              ],
+              "connection": "核對雇主、來源、穩定 ID、地點及職級"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Job 101",
+                  "detail": "合併兩個來源，保留原始 URL。",
+                  "role": "primary"
+                },
+                {
+                  "title": "Job 205",
+                  "detail": "獨立職缺；不可只靠職稱合併。"
+                }
+              ],
+              "connection": "投遞前重新核對各官方申請頁"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "有效且接受申請",
+                  "detail": "才列為可投遞；用真實履歷證據比對。"
+                },
+                {
+                  "title": "關閉／未知",
+                  "detail": "標記狀態；不能從轉載日期推定開放。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "搜尋命中數、去重後職缺數與實際可投遞數是三個不同概念。",
+      "boundary": "合成資料，非真實職缺；風險訊號不是欺詐裁決。"
+    },
+    {
+      "id": "system1-escalation-gate",
+      "owner": "system-1-decision-layer",
+      "sourceConceptIds": [
+        "system-1-decision-layer"
+      ],
+      "kind": "principle",
+      "title": "快速決策何時升級？以客服分流為例",
+      "groups": [
+        {
+          "title": "先決定判斷方式，再決定能否執行",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "高頻固定型別問題",
+                  "detail": "例如客服 intent：退款、帳號、其他；先檢查確定性規則。"
+                }
+              ],
+              "connection": "規則或已驗證的輕量分類器輸出"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "可接受風險＋校準後高信心",
+                  "detail": "回傳已知分類。",
+                  "role": "primary"
+                },
+                {
+                  "title": "低信心／缺資料／衝突／高風險",
+                  "detail": "Abstain 或升級至深度推理／人工。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "分類或升級結果仍不授予行為權限"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "獨立政策 Gate",
+                  "detail": "高風險操作需另外核准；升級判斷本身也要驗收。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "快速層的價值來自可靠分流；信心分數不等於正確率或執行授權。",
+      "boundary": "合成案例；實際閾值應以標註樣本、錯誤代價及分布變化校準。"
+    },
+    {
+      "id": "desktop-ipc-trust-boundary",
+      "owner": "web-to-desktop-application-shell",
+      "sourceConceptIds": [
+        "web-to-desktop-application-shell"
+      ],
+      "kind": "principle",
+      "title": "桌面 Shell：Web UI 與 OS 權限必須隔離",
+      "groups": [
+        {
+          "title": "以讀取使用者選取的本機檔案為例",
+          "rows": [
+            {
+              "nodes": [
+                {
+                  "title": "Web Renderer",
+                  "detail": "畫面與使用者互動；預設不具完整 OS／Node 權限。"
+                }
+              ],
+              "connection": "呼叫有限的 Bridge API"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Preload／Context Bridge",
+                  "detail": "僅暴露經設計的方法、資料型別及錯誤契約；非任意命令。",
+                  "role": "primary"
+                }
+              ],
+              "connection": "跨程序 IPC，不代表已授權"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "Main／Native 程序",
+                  "detail": "獨立驗證呼叫者、參數、實際路徑與資源授權。",
+                  "role": "gate"
+                }
+              ],
+              "connection": "依檢查結果處理"
+            },
+            {
+              "nodes": [
+                {
+                  "title": "授權檔案",
+                  "detail": "執行限定讀取，回傳必要結果。"
+                },
+                {
+                  "title": "越權／非法路徑",
+                  "detail": "拒絕，不交付 OS 能力。",
+                  "role": "gate"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "takeaway": "共享 Web UI 不代表共享桌面權限；高權限行為由獨立原生程序把關。",
+      "boundary": "通用架構示意；Electron、pywebview 的實際機制與跨平台安全行為仍須各自驗證。"
     }
   ]
 }
