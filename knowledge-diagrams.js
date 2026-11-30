@@ -35,8 +35,9 @@
   if(!root.crypto?.subtle||typeof TextEncoder==='undefined')return [];
   const accepted=[];
   for(const rule of reviewedCoverage){
-   const candidates=data.filter(d=>d.id===rule.diagramId&&d.owner===rule.owner&&d.kind==='principle');
-   try{if(candidates.length===1&&await digest(candidates[0])===rule.diagramSha256)accepted.push(rule)}catch(error){/* keep full text */}
+   // Count raw IDs before structural filtering: even malformed or wrong-owner duplicates invalidate coverage.
+   const candidates=data.filter(d=>d?.id===rule.diagramId);
+   try{if(candidates.length===1&&validDiagram(candidates[0])&&candidates[0].owner===rule.owner&&candidates[0].kind==='principle'&&await digest(candidates[0])===rule.diagramSha256)accepted.push(rule)}catch(error){/* keep full text */}
   }
   return accepted;
  }
@@ -58,7 +59,7 @@
    const data=await response.json();
    if(data.schemaVersion!==1||!Array.isArray(data.diagrams))throw Error('Invalid diagram data');
    records=data.diagrams.filter(validDiagram);
-   approvedCoverage=await verifyCoverage(records);
+   approvedCoverage=await verifyCoverage(data.diagrams);
   }catch(error){records=[];approvedCoverage=[];console.warn('Optional learning diagrams unavailable; retaining canonical knowledge',error)}
  }
  root.KnowledgeDiagrams=Object.freeze({load,render,renderDiagram,renderConcept});
