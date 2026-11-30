@@ -5,7 +5,7 @@
   "title": "Risk-Adaptive Agent Code Review & Review Convergence",
   "status": "active",
   "addedAt": "2026-10-18",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "agentic-code-review",
     "risk-tiering",
@@ -19,13 +19,12 @@
   ],
   "coreProblem": "Agent 大量產碼使 PR 數量超越人工逐行審查的負荷；一律多次 review 會產生低價值雜訊與無限修復循環，但直接取消人工核准也可能增加安全、正式環境與架構風險。",
   "solutionMethods": [
-    "把 Review 從 PR 終點前移到 Agent 寫作與 PR 前，執行實際測試／UI 證據、用 fresh-context Agent 檢查 diff，對重要 finding 提供路徑與行號證據。",
-    "將 Code Review 與 Security Review、CI／Lint／Typecheck 分成獨立品質 Gate；對每個發現都要修復或留下可審核的 false-positive 理由。",
-    "依變更內容與 blast radius 分低中高風險；定義不同人工核准需求並讓 CI、驗證與 repo permissions 執行，敏感路徑（例如 Auth、Billing、CI 與 Release）強制有人審查。",
-    "AI reviewer 只能提出 finding，不能充當所需的人類核准；人工核准綁定具體 Commit，對未涵蓋的新變更要求重新核准。",
-    "限制 Agent↔Agent 重複 Review 輪數（案例為三輪後重新思考做法），以後僅重審新 diff、抑制已回報的 Finding、回報整類缺陷而非逐行補洞。",
-    "運用 Merge Queue、Feature Flag、內部先行與階段發布，在檢查之外保留快速回滾與事故觀測能力。",
-    "把真實 incidents／reverts、被證實錯誤與已知無問題的 PR 納入 reviewer regression eval；同時評估缺陷召回、誤報、review rounds、人工等待及事故與回滾率。"
+    "在實作前確認需求、受影響功能、資料、敏感路徑與回復能力；依明確規則分級，資訊不足時採保守門檻。",
+    "將實作者自測、fresh-context diff review、功能 CI、安全掃描與人工核准分開；finding 須包含路徑、版本、行為、影響及可重現證據。",
+    "依風險配置驗收：文件與可逆小改動可採必要自動檢查；Auth、Billing、CI、Release 等敏感路徑須依專案政策強制人審及針對性測試。",
+    "將必要核准綁定具體 Commit 或差異範圍；新增未涵蓋的實質變更時重新核准，由 Git／CI 或執行層強制門檻。",
+    "限制審查與回修輪數，持續失敗時重新檢查根因與方案；修復後重審新 diff、避免重複 finding，保留有證據的誤報裁決。",
+    "按風險使用 Merge Queue、Feature Flag、內部先行、分階段發布與回滾；以真實事故、revert、誤報及正常 PR 建立回歸案例，監測缺陷、輪數、等待及事故。"
   ],
   "tradeoffs": [
     "AI Review 覆蓋率提升不代表實際風險降低；誤報會讓 Agent 追加無益 Commit 並重啟 Review 循環。",
@@ -39,11 +38,10 @@
     "Revert rate／incident rate／偵測與回復時間"
   ],
   "antiPatterns": [
-    "以 AI Review 通過當作需要真人核准的替代品",
-    "不管風險一律無限循環讓 Author Agent 與 Reviewer Agent 互相修改",
-    "只追求 Review 留言數或發現率，不考慮誤報所造成的代價",
-    "把所有修改（含敏感路徑）都當成低風險可自動合併",
-    "只檢查 CI 全綠，卻沒有回滾、事故警戒與版本／Commit 對應"
+    "以 AI Review 通過取代必要真人核准，或讓作者自行降低風險等級。",
+    "不管風險一律無限互審，或只追求 finding 數量。",
+    "將單一資安模型、CI 全綠或沒有掃描發現視為完整風險審查。",
+    "核准後新增敏感改動卻未重驗；發布沒有回滾與事故監控。"
   ],
   "exampleRefs": [
     {
@@ -62,14 +60,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.3-semantic-audit"
   },
-  "definition": "以變更風險、敏感路徑與爆炸半徑分級配置自動測試、AI 審查與真人核准，限制無限反覆審查。",
+  "definition": "依實際變更的敏感度、影響範圍、可逆性及證據完整性，配置不同的測試、獨立審查、人工核准及發布門檻。風險分級是可執行的驗收政策，不是模型評分；低風險也需基本驗收，高風險不可用 AI 審查取代必要的人類授權。",
   "applicationScenarios": [
     "示意：文件改動由自動檢查，Auth 變更強制真人核准。",
     "示意：資料管線按影響範圍決定回歸和回滾要求。"
   ],
   "validationQuestions": [
-    "是否按 blast radius 設定不同合併門檻？",
-    "是否追蹤誤報、審查輪數和事故率？"
+    "是否能依變更內容、敏感路徑及影響範圍重現風險分級與門檻？",
+    "必要的人審是否綁定實際版本，並由合併政策阻擋未核准的敏感變更？",
+    "finding 是否有獨立證據、修復或誤報裁決，以及停止無限回修的條件？",
+    "是否以真實回歸、事故、回滾率及人工成本評估分級審查效果？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -107,10 +107,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
