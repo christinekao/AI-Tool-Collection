@@ -1,3 +1,11 @@
+# Knowledge Quality Review 12（2026-11-30）
+
+- 全庫 ID 差集核對：68筆，前批55筆，剩13筆；本批8筆。#172 三項 CI 通過並合併。#173 八個變更路徑以 Git blob identity 核對無衝突，非強制合併 commit 43987efe050655bca5fd6f37e63c18f0a415e91f 已對齊 main，新 head 尚未全部通過；本批暫疊於此，不得先合併。
+- [第十二批](CONCEPT_QUALITY_REVIEW_12_20261130.md)：八筆正文整合，累計 63/68 提交、49/68 合併；正文字符 8718→7727；原始來源、案例、情境、ID、分類、Tags、正式引用及19圖保留。
+- 本批 CI／正式站／獨立閱讀審查待驗。最後五筆：cross-layer-software-reconstruction、evidence-preserving-visual-abstraction、research-to-structured-visualization、robust-backtest-validation、source-first-job-intelligence。完成後全庫語意、圖文與合併部署複核；733 雙向證據、443 候選維持；Combination 0/17、Workflow 0/36。
+
+---
+
 # Knowledge Quality Review 11（2026-11-30）
 
 - #170 更新後 Pages 46373292577、P1 46373270268 成功；#171 已通過三項 CI 並合併。#172 原 head 三項 CI 通過，八個變更路徑以 Git blob identity 核對無衝突，非強制合併 commit b2c809096a312f8f803031883775f797048ec22f 已對齊 main，新 head 尚未全部通過；本批暫疊於此，不得先合併。
