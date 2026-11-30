@@ -5,11 +5,11 @@
   "title": "File-first Memory Source of Truth",
   "coreProblem": "如果 Agent memory 只存在 opaque database、vector store 或某個供應商內部格式，人很難直接檢查、版本控制、手動修正、備份或遷移。",
   "solutionMethods": [
-    "用 Markdown / text files 作為 canonical source of truth",
-    "用 Git 保存版本與 provenance",
-    "把 SQLite、FTS、graph、vector index 視為可重建的 derived data",
-    "允許人直接 grep、Obsidian 編輯、rsync、review diff",
-    "把 LLM consolidation 與 vector search設計成可選能力，而非基礎依賴"
+    "界定正式檔案目錄、格式、穩定 ID、來源、版本、權限與修改責任；區分正式內容、暫存、衍生摘要及其他服務的權威資料域。",
+    "由可審核的檔案修改流程保存歷史、差異與衝突；並行寫入需版本檢查或合併規則，避免無聲覆蓋。",
+    "為全文、向量、圖譜或 HTML 衍生視圖保存來源檔 ID、內容版本及建置規則；不允許衍生資料自行修改正式內容。",
+    "新增、更新、重新命名及刪除檔案時，同步更新索引及權限；過期索引明確標記，必要時回讀正式檔案。",
+    "保留備份與重建方法，測試從權威檔案重建衍生視圖後的記錄數、ID、來源、有效版本及權限；生成式摘要允許非逐字相同但須可追溯。"
   ],
   "tradeoffs": [
     "檔案優先便於 Git Review 和移轉，但大量即時並行修改時會出現合併衝突。",
@@ -20,18 +20,18 @@
     "搜尋索引與原始筆記常出現內容不一致。"
   ],
   "antiPatterns": [
-    "把向量索引的生成摘要當成不能被修改的正式事實。",
-    "不同 Agent 各自維護一份隱藏記憶而無法回查來源檔。"
+    "把生成摘要或向量索引當成不可修訂的第二份正式真相。",
+    "檔案與資料庫均可獨立更新同一事實，沒有權威與衝突契約。",
+    "只保存 Git 歷史卻忽略敏感資料、刪除政策與備份權限。"
   ],
   "examples": [
-    "ai-memory",
-    "claude-obsidian",
-    "basic-memory pattern",
-    "bruiandy/claude-obsidian"
+    "部分支持：AI Memory 的 Markdown Wiki 與索引文件、Claude Obsidian 的檔案及來源指引；尚未驗證唯一權威、完整重建及版本一致性。",
+    "示意：個人知識庫以 Markdown 或 JSON 為權威，HTML 為閱讀介面，全文或向量索引為查詢衍生資料；更換搜尋工具不需搬移唯一知識來源。",
+    "現有兩條出向關聯皆為部分支持；不得宣稱上述工具已完成檔案優先重建驗收。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "file-first",
     "markdown",
@@ -54,14 +54,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "將可閱讀、可版控的檔案作為 Agent 記憶唯一正式來源；向量庫、全文索引與圖譜皆為可重建的衍生視圖，而非彼此競爭的真相。",
+  "definition": "在指定記憶資料域內，以可直接閱讀、修改及版本管理的檔案作為唯一權威內容來源；搜尋索引、向量、圖譜及 HTML 閱讀介面由檔案衍生或重建。關鍵是可核對的權威與同步契約，而非只使用 Markdown 或 Git；並非所有即時執行狀態都必須存成檔案。",
   "applicationScenarios": [
     "示意：技術決策保存在可版控 Markdown，向量索引只負責檢索。",
     "示意：個人知識庫以資料夾內文本為主，換搜尋工具時重新建立索引。"
   ],
   "validationQuestions": [
-    "刪除衍生索引後是否能從 Canonical 檔案完整重建？",
-    "使用者修改檔案後，系統能否檢查索引版本與來源對齊？"
+    "是否明確定義哪個檔案、欄位與版本是正式來源？",
+    "檔案修改、刪除或衝突後，衍生索引能否正確更新或標示過期？",
+    "刪除衍生索引後能否由權威檔案重建必要內容及權限？",
+    "是否能從 HTML、搜尋結果或摘要回查正式版本，且符合保存及撤回政策？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -99,10 +101,10 @@
       "decision": "reused",
       "reason": "維護現有 Concept，不新增正式 Typed References、Workflow 或 Graph Edge。"
     },
-    "riskNotes": "跨領域應用皆為未實測示意；外部模型、工具執行、來源作者和授權未核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "僅整理概念文字；Runtime、外部整合、來源授權與真實效果均未測試，Repo CI 另驗。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }

@@ -5,7 +5,7 @@
   "title": "Cross-Layer Software Reconstruction",
   "status": "active",
   "addedAt": "2026-10-05",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "reverse-engineering",
     "runtime",
@@ -14,10 +14,11 @@
   ],
   "coreProblem": "一個產品功能通常跨越 UI、JavaScript/Electron、native code、process/runtime 與資料層；只看單一層容易誤判真正的控制流與責任邊界。",
   "solutionMethods": [
-    "從可觀察的產品行為建立 investigation target。",
-    "跨 static analysis、runtime observation、call relationships 與 artifact reconstruction 蒐集 evidence。",
-    "建立跨層關係圖，但明確標記 observation 與 inference 的差異。",
-    "把理解出的行為模型轉譯成自己的 stack，而不是試圖複製原始 source code。"
+    "固定授權、目標功能、版本、環境與可觀察行為，先列輸入、輸出、狀態、前置條件與待查問題。",
+    "在允許範圍內使用文件、靜態程式分析、UI 操作、日誌及測試證據調查跨層邊界；每項觀察保留版本、方法與限制。",
+    "建立 UI 事件、服務介面、模組或原生層、外部資源及產物之間的候選關係，分別標示實際觀察、靜態推論及未驗假設。",
+    "用可重現案例及反例檢查候選關係，包括錯誤、取消、空資料與不同環境；不足之處保留未知，不以猜測補齊。",
+    "將已支持的行為契約轉譯至自有技術棧，保留獨立設計與權利邊界；以相同輸入、狀態、例外及輸出比較新舊功能，不宣稱內部實作完全相同。"
   ],
   "exampleRefs": [
     {
@@ -36,7 +37,7 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "從可觀察的產品功能出發，綜合 UI、程式模組、原生層與 Runtime 證據還原控制流；觀察與推論必須分開，重建的是行為契約而非抄取未知原碼。",
+  "definition": "在合法授權的調查範圍內，從可觀察的產品行為出發，結合 UI、模組、介面、原生層與執行證據，重建功能的輸入、狀態、輸出及錯誤契約。重建重點是理解與實現可驗證行為，不是聲稱取得未知原碼或由單一 UI 操作推論完整內部控制流。",
   "tradeoffs": [
     "跨層調查能揭露真正依賴，卻需要較多工具、時間與環境權限。",
     "靜態證據不足以保證所有動態分支都被覆蓋，未驗證邊界仍需明示。"
@@ -46,16 +47,20 @@
     "重新實作跨平台功能時需要釐清哪一層負責狀態與副作用。"
   ],
   "antiPatterns": [
-    "僅看到 UI 點擊就推斷後端實際執行路徑。",
-    "將靜態搜尋得到的可疑函式當成已觀察的 Runtime 行為。"
+    "僅觀察 UI 點擊即推斷真正後端或原生執行路徑。",
+    "將可疑函式、字串、靜態圖或自述當作實際 Runtime 證據。",
+    "以重建功能為由超越授權、複製受保護原碼或忽略資料與授權限制。",
+    "只比較正常輸出，不驗錯誤、狀態及未覆蓋分支。"
   ],
   "applicationScenarios": [
     "示意：調查桌面應用的檔案匯出，從按鈕事件追查原生轉檔與檔案輸出。",
     "示意：替換舊版內部報表流程時先記錄輸入與輸出契約，不推測無法觀察的模組。"
   ],
   "validationQuestions": [
-    "每條跨層關聯是否區分實際觀察、靜態推論與待查假設？",
-    "重建功能是否用相同輸入、例外與輸出驗證行為一致？"
+    "調查範圍、版本、行為目標與授權是否明確且可回查？",
+    "跨層關係是否標明觀察、靜態推論、未知及相應證據？",
+    "是否以可重現的正常及例外案例獨立驗證行為契約？",
+    "新實作是否符合已確認契約，並保留未驗內部路徑及權利限制？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -93,10 +98,10 @@
       "decision": "reused",
       "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
     },
-    "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
