@@ -89,13 +89,22 @@ test('helpers gracefully handle unknown stage and missing row',()=>{
 const reading=require('../workflow-reading.js');
 const readingCatalog={...canonical,resources:read('resources')};
 const flow=id=>readingCatalog.workflows.find(w=>w.id===id);
-test('three pilot pairs: formal members and exact review-only stage options, no mutation',()=>{
+test('all 17 reviewed pairs: formal members and exact review-only stage options, no mutation',()=>{
  const before=JSON.stringify(readingCatalog);
- for(const [id,n] of [['agent-stack',4],['reference-agent-implementation',9],['goal-build-evidence-learning-loop',0]]){
+ assert.equal(review.cases.length,17);
+ let total=0,placements=0,unassigned=0;
+ for(const row of review.cases){
+  const id=row.id,n=row.options.length;
   const m=reading.model(flow(id),readingCatalog,review,view),html=reading.render(flow(id),readingCatalog,review,view);
   assert.equal(m.members.length,n);assert.ok(m.row);assert.ok(html.includes('正式成員（'+n+'）'));assert.ok(html.includes('#/combinations/'+id));assert.ok(html.includes('REVIEW ONLY'));
+  assert.ok(html.includes('data-review-lane="'+row.reviewLane+'"'));
+  assert.equal(html.includes('data-safety-first'),row.reviewLane==='safety-boundary-first');
+  assert.deepEqual([...html.matchAll(/data-candidate-resource="([^"]+)"/g)].map(x=>x[1]),m.stages.flatMap((_,i)=>view.optionsForStage(row,i).map(o=>o.resourceId)));
+  assert.deepEqual([...html.matchAll(/data-unassigned-resource="([^"]+)"/g)].map(x=>x[1]),view.unassignedOptions(row).map(o=>o.resourceId));
+  total+=n;placements+=row.options.reduce((s,o)=>s+o.stageIndexes.length,0);unassigned+=view.unassignedOptions(row).length;
   if(!n){assert.ok(html.includes('data-zero-options'));assert.ok(!html.includes('data-candidate-resource='))}
  }
+ assert.deepEqual([total,placements,unassigned],[58,66,1]);
  assert.equal(JSON.stringify(readingCatalog),before);
 });
 test('missing or forged review fails closed, canonical pair stays readable',()=>{
@@ -104,8 +113,11 @@ test('missing or forged review fails closed, canonical pair stays readable',()=>
   assert.ok(html.includes('data-review-unavailable'));assert.ok(!html.includes('data-candidate-resource='));assert.ok(html.includes('#/combinations/agent-stack'));
  }
 });
-test('nonpilot, missing, mismatched and duplicate source do not invent pair',()=>{
- assert.equal(reading.render(flow('coding-agent-stack'),readingCatalog,review,view),'');
+test('all independent workflows and invalid pairs do not invent a combination',()=>{
+ const paired=new Set(review.cases.map(c=>c.id));
+ const independent=readingCatalog.workflows.filter(w=>!paired.has(w.id));
+ assert.equal(independent.length,19);
+ for(const w of independent)assert.equal(reading.render(w,readingCatalog,review,view),'');
  const w=flow('agent-stack');
  for(const combinations of [[],readingCatalog.combinations.map(c=>c.id===w.id?{...c,workflowRefs:[]}:c),[...readingCatalog.combinations,readingCatalog.combinations.find(c=>c.id===w.id)]])
   assert.equal(reading.render(w,{...readingCatalog,combinations},review,view),'');
@@ -114,4 +126,10 @@ test('pilot escapes canonical text and uses only internal source links',()=>{
  const c=structuredClone(readingCatalog);c.combinations.find(x=>x.id==='agent-stack').rationale='<img src=x onerror=alert(1)>';
  const html=reading.render(c.workflows.find(x=>x.id==='agent-stack'),c,review,view,'knowledge');
  assert.ok(html.includes('&lt;img'));assert.ok(!html.includes('<img'));assert.ok(html.includes('#/node/combination/agent-stack'));assert.ok(!html.includes('javascript:'));
+});
+
+test('missing Resource target does not turn stage candidates into valid links',()=>{
+ const c={...readingCatalog,resources:readingCatalog.resources.filter(x=>x.id!=='orca')};
+ const html=reading.render(flow('agent-stack'),c,review,view);
+ assert.ok(html.includes('data-review-unavailable'));assert.ok(!html.includes('data-candidate-resource='));assert.ok(!html.includes('#/resources/orca'));
 });

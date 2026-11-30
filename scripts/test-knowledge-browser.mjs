@@ -328,29 +328,37 @@ try{
  console.log('PASS: thirty-six rebuilt Workflow records show all stage purposes, outputs and gates across three detail routes');
 
 
- // Workflow-first pilot: exact formal source and review-only stage candidates.
- for(const [id,memberCount,candidateCount] of [['agent-stack',4,4],['reference-agent-implementation',9,11],['goal-build-evidence-learning-loop',0,0]]){
+ // Workflow-first: all 17 reviewed pairs, source-bound stage candidates and safety lanes.
+ const readingReview=JSON.parse(fs.readFileSync(path.join(root,'docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'),'utf8'));
+ assert.equal(readingReview.cases.length,17);
+ for(const row of readingReview.cases){
+  const id=row.id,combo=JSON.parse(fs.readFileSync(path.join(root,'data/combinations',id+'.json'),'utf8'));
+  const flow=JSON.parse(fs.readFileSync(path.join(root,'data/workflows',id+'.json'),'utf8'));
+  const expectedStages=row.options.length?flow.stages.map((s,i)=>({index:String(i),ids:row.options.filter(o=>o.stageIndexes.includes(i)).map(o=>o.resourceId)})):[];
   for(const [entry,route,comboRoute] of [['index.html','#/workflows/','#/combinations/'],['v2.html','#/workflows/','#/combinations/'],['knowledge.html','#/node/workflow/','#/node/combination/']]){
    await send('Page.navigate',{url:origin+'/'+entry+route+id});
-   await waitFor('document.querySelector("[data-workflow-pilot]")?.dataset.workflowPilot==='+JSON.stringify(id),'Pilot '+entry+' '+id);
-   const result=await evaluate('(()=>{const p=document.querySelector("[data-workflow-pilot]");return {members:p.querySelectorAll(".wf-reading-members li").length,candidates:p.querySelectorAll("[data-candidate-resource]").length,review:!!p.querySelector("[data-review-only]"),zero:!!p.querySelector("[data-zero-options]"),source:p.querySelector(".wf-reading-source a").getAttribute("href")}})()');
-   assert.deepEqual(result,{members:memberCount,candidates:candidateCount,review:true,zero:memberCount===0,source:comboRoute+id},entry+' '+id);
+   await waitFor('document.querySelector("[data-workflow-reading]")?.dataset.workflowReading==='+JSON.stringify(id),'Reading '+entry+' '+id);
+   const result=await evaluate('(()=>{const p=document.querySelector("[data-workflow-reading]");return {members:p.querySelectorAll(".wf-reading-members li").length,stages:[...p.querySelectorAll("[data-stage-index]")].map(s=>({index:s.dataset.stageIndex,ids:[...s.querySelectorAll("[data-candidate-resource]")].map(x=>x.dataset.candidateResource)})),unassigned:[...p.querySelectorAll("[data-unassigned-resource]")].map(x=>x.dataset.unassignedResource),review:!!p.querySelector("[data-review-only]"),zero:!!p.querySelector("[data-zero-options]"),lane:p.querySelector("[data-review-lane]")?.dataset.reviewLane,safety:!!p.querySelector("[data-safety-first]"),source:p.querySelector(".wf-reading-source a").getAttribute("href")}})()');
+   assert.deepEqual(result,{members:combo.members.length,stages:expectedStages,unassigned:row.options.filter(o=>!o.stageIndexes.length).map(o=>o.resourceId),review:true,zero:combo.members.length===0,lane:row.reviewLane,safety:row.reviewLane==='safety-boundary-first',source:comboRoute+id},entry+' '+id);
    for(const width of [375,430,768,1440]){
     await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
-    assert.ok(await evaluate('(()=>{const p=document.querySelector("[data-workflow-pilot]");return p.scrollWidth<=p.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1})()'),entry+' '+id+' overflow '+width);
+    assert.ok(await evaluate('(()=>{const p=document.querySelector("[data-workflow-reading]");return p.scrollWidth<=p.clientWidth+1&&document.documentElement.scrollWidth<=innerWidth+1})()'),entry+' '+id+' overflow '+width);
    }
-   await evaluate('document.querySelector("[data-workflow-pilot] .wf-reading-details summary").click()');
-   assert.equal(await evaluate('document.querySelector("[data-workflow-pilot] .wf-reading-details").open'),true);
-   await evaluate('document.querySelector("[data-workflow-pilot] .wf-reading-source a").click()');
-   await waitFor('location.hash==='+JSON.stringify(comboRoute+id)+'&&!document.querySelector("[data-workflow-pilot]")','Original Combination '+entry+' '+id);
+   await evaluate('document.querySelector("[data-workflow-reading] .wf-reading-details summary").click()');
+   assert.equal(await evaluate('document.querySelector("[data-workflow-reading] .wf-reading-details").open'),true);
+   const explanation=await evaluate('document.querySelector("[data-workflow-reading] .wf-reading-details").innerText');
+   assert.ok(explanation.includes(combo.rationale)&&combo.alternatives.every(x=>explanation.includes(x)),entry+' '+id+' canonical explanation');
+   await evaluate('document.querySelector("[data-workflow-reading] .wf-reading-source a").click()');
+   await waitFor('location.hash==='+JSON.stringify(comboRoute+id)+'&&!document.querySelector("[data-workflow-reading]")','Original Combination '+entry+' '+id);
    await send('Page.navigate',{url:origin+'/'+entry+route+id});
-   await waitFor('document.querySelector("[data-workflow-pilot]")?.dataset.workflowPilot==='+JSON.stringify(id),'Return to workflow '+entry+' '+id);
+   await waitFor('document.querySelector("[data-workflow-reading]")?.dataset.workflowReading==='+JSON.stringify(id),'Return to workflow '+entry+' '+id);
   }
  }
- await send('Page.navigate',{url:origin+'/index.html#/workflows/coding-agent-stack'});
- await waitFor('(document.body?.innerText||"").includes("Route Cost-aware Models")','Non-pilot original workflow');
- assert.equal(await evaluate('document.querySelector("[data-workflow-pilot]")===null'),true);
- console.log('PASS: three Workflow-first pilots, 3 routes, 4 widths, exact source links, zero-member and nonpilot');
+ await send('Page.navigate',{url:origin+'/index.html#/workflows/verification-first-agent-inner-loop'});
+ const independentFlow=JSON.parse(fs.readFileSync(path.join(root,'data/workflows/verification-first-agent-inner-loop.json'),'utf8'));
+ await waitFor('(document.body?.innerText||"").includes('+JSON.stringify(independentFlow.solutionStrategy)+')','Independent original workflow');
+ assert.equal(await evaluate('document.querySelector("[data-workflow-reading]")===null'),true);
+ console.log('PASS: all 17 Workflow-first pairs, 51 routes, 204 width cases, source text, exact stage candidates, safety lanes, zero and unassigned members');
  // Knowledge source handoff must go to a separate Playground rather than embedding a builder.
  await send('Page.navigate',{url:origin+'/knowledge.html#/node/skill/frontend-design'});
  await waitFor('document.querySelector("#kg-playground-link")?.href.includes("seed=skill%3Afrontend-design")','Source to Playground deep link');
