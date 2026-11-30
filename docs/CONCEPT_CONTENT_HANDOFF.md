@@ -1,3 +1,10 @@
+# Workflow Quality Review 06（2026-11-30）
+
+- [第六批](WORKFLOW_QUALITY_REVIEW_06_20261130.md)：八筆、52階段，保留原文與100項輸出，補10個缺失 Gate；累計32/36正文重建（本批 PR 建立後）。新增24頁閱讀驗收待 CI。
+- #187 原三項通過，P1 browser waitFor 例外已補 readiness 及診斷，根因尚未確認；#186 正式站部署通過，Live 重驗。第六批依序合併；下一批 G：Media & Communication 四筆。未實測第三方或執行交易／郵件／掃描／部署，Graph 及圖解不變。
+
+---
+
 # Workflow Quality Review 05（2026-11-30）
 
 - [第五批](WORKFLOW_QUALITY_REVIEW_05_20261130.md)：七筆、37階段，原有內容及輸出保留，補 9 個缺失 Gate；累計24/36 正文重建（本批 PR 建立後）。新增21頁閱讀驗收待 CI。

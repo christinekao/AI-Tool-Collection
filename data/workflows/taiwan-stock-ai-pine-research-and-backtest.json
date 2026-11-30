@@ -4,24 +4,25 @@
   "entityType": "workflow",
   "title": "台股 AI 量價研究｜篩選 → Pine 指標 → 圖表驗證 → 策略回測",
   "goal": "用 Claude/ChatGPT 協助將台股技術研究需求寫成可檢查的條件，使用 TradingView 搜尋候選、驗證行情、建立 Pine 指標和模擬策略，避免把熱議訊號直接當成可交易建議。",
-  "problem": "台股短線日常研究耗時在反覆看不同個股、計算條件、手工檢查量價與進場規則；一旦單靠 RSI/放量便交易，也容易忽略流動性、成本與過度擬合。",
-  "solutionStrategy": "AI 協助規格化選股和產生可審查 Pine Script；先使用 Stock Screener 或 Pine Screener 在支援標的中產生候選，再透過實際圖表檢查支撐、突破延續及其他資料，最後定義完整進出場規則並使用 Strategy Tester/可再現的市場資料比較樣本內／樣本外表現。人類保留選股、風險及是否交易的最終決策。",
+  "problem": "台股短線日常研究耗時在反覆看不同個股、計算條件、手工檢查量價與進場規則；一旦單靠 RSI/放量便交易，也容易忽略流動性、成本與過度擬合。 技術指標掃描、圖表觀察與策略模擬不能互相替代，時點及成交假設必須獨立核對。",
+  "solutionStrategy": "AI 協助規格化選股和產生可審查 Pine Script；先使用 Stock Screener 或 Pine Screener 在支援標的中產生候選，再透過實際圖表檢查支撐、突破延續及其他資料，最後定義完整進出場規則並使用 Strategy Tester/可再現的市場資料比較樣本內／樣本外表現。人類保留選股、風險及是否交易的最終決策。 以固定股票池、行情時點及可審查公式進行研究；模擬評估樣本外與成本敏感度，不輸出真實交易指令。",
   "stages": [
     {
       "id": "define-universe",
       "title": "Define Research Universe & Conditions",
-      "purpose": "確認是上市/上櫃股票或 ETF、日線或分 K、資料延遲與成交量範圍；將 RSI<30、前20根均量2倍等語義轉成可檢查公式",
+      "purpose": "確認是上市/上櫃股票或 ETF、日線或分 K、資料延遲與成交量範圍；將 RSI<30、前20根均量2倍等語義轉成可檢查公式。補充執行契約：記錄股票池版本、行情來源、交易日、除權息處理、可得時間與公式分母；保留缺資料標的。",
       "uses": [],
       "outputs": [
         "研究股票池",
-        "價格/量能欄位與閾值"
+        "價格/量能欄位與閾值",
+        "時間點／股票池／公式契約"
       ],
-      "gate": "資料來源、時間週期與篩選條件明確；不因有訊號宣稱反彈"
+      "gate": "資料來源、時間週期與篩選條件明確；不因有訊號宣稱反彈 補充：不使用未來才可得的資料，不以訊號證明反彈。"
     },
     {
       "id": "scan",
       "title": "Generate Candidates with Supported Screener",
-      "purpose": "基本條件先用 Stock Screener，自訂 Pine 指標需 Pine Screener 且符合支援的 Watchlist/plots/時間框架限制",
+      "purpose": "基本條件先用 Stock Screener，自訂 Pine 指標需 Pine Screener 且符合支援的 Watchlist/plots/時間框架限制。補充執行契約：依實際方案與支援條件驗證掃描器，保存候選、時間、查詢版本及未涵蓋範圍。",
       "uses": [
         {
           "type": "resource",
@@ -30,14 +31,15 @@
       ],
       "outputs": [
         "候選股票及日期",
-        "篩選規則版本"
+        "篩選規則版本",
+        "掃描回執及支援限制"
       ],
-      "gate": "依實際 TradingView 方案與可選市場確認支持，沒有掃描則不偽稱結果"
+      "gate": "依實際 TradingView 方案與可選市場確認支持，沒有掃描則不偽稱結果 補充：未執行或不支援時標記 UNVERIFIED，不虛構候選。"
     },
     {
       "id": "build-indicator",
       "title": "Generate & Compile Pine Script Indicator",
-      "purpose": "用 AI 產生 Pine v6 Indicator、排除當根的歷史均量，確保收盤確認後觸發並可在 Pine Screener 輸出",
+      "purpose": "用 AI 產生 Pine v6 Indicator、排除當根的歷史均量，確保收盤確認後觸發並可在 Pine Screener 輸出。補充執行契約：用固定輸入及已知預期核對指標公式、資料窗口、訊號時點與重繪行為。",
       "uses": [
         {
           "type": "prompt",
@@ -46,14 +48,15 @@
       ],
       "outputs": [
         "指標碼、編譯與跨股票/時間週期檢查",
-        "Signal plots"
+        "Signal plots",
+        "編譯與歷史／即時差異測試"
       ],
-      "gate": "實際在 Pine Editor 編譯並核對至少數個歷史及即時條件，沒有執行則記為 UNVERIFIED"
+      "gate": "實際在 Pine Editor 編譯並核對至少數個歷史及即時條件，沒有執行則記為 UNVERIFIED 補充：實際版本與結果可回查；編譯成功不代表策略有效。"
     },
     {
       "id": "chart-confirm",
       "title": "Confirm Structure & Optional External Evidence",
-      "purpose": "對候選檢查支撐/壓力、量價止跌、突破後持續性、族群同步表現；法人籌碼／營收另取得可靠資料，不能從 K 棒推論",
+      "purpose": "對候選檢查支撐/壓力、量價止跌、突破後持續性、族群同步表現；法人籌碼／營收另取得可靠資料，不能從 K 棒推論。補充執行契約：將圖表觀察、外部籌碼或營收資料分開記錄來源、發布時點及限制；不以 K 棒推論未知事實。",
       "uses": [
         {
           "type": "resource",
@@ -62,14 +65,15 @@
       ],
       "outputs": [
         "逐股觀察紀錄",
-        "外部數據來源與缺口"
+        "外部數據來源與缺口",
+        "觀察／來源／假設矩陣"
       ],
-      "gate": "從訊號轉為候選假設；不將未經驗證的籌碼情報當真"
+      "gate": "從訊號轉為候選假設；不將未經驗證的籌碼情報當真 補充：缺來源標記未知，訊號只作研究候選。"
     },
     {
       "id": "strategy-test",
       "title": "Define Entries/Exits & Backtest",
-      "purpose": "明確進出場、停損、成交成本、交易品種、漲跌停／流動性及模擬成交假設，獨立建立 strategy() 並執行 Strategy Tester",
+      "purpose": "明確進出場、停損、成交成本、交易品種、漲跌停／流動性及模擬成交假設，獨立建立 strategy() 並執行 Strategy Tester。補充執行契約：固定入出場規則、樣本分割及模擬成本與成交限制；保存逐筆結果與假設。",
       "uses": [
         {
           "type": "prompt",
@@ -78,20 +82,22 @@
       ],
       "outputs": [
         "策略規則",
-        "回測報告與逐筆交易資料"
+        "回測報告與逐筆交易資料",
+        "回測版本、成交假設及資料清冊"
       ],
-      "gate": "進場時點可達成、成本稅費已配置，無 lookahead/repaint 的有利偏差"
+      "gate": "進場時點可達成、成本稅費已配置，無 lookahead/repaint 的有利偏差 補充：排除資料洩漏、不可達成交及重繪偏差；未驗不得宣稱績效。"
     },
     {
       "id": "review-robustness",
       "title": "Validate Robustness and Archive",
-      "purpose": "以不同期間/股票/族群、樣本外與成本敏感度檢查策略穩健性，整理交易數、勝率、Profit Factor、最大回撤、相對比較與不足",
+      "purpose": "以不同期間/股票/族群、樣本外與成本敏感度檢查策略穩健性，整理交易數、勝率、Profit Factor、最大回撤、相對比較與不足。補充執行契約：按不同時段、標的、成本及樣本外檢查不確定性，保留失敗結果、樣本量及比較限制。",
       "uses": [],
       "outputs": [
         "OOS/敏感度檢查",
-        "研究筆記與可複現版本"
+        "研究筆記與可複現版本",
+        "敏感度、OOS、限制與重現資料"
       ],
-      "gate": "沒有足夠交易和樣本外驗證不能宣稱策略獲利；未自動下單"
+      "gate": "沒有足夠交易和樣本外驗證不能宣稱策略獲利；未自動下單 補充：結果不構成獲利保證，不自動下單；缺證維持研究狀態。"
     }
   ],
   "resourceRefs": [
@@ -172,5 +178,54 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source",
+      "resourceRefs",
+      "promptRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "resourceRefs",
+        "promptRefs",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

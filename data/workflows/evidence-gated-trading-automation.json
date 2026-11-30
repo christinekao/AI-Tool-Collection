@@ -13,9 +13,9 @@
     "automation",
     "risk-gate"
   ],
-  "problem": "交易策略可能只是短期運氣、倖存者偏差或過度配適；若直接把策略接到 live broker，自動化會放大未驗證假設與損失。",
+  "problem": "交易策略可能只是短期運氣、倖存者偏差或過度配適；若直接把策略接到 live broker，自動化會放大未驗證假設與損失。 歷史績效、模擬成交與真實委託是不同證據層級；風險控制不等於獲利保證。",
   "goal": "先用可檢驗 evidence 判斷策略是否值得繼續，再逐級從 backtest／out-of-sample 進到 paper execution，最後才允許受控 live integration。",
-  "solutionStrategy": "建立 evidence → validation → simulation → safety gate → live execution 的能力升級鏈；每一層只在前一層證據足夠時解鎖。",
+  "solutionStrategy": "建立 evidence → validation → simulation → safety gate → live execution 的能力升級鏈；每一層只在前一層證據足夠時解鎖。 固定資料版本、樣本與計算口徑，先完成獨立驗證及模擬風控；實盤一律預設關閉，另行取得明確授權。",
   "conceptRefs": [
     {
       "type": "concept",
@@ -42,7 +42,7 @@
     {
       "id": "ingest",
       "title": "Ingest locally",
-      "purpose": "在本機匯入交易紀錄或其他 evidence，避免不必要的敏感資料外流。",
+      "purpose": "在本機匯入交易紀錄或其他 evidence，避免不必要的敏感資料外流。。補充執行契約：以獲授權的交易匯出或合成資料建立來源、時間區、幣別、費用及缺值清冊，原始檔留在可信本機。",
       "uses": [
         {
           "type": "resource",
@@ -50,13 +50,15 @@
         }
       ],
       "outputs": [
-        "normalized-trade-evidence"
-      ]
+        "normalized-trade-evidence",
+        "資料版本、欄位映射及對帳紀錄"
+      ],
+      "gate": "來源、總額與隱私邊界核對通過；缺值不補造，未核准資料不外送。"
     },
     {
       "id": "measure",
       "title": "Measure performance",
-      "purpose": "計算 expectancy、盈虧結構、drawdown、Sharpe／Sortino 等描述與風險指標。",
+      "purpose": "計算 expectancy、盈虧結構、drawdown、Sharpe／Sortino 等描述與風險指標。。補充執行契約：固定淨報酬、成本、基準、無風險利率及期間定義；用獨立小樣本驗算風險與績效。",
       "uses": [
         {
           "type": "resource",
@@ -64,13 +66,15 @@
         }
       ],
       "outputs": [
-        "performance-profile"
-      ]
+        "performance-profile",
+        "指標公式、輸入版本及驗算結果"
+      ],
+      "gate": "分母、頻率、樣本量明示，無法計算標記 N/A，不以描述指標證明未來獲利。"
     },
     {
       "id": "validate",
       "title": "Validate edge",
-      "purpose": "以顯著性檢定、bootstrap 與樣本外驗證區分可重複 edge、運氣與過度配適。",
+      "purpose": "以顯著性檢定、bootstrap 與樣本外驗證區分可重複 edge、運氣與過度配適。。補充執行契約：預先分離樣本內、樣本外及未調參資料，記錄多重比較、成本敏感度與不確定性。",
       "uses": [
         {
           "type": "resource",
@@ -78,14 +82,15 @@
         }
       ],
       "outputs": [
-        "validation-evidence"
+        "validation-evidence",
+        "分割規格、驗證結果及限制"
       ],
-      "gate": "沒有足夠 evidence 時不得把策略描述成已證明可獲利。"
+      "gate": "沒有足夠 evidence 時不得把策略描述成已證明可獲利。 補充：失敗、樣本不足或資料洩漏時停在研究階段，不宣稱已證明 edge。"
     },
     {
       "id": "fraud-risk",
       "title": "Check fraud and claim risk",
-      "purpose": "對外部老師、群組、績效宣稱或話術做風險掃描與鑑識，避免把未驗證 claim 當策略輸入。",
+      "purpose": "對外部老師、群組、績效宣稱或話術做風險掃描與鑑識，避免把未驗證 claim 當策略輸入。。補充執行契約：保存績效宣稱的來源、日期、可核對資料與風險警訊，區分已查證事實及疑點。",
       "uses": [
         {
           "type": "resource",
@@ -93,13 +98,15 @@
         }
       ],
       "outputs": [
-        "claim-risk-assessment"
-      ]
+        "claim-risk-assessment",
+        "主張／證據／未知對照"
+      ],
+      "gate": "未驗證宣稱不可作為策略事實；警訊不等於已證實詐欺。"
     },
     {
       "id": "paper",
       "title": "Paper-first execution",
-      "purpose": "把通過前述 gate 的策略轉成可回測／paper execution 專案，保持 live capability 關閉。",
+      "purpose": "把通過前述 gate 的策略轉成可回測／paper execution 專案，保持 live capability 關閉。。補充執行契約：只在隔離模擬環境使用合成或經授權資料，核對模擬成交、延遲、拒單、重複事件及停止狀態。",
       "uses": [
         {
           "type": "resource",
@@ -107,13 +114,15 @@
         }
       ],
       "outputs": [
-        "paper-trading-system"
-      ]
+        "paper-trading-system",
+        "模擬回執、風控及異常測試"
+      ],
+      "gate": "確認不具真實下單能力；模擬成功不等於實盤成交或績效。"
     },
     {
       "id": "live-gate",
       "title": "Explicit live safety gate",
-      "purpose": "只有在 broker API、live data runner、風控與明確解鎖都完成後，才允許 live adapter 取得真實下單能力。",
+      "purpose": "只有在 broker API、live data runner、風控與明確解鎖都完成後，才允許 live adapter 取得真實下單能力。。補充執行契約：另行記錄人工批准、權限、風險限制、停止與對帳責任；未知外部狀態先查核。此模板不執行真實交易。",
       "uses": [
         {
           "type": "resource",
@@ -121,9 +130,10 @@
         }
       ],
       "outputs": [
-        "controlled-live-integration"
+        "controlled-live-integration",
+        "實盤准入審查與停止／回查證據"
       ],
-      "gate": "Live execution 必須是顯式 capability escalation；歷史 runner 與預設 scaffold 不得送真單。"
+      "gate": "Live execution 必須是顯式 capability escalation；歷史 runner 與預設 scaffold 不得送真單。 補充：未有獨立批准及實際風控驗證，保持實盤關閉；不因回測通過自動解鎖。"
     }
   ],
   "classification": {
@@ -139,5 +149,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

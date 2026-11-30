@@ -4,13 +4,13 @@
   "entityType": "workflow",
   "title": "IBKR Statements → Weekly Risk-adjusted Portfolio Review",
   "goal": "建立每週從 IBKR 帳戶報表到指標、圖表、風險檢視的有證據工作流，不依賴未驗證的 Connector 欄位。",
-  "problem": "散落於 Activity Statements 和 PortfolioAnalyst 的資料不一定能被第三方 Plugin 全部取得；現金流與策略績效可能混淆。",
-  "solutionStrategy": "官方報表匯出→資料完整性及隱私核對→分類與基準對齊→驗算風險指標→繪圖與人類覆核→留存來源與計算依據。",
+  "problem": "散落於 Activity Statements 和 PortfolioAnalyst 的資料不一定能被第三方 Plugin 全部取得；現金流與策略績效可能混淆。 帳戶報酬與投資人現金流不同，報表期間、幣別及基準混用會造成錯誤比較。",
+  "solutionStrategy": "官方報表匯出→資料完整性及隱私核對→分類與基準對齊→驗算風險指標→繪圖與人類覆核→留存來源與計算依據。 先以已授權匯出對帳，明示公式、頻率、樣本及資料不足，再產生可追溯圖表與人工覆核報告。",
   "stages": [
     {
       "id": "obtain-report",
       "title": "Obtain Exported Statements",
-      "purpose": "確認 PortfolioAnalyst/Activity Statements 內確實有需要的項目，選定期間並下載有權使用的報表",
+      "purpose": "確認 PortfolioAnalyst/Activity Statements 內確實有需要的項目，選定期間並下載有權使用的報表。補充執行契約：核對所需報表種類、帳戶範圍、期間、基準幣別與匯出時間；保留來源但遮罩帳號。",
       "uses": [
         {
           "type": "resource",
@@ -18,25 +18,27 @@
         }
       ],
       "outputs": [
-        "報表與資料來源清單"
+        "報表與資料來源清單",
+        "版本化報表清冊及缺欄紀錄"
       ],
-      "gate": "不宣稱未驗證的 API 已可取回全部資料"
+      "gate": "不宣稱未驗證的 API 已可取回全部資料 補充：無報表或欄位不足時標記待查，不假定 Connector 已連接。"
     },
     {
       "id": "normalize",
       "title": "Normalize Dates, Currency & Asset Types",
-      "purpose": "隱藏敏感帳號資訊，整理 Stock/ETF/Options/Cash、交易成本、股息與現金流，完成加總對帳",
+      "purpose": "隱藏敏感帳號資訊，整理 Stock/ETF/Options/Cash、交易成本、股息與現金流，完成加總對帳。補充執行契約：區分交易、費用、股息、匯兌、外部入出金及估值；按帳戶／日期／幣別對帳並保留差異。",
       "uses": [],
       "outputs": [
         "清洗表格",
-        "對帳差異"
+        "對帳差異",
+        "原始到清洗欄位對照、總額驗算"
       ],
-      "gate": "來源可追溯、缺失值不虛構"
+      "gate": "來源可追溯、缺失值不虛構 補充：無法對帳的期間不得直接計算完整報酬；不以零代替未知。"
     },
     {
       "id": "risk-report",
       "title": "Calculate Risk & Benchmark Metrics",
-      "purpose": "在頻率與幣別一致的條件下比較 SPY，計算可支持的 Sharpe/Sortino/Alpha/Beta、Weekly Return 和 Rolling Window",
+      "purpose": "在頻率與幣別一致的條件下比較 SPY，計算可支持的 Sharpe/Sortino/Alpha/Beta、Weekly Return 和 Rolling Window。補充執行契約：對齊總報酬基準、共同交易日及幣別，分開 TWR／MWR；明示年化因子、無風險利率、樣本及零波動等不可計算情況。",
       "uses": [
         {
           "type": "prompt",
@@ -44,14 +46,15 @@
         }
       ],
       "outputs": [
-        "指標明細與基準比較"
+        "指標明細與基準比較",
+        "公式、頻率、基準版本與獨立驗算"
       ],
-      "gate": "TWR/MWR、無風險利率和樣本量正確揭露"
+      "gate": "TWR/MWR、無風險利率和樣本量正確揭露 補充：同口徑比較才有效；不足樣本或缺資料顯示 N/A，風險指標不代表未來表現。"
     },
     {
       "id": "visualize",
       "title": "Plot Trends and Distribution",
-      "purpose": "繪製週/月 Rolling 趨勢與 Box Plot；標註樣本不足或不可計算者",
+      "purpose": "繪製週/月 Rolling 趨勢與 Box Plot；標註樣本不足或不可計算者。補充執行契約：以已驗算序列繪圖，標示期間、單位、缺值及滾動窗口；圖表和來源表逐項對照。",
       "uses": [
         {
           "type": "prompt",
@@ -59,19 +62,21 @@
         }
       ],
       "outputs": [
-        "可查證圖表"
+        "可查證圖表",
+        "圖表數據、版本及重現方式"
       ],
-      "gate": "每張圖可對應資料來源、計算規則"
+      "gate": "每張圖可對應資料來源、計算規則 補充：不連接缺失期間、不混用不同口徑，不把圖表當成交易指令。"
     },
     {
       "id": "archive",
       "title": "Archive and Review",
-      "purpose": "整理週度報告、風險與已知限制，保存報表版本及待查項目",
+      "purpose": "整理週度報告、風險與已知限制，保存報表版本及待查項目。補充執行契約：由人員覆核報表、差異、限制及風險觀察；保留最小必要資料及刪除期限。",
       "uses": [],
       "outputs": [
-        "週度觀察紀錄"
+        "週度觀察紀錄",
+        "人工覆核、資料保留及待查清單"
       ],
-      "gate": "不自動執行交易與未授權排程"
+      "gate": "不自動執行交易與未授權排程 補充：報告與交易決策分離；未取得授權不連接帳戶或安排自動執行。"
     }
   ],
   "resourceRefs": [
@@ -134,5 +139,54 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source",
+      "resourceRefs",
+      "promptRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow、正式引用及本庫既有九筆 Resource 用途／限制摘要增量補強；上游版本、實際環境、工具能力與運行結果尚未重新核實。詳見第六批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "resourceRefs",
+        "promptRefs",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 原文，針對資料、權限、讀回、失敗與回復增量補強，不改正式關聯。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host、帳戶與整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行交易、信箱寫入、退訂、掃描、外送、安裝、付費模型或實際第三方流程；Gate 不代表外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議於合成資料、獲授權隔離環境或自有專案驗證逐階段產物、停止、回復與權限；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }
