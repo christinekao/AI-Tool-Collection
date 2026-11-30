@@ -1,3 +1,13 @@
+# Phase 4｜Concept Improvement 07（2026-11-30）
+
+- #155 主線 P1 46338860945、V2 46338860908、Intake 46338860902、Catalog Sync 46338861055 及更新後 Pages 46338882791 均成功。
+- #156 已合併 `8fd6d3858daece6cec72133937d53628646e08f2`，PR P1 46339255274、V2 46339255438、Intake 46339255354 均成功；累計 36/68 已合併，主線部署另驗。
+- [第七批](CONCEPT_CONTENT_IMPROVEMENT_07_20261130.md)：risk-adaptive-agent-code-review、agentic-media-pipeline、data-ingestion-normalization、evidence-before-execution、long-running-agent-operations、retrieval-grounded-knowledge-layer。累計 42/68 已實作，需第七批 CI、合併與部署驗收。
+- 保留原始欄位、source、ID、分類、Tags、typed refs、原始例子及應用情境。733 條雙向關聯、443 個修正候選不變，未實測第三方。
+- 下一輪確認第六批部署、第七批 CI，再續 memory-observability、task-aware-skill-routing、cross-agent-memory-portability、capability-aggregation-gateway、codebase-knowledge-graph、editable-agentic-timeline。不重做 Resource 審查，不自動修改正式 refs。
+
+---
+
 # Phase 4｜Concept Improvement 06（2026-11-30）
 
 - #154 主線 P1 46291990726、V2 46291990644、Intake 46291990675、Catalog Sync 46291990643 及更新後 Pages 46292009361 均成功。
