@@ -18,7 +18,7 @@ Context 放當前任務所需材料，Skill 保存可反覆執行的步驟與驗
 
 每筆決策記錄問題、選項、理由、影響及何時重新檢查，並連到實作或測試。需求規格說明目標與驗收，決策記錄保存技術取捨，接續摘要保存當前分支、斷點與下一步。讓新 Session 能用少量必讀資料恢復工作。 專案圖可用來定位模組、入口與責任範圍，交接筆記應同時保留圖解對應的文字路徑。
 
-**整合位置與待核項目**　與 Workflow `knowledge-vault-session-handoff` 及 Codebase Agent Context Stack 對照；補充 ADR 與交接摘要的欄位分工。
+**整合位置與待核項目**　與 Prompt `knowledge-vault-session-handoff` 及 Codebase Agent Context Stack 對照；補充 ADR 與交接摘要的欄位分工。
 
 ## 程式庫索引、Git 與驗收
 
@@ -81,6 +81,9 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | Context、Skill 與記憶 | [Context Governance](../data/concepts/context-governance.json) | 任務素材、可重用操作步驟與跨回合記憶的載入責任及更新驗收 | 條目收錄檢查通過 |
 | Context、Skill 與記憶 | [Progressive Context Recall](../data/concepts/progressive-context-recall.json) | 以分支、交接摘要與原始測試紀錄示範何時展開來源 | 條目收錄檢查通過 |
 | Agent 工作環境與 Harness | [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) | 固定流程與動態路由的選用，沿用同組測例比較品質、延遲和成本 | 條目收錄檢查通過 |
+
+| 工作交接與決策紀錄 | [專案 Vault 與跨 Session 交接](../data/prompts/knowledge-vault-session-handoff.json) | 在改良版 Prompt 補上 ADR 欄位與交接摘要引用，保留原始 Prompt | 條目收錄檢查通過 |
+| 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 
 以上是部分主張已寫入既有條目，仍須驗證整體建置、部署及逐張清理資格。
 
