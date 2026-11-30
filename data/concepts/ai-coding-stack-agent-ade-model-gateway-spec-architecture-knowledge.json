@@ -4,7 +4,7 @@
   "entityType": "concept",
   "title": "AI Coding Tool Stack｜Coding Agent × ADE × Model Gateway × OpenSpec × ADR 的責任分層",
   "coreProblem": "AI 開發工具容易被全部稱為 Agent、Orchestrator 或 Harness，難以分辨誰實際修改程式、誰啟動和監督平行工作區、誰提供模型 API、誰管理需求與任務、誰保留架構決策理由，導致重複導入與責任混淆。",
-  "definition": "將 AI Coding 工具分成五種互補的職責：Coding Agent/Harness 執行讀寫程式與工具呼叫；ADE/Workspace/Orchestration 管理工作樹、平行 Agent 會話和 Diff；Model Gateway 統一模型存取與選定的路由政策；Spec/SDD 管理改動需求、設計與任務；Architecture Knowledge（如 ADR）記錄重要決策背景、取捨和後果。這是理解工具的邏輯分類，不是所有產品強制包含的分層架構，也非所有工具必然互相整合。",
+  "definition": "以五種互補責任理解 AI Coding 工具：Coding Agent／Harness 執行模型及工具；ADE／Workspace 管理會話、工作樹與協作；Model Gateway 管理模型 API 及已配置的路由；Spec／SDD 定義需求與驗收；Architecture Knowledge／ADR 保存重要決策背景與取捨。這是責任分類而非強制五層架構或固定執行順序，產品可能跨多種責任，亦不代表彼此相容。",
   "layers": [
     {
       "id": "coding-agent",
@@ -64,12 +64,12 @@
   ],
   "suggestedIntegration": "示意而非已驗證工具整合：需求 → 用 OpenSpec 撰寫 proposal/specs/design/tasks → Orca 建立多個 Git worktrees 並啟動 OMP/OpenCode/Codex/Claude Code → Coding Agent 執行改動與測試（可選擇透過 OpenRouter 接入模型，也可能直接連模型提供者）→ Orca 檢視 diff 並整合 → 將重要設計取捨記成 ADR，並以測試與交付驗收完成。",
   "solutionMethods": [
-    "從工作角色而非品牌分層：先確認是 Coding Agent、工作區協調器、模型閘道、需求文件工具或決策知識庫。",
-    "清楚區分產品功能重疊與核心責任：Orca 可以管理 Agent，Coding Agent 自身也可能支援 subagent；分層用來表達主要用途，不是硬性排他。",
-    "OpenRouter 的 Provider Routing、Fallback 與自動模型選擇是不同設定，不應將模型選擇能力誤歸於 Gateway 的必然行為。",
-    "OpenSpec 的 Specification 管理「需要做什麼與怎麼做」，ADR 管理「為什麼採用這個重大架構決策」，兩者相輔相成。",
-    "只有在產品或用戶工作流程已實際配置連接器、模型 Key、Agent CLI 和安全權限時才可宣稱整合成功；本次僅分類工具。",
-    "以 Git worktree、diff、測試與可檢查證據驗證平行開發的結果，不以多 Agent 同時完成的數量當作品質指標。"
+    "由專案實際問題出發選擇必要責任；小型改動可只需 Agent、Spec 及測試，不為湊齊工具而增加 Gateway 或 ADE。",
+    "以 Spec 定義需求、限制、輸入輸出及 Definition of Done；ADR 另記重大設計選擇、替代方案、原因、後果及修訂狀態。",
+    "由 Coding Agent／Harness 處理推理、工具及受控程式修改；ADE 管理 workspace、Session、並行 worktree、交接與 Diff，不以活動狀態判定成果。",
+    "Model Gateway 按實際支援契約處理模型存取、Provider routing、fallback 或模型選擇；這些能力須分別確認，不能假設所有 Gateway 皆具備。",
+    "核對責任重疊、版本、模型認證、CLI、工作區、權限與資料外送；只在實際可互操作時宣稱整合成功。",
+    "以可回查的 Spec、ADR、Commit、Diff、獨立測試及回歸驗收交付；多 Agent 的數量、工具品牌或使用同一 Gateway 不等於品質。"
   ],
   "tradeoffs": [
     "Orchestration 及多 Worktree 提高平行度，但帶來資源成本、衝突與整合審查負擔。",
@@ -84,11 +84,10 @@
     "需求和設計跨多個工作階段，希望 Spec 與重要決策可長期追溯。"
   ],
   "antiPatterns": [
-    "把 Orca 視為與 Codex 完全相同的 Coding Agent，忽略 Workspace 和會話協調能力。",
-    "把 OpenRouter 當作不經配置就會自動替所有 Agent 決定模型。",
-    "只寫 Spec 不保存重要架構取捨，也不透過測試／Diff 驗證實作。",
-    "把 ADR／Solution Notes 當作必然可直接執行的 Agent 工具。",
-    "尚未實際安裝配置即聲稱這些產品已串成一套可運作的整合平台。"
+    "將五種責任硬套為所有產品必須具備的五層架構。",
+    "把 ADE 的任務管理、Gateway 的模型路由或 Agent 的程式執行互相混為一談。",
+    "用 Spec 取代 ADR 決策原因，或用 ADR 當成具體工作排程。",
+    "未驗 Connector、版本、權限及工具契約就宣稱完整跨產品整合。"
   ],
   "originalUserTable": "| 工具                            | 定位                                    | 主要負責                                             |\n| ----------------------------- | ------------------------------------- | ------------------------------------------------ |\n| **OMP / Oh My Pi**            | Coding Agent / Agent Harness          | 讀 code、改 code、跑工具、呼叫 subagent、LSP、browser、skills |\n| **OpenCode**                  | Coding Agent                          | 跟 OMP 同一層，直接執行 coding task                       |\n| **Codex / Claude Code**       | Coding Agent                          | 也是同一層                                            |\n| **Orca**                      | ADE / Agent Workspace / Orchestration | 建 worktree、開 agent、平行執行、看 diff、管理 session        |\n| **OpenRouter**                | Model Gateway                         | 決定 agent 背後接 GPT / Claude / Gemini / DeepSeek 等  |\n| **OpenSpec**                  | Spec / SDD                            | Proposal → Spec → Design → Tasks                 |\n| **ADR / Decision / Solution** | Architecture Knowledge                | 保存「為什麼這樣設計」                                      |",
   "originalNote": "使用者提供一張工具定位表，本文逐字保留於 originalUserTable；補充內容和外部來源屬後續核對，不修改原始表述。",
@@ -125,11 +124,12 @@
     }
   ],
   "examples": [
-    "一份 OpenSpec 變更說明交給 Orca 開三個 Worktree，分別使用三個 Coding Agents 產出 diff，再由人工 Review 與測試決定採用哪個實作。"
+    "示意：OpenSpec 變更說明作為需求入口，Orca 協調獨立 Worktree，Coding Agent 產出差異，再以測試與人工 Review 決定採用方案；原始案例保留於基準版本，未實測三者整合。",
+    "既有反向引用 Orca、OpenRouter、OpenAI Codex 僅支持各自部分責任；本 Concept 無 Resource→Concept 出向配對，不把分類表升格為整合實證。"
   ],
   "status": "active",
   "addedAt": "2026-11-10",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "ai-coding",
     "agent-stack",
@@ -187,8 +187,10 @@
     "示意：大型功能透過 Spec、隔離 Worktree 與 ADR 分別管理需求、執行和決策。"
   ],
   "validationQuestions": [
-    "各工具職責是否有產品文件與設定證據？",
-    "多工具連接是實際驗證，還是僅有概念架構？"
+    "是否依專案問題區分需求、決策、協作、模型存取與實際執行責任？",
+    "各產品實際支援的能力、重疊與不支援部分是否有來源及版本？",
+    "整合時是否核對工作區、模型、工具、資料政策與授權，而非只依分類？",
+    "是否能從 Spec 與 ADR 追到實際 Diff、驗收、測試及可回復版本？"
   ],
   "intakeReview": {
     "policyVersion": "1.0",
@@ -222,10 +224,10 @@
       "decision": "reused",
       "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
     },
-    "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+    "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+      "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
