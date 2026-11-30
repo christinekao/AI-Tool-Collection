@@ -11,7 +11,7 @@
 | ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge | 0/0/0 | 五種責任非強制五層 | 補圖：五種責任並列，不能誤畫成順序 |
 | cognitive-skill-transfer-loop | 1/0/0 | 預測、證據、遷移、降低引導 | 補圖：學習者獨立預測及新情境驗收 |
 
-共 8 條既有出向配對（S5/P3/W0）；Coding Stack 的三個反向部分支持保留。圖解預計新增五張，另有一筆不新增圖的理由。既有 ID、欄位、分類、Tags、source、typed refs、情境、tradeoffs 全部保留；原始例子如下，風險含「未實測」，verification not-tested。所有圖解均為教學契約而非第三方驗收。
+共 8 條既有出向配對（S5/P3/W0）；Coding Stack 的三個反向部分支持保留。已新增五張圖解，另有一筆不新增圖的理由。既有 ID、欄位、分類、Tags、source、typed refs、情境、tradeoffs 全部保留；原始例子如下，風險含「未實測」，verification not-tested。所有圖解均為教學契約而非第三方驗收。
 
 ## 原始案例追溯
 
@@ -53,4 +53,4 @@
 
 ## 後續
 
-六個 Concept 已修改，累計 60/68；待圖解、規格、讀回與 CI、合併及發布驗收。剩餘八個 Concept 續作，不重複 Resource 審查，不自動修改正式 refs。
+六個 Concept 已修改，累計 60/68；已新增五張結構化圖解及教學價值 Gate，待讀回與 CI、合併及發布驗收。剩餘八個 Concept 續作，不重複 Resource 審查，不自動修改正式 refs。
