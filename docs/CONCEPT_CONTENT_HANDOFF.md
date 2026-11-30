@@ -1,3 +1,13 @@
+# Phase 4｜Concept Improvement 06（2026-11-30）
+
+- #154 主線 P1 46291990726、V2 46291990644、Intake 46291990675、Catalog Sync 46291990643 及更新後 Pages 46292009361 均成功。
+- #155 已合併 `8d2d267b77e859b0911b8826382f0bdb8c0ca0f6`，PR P1 46292285291、V2 46292285276、Intake 46292285233 均成功；累計 30/68 已合併，主線部署另驗。
+- [第六批](CONCEPT_CONTENT_IMPROVEMENT_06_20261130.md)：evidence-backed-agent-investigation、closed-loop-social-content-system、semantic-layer-for-ai、lease-based-agent-task-coordination、outcome-first-minimal-brief-ai-web-design、reversible-privacy-boundary。累計 36/68 已實作，需第六批 CI、合併與部署驗收。
+- 保留原始欄位、source、ID、分類、Tags、typed refs、原始例子及歷史 Brief；733 條雙向關聯、443 個修正候選不變，未實測第三方。
+- 下一輪確認第五批部署、第六批 CI，再續 risk-adaptive-agent-code-review、agentic-media-pipeline、data-ingestion-normalization、evidence-before-execution、long-running-agent-operations、retrieval-grounded-knowledge-layer。不重做 Resource 審查，不自動修改正式 refs。
+
+---
+
 # Phase 4｜Concept Improvement 05（2026-11-30）
 
 - #153 已合併 `4b4dc83fe9fa91b09f29781caec80a73efcdac59`；主線 P1 46289066807、V2 46289066768、Intake 46289066845、Catalog Sync 46289066767 全數成功，更新後 `256e11e3132dc3b01a8d11cea116bffe6c19c51f` Pages 46289099693 成功。
