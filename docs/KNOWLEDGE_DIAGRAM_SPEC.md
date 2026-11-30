@@ -85,3 +85,6 @@
 `KnowledgeDiagrams.renderConcept(record)` 同時產出圖解及閱讀層方法，三個詳情入口使用同一結果。第一個審查對應為 System-1 Decision Layer 第四項方法：低信心、資料缺失、衝突、高風險升級、升級判斷驗收及獨立授權，均在 system1-escalation-gate 圖中表達。
 
 只在原始資料中 diagram ID 僅出現一次（含結構無效、owner 或 kind 不符的重複紀錄），且唯一圖解結構合法、owner 與 kind 符合審查對應、SHA-256 與審查版本一致、Canonical 方法文字完全相同且只出現一次、圖已產出 HTML 時省略該項。任何缺圖、變更、重複、網路錯誤或不支援 Web Crypto 皆保留完整方法。SHA 用於版本核對，並非外部來源可信度判定。審查對應中的原文字串僅作版本 guard，不是另一份可供檢索的知識。底層 Canonical、Catalog、Graph、索引與其他欄位不變；不以相似度自動刪文。新增對應需逐項語意覆蓋審查、單元及真實入口回歸。
+
+## 正式站驗收補強（2026-11-30）
+舊版測試在 index 逐圖查內容，但僅 file-first 代表圖在三個入口跑四尺寸，不能算全部交叉覆蓋。新版對每張圖在 index、v2、Knowledge Explorer 逐一核對圖名、節點數、限制、候選標示、來源連結與 375/430/768/1440px 頁面／圖形／節點溢位；19圖時共228個組合。index 每圖保留兩尺寸的 viewport 截圖（不是整張長圖）；Live Pages Smoke 同步保留正式站截圖並由測試檔變更觸發。機械測試、正式發布、獨立閱讀品質仍分開驗收。
