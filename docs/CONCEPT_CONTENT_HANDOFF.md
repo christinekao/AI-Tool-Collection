@@ -1,3 +1,12 @@
+# Knowledge Quality Review 03（2026-11-30）
+
+- #163 主線 P1 46349116361、Live Smoke 46349116419、Pages 46349116310 成功；#164 PR unit/live-site 通過且已合併 f8081dc755227e789402bf49473c1850b7d786a6，主線部署另驗。
+- [第三批](CONCEPT_QUALITY_REVIEW_03_20261130.md) 七個 Memory Concept 已實際重構 Canonical 正文（7/68 已提交候選，待本輪 CI 及合併）；原 ID、來源、Examples、Tags、分類、正式 Typed References 及 19 圖解不變。
+- 本輪正文字符 7056→6320；保留語意責任、特有技術細節、原始證據及驗收，完整歷史以固定 Git 版本回查。未宣稱全部語意去重或第三方實測。
+- 下一輪先確認本批 CI、合併及正式站，再續 Context Governance／Retrieval-Grounded Knowledge Layer／Data Ingestion & Normalization／Semantic Layer for AI／Codebase Knowledge Graph／Point-in-Time Retrieval。733 雙向證據、443 修正候選不變；Combination 0/17、Workflow 0/36。
+
+---
+
 # Knowledge Quality Review 02（2026-11-30）
 
 - #162 已合併，Pages 46348737381 成功；#163 validate/unit 通過且合併（4e05f66260f376cb386f23261b6bde063a8ccc91），19 張圖進入 main，正式站另驗。

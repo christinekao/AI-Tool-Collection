@@ -5,12 +5,11 @@
   "title": "Cross-Agent Memory Portability",
   "coreProblem": "不同 coding agent 往往各自有自己的 memory、session 與本機狀態；一旦從 Claude Code 換到 Codex、OpenCode 或另一台電腦，就要重新解釋架構、失敗嘗試、目前進度與待解問題。",
   "solutionMethods": [
-    "定義版本化交換格式，包含專案與記憶識別、來源、時間、有效版本、決策與假設、任務狀態、未完成事項及可回查證據；保留未知欄位處理規則。",
-    "依目標任務及 Context 預算產生有界 Handoff Pack；區分持久知識、個人記憶、暫時執行狀態及原始 Session，不全量同步。",
-    "在匯出前檢查資料授權、專案隔離、個人資訊、憑證及可外送範圍；不得直接移植金鑰或原 Host 的高權限狀態。",
-    "由目標 Host 的 Adapter 驗證 schema、版本、支援欄位、來源可達性、工具及權限；不相容或衝突時保留原始資料並轉人工，不靜默丟失語意。",
-    "接手前核對最新 Git、資料、任務所有權與在途操作；匯入記憶、確認交接及恢復真實操作分開處理。",
-    "以兩個目標 Host 測試匯出、匯入、讀回、修改、衝突、撤回及再次交接；比較必要欄位、引用及狀態是否保留，記錄不支援能力。"
+    "以持久記憶的記錄識別、來源、時間與有效版本為基礎，定義版本化交換格式；納入專案、決策／假設、任務狀態、未完成事項、可回查證據及未知欄位處理規則。",
+    "依目標任務及 Context 預算製作有界 Handoff Pack，區分持久知識、個人記憶、暫時執行狀態及原始 Session。",
+    "匯出前核對資料授權、專案隔離、個資及外送範圍；不直接移植金鑰或原 Host 高權限狀態。",
+    "目標 Host Adapter 驗證 schema、版本、欄位支援、來源可達性、工具及權限；遇不相容或衝突保留原始資料並轉人工。",
+    "分開執行匯入、交接確認及實際操作恢復；接手前核對最新 Git、資料、所有權及在途操作。"
   ],
   "tradeoffs": [
     "標準化交接降低模型切換成本，但不同 Agent 的 Hook、能力與權限不一定等價。",
@@ -22,9 +21,9 @@
   ],
   "antiPatterns": [
     "將整份 Session Transcript 或模型摘要視為經核實的交接真相。",
-    "以共用儲存、MCP 入口或相同欄位名稱宣稱跨 Host 完全互通。",
+    "以共用儲存、CLI／MCP、可匯出聊天紀錄或相同欄位名稱宣稱跨 Host 的格式、語意、權限與恢復完全互通。",
     "自動同步個人記憶、秘密或未核准的高權限執行狀態。",
-    "未核對目標 Host、最新版本、任務所有權與在途副作用即恢復操作。"
+    "把匯入成功等同安全恢復，未核對最新狀態即執行。"
   ],
   "examples": [
     "部分支持：AI Memory 的交接契約；gbrain 的 CLI／MCP 入口；AgentRelay 的 Git-aware handoff，均未證不同 Host 全部讀寫及恢復互通。",
@@ -54,16 +53,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "以不依賴單一 Host 的交換契約，將已授權的專案記憶、決策來源、工作狀態及未解事項安全移交給另一 Agent 或 Harness。共用資料庫、CLI／MCP 入口或可匯出聊天紀錄不證格式、語意、權限及恢復互通；移植也不等於任務已安全重新執行。",
+  "definition": "透過不依賴單一 Host 的交換契約，將已授權的專案記憶、決策證據及工作狀態移交給另一 Agent 或 Harness。",
   "applicationScenarios": [
     "示意：開發專案用帶 Commit 與未測項目的 Handoff Pack 交給另一個 Agent。",
     "示意：資料維運的班次交接只轉移核准的狀態與異常，不同步敏感憑證。"
   ],
   "validationQuestions": [
     "交換格式是否保留原始決策、來源、版本、有效範圍與未完成事項？",
-    "不同 Host 匯出、匯入與讀回是否保留必要語意並揭示不相容欄位？",
-    "是否能拒絕未授權資料、秘密、衝突版本與過期狀態？",
-    "恢復操作前是否獨立核對目標 Host 能力、Git、所有權與外部副作用？"
+    "以兩個目標 Host 進行匯出、匯入、讀回、修改及再次交接時，必要欄位、引用、狀態與語意是否保留，且明示不支援能力？",
+    "衝突、過期、撤回或未授權資料及秘密能否被正確處理或拒絕？",
+    "恢復操作前是否獨立核對目標 Host 能力、Git、資料、所有權與外部副作用？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -79,9 +78,13 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "antiPatterns",
+        "validationQuestions"
       ],
-      "reason": "核對現有 Canonical Concept ID 與標題後補充原紀錄，不建立同義重複項目。"
+      "reason": "比對七個記憶 Concept 的責任及現行主張，將重述整合至對應欄位，保留各自技術契約與原有身分；逐項對照見第三批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
