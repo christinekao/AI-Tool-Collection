@@ -5,12 +5,11 @@
   "title": "Capability Aggregation Gateway",
   "coreProblem": "當 Agent 同時需要本機檔案、shell、電腦控制、Skills、Rules、外部 MCP 與子 Agent 時，逐一把每種能力直接接到模型會造成工具管理分散、context 膨脹與治理困難。",
   "solutionMethods": [
-    "建立能力 registry，區分模型、Tool、MCP server、Skill 與 Subagent，記錄識別、來源、版本、輸入輸出、依賴、權限、成本及實際可用性。",
-    "提供可篩選的 discovery 與按需載入；只公開符合任務及權限的能力，明列未支援欄位與供應商差異。",
-    "由 Adapter 處理各入口的連線、請求格式、認證與結果轉換；共同契約保留語意、來源及錯誤，不把相同 API 名稱當作完全相容。",
-    "發現、選擇、授權及執行分別治理；執行端再次檢查有效身份、資源範圍與副作用，憑證留在受控邊界。",
-    "處理限流、逾時、能力撤回、版本變更及服務不可用；僅對符合政策與契約的能力安全降級，未知寫入結果先回查。",
-    "測試多來源發現、schema、權限拒絕、錯誤語意、切換與版本漂移，記錄實際使用的 Provider 及結果；不將目錄收錄視為已驗執行。"
+    "registry 區分模型、Tool、MCP server、Skill、Subagent，記錄識別、來源、版本、輸入輸出、依賴、權限、成本及可用性。",
+    "按任務及授權篩選 discovery 並按需載入，明列未支援欄位與供應商差異。",
+    "以 Adapter 轉接各入口的連線、格式、認證及結果，沿用共同語意、來源與錯誤契約。",
+    "分開治理發現、選擇、授權與執行；執行端再次檢查身份、資源範圍及副作用，憑證留在受控邊界。",
+    "限流、逾時、能力撤回、版本改變或服務不可用時，只對符合政策及契約的能力降級；未知寫入結果先回查。"
   ],
   "tradeoffs": [
     "集中管理可能形成 Gateway 故障單點。",
@@ -21,10 +20,10 @@
     "想按任務授權工具並追查實際呼叫。"
   ],
   "antiPatterns": [
-    "把模型 API 聚合直接稱作所有工具、Skill 與 Subagent 的完整 Gateway。",
-    "只聚合名稱或一次載入所有工具文件，不驗證能力、權限及實際可用性。",
-    "把 Provider 錯誤轉成空結果，或自動向未核准備援傳送資料。",
-    "讓能力發現或選擇跳過執行端的權限及副作用檢查。"
+    "把多供應商模型 API 聚合視為已統一本機工具、MCP、Skill、Subagent 及 Agent 執行能力。",
+    "只聚合名稱或一次載入全部文件，不驗證能力、權限及可用性。",
+    "將 Provider 錯誤吞成空結果，或自動外送至未核准備援。",
+    "讓發現或選擇跳過執行端的權限與副作用檢查。"
   ],
   "examples": [
     "局部機制支持：OpenRouter 的多供應商統一模型 API、Vercel AI Gateway 的統一模型 API 及認證文件、Open WebUI 的不同模型連線設定與發現。僅證模型聚合切面。",
@@ -53,16 +52,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "在模型或規劃器與多種能力來源之間建立受治理的發現、描述及轉接入口，使上層可依任務取得適合的工具、模型或其他能力，並在執行時保留權限、輸入輸出、錯誤及來源契約。多供應商模型 API 是聚合的一種切面，不等於已統一所有本機工具、MCP、Skill 與 Agent 執行能力。",
+  "definition": "在規劃器與多種能力來源之間設立受治理的登錄、發現及轉接入口，讓上層按任務選取可用能力。",
   "applicationScenarios": [
     "示意：企業自動化閘道分隔唯讀報表和需核准的寫入。",
     "示意：媒體 Agent 按階段只載入研究、配音或渲染能力。"
   ],
   "validationQuestions": [
-    "是否能依任務發現具版本、必要 schema、來源及權限的可用能力？",
-    "各 Adapter 是否保留共同語意、特有能力及錯誤分類？",
-    "能力撤回、越權、逾時及 Provider 不可用時是否實際拒絕或安全降級？",
-    "是否區分模型聚合、工具發現、路由與實際執行，逐項保存驗收證據？"
+    "多來源 discovery 能否依任務找到有版本、必要 Schema、來源及權限的可用能力？",
+    "各 Adapter 的共同語意、特有能力、錯誤分類與版本漂移是否經測試？",
+    "能力撤回、越權、限流、逾時、切換或 Provider 不可用時，是否拒絕或安全降級？",
+    "是否區分模型聚合、工具發現、路由與實際執行，保存使用的 Provider、結果及各自驗收證據，而非僅以目錄收錄認定可用？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -78,9 +77,13 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "antiPatterns",
+        "validationQuestions"
       ],
-      "reason": "比對現有 68 筆 Concept ID 與標題，更新原有紀錄，不新增重複概念。"
+      "reason": "比對 Agent Architecture 六個 Concept 的獨立責任及既有圖解，整合重述並保留技術契約、正式身分與來源；逐項對照見第五批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",

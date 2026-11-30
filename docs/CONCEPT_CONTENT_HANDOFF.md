@@ -1,3 +1,11 @@
+# Knowledge Quality Review 05（2026-11-30）
+
+- #165 主線 P1 46365730608、Catalog Sync 46365730702、Pages 46365750816 成功。#166 intake/unit/validate 全數成功並合併，正式站另驗。
+- [第五批](CONCEPT_QUALITY_REVIEW_05_20261130.md)：六筆 Agent Architecture 正文實際整合，累計 19/68 提交、13/68 合併；正文字符 7618→6838。來源、原始使用者表、案例、ID、分類、Tags、正式引用、19 圖均保留。
+- 本輪 CI／正式站／獨立閱讀審查待驗。下一輪先核對上游 PR 及本批，再續 Evaluation & Verification 六筆；733 雙向證據、443 候選維持；Combination 0/17、Workflow 0/36。
+
+---
+
 # Knowledge Quality Review 04（2026-11-30）
 
 - #164 主線 P1 46355705846、Live Smoke 46355705905、Pages 46355705431 全數成功；#165 intake/unit/validate 全數成功並合併 bcfc50e7911f52d58a6d46eb426e701f08555775，正式站另驗。
