@@ -5,7 +5,7 @@
   "title": "Progressive Context Recall",
   "status": "active",
   "addedAt": "2026-10-04",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "context-management",
     "agent-memory",
@@ -14,10 +14,12 @@
   ],
   "coreProblem": "Shared memory 若每次全部灌進 agent context，記憶愈多反而愈昂貴、愈吵雜，也容易讓不相關歷史干擾當前任務。",
   "solutionMethods": [
-    "第一層只注入小型 navigation/index，先讓 agent 判斷哪些記憶可能相關",
-    "第二層依當前 task 選擇少量摘要或 matching records，而不是載入整個 memory store",
-    "需要細節時才按需取得完整記憶內容，形成 pointer → summary → full record 的漸進式 disclosure",
-    "把 recall 是否被使用與結果回饋給 ranking，持續改善下一次 context selection"
+    "為記憶條目提供穩定 ID、來源版本、適用範圍、短索引及摘要；索引與摘要是導航，不取代原始證據。",
+    "第一層只載入任務及已授權範圍內的索引，以查詢定位候選；不先注入整個記憶庫。",
+    "第二層讀取必要摘要，檢查相關性、新鮮度、矛盾及是否足以判定；若缺少關鍵限制或原句，展開完整來源。",
+    "為各層定義 Context 預算、權限、停止及回查條件；授權不足、索引過期或證據缺漏時停止或澄清，不以摘要猜測。",
+    "記錄查詢、實際展開的條目及版本、Token 用量、漏召回和回答支持性；用相同案例比較全量與漸進召回的成本及品質。",
+    "以需要原始例外、過期摘要、無匹配及越權負例測試，確認節省 Token 不犧牲必要證據；排序改善須另以結果驗證。"
   ],
   "exampleRefs": [
     {
@@ -36,7 +38,7 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "採索引→摘要→完整紀錄的分層召回，只按需求展開脈絡；控制 Context 量不同於記憶持久化與排序。",
+  "definition": "依目前任務逐步展開所需脈絡：先讀短索引定位可能相關的記憶，再讀少量摘要判斷適用性，必要時取得完整來源。漸進召回的重點是按需取得細節並保留來源，而非單純壓縮、向量排序或記憶持久化。",
   "tradeoffs": [
     "節省 Token 但增加多輪查詢延遲。",
     "小索引容易導航卻可能漏掉重要長文。"
@@ -46,16 +48,19 @@
     "多數任務只需少數背景事實。"
   ],
   "antiPatterns": [
-    "每次注入整份歷史對話。",
-    "摘要沒有原文追溯路徑。"
+    "把索引摘要直接當成完整原文或已確認事實。",
+    "為節省 Token 固定停在第一層，遺失例外、來源與關鍵限制。",
+    "把分層召回與持久化、權限隔離或成效學習視為同一能力。"
   ],
   "applicationScenarios": [
     "示意：交接先看專案目錄再展開決策證據。",
     "示意：法規檢索先讀索引後讀原條文。"
   ],
   "validationQuestions": [
-    "摘要能否回溯完整原文？",
-    "是否量測 Token、延遲及漏召回？"
+    "何時只讀索引、何時讀摘要、何時必須展開原始記錄，是否有清楚條件？",
+    "每層能否保留來源、版本、權限及過期狀態？",
+    "缺少細節、矛盾或無匹配時是否能回查或停止，而非猜測？",
+    "是否比較實際 Token、漏召回、回答支持性及任務品質，而非只量測縮短比例？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -93,10 +98,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
