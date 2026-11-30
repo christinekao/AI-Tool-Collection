@@ -1,3 +1,10 @@
+# Workflow Quality Review 04（2026-11-30）
+
+- [第四批](WORKFLOW_QUALITY_REVIEW_04_20261130.md)：兩筆、15階段；累計17/36正文重建（本批 PR 建立後）。保留 ID、順序、正式引用及未解析工具，新增6頁閱讀驗收待 CI。
+- #184 四項 CI 通過並合併；#185 改指 main，原三項 CI 通過、Unit 待驗。第四批依序合併及正式站另驗；下一批 E：Engineering Verification 七筆。未實測學習、發布、成效或第三方互通；Graph 及圖解不變。
+
+---
+
 # Workflow Quality Review 03（2026-11-30）
 
 - [第三批](WORKFLOW_QUALITY_REVIEW_03_20261130.md)：五筆、22 階段；累計15/36 正文重建（本批 PR 建立後）。保留 stage ID、順序、正式引用，新增15頁閱讀驗收待 CI。
