@@ -173009,44 +173009,57 @@
       "entityType": "workflow",
       "title": "多 Agent 平行開發 Stack",
       "goal": "把任務分工、Agent 角色、隔離工作區與模型 routing 組成可管理的平行開發流程。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "多個 Agent 同時修改專案時，任務重疊、過期基準、工作區衝突與未整合的測試結果容易造成錯誤交付。",
+      "solutionStrategy": "先固定任務與所有權，再選擇已核准的執行環境及模型；僅將可獨立的工作平行化，以整合後版本及可回查證據決定完成。工具組合與替換條件見既有 Combination。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Define Agent Roles",
-          "purpose": "Agency Agents：定義專家角色與交付規則",
+          "purpose": "輸入核准需求、repo 基準 SHA、可修改範圍與驗收標準，拆成有 owner、依賴、交付物及停止條件的任務卡；Agency Agents 為角色規則候選。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "任務卡與依賴清單",
+            "角色／路徑／核准範圍表"
+          ],
+          "gate": "所有任務有唯一 owner、明確 DoD；重疊路徑或依賴未解決時先序列化，不派發。"
         },
         {
           "id": "stage-2",
           "title": "Route Models & Fallbacks",
-          "purpose": "OmniRoute：模型／provider routing 與 fallback",
+          "purpose": "依任務卡核對模型能力、Host 支援、quota、資料外送與成本上限；OmniRoute 為路由候選，列主模型、備援及不允許的操作。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "模型能力與成本預算表",
+            "備援及停止條件"
+          ],
+          "gate": "模型與工具能力須經確認；未知配額、未核准外送或備援權限不同時停止，不自動切換。"
         },
         {
           "id": "stage-3",
           "title": "Run Parallel Agents",
-          "purpose": "Orca：每個 Agent 使用獨立 worktree 平行執行",
+          "purpose": "以同一核准基準建立獨立工作區，Orca 為候選；記 worker、worktree、branch、任務狀態及回收責任，按依賴派工。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "工作區及 worker 對照表",
+            "派工／停止／回收紀錄"
+          ],
+          "gate": "確認工作區及分支對應正確，無重疊寫入；取消、逾時或程序退出須回查狀態後才重新派發。worktree 不是安全沙箱。"
         },
         {
           "id": "stage-4",
           "title": "Implement & Verify",
-          "purpose": "Codex：實際 coding / review / verification",
+          "purpose": "Codex 或核准 Host 依任務卡實作、測試及提交；獨立覆核 diff，在整合 commit 重跑回歸並保存結果。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "各任務 diff 與驗收證據",
+            "整合 commit 與回歸報告",
+            "未完成／衝突／回復清單"
+          ],
+          "gate": "整合版本須符合全部必要 DoD；有衝突、失敗或缺證即回修，不用各分支 PASS 代替整合驗收。"
         }
       ],
       "combinationRefs": [
@@ -173084,6 +173097,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+        },
+        "tagReview": {
+          "decision": "all-mapped",
+          "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：lease-based-agent-task-coordination、agent-runtime-harness、quality-gates-verification；原正式引用保留，不新增 Graph Edge。"
+        },
+        "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+        }
       }
     },
     {
@@ -173868,44 +173925,57 @@
       "entityType": "workflow",
       "title": "大型 Codebase Agent Context Stack",
       "goal": "讓 coding agent 在大型專案中少重讀、少塞無關內容，又保有結構理解與持續記憶。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "大型 Repo 中符號關係、檔案內容及 CLI 證據分散且可能不同步，容易以舊索引或局部摘要推斷目前程式行為。",
+      "solutionStrategy": "以固定 Git 版本為主軸建立最小讀取範圍，利用圖譜定位再核對原始碼，以完整日誌及實際測試驗證修改；索引僅供候選定位。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Scope Code Context",
-          "purpose": "Graft：縮小結構化 code view",
+          "purpose": "輸入任務、repo 根目錄、commit、允許路徑與測試入口，使用 scoped read（Graft 候選）建立符號及檔案定位。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "repo／commit／path／symbol 範圍表",
+            "原文讀取 receipt 及未覆蓋清單"
+          ],
+          "gate": "確認工作區與版本；讀取超出權限、路徑不符或原文缺失時停止或回查，不用過期摘要。"
         },
         {
           "id": "stage-2",
           "title": "Recall Codebase Knowledge",
-          "purpose": "Codebase Memory MCP：保留 code graph / memory",
+          "purpose": "以 Codebase Memory MCP 候選查詢索引、符號依賴與變更影響，逐項對照當前 commit 原始碼及索引狀態。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "符號／依賴候選及原文證據",
+            "索引版本、狀態及缺漏清單"
+          ],
+          "gate": "queued/running 不視為索引完成；不支援語言、缺符號或過期時改用原文／靜態分析；圖譜不證實 runtime。"
         },
         {
           "id": "stage-3",
           "title": "Compress CLI Output",
-          "purpose": "RTK：壓縮高噪音 CLI output",
+          "purpose": "執行必要唯讀命令及測試，RTK 可候選精簡輸出；保存命令、工作目錄、退出碼、完整 stdout/stderr 與摘要映射。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "原始 CLI 日誌與精簡對照",
+            "失敗斷言及待查路徑"
+          ],
+          "gate": "摘要可定位原始證據；錯誤、截斷或退出碼不一致時回讀全文。"
         },
         {
           "id": "stage-4",
           "title": "Implement & Verify",
-          "purpose": "Codex：執行修改與驗證",
+          "purpose": "在已確認範圍內由 Codex 或核准 Host 修改；針對依賴、例外與回歸執行實際測試，再核對新 commit 及索引更新。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "diff、commit 與測試報告",
+            "影響範圍／未驗 runtime 清單",
+            "更新索引或失效紀錄"
+          ],
+          "gate": "必要測試與版本核對通過才採用；索引過期標失效，未驗部署或跨層行為保留未知。"
         }
       ],
       "combinationRefs": [
@@ -173946,6 +174016,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：codebase-knowledge-graph、context-governance、evidence-backed-agent-investigation；原正式引用保留，不新增 Graph Edge。"
+        },
+        "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+        }
       }
     },
     {
@@ -173954,44 +174068,57 @@
       "entityType": "workflow",
       "title": "低成本 Coding Agent Stack",
       "goal": "降低 coding agent 的模型與 context 成本，同時保留 fallback 與可用性。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "模型選擇、重複讀取程式碼及大量命令輸出會增加成本，但降價或縮短輸入也可能損害正確性並導致更多返工。",
+      "solutionStrategy": "固定可重現的任務集與品質基線，依序控制模型選型、讀取範圍及命令輸出；最後以同任務實際費用、延遲與驗收結果比較，不預設節省。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Route Cost-aware Models",
-          "purpose": "OmniRoute：優先路由到低成本／免費模型並處理 quota fallback",
+          "purpose": "輸入代表性 coding 任務、基準模型、版本、驗收標準及成本限制；OmniRoute 為候選，核對模型工具能力、quota、價格及備援。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "固定任務與 baseline 設定",
+            "候選路由及預算／fallback 表"
+          ],
+          "gate": "候選須可處理相同任務與工具，價格及授權未確認不宣稱免費；超預算或備援不可用則停止。"
         },
         {
           "id": "stage-2",
           "title": "Reduce Code Context",
-          "purpose": "Graft：避免把整份大型程式碼塞入 context",
+          "purpose": "依任務與 repo SHA 列必要檔案、符號、相關測試及讀取範圍；Graft 為 scoped view 候選，保留原文回查位置。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "Context 讀取清單與來源定位",
+            "讀取量／截斷／缺失紀錄"
+          ],
+          "gate": "摘要與 outline 不得省略錯誤路徑、限制或關鍵程式碼；缺失時回讀原文，不依摘要猜測。"
         },
         {
           "id": "stage-3",
           "title": "Compress Shell Output",
-          "purpose": "RTK：壓縮 shell output",
+          "purpose": "對 lint、test、git 等命令使用核准的輸出過濾方式（RTK 候選），保留完整原始 stdout/stderr、退出碼及版本。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "原始命令紀錄及精簡輸出",
+            "過濾前後量測與失敗斷言對照"
+          ],
+          "gate": "精簡結果可回查原文且不隱藏錯誤、退出碼或必要證據；不符時改用完整輸出。"
         },
         {
           "id": "stage-4",
           "title": "Execute Coding Task",
-          "purpose": "Codex / coding agent：執行實際任務",
+          "purpose": "使用 Codex 或核准 coding Host 執行相同任務集，保存 diff、測試、模型實際帳單、重試、延遲及人工作業量。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "可重現 baseline／candidate 結果",
+            "費用、品質、重試與延遲比較",
+            "採用或回復決策"
+          ],
+          "gate": "必要品質不得退化；只有實測同口徑成本才可宣稱節省，缺帳單或失敗結果標未證，保留基準方案。"
         }
       ],
       "combinationRefs": [
@@ -174032,6 +174159,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：capability-cost-routing、context-governance、progressive-context-recall；原正式引用保留，不新增 Graph Edge。"
+        },
+        "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+        }
       }
     },
     {
@@ -174040,49 +174211,62 @@
       "entityType": "workflow",
       "title": "Cross-Agent Continuity Stack",
       "goal": "讓 Claude Code、Codex、OpenCode 等不同 coding agents 可以自由切換，仍保留 project memory、handoff、模型 routing 與平行執行能力，不需要人類手動搬 context。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "切換 Agent、機器或 Session 後，工作目錄、權限、決策、尚未完成的任務與有效證據可能不同步，模型備援無法自行解決狀態交接。",
+      "solutionStrategy": "維護有版本的專案狀態及工作區識別，先回查當前有效交接才接手，再於收尾更新並由接收者確認；工具、模型及權限分別核對，不承諾全自動跨 Host 接續。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Capture Shared Memory",
-          "purpose": "ai-memory：自動 capture 工作脈絡並建立跨 Agent / 跨機器的 shared project memory",
+          "purpose": "從核准 repo、當前任務、決策、改動、失敗與實測證據建立最小共享記憶；ai-memory 為 capture/recall 候選，跨機同步另驗。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "版本化專案記憶與來源索引",
+            "任務／決策／失敗／證據清單"
+          ],
+          "gate": "原文可回查且記憶與當前 commit 對應；敏感資料不得未經核准外送，過期或衝突標記待解。"
         },
         {
           "id": "stage-2",
           "title": "Manage Agent Sessions",
-          "purpose": "Orca：管理多個 Agent session、worktree 與長時間執行狀態",
+          "purpose": "使用 Orca 或核准工作區管理方式列 Session、worktree、branch、owner、執行與副作用狀態；回查是否有未結束任務。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "Session／工作區／owner 清冊",
+            "執行中／未知副作用清單"
+          ],
+          "gate": "確認接手位置及所有權；未結束或未知外部操作先回查，避免重跑或覆寫。"
         },
         {
           "id": "stage-3",
           "title": "Route Model Providers",
-          "purpose": "OmniRoute：依成本、quota 與可用性切換模型 / provider",
+          "purpose": "按任務與核准預算選 Host/模型，OmniRoute 為模型路由候選；核對實際模型能力、quota、工具、資料政策與權限。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "Host／模型選擇及備援記錄",
+            "工具與權限差異表"
+          ],
+          "gate": "模型切換不代表 Session 或工具權限移轉；未確認接手 Host 的能力時保留人工處理或停止。"
         },
         {
           "id": "stage-4",
           "title": "Execute Agent Work",
-          "purpose": "Claude / Codex / OpenCode：依角色執行 implementation、analysis 或 review",
+          "purpose": "Claude、Codex、OpenCode 等僅為原記錄的 Host 選項；接手時依實際入口讀取最新交接、核對 repo SHA、任務範圍及未完成證據，再執行已核准 implementation／analysis／review。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "接收確認及基準版本",
+            "實際操作、diff 與測試紀錄",
+            "阻擋事項與接續位置"
+          ],
+          "gate": "接手者可說明目前目標、有效狀態與下一步；不相符先回查或請求核准，不依聊天摘要直接執行。"
         },
         {
           "id": "stage-5",
           "title": "Handoff Context",
-          "purpose": "在每次 session 收尾或切換 Agent 前，將目前目標、已完成工作、改動檔案、驗證證據、尚未解決問題及下一步寫入版本化交接文件（例如 handoff.md）。由對應 Agent 的實際入口指令／專案規則明確要求讀取，必要時用具權限的 hook 更新；下一 Agent 僅讀取與任務相關的最新狀態，不依賴聊天歷史。",
+          "purpose": "在 Session 收尾或切換前更新版本化 handoff.md 或等價文件，保存目標、已完成、改動檔案、證據、失敗嘗試、open questions 及下一步。以對應 Host 實際入口規則明確要求讀取；具權限的 hook 僅在確認事件時更新，保留封存索引並按需讀取。",
           "uses": [],
           "unresolvedUses": [],
           "outputs": [
@@ -174091,7 +174275,7 @@
             "verification evidence",
             "next-step checklist"
           ],
-          "gate": "交接記錄包含來源時間／目前 Git commit／實測狀態；更新成功後重讀確認，避免過期狀態覆蓋新進度或把舊 session 當成目前狀態。",
+          "gate": "交接含來源時間、目前 Git commit 與實測狀態；寫入後重讀，接收者核對有效版本，防止重複 hook 或舊狀態覆蓋；缺接收證據不得宣稱自動續作成功。",
           "legacyPurpose": "handoff：下一個 Agent 直接接續架構、失敗嘗試、open questions 與目前工作狀態"
         }
       ],
@@ -174133,6 +174317,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：cross-agent-memory-portability、file-first-memory-source-of-truth、long-running-agent-operations；原正式引用保留，不新增 Graph Edge。"
+        },
+        "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+        }
       }
     },
     {
@@ -175470,44 +175698,57 @@
       "entityType": "workflow",
       "title": "Long-running Agent Foundation Stack",
       "goal": "補齊長期運行 Agent 所需的三個基礎面：記憶可觀測、安全治理、以及可重現的歷史研究，讓 Agent 不只是會呼叫更多工具，而是能被檢查、被約束、被回溯。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "長時間執行的 Agent 可能累積錯誤記憶、忽略安全風險，或在歷史研究中混入當時不可得的資料。",
+      "solutionStrategy": "以任務風險與需求決定哪些治理檢查必須執行，將記憶、掃描及時點證據分開驗收，最後才確認 Runtime 整合與恢復；可不適用的階段須記理由。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Inspect Persistent Memory",
-          "purpose": "Memory Wiki：檢查 session history 與 Persistent Memory，確認 Agent 到底記得什麼",
+          "purpose": "輸入核准 profile、Session 範圍、記憶來源及版本，檢視持久記憶、來源與衝突。Hermes Memory Wiki 原庫已封存，遷移版待核對。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "記憶來源及 profile 清冊",
+            "過期／衝突／缺來源紀錄"
+          ],
+          "gate": "確認隔離與資料權限；未知記憶不得當權威，封存版不可視為現行相容，不能存取時記阻擋。"
         },
         {
           "id": "stage-2",
           "title": "Run Security Scans",
-          "purpose": "Snyk Plugin：在 code / dependency / container / IaC / SBOM 階段加入 security scan",
+          "purpose": "依目標 commit、核准路徑及風險選 code/dependency/container/IaC/SBOM 掃描；Snyk Plugin 為候選，先驗版本、掃描類型及資料外送政策。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "掃描範圍、版本及核准紀錄",
+            "實際 findings 與未覆蓋範圍"
+          ],
+          "gate": "必要掃描須有實際結果及人工裁決；未核准外送、重大未解風險或未知結果則停止，不以掃描完成證全面安全。"
         },
         {
           "id": "stage-3",
           "title": "Retrieve Point-in-time Evidence",
-          "purpose": "BackSearch：需要歷史研究或 backtest 時，以 as_of cutoff 取得當時可見的資料，避免未來資訊污染",
+          "purpose": "需要歷史研究時，以核准研究問題、as_of cutoff、來源及當時可得時間使用 BackSearch 候選檢索；保存原始版本及日期。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "時點查詢及來源清冊",
+            "截止條件與缺失／修訂紀錄"
+          ],
+          "gate": "核對資料當時可得，排除未來資訊；無法確認時保留未知；不適用時明列理由而非虛報通過。"
         },
         {
           "id": "stage-4",
           "title": "Integrate Hermes Runtime",
-          "purpose": "Hermes Agent：把這些能力放進同一個長期 Agent runtime / plugin workflow",
+          "purpose": "依前三階段結果確認 Hermes Agent 或其他核准 Runtime 的插件版本、schema、資料及工具權限，先用合成任務驗接入、取消、狀態恢復及失敗回查。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "Host／插件相容性與權限表",
+            "合成測試、恢復及停止證據",
+            "採用／阻擋與待驗限制"
+          ],
+          "gate": "必要安全、記憶及時間證據缺失或 Host 未實測，不得宣稱已整合；僅通過的範圍可採用，失敗回復或停用。"
         }
       ],
       "combinationRefs": [
@@ -175547,6 +175788,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：memory-observability、security-as-workflow-gate、point-in-time-retrieval、long-running-agent-operations；原正式引用保留，不新增 Graph Edge。"
+        },
+        "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+        }
       }
     },
     {
@@ -176768,62 +177053,82 @@
       "entityType": "workflow",
       "title": "Spec → Multi-Agent Delivery → Evidence QA Stack",
       "goal": "把需求釐清後的 Spec 轉成可平行執行的 Tickets，跨 Claude / Codex 分工實作與獨立審查，最後只用整合後版本與可追溯 evidence 判定是否完成。",
-      "problem": "",
-      "solutionStrategy": "",
+      "problem": "需求未確認就派工、任務所有權與依賴不明、以實作者自評或單一分支測試作為交付證據，會造成範圍偏移及整合回歸。",
+      "solutionStrategy": "以使用者核准 Spec 與驗收條件作為正式工作契約，拆票與隔離、實作及獨立覆核、整合 QA、交付證據依序放行。已授權的低風險工作可自行推進，新增重大範圍或權限須另核准。",
       "stages": [
         {
           "id": "stage-1",
           "title": "Confirm Spec & Acceptance",
-          "purpose": "Designer：需求釐清並產生 Spec，使用者在唯一正式確認點確認範圍與 acceptance criteria",
+          "purpose": "Designer 依使用者需求、現況及限制釐清問題，形成 Spec、非目標、驗收及風險；Matt skills 是方法候選，非已建立 Stage 映射。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "核准 Spec 與版本",
+            "Acceptance Criteria／非目標／權限表"
+          ],
+          "gate": "使用者確認範圍及驗收；重大未知、權限或不可逆決策未核准則不派工。"
         },
         {
           "id": "stage-2",
           "title": "Plan & Assign Tickets",
-          "purpose": "LoopAgentTeams：把 Spec 拆成具依賴關係的 Tickets，依角色／模型能力派給 Claude、Codex 或其他 Agent",
+          "purpose": "依 Spec 拆成有依賴、owner、允許路徑、基準 SHA、預期產物及 DoD 的 Tickets；LoopAgentTeams 為候選，依核准 Claude／Codex 等能力分配。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "Ticket 及依賴清單",
+            "owner、基準版本與驗收對照"
+          ],
+          "gate": "每張票可獨立驗收且不超範圍；相依或重疊票先協調，不重複派工。"
         },
         {
           "id": "stage-3",
           "title": "Isolate Parallel Work",
-          "purpose": "Worktree / HCOM：平行工作使用隔離工作區；需要跨 client 時透過 HCOM 協作與交接",
+          "purpose": "按可平行的 Tickets 建立隔離工作區、branch 及交接規則；Git worktree／HCOM 仍為候選，跨 client 需驗實際接口。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "工作區與 Ticket 對照",
+            "交接、鎖定及停止／回收規則"
+          ],
+          "gate": "每個工作區基準與 owner 可核對；無衝突寫入；worktree 與角色規則不構成資安隔離。"
         },
         {
           "id": "stage-4",
           "title": "Implement & Independently Review",
-          "purpose": "Implementer + Independent Review：每張 Ticket 實作、測試並接受獨立 Code Review，不把實作者自我判定視為驗收",
+          "purpose": "Implementer 依票實作與測試；Codex 或其他核准 Host 可參與，獨立 reviewer 依 Spec 核對 diff、例外、測試及風險。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "Ticket diff／commit 與測試證據",
+            "獨立審查結果及修正紀錄"
+          ],
+          "gate": "審查與實作者自評分開；必要 findings 解決或經適當核准，缺證或超範圍回修。"
         },
         {
           "id": "stage-5",
           "title": "Integrate & Run QA",
-          "purpose": "Integration + QA：在整合後版本依需求與實際實作路徑建立測試清單，記錄 PASS / FAIL / UNPROVEN / NOT_EXECUTED",
+          "purpose": "按依賴整合至固定 commit，從需求及實際行為建立 QA 清單，執行 integration/regression 及必要 UI／資料回讀。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "整合 commit",
+            "需求到測試及證據對照",
+            "PASS／FAIL／UNPROVEN／NOT_EXECUTED 清單"
+          ],
+          "gate": "僅依整合版本判斷；必要驗收失敗、缺證或未執行則不放行；修正後重跑受影響及回歸測試。"
         },
         {
           "id": "stage-6",
           "title": "Deliver with Evidence",
-          "purpose": "Delivery：只在 Git commit、實際測試與有效 evidence 支持時宣告完成；超出已確認授權範圍才回到使用者決策",
+          "purpose": "交付有效 Git 版本、diff、實際證據、風險、未完成及回復方案；在既有核准內完成低風險後續，超出授權回到使用者決策。",
           "uses": [],
           "unresolvedUses": [],
-          "outputs": [],
-          "gate": ""
+          "outputs": [
+            "交付清單與證據連結",
+            "部署／回復與未驗限制",
+            "下一步及待核准事項"
+          ],
+          "gate": "所有必要 Gate 通過且證據對應交付 commit 才宣告完成；部署及外部效果分開驗證，不以 CI 代替正式上線。"
         }
       ],
       "combinationRefs": [
@@ -176867,6 +177172,50 @@
         ],
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
+      },
+      "intakeReview": {
+        "policyVersion": "1.0",
+        "sourceStatus": "partial",
+        "sourceEvidenceFields": [
+          "combinationRefs"
+        ],
+        "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+        "dedupeReview": {
+          "decision": "update",
+          "checkedFields": [
+            "id",
+            "title",
+            "goal",
+            "problem",
+            "solutionStrategy",
+            "stages",
+            "combinationRefs"
+          ],
+          "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+        },
+        "tagReview": {
+          "decision": "retain-unmapped",
+          "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+        },
+        "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+        "readingSpec": {
+          "id": "standard",
+          "status": "applied",
+          "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+        },
+        "capabilityReview": {
+          "decision": "none",
+          "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+        },
+        "conceptReview": {
+          "decision": "candidate",
+          "reason": "相關既有原理候選：reusable-agent-skills、lease-based-agent-task-coordination、quality-gates-verification、heterogeneous-model-review；原正式引用保留，不新增 Graph Edge。"
+        },
+        "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+        "verification": {
+          "status": "not-tested",
+          "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+        }
       }
     },
     {
