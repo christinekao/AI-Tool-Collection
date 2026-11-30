@@ -252,7 +252,7 @@ function renderKnowledge(){
   block+=knowledgeSection(heading,diagramView&&heading==='解決方法'?diagramView.methods:value);
   if(diagramView&&heading==='概念定義')block+=diagramView.html;
  }
- if(node.type==='workflow')block+=renderWorkflowStages(rec);
+ if(node.type==='workflow'){block+=renderWorkflowStages(rec);block+=globalThis.WorkflowReading?.render(rec,KG.catalog,KG.workflowReview,globalThis.WorkflowReview,'knowledge')||'';}
  if(node.type==='combination')block+=knowledgeSection('組合成員（無固定順序）',rec.members);
  if(node.type==='prompt'&&typeof rec.prompt==='string'&&rec.prompt.trim())
   block+='<section class="kg-reading-section"><div class="kg-copy-head"><h3>完整 Prompt（保留收藏原文）</h3><button type="button" class="kg-copy" data-copy-prompt>複製 Prompt</button></div><pre class="kg-prompt-source">'+esc(rec.prompt)+'</pre></section>';
@@ -362,12 +362,12 @@ async function init(){
  if(oldRetry)oldRetry.disabled=true;
  $('#kg-count').textContent='讀取知識資料中…';
  try{
-  const [data,catalog]=await Promise.all([
+  const [data,catalog,,workflowReview]=await Promise.all([
    fetchKnowledgeJson('knowledge-graph-v1.json'),
    fetchKnowledgeJson('catalog-v2.json'),
-   globalThis.KnowledgeDiagrams?.load()
+   globalThis.KnowledgeDiagrams?.load(),globalThis.WorkflowReading?.load()
   ]);
-  setData(data);KG.catalog=catalog;
+  setData(data);KG.catalog=catalog;KG.workflowReview=workflowReview;
   KG.recordIndex=WorkflowEngine.indexCatalog(catalog);
   if(!KG.didBind){bind();KG.didBind=true}
   renderFilters();renderExamples();render();

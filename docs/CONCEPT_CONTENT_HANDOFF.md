@@ -1,3 +1,9 @@
+# 全庫整合審查 03｜閱讀試點（2026-11-30）
+
+- [試點報告](LIBRARY_INTEGRATION_REVIEW_03_20261130.md)：三個 Workflow 三入口唯讀實作選型區；原始資料及正式關聯不變，Audit06 review-only、零成員、缺審查 fail-closed；CI 與真人閱讀待驗。
+
+---
+
 # 全庫整合審查 02（2026-11-30）
 
 - [跨層語意去重與責任矩陣](LIBRARY_INTEGRATION_REVIEW_02_20261130.md)：最終 #189 main CI、Live、Catalog、Pages 全 PASS；#191 docs-only 已合併。逐對讀17 Combination／17 Workflow（58成員、81階段）及8 Concept，保留全部 ID，無直接刪除或遷移建議。
