@@ -17,14 +17,31 @@ test('Audit is read-only, complete and never equates duplicate signals with dele
 
 test('Rationale, composition, reuse and stage evidence are distinct decision fields',()=>{
  const result=auditKnowledgeRelations(original);
- assert.equal(result.summary.withoutRationale,14);
- assert.equal(result.summary.withRationaleButFewerThanTwoMembers,3);
- assert.equal(result.summary.withRationaleAndMultipleMembers,0);
- assert.equal(result.summary.withoutRecordedCrossWorkflowReuse,17);
- assert.equal(result.summary.withoutAlternatives,17);
- assert.equal(result.summary.independentWorkflows,19);
+ // The historical empty-rationale count is a baseline, not an invariant.
+ const reviewed=original.combinations.filter(c=>c.intakeReview?.readingSpec?.id==='standard'&&c.intakeReview?.dedupeReview?.decision==='update');
+ const legacy=new Set(['goal-build-evidence-learning-loop','local-pii-ai-processing-loop','voice-publish-evidence-social-content-loop']);
+ const expected=new Set([...legacy,...reviewed.map(c=>c.id)]);
  const withRationale=result.pairs.filter(p=>p.rationalePresent).map(p=>p.id).sort();
- assert.deepEqual(withRationale,['goal-build-evidence-learning-loop','local-pii-ai-processing-loop','voice-publish-evidence-social-content-loop']);
+ assert.deepEqual(withRationale,[...expected].sort());
+ assert.equal(result.summary.withoutRationale,17-expected.size);
+ for(const c of reviewed){
+  assert.ok(c.problem?.trim()&&c.rationale?.trim(),c.id+' requires independent problem and composition rationale');
+  assert.ok(Array.isArray(c.alternatives)&&c.alternatives.length>0,c.id+' requires recorded conditional alternatives');
+  assert.equal(c.intakeReview.verification.status,'not-tested',c.id+' must not claim external integration');
+ }
+ const expectedFew=original.combinations.filter(c=>expected.has(c.id)&&(c.members||[]).length<2).length;
+ assert.equal(result.summary.withRationaleButFewerThanTwoMembers,expectedFew);
+ assert.equal(result.summary.withRationaleAndMultipleMembers,expected.size-expectedFew);
+ assert.equal(result.summary.withoutRecordedCrossWorkflowReuse,17);
+ assert.equal(result.summary.withoutAlternatives,17-reviewed.length);
+ assert.equal(result.summary.independentWorkflows,19);
+ // Negative fixture: a missing rationale/alternatives must be reported even for a reviewed record.
+ const fixture=structuredClone(original);
+ const target=fixture.combinations.find(c=>c.id==='agent-stack');
+ target.rationale='';target.alternatives=[];
+ const missing=auditKnowledgeRelations(fixture).pairs.find(p=>p.id===target.id);
+ assert.ok(missing.reviewFlags.includes('missing-composition-rationale'));
+ assert.ok(missing.reviewFlags.includes('no-recorded-alternatives'));
  assert.ok(result.pairs.find(p=>p.id==='cross-agent-continuity-stack').stagesWithOutputs>0);
 });
 
