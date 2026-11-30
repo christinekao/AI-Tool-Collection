@@ -4,62 +4,82 @@
   "entityType": "workflow",
   "title": "Spec → Multi-Agent Delivery → Evidence QA Stack",
   "goal": "把需求釐清後的 Spec 轉成可平行執行的 Tickets，跨 Claude / Codex 分工實作與獨立審查，最後只用整合後版本與可追溯 evidence 判定是否完成。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "需求未確認就派工、任務所有權與依賴不明、以實作者自評或單一分支測試作為交付證據，會造成範圍偏移及整合回歸。",
+  "solutionStrategy": "以使用者核准 Spec 與驗收條件作為正式工作契約，拆票與隔離、實作及獨立覆核、整合 QA、交付證據依序放行。已授權的低風險工作可自行推進，新增重大範圍或權限須另核准。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Confirm Spec & Acceptance",
-      "purpose": "Designer：需求釐清並產生 Spec，使用者在唯一正式確認點確認範圍與 acceptance criteria",
+      "purpose": "Designer 依使用者需求、現況及限制釐清問題，形成 Spec、非目標、驗收及風險；Matt skills 是方法候選，非已建立 Stage 映射。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "核准 Spec 與版本",
+        "Acceptance Criteria／非目標／權限表"
+      ],
+      "gate": "使用者確認範圍及驗收；重大未知、權限或不可逆決策未核准則不派工。"
     },
     {
       "id": "stage-2",
       "title": "Plan & Assign Tickets",
-      "purpose": "LoopAgentTeams：把 Spec 拆成具依賴關係的 Tickets，依角色／模型能力派給 Claude、Codex 或其他 Agent",
+      "purpose": "依 Spec 拆成有依賴、owner、允許路徑、基準 SHA、預期產物及 DoD 的 Tickets；LoopAgentTeams 為候選，依核准 Claude／Codex 等能力分配。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "Ticket 及依賴清單",
+        "owner、基準版本與驗收對照"
+      ],
+      "gate": "每張票可獨立驗收且不超範圍；相依或重疊票先協調，不重複派工。"
     },
     {
       "id": "stage-3",
       "title": "Isolate Parallel Work",
-      "purpose": "Worktree / HCOM：平行工作使用隔離工作區；需要跨 client 時透過 HCOM 協作與交接",
+      "purpose": "按可平行的 Tickets 建立隔離工作區、branch 及交接規則；Git worktree／HCOM 仍為候選，跨 client 需驗實際接口。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "工作區與 Ticket 對照",
+        "交接、鎖定及停止／回收規則"
+      ],
+      "gate": "每個工作區基準與 owner 可核對；無衝突寫入；worktree 與角色規則不構成資安隔離。"
     },
     {
       "id": "stage-4",
       "title": "Implement & Independently Review",
-      "purpose": "Implementer + Independent Review：每張 Ticket 實作、測試並接受獨立 Code Review，不把實作者自我判定視為驗收",
+      "purpose": "Implementer 依票實作與測試；Codex 或其他核准 Host 可參與，獨立 reviewer 依 Spec 核對 diff、例外、測試及風險。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "Ticket diff／commit 與測試證據",
+        "獨立審查結果及修正紀錄"
+      ],
+      "gate": "審查與實作者自評分開；必要 findings 解決或經適當核准，缺證或超範圍回修。"
     },
     {
       "id": "stage-5",
       "title": "Integrate & Run QA",
-      "purpose": "Integration + QA：在整合後版本依需求與實際實作路徑建立測試清單，記錄 PASS / FAIL / UNPROVEN / NOT_EXECUTED",
+      "purpose": "按依賴整合至固定 commit，從需求及實際行為建立 QA 清單，執行 integration/regression 及必要 UI／資料回讀。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "整合 commit",
+        "需求到測試及證據對照",
+        "PASS／FAIL／UNPROVEN／NOT_EXECUTED 清單"
+      ],
+      "gate": "僅依整合版本判斷；必要驗收失敗、缺證或未執行則不放行；修正後重跑受影響及回歸測試。"
     },
     {
       "id": "stage-6",
       "title": "Deliver with Evidence",
-      "purpose": "Delivery：只在 Git commit、實際測試與有效 evidence 支持時宣告完成；超出已確認授權範圍才回到使用者決策",
+      "purpose": "交付有效 Git 版本、diff、實際證據、風險、未完成及回復方案；在既有核准內完成低風險後續，超出授權回到使用者決策。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "交付清單與證據連結",
+        "部署／回復與未驗限制",
+        "下一步及待核准事項"
+      ],
+      "gate": "所有必要 Gate 通過且證據對應交付 commit 才宣告完成；部署及外部效果分開驗證，不以 CI 代替正式上線。"
     }
   ],
   "combinationRefs": [
@@ -103,5 +123,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination、Audit06 階段候選及本庫已保存的局部 Resource 證據重構；實際 Host、版本、整合與執行尚未驗證。詳見第一批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段順序及身份，將工具名稱簡述轉為可執行的輸入、產物與驗收；工具相容性、替代條件由同名 Combination 承擔。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 與分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "使用既有 Workflow schema，purpose 表達輸入與執行，outputs 表達產物，gate 表達放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具及整合未實測，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：reusable-agent-skills、lease-based-agent-task-coordination、quality-gates-verification、heterogeneous-model-review；原正式引用保留，不新增 Graph Edge。"
+    },
+    "riskNotes": "未實測第三方 Runtime、工具互通、權限、成本或成果；未安裝工具、未執行外部操作或付費服務。各階段所列為規劃驗收，不是既有執行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議先於受控合成 Repo 逐階段驗收輸入、實際產物、失敗回查及放行條件，再核對 Host／工具實際版本與權限。本庫資料、CI 與正式站另驗，不代表外部執行。"
+    }
   }
 }

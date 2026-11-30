@@ -62,3 +62,14 @@ test('Broken explicit typed references fail independently of semantic review fla
  assert.ok(result.integrityErrors.some(x=>x.includes('never-existing-workflow')));
  assert.ok(result.integrityErrors.some(x=>x.includes('wrong-type')));
 });
+
+// Workflow reconstruction: reviewed stages must provide independent, nonempty contracts.
+test('Rebuilt workflows retain structured stage outputs and gates without claiming runtime proof',()=>{
+ const reviewed=original.workflows.filter(w=>w.intakeReview?.readingSpec?.id==='standard'&&w.intakeReview?.dedupeReview?.decision==='update');
+ for(const id of ["agent-stack","coding-agent-stack","codebase-agent-context-stack","cross-agent-continuity-stack","long-running-agent-foundation-stack","spec-multi-agent-delivery-evidence-qa-stack"])assert.ok(reviewed.some(w=>w.id===id),id+' missing reconstruction');
+ for(const w of reviewed){
+  assert.ok(w.problem?.trim()&&w.solutionStrategy?.trim(),w.id+' problem/strategy');
+  assert.equal(w.intakeReview.verification.status,'not-tested');
+  for(const s of w.stages){assert.ok(s.purpose?.trim()&&s.gate?.trim()&&Array.isArray(s.outputs)&&s.outputs.length>0&&s.outputs.every(x=>typeof x==='string'&&x.trim()),w.id+' '+s.id+' incomplete stage');}
+ }
+});
