@@ -16,7 +16,7 @@
 |---:|---|---|---|
 | 1 | `IMG_1227.PNG` | Pydantic AI | 既有 `pydantic-pydantic-ai` · [pydantic/pydantic-ai](https://github.com/pydantic/pydantic-ai/blob/main/README.md)（README 可讀） |
 | 2 | `IMG_1230.PNG` | OpenCodeReview | 候選待審 |
-| 3 | `IMG_1236.PNG` | τ²-Bench；Langfuse | 候選待審 · [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench/blob/main/README.md)（README 可讀） |
+| 3 | `IMG_1236.PNG` | τ²-Bench；Langfuse | [已建立 Resource](../data/resources/sierra-research-tau2-bench.json)，實作待核 · [sierra-research/tau2-bench](https://github.com/sierra-research/tau2-bench/blob/main/README.md)（README 可讀） |
 | 4 | `IMG_1237.PNG` | Prepare Interview Pack | 候選待審 · [qinkio/prepare-interview-pack](https://github.com/qinkio/prepare-interview-pack/blob/main/README.md)（README 可讀） |
 | 5 | `IMG_1245.PNG` | Hypit | 候選待審 · [hypit-ai/hypit](https://github.com/hypit-ai/hypit/blob/main/README.md)（README 可讀） |
 | 6 | `IMG_1248.PNG` | OpenArch | 候選待審 |
@@ -34,14 +34,14 @@
 | 18 | `IMG_7566.PNG` | Herd Desktop；Herd Gallery | 候選待審 |
 | 19 | `IMG_7594.PNG` | Codex Plugin for Claude Code | 候選待審 · [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc/blob/main/README.md)（README 可讀） |
 | 20 | `IMG_7603.PNG` | Claude 專案接手與 Repo 研究筆記 | 候選待審 |
-| 21 | `IMG_7617.PNG` | Mografy | 候選待審 · [mografy/mografy](https://github.com/mografy/mografy/blob/main/README.md)（README 可讀） |
+| 21 | `IMG_7617.PNG` | Mografy | [已建立 Resource](../data/resources/mografy.json)，實作待核 · [mografy/mografy](https://github.com/mografy/mografy/blob/main/README.md)（README 可讀） |
 | 22 | `IMG_7640.PNG` | Harness Relay | 既有 `agentic-system-lab-harness-relay` · [候選來源](https://agentic-system-lab.github.io/harness-relay/) |
-| 23 | `IMG_7653.PNG` | RSSHub | 候選待審 · [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub/blob/master/README.md)（README 可讀） |
+| 23 | `IMG_7653.PNG` | RSSHub | [已建立 Resource](../data/resources/rsshub.json)，實作待核 · [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub/blob/master/README.md)（README 可讀） |
 | 24 | `IMG_7654.PNG` | AI 姿勢參考圖庫 | 候選待審 · [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh/blob/main/README.md)（README 可讀） |
 | 25 | `IMG_7655.PNG` | Kestra | 候選待審 · [kestra-io/kestra](https://github.com/kestra-io/kestra/blob/develop/README.md)（README 可讀） |
 | 26 | `IMG_7657.PNG` | Helicone | 候選待審 · [Helicone/helicone](https://github.com/Helicone/helicone/blob/main/README.md)（README 可讀） |
 | 27 | `IMG_7659.PNG` | Portkey AI Gateway | 候選待審 · [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway/blob/main/README.md)（README 可讀） |
-| 28 | `IMG_7660.PNG` | Dagster | 候選待審 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） |
+| 28 | `IMG_7660.PNG` | Dagster | [已建立 Resource](../data/resources/dagster.json)，實作待核 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） |
 | 29 | `IMG_7672.PNG` | Agentic Awesome Skills | 候選待審 |
 | 30 | `IMG_7674.PNG` | AstrBot | 候選待審 · [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot/blob/master/README.md)（README 可讀） |
 | 31 | `IMG_7684.PNG` | Editkin | 既有 `hao0321-editkin` · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
