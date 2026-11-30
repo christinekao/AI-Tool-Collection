@@ -4,44 +4,56 @@
   "entityType": "workflow",
   "title": "Agentic Video Production Stack",
   "goal": "把腳本、素材、剪輯與後製變成可由 Agent 編排的端到端影片工作流。",
-  "problem": "",
-  "solutionStrategy": "",
+  "problem": "腳本、付費素材工作、轉錄與剪輯工程缺乏一致版本及時間碼時，容易重複付費、誤刪字幕、無法匯入或交付不可播放的成片。",
+  "solutionStrategy": "以版本化腳本、素材 manifest、費用回執及時間碼管理媒體相依；分階段驗收素材、轉錄、剪輯工程及最終輸出，不推定工具可直接往返。",
   "stages": [
     {
       "id": "stage-1",
       "title": "Orchestrate Video Production",
-      "purpose": "OpenMontage：research / script / media / edit / review / render orchestration",
+      "purpose": "以影片目的、腳本、受眾、交付格式、預算和素材權利建立分鏡及工作相依；OpenMontage 為編排候選。付費或外送前核准報價及資料範圍。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "腳本／分鏡版本及素材 manifest",
+        "預算、工作 ID、狀態及回執"
+      ],
+      "gate": "每項媒體任務有來源、權利與成本上限；逾時或未知狀態先回查，不重送付費工作。"
     },
     {
       "id": "stage-2",
       "title": "Design B-roll Concepts",
-      "purpose": "gbro-collage-broll：腳本拆 B-roll / collage 概念",
+      "purpose": "從核准腳本拆分 B-roll／collage 概念、鏡頭長度、畫面連續性與素材規格；gbro-collage-broll 為候選，可用自有素材替代。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "鏡頭清單及素材 ID／URI",
+        "首尾影格、時長、採用版本與權利紀錄"
+      ],
+      "gate": "素材可取得且與分鏡對應；缺權利、錯誤尺寸或未完成生成不得進入剪輯，保留替代方案。"
     },
     {
       "id": "stage-3",
       "title": "Validate Transcription",
-      "purpose": "Whisper Guard：語音轉錄品質防護",
+      "purpose": "以既有轉錄、原始音訊及時間碼為輸入，Whisper Guard 為靜音與重複規則候選而非完整轉錄器；人工複查疑似誤刪、專名與時間對齊。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "原始與修訂後轉錄",
+        "時間碼字幕及差異／人工覆核紀錄"
+      ],
+      "gate": "重要語句與時間碼可回查；未解誤刪或字幕偏移須修正，原始轉錄不得覆蓋。"
     },
     {
       "id": "stage-4",
       "title": "Polish & Deliver Video",
-      "purpose": "DaVinci Resolve：人工精修、調色、音訊與最終輸出",
+      "purpose": "以核准素材、剪輯清單及字幕組裝 NLE 工程；DaVinci Resolve 為候選，先驗交換格式、版本與 codec，再人工精修、調色、混音及渲染。",
       "uses": [],
       "unresolvedUses": [],
-      "outputs": [],
-      "gate": ""
+      "outputs": [
+        "可重開的剪輯工程或已驗交換檔",
+        "成片、字幕、輸出規格與播放驗收紀錄"
+      ],
+      "gate": "重開工程並確認素材連結、字幕同步、音畫、幀率及成片播放；未核准素材或不相容格式阻擋交付，不宣稱自動匯入。"
     }
   ],
   "combinationRefs": [
@@ -78,5 +90,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "combinationRefs"
+    ],
+    "sourceGap": "依原階段、同名已重建 Combination 及 Audit06 階段候選重構；沿用前次已保存局部來源審查，未重新實測產品、版本或整合。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "combinationRefs"
+      ],
+      "reason": "保留原有階段身份、順序與正式引用，將工具摘要改成執行、產物與驗收，不複製 Combination 契約。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "保留既有 Tags，不增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途與分類證據；本輪僅完善執行階段、產物與驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用原 schema，以 purpose 說明輸入及執行，以 outputs、gate 記錄可回查產物與停止條件。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "候選工具未實測，不新增 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關既有原理候選：agentic-media-pipeline、editable-agentic-timeline、quality-gates-verification；不新增正式引用。"
+    },
+    "riskNotes": "第三方工具、費用、格式、權限、實際渲染及交付未實測；此為規劃驗收而非運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "先以自有或合成測試素材逐階段驗證正常、異常、回復及最終交付；本庫 CI 與正式站另驗。"
+    }
   }
 }
