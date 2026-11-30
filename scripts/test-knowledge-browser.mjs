@@ -78,13 +78,13 @@ try{
  await send('Page.enable');await send('Runtime.enable');
  const evaluate=async expression=>{
   const obj=await send('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
-  if(obj.exceptionDetails)throw Error('Browser evaluate failed: '+obj.exceptionDetails.text);
+  if(obj.exceptionDetails)throw Error('Browser evaluate failed: '+(obj.exceptionDetails.exception?.description||obj.exceptionDetails.text)+'; expression='+expression);
   return obj.result?.value;
  };
  async function waitFor(expr,description){
   let value;
   for(let i=0;i<90;i++){
-   value=await evaluate(expr);
+   try{value=await evaluate(expr);}catch(error){throw new Error('Wait failed: '+description,{cause:error});}
    if(value)return value;
    await pause(110);
   }
@@ -305,7 +305,7 @@ try{
   const combo=JSON.parse(fs.readFileSync(path.join(root,'data/combinations',id+'.json'),'utf8'));
   for(const [entry,route] of [['index.html','#/combinations/'],['v2.html','#/combinations/'],['knowledge.html','#/node/combination/']]){
    await send('Page.navigate',{url:origin+'/'+entry+route+id});
-   await waitFor('document.body.innerText.includes('+JSON.stringify(combo.problem)+')','Combination problem '+entry+' '+id);
+   await waitFor('(document.body?.innerText||"").includes('+JSON.stringify(combo.problem)+')','Combination problem '+entry+' '+id);
    const read=await evaluate('document.body.innerText');
    assert.ok(read.includes(combo.rationale),entry+' '+id+' rationale missing');
    for(const option of combo.alternatives)assert.ok(read.includes(option),entry+' '+id+' alternative missing');
@@ -314,18 +314,18 @@ try{
  console.log('PASS: seventeen rebuilt Combination records show problem, rationale and alternatives in all three detail routes');
 
  // Rebuilt workflow reading: preserve each stage's purpose, outputs and gate in all detail routes.
- for(const id of ["agent-stack","coding-agent-stack","codebase-agent-context-stack","cross-agent-continuity-stack","long-running-agent-foundation-stack","spec-multi-agent-delivery-evidence-qa-stack","generative-ui-stack","ai-vector-asset-code-stack","reference-agent-implementation","agentic-video-production-stack","stack","web-research-agent-stack","local-pii-ai-processing-loop","system-1-system-2-agent-routing-stack","stateful-repository-agent-automation-stack","goal-build-evidence-learning-loop","voice-publish-evidence-social-content-loop"]){
+ for(const id of ["agent-stack","coding-agent-stack","codebase-agent-context-stack","cross-agent-continuity-stack","long-running-agent-foundation-stack","spec-multi-agent-delivery-evidence-qa-stack","generative-ui-stack","ai-vector-asset-code-stack","reference-agent-implementation","agentic-video-production-stack","stack","web-research-agent-stack","local-pii-ai-processing-loop","system-1-system-2-agent-routing-stack","stateful-repository-agent-automation-stack","goal-build-evidence-learning-loop","voice-publish-evidence-social-content-loop","ai-code-acceptance-review-testing-rollout-guide","audited-cross-harness-migration","chat-to-pythonanywhere-manual-vibe-coding-loop","diagram-to-code-error-handling-test-coverage-audit","dual-agent-website-handoff-and-verification","eval-gated-subagent-consolidation-workflow","evidence-backed-software-reconstruction"]){
   const flow=JSON.parse(fs.readFileSync(path.join(root,'data/workflows',id+'.json'),'utf8'));
   for(const [entry,route] of [['index.html','#/workflows/'],['v2.html','#/workflows/'],['knowledge.html','#/node/workflow/']]){
    await send('Page.navigate',{url:origin+'/'+entry+route+id});
-   await waitFor('document.body.innerText.includes('+JSON.stringify(flow.solutionStrategy)+')','Workflow strategy '+entry+' '+id);
+   await waitFor('(document.body?.innerText||"").includes('+JSON.stringify(flow.solutionStrategy)+')','Workflow strategy '+entry+' '+id);
    const read=await evaluate('document.body.innerText');
    for(const stage of flow.stages){
     for(const value of [stage.purpose,...stage.outputs,stage.gate])assert.ok(read.includes(value),entry+' '+id+' '+stage.id+' missing '+value);
    }
   }
  }
- console.log('PASS: seventeen rebuilt Workflow records show all stage purposes, outputs and gates across three detail routes');
+ console.log('PASS: twenty-four rebuilt Workflow records show all stage purposes, outputs and gates across three detail routes');
 
  // Knowledge source handoff must go to a separate Playground rather than embedding a builder.
  await send('Page.navigate',{url:origin+'/knowledge.html#/node/skill/frontend-design'});

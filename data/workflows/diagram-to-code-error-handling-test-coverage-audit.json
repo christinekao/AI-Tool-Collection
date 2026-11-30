@@ -4,27 +4,28 @@
   "entityType": "workflow",
   "title": "AI 協作｜Mermaid 流程圖 → 程式碼 → 錯誤處理測試驗證",
   "goal": "以實際程式與測試作為唯一證據，建立正常與異常處理流程圖並反向驗證流程實作、測試涵蓋及缺口，交付可供後續修補的 Read-only Review。",
-  "problem": "只畫正常流程會漏掉 Timeout、Empty Response、Retry、Failure；只憑 AI 產出的流程圖容易假設不存在的分支；只看測試檔名稱又可能誤判已覆蓋。",
-  "solutionStrategy": "逐步閱讀指定範圍程式碼，產出 Happy Path 與 Error Path Mermaid 圖，再建 Code Mapping 與 Test Coverage Matrix，將確定缺少與無證據的項目分開做 Gap Analysis。過程完全不改動程式，僅在必要時獨立取得使用者授權執行測試。",
+  "problem": "只畫正常流程會漏掉 Timeout、Empty Response、Retry、Failure；只憑 AI 產出的流程圖容易假設不存在的分支；只看測試檔名稱又可能誤判已覆蓋。 流程圖、靜態程式分支、測試存在與真實執行是不同證據層級。",
+  "solutionStrategy": "逐步閱讀指定範圍程式碼，產出 Happy Path 與 Error Path Mermaid 圖，再建 Code Mapping 與 Test Coverage Matrix，將確定缺少與無證據的項目分開做 Gap Analysis。過程完全不改動程式，僅在必要時獨立取得使用者授權執行測試。 採固定來源版本及逐節點證據矩陣，保留原五項交付與唯讀邊界；對沒有證據的分支不補畫成事實。",
   "stages": [
     {
       "id": "scope",
       "title": "Scope & Evidence Inventory",
-      "purpose": "明確界定執行入口、呼叫路徑、相關程式、測試與檢查範圍；列出無法讀取的檔案及證據限制",
+      "purpose": "明確界定執行入口、呼叫路徑、相關程式、測試與檢查範圍；列出無法讀取的檔案及證據限制。補充執行契約：固定 repo／commit、入口、函式範圍、授權與可讀性；記錄動態設定、外部依賴及不可見部分。",
       "uses": [],
       "unresolvedUses": [
         "Project source files",
         "Test suite"
       ],
       "outputs": [
-        "檢查範圍與來源清單"
+        "檢查範圍與來源清單",
+        "來源版本與唯讀範圍"
       ],
-      "gate": "不能在未讀取程式碼或資訊不足時憑空畫出實際流程；僅檢查使用者授權範圍"
+      "gate": "不能在未讀取程式碼或資訊不足時憑空畫出實際流程；僅檢查使用者授權範圍 補充：不得超範圍讀取或執行；未取得版本與來源先標記不確定。"
     },
     {
       "id": "happy-path",
       "title": "Trace Happy Path",
-      "purpose": "追蹤入口、資料處理、外部呼叫、成功回傳及完成條件，使用 Mermaid 畫出目前已觀察到的正常流程",
+      "purpose": "追蹤入口、資料處理、外部呼叫、成功回傳及完成條件，使用 Mermaid 畫出目前已觀察到的正常流程。補充執行契約：按已讀程式逐步追蹤輸入、條件、成功返回及持久化，為圖節點指定穩定 ID 與來源定位。",
       "uses": [
         {
           "type": "prompt",
@@ -33,57 +34,62 @@
       ],
       "unresolvedUses": [],
       "outputs": [
-        "Happy Path Diagram"
+        "Happy Path Diagram",
+        "節點 ID 與正常路徑來源對照"
       ],
-      "gate": "圖中每一步可追溯到程式碼；如有推測必須註明不確定"
+      "gate": "圖中每一步可追溯到程式碼；如有推測必須註明不確定 補充：Mermaid 語法能渲染；每個實線節點有實作證據，未驗行為不當作執行結果。"
     },
     {
       "id": "error-path",
       "title": "Trace Error Paths",
-      "purpose": "分析 Timeout、Empty Response、Retry 條件與上限、最終 Failure 的實際分支及錯誤結果；不存在或未查明的處理不得補造",
+      "purpose": "分析 Timeout、Empty Response、Retry 條件與上限、最終 Failure 的實際分支及錯誤結果；不存在或未查明的處理不得補造。補充執行契約：逐一核對 timeout、空回應、retry 上限、例外及最終失敗，包含外部呼叫、取消、清理與重複副作用；區分明確缺少與未能確認。",
       "uses": [],
       "unresolvedUses": [],
       "outputs": [
         "Error Flow Diagram",
-        "異常情境清單"
+        "異常情境清單",
+        "四種必要異常的逐項狀態與來源"
       ],
-      "gate": "對已實作／未實作／無法確認分開標示，無法證明的分支不可當作真實程式流程"
+      "gate": "對已實作／未實作／無法確認分開標示，無法證明的分支不可當作真實程式流程 補充：不得以一般最佳實務補造現有分支；動態配置未確認時標為未知。"
     },
     {
       "id": "code-mapping",
       "title": "Map Diagram to Source",
-      "purpose": "逐節點對照實際檔案、函式、條件判斷、例外處理與可定位行號，交叉檢查圖與程式是否一致",
+      "purpose": "逐節點對照實際檔案、函式、條件判斷、例外處理與可定位行號，交叉檢查圖與程式是否一致。補充執行契約：以同一 commit 為基準對照節點、檔案、函式、行號及條件；核對圖中每條邊與實際控制流。",
       "uses": [],
       "unresolvedUses": [],
       "outputs": [
-        "Code Mapping：節點、檔案、函式、位置、實作狀態與證據"
+        "Code Mapping：節點、檔案、函式、位置、實作狀態與證據",
+        "節點／邊／來源版本的交叉索引"
       ],
-      "gate": "不可虛構函式、路徑、行號或完成狀態"
+      "gate": "不可虛構函式、路徑、行號或完成狀態 補充：原文可回查；位置漂移需重定位，不使用不存在的行號。"
     },
     {
       "id": "tests",
       "title": "Map Tests and Assertions",
-      "purpose": "確認每種正常／異常情境的測試位置、設定、資料、斷言及實際是否執行，拆開區分存在與通過；未核准前不執行可能產生副作用的測試",
+      "purpose": "確認每種正常／異常情境的測試位置、設定、資料、斷言及實際是否執行，拆開區分存在與通過；未核准前不執行可能產生副作用的測試。補充執行契約：逐案核對 fixture、mock、觸發條件、斷言與 CI run／版本；依原 statusVocabulary 區分存在、覆蓋與 PASS／FAIL／NOT_EXECUTED／UNPROVEN。",
       "uses": [],
       "unresolvedUses": [
         "Project tests and CI results"
       ],
       "outputs": [
-        "Test Coverage Matrix：情境、測試檔、斷言、涵蓋狀態、執行結果、證據"
+        "Test Coverage Matrix：情境、測試檔、斷言、涵蓋狀態、執行結果、證據",
+        "斷言與執行證據索引、測試副作用清單"
       ],
-      "gate": "測試未執行或覆蓋不足時明確標示；不自動聲稱 PASS，且不得未經核准修改程式或外部環境"
+      "gate": "測試未執行或覆蓋不足時明確標示；不自動聲稱 PASS，且不得未經核准修改程式或外部環境 補充：無授權不執行有副作用測試；不以測試名稱或舊 CI 代表當前通過。"
     },
     {
       "id": "gaps",
       "title": "Gap Analysis & Read-only Review",
-      "purpose": "整理缺少的實作、缺少的測試及無法確認的證據，按影響及風險排序，提出最小修補與可驗證測試建議",
+      "purpose": "整理缺少的實作、缺少的測試及無法確認的證據，按影響及風險排序，提出最小修補與可驗證測試建議。補充執行契約：按實作缺口、測試缺口、證據不足三類排序；為每項提出最小修補及預期驗證，不修改任何程式。",
       "uses": [],
       "unresolvedUses": [],
       "outputs": [
         "Gap Analysis：風險／來源／實作缺口／測試缺口／建議／驗證方式",
-        "完整五項審查產出"
+        "完整五項審查產出",
+        "分級缺口與後續建議驗收清單"
       ],
-      "gate": "未執行修改、沒有實測的內容不可誤稱已修正或完成"
+      "gate": "未執行修改、沒有實測的內容不可誤稱已修正或完成 補充：確認唯讀範圍及五項交付齊全；未執行的建議不得標為修復。"
     }
   ],
   "acceptanceCriteria": [
@@ -231,5 +237,52 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source",
+      "promptRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow 與其正式引用、來源說明及本庫既有 Resource／Skill／Prompt 摘要補強；原始外部來源、實際工具版本、環境及執行結果未重新驗證。詳見第五批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "promptRefs",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 的原文，針對證據、權限、停止及回復條件增量補強，未與其他 Workflow 合併或重複原理。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host 及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行所述第三方工具、外部操作、付費模型、實際遷移或部署；不可將 Gate 視為外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議在獲授權隔離環境或自有合成專案中核對逐階段產物、停止／回復、權限及驗收證據；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

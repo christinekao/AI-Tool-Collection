@@ -13,9 +13,9 @@
     "drift",
     "security"
   ],
-  "problem": "Claude Code 與 Codex 的設定語意及檔案結構不同，直接複製會造成失效或秘密外洩。",
+  "problem": "Claude Code 與 Codex 的設定語意及檔案結構不同，直接複製會造成失效或秘密外洩。 同名欄位或 Skill 不一定具有相同語意，設定存在不代表 Host 已載入。",
   "goal": "安全建立 Codex harness 並持續追蹤兩端 drift。",
-  "solutionStrategy": "先盤點，再分類、確認、轉譯與驗證；只修改 Codex 端，secret 由使用者管理。",
+  "solutionStrategy": "先盤點，再分類、確認、轉譯與驗證；只修改 Codex 端，secret 由使用者管理。 使用唯讀盤點與遮罩差異，按核准範圍轉譯 Codex 設定並讀回、驗生效，保留 Claude 原樣與可回復基準。",
   "conceptRefs": [
     {
       "type": "concept",
@@ -34,7 +34,7 @@
     {
       "id": "inventory",
       "title": "Inventory",
-      "purpose": "盤點全域與專案 Claude／Codex 設定。",
+      "purpose": "盤點全域與專案 Claude／Codex 設定。。補充執行契約：以經授權的本機／專案路徑、Host 版本及既有配置為輸入，唯讀盤點檔名、作用域、設定來源與優先順序；只記秘密存在與管理方式，不讀出值。",
       "uses": [
         {
           "type": "skill",
@@ -42,13 +42,15 @@
         }
       ],
       "outputs": [
-        "inventory"
-      ]
+        "inventory",
+        "遮罩盤點、Host 版本、來源與基準雜湊"
+      ],
+      "gate": "路徑、作用域、權限及不可讀項已列明；未核准位置不讀，秘密不進報告。"
     },
     {
       "id": "classify",
       "title": "Classify drift and risk",
-      "purpose": "辨識低風險同步、高風險人工轉譯與使用者管理的秘密。",
+      "purpose": "辨識低風險同步、高風險人工轉譯與使用者管理的秘密。。補充執行契約：比對 Claude 與 Codex 的欄位語意、支援能力、指令、MCP／hooks 及優先順序；分可直接映射、需人工轉譯、無等價及秘密管理。",
       "uses": [
         {
           "type": "skill",
@@ -56,23 +58,26 @@
         }
       ],
       "outputs": [
-        "risk-classification"
-      ]
+        "risk-classification",
+        "逐項語意映射、風險及不支援清單"
+      ],
+      "gate": "每項有來源或未知標記，無等價能力不得默默改成寬鬆設定。"
     },
     {
       "id": "approve",
       "title": "Review and approve",
-      "purpose": "說明改動、檔案、風險與驗證計畫並取得確認。",
+      "purpose": "說明改動、檔案、風險與驗證計畫並取得確認。。補充執行契約：核准逐檔 diff、寫入範圍、備份、回復及驗證計畫，明確確認不修改 Claude 或移植秘密。",
       "uses": [],
       "outputs": [
-        "approved-plan"
+        "approved-plan",
+        "核准的版本化修改範圍與回復基準"
       ],
-      "gate": "未經確認不得修改 Codex 設定；不得複製 secret values。"
+      "gate": "未經確認不得修改 Codex 設定；不得複製 secret values。 補充：核准與現行版本綁定；設定變更或權限擴大須重新確認。"
     },
     {
       "id": "translate",
       "title": "Translate Codex-side settings",
-      "purpose": "只在 Codex 端套用經核准的設定。",
+      "purpose": "只在 Codex 端套用經核准的設定。。補充執行契約：依核准 mapping 在 Codex 端分批套用，保留原設定備份與 diff；用目標 Host 支援的格式，秘密由使用者自行設定。",
       "uses": [
         {
           "type": "skill",
@@ -80,13 +85,15 @@
         }
       ],
       "outputs": [
-        "codex-config"
-      ]
+        "codex-config",
+        "Codex 差異、備份與未轉譯項目"
+      ],
+      "gate": "僅修改核准路徑；讀回確認，失敗回復前版，Claude 基準不變。"
     },
     {
       "id": "validate",
       "title": "Validate and maintain",
-      "purpose": "驗證 Codex harness 語法並定期檢查 drift。",
+      "purpose": "驗證 Codex harness 語法並定期檢查 drift。。補充執行契約：檢查語法、有效設定與最小無副作用測試，確認實際載入、工具權限及不支援項；日後 drift 以同一方式先盤點再核准。",
       "uses": [
         {
           "type": "skill",
@@ -94,8 +101,10 @@
         }
       ],
       "outputs": [
-        "validation-report"
-      ]
+        "validation-report",
+        "語法／生效證據、漂移清單與回復結果"
+      ],
+      "gate": "語法通過不等於行為等價；未實測標記待驗，新的 drift 不自動覆寫。"
     }
   ],
   "classification": {
@@ -109,5 +118,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow 與其正式引用、來源說明及本庫既有 Resource／Skill／Prompt 摘要補強；原始外部來源、實際工具版本、環境及執行結果未重新驗證。詳見第五批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 的原文，針對證據、權限、停止及回復條件增量補強，未與其他 Workflow 合併或重複原理。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host 及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行所述第三方工具、外部操作、付費模型、實際遷移或部署；不可將 Gate 視為外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議在獲授權隔離環境或自有合成專案中核對逐階段產物、停止／回復、權限及驗收證據；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

@@ -1,3 +1,10 @@
+# Workflow Quality Review 05（2026-11-30）
+
+- [第五批](WORKFLOW_QUALITY_REVIEW_05_20261130.md)：七筆、37階段，原有內容及輸出保留，補 9 個缺失 Gate；累計24/36 正文重建（本批 PR 建立後）。新增21頁閱讀驗收待 CI。
+- #185 主線及部署通過；#186 四項 CI 通過並合併。第五批正式站另驗；下一批 F：Data, Operations & Security 八筆。第三方運行未驗，Graph 及圖解不變。
+
+---
+
 # Workflow Quality Review 04（2026-11-30）
 
 - [第四批](WORKFLOW_QUALITY_REVIEW_04_20261130.md)：兩筆、15階段；累計17/36正文重建（本批 PR 建立後）。保留 ID、順序、正式引用及未解析工具，新增6頁閱讀驗收待 CI。
