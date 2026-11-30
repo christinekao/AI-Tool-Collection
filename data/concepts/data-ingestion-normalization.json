@@ -5,10 +5,12 @@
   "title": "Data Ingestion & Normalization",
   "coreProblem": "Agent 很難直接可靠使用 PDF、掃描檔、網頁、社群平台與各種非結構化來源；原始內容需要先轉成乾淨、可解析、可追蹤的資料。",
   "solutionMethods": [
-    "把 PDF / web / image / platform content 轉成 Markdown 或 structured data",
-    "保留來源與 metadata，讓後續回答可追溯",
-    "將不同來源正規化成一致 ingestion contract",
-    "把擷取與推理分離，避免每個 Agent 自己重做 parser / crawler"
+    "定義來源、取得權限、更新頻率、原始格式、必要欄位、資料粒度及品質要求；以來源 ID、版本、時間和原始快照保留追溯。",
+    "針對 PDF、網頁、圖片、API 及表格使用適當擷取與解析器；保存頁碼、段落、座標、表格關係及解析不確定性，避免只留下扁平文字。",
+    "依明確 schema 與欄位對照正規化名稱、資料型別、單位、時區、空值及標準識別；無法可靠轉換的值隔離或標未知。",
+    "以穩定來源鍵、內容識別、版本及更新／刪除規則處理去重與增量匯入；同名實體不必然相同，原始證據仍可回查。",
+    "在 ingest 層驗證缺欄位、重複鍵、結構漂移、來源中斷、解析品質及資料權限；對異常批次隔離、告警並保留重跑依據。",
+    "用代表性來源與已知答案比較原始資料和正規化結果，核對欄位完整性、數量、表格關係及追溯；下游語意指標、檢索引用與推理另驗。"
   ],
   "tradeoffs": [
     "統一格式可提高下游可重用性，但扁平化可能丟失表格、版面及時間脈絡。",
@@ -19,20 +21,20 @@
     "回答需要能追溯到文件頁碼、時間或原始紀錄。"
   ],
   "antiPatterns": [
-    "只保存抽取文字，遺失來源頁碼、表格關係與取得日期。",
-    "將 OCR 或模型補出的缺字視為可靠原文而不留不確定性。"
+    "只保存抽取文字，遺失頁碼、表格結構、取得時間及來源。",
+    "把 OCR 或模型補出的缺字直接標成原文。",
+    "將同名、相似標題或字串清理當成可靠實體去重。",
+    "忽略 schema 漂移與權限，讓異常資料靜默進入索引。"
   ],
   "examples": [
-    "opendatalab/MinerU",
-    "unclecode/crawl4ai",
-    "WrenAI",
-    "Agent Reach",
-    "Onyx",
-    "Hermes BackSearch"
+    "局部機制支持：MinerU 的文件解析請求與結構化輸出契約；Crawl4AI 的網頁擷取、Markdown 結果與批次生命週期；未實測解析準確率。",
+    "局部機制支持：FreeHire 的公司名、職稱及查詢參數正規化；Freebie Radar 的多來源去重及分類規則；Agent Reach 的跨通道輸出 envelope。",
+    "部分支持：WrenAI 的 connector registry、Onyx 的索引過濾與來源整合、Hermes BackSearch 的搜尋及取回 schema；未證完整正規化。",
+    "示意：客服文章來自網頁及 API，保留原始 article ID、語言、更新時間及正文位置，再驗重複、缺欄位與同步範圍。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "ingestion",
     "parsing",
@@ -51,14 +53,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "把異質原始來源轉成有來源定位、時間、資料結構與品質標記的共通輸入契約；擷取、清理、推理分層處理。",
+  "definition": "將異質原始來源轉換成下游可重用、可驗證的共通輸入契約，同時保留原文定位、版本、時間、結構、欄位語意及品質狀態。擷取、解析、正規化、索引與推理是不同階段；共通格式不代表資料精確、語意一致或已獲授權。",
   "applicationScenarios": [
     "示意：PDF 報表解析成帶頁碼與表格欄位的記錄供分析。",
     "示意：客服 KB 從網站與 API 擷取後對齊統一 Article Schema 再同步。"
   ],
   "validationQuestions": [
-    "正規化後能否回到原頁、原圖或原始 API 回應？",
-    "缺欄位、表格結構改變時，是否會隔離而非悄悄接受錯資料？"
+    "每筆正規化資料能否回查原頁、原圖、原始 API 回應及版本？",
+    "資料型別、單位、時間、粒度、表格關係及空值是否依明確規則處理？",
+    "是否測試重複、缺欄位、來源更新／刪除、解析失敗及 schema 漂移？",
+    "是否以原始資料和代表性已知結果驗證完整性、品質及可重跑性？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -96,10 +100,10 @@
       "decision": "reused",
       "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
     },
-    "riskNotes": "候選應用為未實測示意，不代表工具運作、作者授權或外部資料整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "只完成 Canonical 內容整理；外部模型、Runtime、整合與授權均未執行測試；Repo CI 獨立驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
