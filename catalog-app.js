@@ -314,8 +314,9 @@ function detail(x){
   }
  }else if(x.entityType==='concept'){
   body+=section('概念定義',para(x.definition));
-  body+=globalThis.KnowledgeDiagrams?.render(x.id)||'';
-  body+=section('解決方法',bullets(x.solutionMethods));
+  const diagramView=globalThis.KnowledgeDiagrams?.renderConcept?.(x)||{html:globalThis.KnowledgeDiagrams?.render?.(x.id)||'',methods:x.solutionMethods};
+  body+=diagramView.html;
+  body+=section('解決方法',bullets(diagramView.methods));
   body+=section('取捨',bullets(x.tradeoffs));
   body+=section('適用訊號',bullets(x.signals));
   body+=section('反模式',bullets(x.antiPatterns));
