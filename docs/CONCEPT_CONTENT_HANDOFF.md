@@ -1,3 +1,9 @@
+# 全庫整合審查 04（2026-11-30）
+
+- [17 組 Workflow-first 擴展](LIBRARY_INTEGRATION_REVIEW_04_20261130.md)：#193 正式站實測 PASS、#194 PR CI PASS 並合併；全部17組選型 UI 擴展，58 成員／66 階段候選／1 未定位、三安全 lane，19獨立流程不生成組合。新 CI 與部署待驗；真人成效及互通未驗。
+
+---
+
 # 全庫整合審查 03｜閱讀試點（2026-11-30）
 
 - [試點報告](LIBRARY_INTEGRATION_REVIEW_03_20261130.md)：三個 Workflow 三入口唯讀實作選型區；原始資料及正式關聯不變，Audit06 review-only、零成員、缺審查 fail-closed；CI 與真人閱讀待驗。

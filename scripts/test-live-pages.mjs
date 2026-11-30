@@ -29,7 +29,7 @@ const targets=[
  // which may legitimately be the preceding release.
 if(process.env.REQUIRE_CURRENT_DIAGRAMS==='1'){
  targets.push(
-  ['workflow-reading.js','javascript',text=>text.includes('WorkflowReading')&&text.includes('data-workflow-pilot')&&text.includes('REVIEW ONLY')],
+  ['workflow-reading.js','javascript',text=>text.includes('WorkflowReading')&&text.includes('data-workflow-reading')&&text.includes('REVIEW ONLY')],
   ['workflow-reading.css','css',text=>text.includes('.wf-reading')&&text.includes('.wf-reading-stages')],
   ['workflow-review.js','javascript',text=>text.includes('WorkflowReview')&&text.includes('interoperabilityVerified')],
   ['docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','json',text=>{const j=JSON.parse(text);return j.authority==='review-only'&&j.migrationApproved===false&&j.graphPromotionApproved===false&&j.cases?.length===17}],
