@@ -4,7 +4,7 @@
   "entityType": "concept",
   "title": "Workflow × Agent System × Agent OS — AI 自動化三層架構",
   "coreProblem": "AI 自動化經常把固定流程、Agent 的自主決策能力，以及執行權限與資源治理混成同一層，導致架構責任不清、驗收困難、難以擴充且可能出現權限風險。",
-  "definition": "三層是責任邊界而非必須採購的三種產品：Workflow 定義固定業務流程、狀態及結案條件；Agent System 在不確定情境中依證據推理、選擇工具與提出動作；Agent OS／Runtime Governance 負責實際執行、身份權限、資源預算、排程與稽核。各層可由同一套或多套服務提供，但模型不能繞過執行層政策。",
+  "definition": "以固定業務流程、自主判斷及受控執行治理三種責任理解 AI 自動化；可由同一或多套服務提供，並非三種必備產品或固定拓樸。",
   "layers": [
     {
       "layer": "Workflow",
@@ -62,12 +62,12 @@
   ],
   "exampleScenario": "自動處理客服客訴：流程層負責收信分類、查詢、回覆與結案；系統層處理模糊需求、查詢選擇、客戶澄清與回信品質；運行治理層負責權限、Token 預算、稽核與多 Agent 調度。",
   "solutionMethods": [
-    "將任務分成固定可驗證的業務步驟與需要自主判斷的例外；能以確定性規則完成時不必加入 Agent。",
-    "Workflow 定義事件、狀態、輸入輸出、失敗轉人工、冪等識別及結案條件。",
-    "Agent System 根據可查證資訊選擇下一步，回傳有結構的提案、理由與證據；未知情境可以拒答或詢問。",
-    "Runtime 以身分、工具允許清單、資料範圍、預算及核准政策檢查實際操作；記錄拒絕及結果。",
-    "以同一案例測試正常、資料不足、越權、預算超限、重複事件及中斷恢復，分別定位失敗責任；擴充 Agent 前先確定所有權與佇列契約。",
-    "Agent OS 是架構性稱呼；Runtime、Orchestrator、Gateway 及 Governance 可拆為多服務，不代表同一業界產品或固定拓樸。"
+    "先區分固定可驗證的步驟與需要自主判斷的例外；確定性規則足以處理者不必加入 Agent。",
+    "依 Workflow 層契約增加冪等識別，明確事件、狀態、輸入輸出、異常轉人工及結案條件。",
+    "Agent System 依可查證資訊回傳結構化提案、理由及證據；未知情境可拒答或詢問。",
+    "Runtime 按身份、工具允許清單、資料範圍、預算及核准政策檢查實際操作，記錄拒絕及結果；模型不可繞過政策。",
+    "以同一案例驗正常、缺資料、越權、超支、重複事件及中斷恢復，分層定位失敗；擴充前確認所有權及佇列。",
+    "依需要將 Runtime、Orchestrator、Gateway 與 Governance 拆為多服務，不將 Agent OS 當單一標準產品。"
   ],
   "tradeoffs": [
     "Workflow 容易預測與驗收，但不擅長處理長尾模糊情境。",
@@ -165,9 +165,11 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods"
       ],
-      "reason": "先核對既有 Canonical Concept ID 與標題，只在原紀錄補強內容，不建立重複 Concept。"
+      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",

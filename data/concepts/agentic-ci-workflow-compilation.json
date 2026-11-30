@@ -5,12 +5,11 @@
   "title": "Agentic CI Workflow Compilation",
   "coreProblem": "需要推理的 repository automation 若只靠長時間 Agent session 或直接手寫高權限 workflow，容易缺乏可重現 artifact、事件觸發、權限邊界與安全驗證；但把所有 CI/CD 都交給 LLM 又會破壞 deterministic automation 的可靠性。",
   "solutionMethods": [
-    "以 Markdown 與宣告式 frontmatter 定義觸發、任務、工具、資料範圍、權限、預算及 safe outputs；固定編譯器版本與來源。",
-    "將來源編譯為標準 CI Artifact，驗證 YAML、結構、引用、允許的輸出及目標；審查產生的差異，不直接維護互相矛盾的兩份權威。",
-    "執行模型工作的 job 採最小權限，限制不可信內容、網路及工具；模型輸出為結構化提案，而非任意高權限命令。",
-    "由獨立 scoped job 或受控服務驗證提案的類型、參數、目標、身份及允許範圍；必要人審、Git branch policy 及實際寫入授權不得跳過。",
-    "將 Build、Lint、Test、Release 等決定性操作維持於明確 CI 契約；編譯、模型任務、核准、寫入及結果回讀分開記錄。",
-    "以非法 schema、未授權目標、惡意輸入、逾時、重跑及失敗案例驗收，確認生成物可重現且執行層確實拒絕不合政策的操作。"
+    "以 Markdown 與 frontmatter 定義觸發、任務、工具、資料範圍、權限、預算及 safe outputs，固定編譯器版本與來源。",
+    "編譯為標準 CI Artifact，驗 YAML、結構、引用、允許輸出及目標；審查生成 Diff，宣告來源為權威。",
+    "模型 job 採最小權限，限制不可信內容、網路與工具，只輸出結構化提案。",
+    "獨立 scoped job 或受控服務驗提案類型、參數、目標、身份及允許範圍；必要人審、Git branch policy 及寫入授權不可跳過。",
+    "Build、Lint、Test、Release 維持決定性 CI 契約；編譯、模型任務、核准、寫入及結果回讀分開記錄。"
   ],
   "tradeoffs": [
     "編譯降低重複，但生成器與 Diff 仍需安全審查。",
@@ -51,16 +50,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.3-semantic-audit"
   },
-  "definition": "以可審查的宣告式來源描述 Agent 在 CI 中的任務、觸發、權限、輸入及允許輸出，再編譯為可由標準 CI 執行的 Workflow。模型負責需要語意判斷的提案；決定性建置、測試、授權及寫入驗證仍由獨立 CI 工作或受控服務負責。",
+  "definition": "將 Agent 的宣告式 CI 任務編譯為可審查、可重現的標準 Workflow，隔離需要推理的提案與決定性的建置、驗證及受控寫入。",
   "applicationScenarios": [
     "示意：Agent 產出分類建議，獨立 Job 驗證 Schema 後套標。",
     "示意：Agent 產生文件 Diff，由標準 CI 與人工決定採納。"
   ],
   "validationQuestions": [
-    "宣告來源、編譯器版本與生成 Workflow 是否可回查且一致？",
-    "Agent job 與寫入 job 的權限、輸出契約及核准是否分開？",
-    "非法輸出、越權目標、重跑與未知狀態是否有實際拒絕或回讀證據？",
-    "編譯、Build、Test、模型行為、實際寫入與發布是否各自驗收？"
+    "宣告來源、編譯器版本及生成 Workflow 是否可回查、一致且可重現？",
+    "Agent job 與寫入 job 的權限、輸出契約及核准是否分離？",
+    "是否用非法 Schema、未授權目標、惡意輸入、逾時、重跑、失敗及未知狀態驗證實際拒絕或回讀？",
+    "編譯、Build、Lint、Test、模型行為、實際寫入與發布是否各自驗收？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -76,9 +75,12 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "validationQuestions"
       ],
-      "reason": "比對現存 Concept ID／標題，補充同一筆既有資料而非建立重複紀錄。"
+      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",

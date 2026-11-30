@@ -1,3 +1,11 @@
+# Knowledge Quality Review 09（2026-11-30）
+
+- #168 更新後 Pages 46369255705、P1 46369230247 成功；#169 已通過三項 CI 並合併。#170 原 head 三項 CI 通過，八個變更路徑以 Git blob identity 核對無衝突，非強制合併 commit d10173f064f1534e055e8954a78cffc3c1e7a188 已對齊 main，新 head 尚未全部通過；本批暫疊於此，不得先合併。
+- [第九批](CONCEPT_QUALITY_REVIEW_09_20261130.md)：六筆正文整合，累計 43/68 提交、31/68 合併；正文字符 7973→7210；原始來源、案例、情境、ID、分類、Tags、正式引用、三層結構及19圖保留。
+- 本批 CI／正式站／獨立閱讀審查待驗。下一批六筆：cognitive-skill-transfer-loop、reflective-agent-learning、prompt-to-output-comparative-learning、reference-application-pattern-mining、reference-backed-pattern-mining、reference-as-prompt-evidence。733 雙向證據、443 候選維持；Combination 0/17、Workflow 0/36。
+
+---
+
 # Knowledge Quality Review 08（2026-11-30）
 
 - #167 更新後 Pages 46368291056 與 P1 46368267827 成功；#168 已通過全部 CI 並合併。#169 八路徑 Git blob 核對無衝突，以非強制合併 commit fb443acc66e323695d29c029c78bcccc10a04141 對齊 main，舊 head 三項 CI 成功，新 head 尚未全部通過；本批暫疊於此，不得先合併。
