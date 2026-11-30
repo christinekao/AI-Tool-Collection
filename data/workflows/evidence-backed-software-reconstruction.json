@@ -12,9 +12,9 @@
     "evidence",
     "reconstruction"
   ],
-  "problem": "需要理解陌生或缺乏原始碼的軟體功能，但單靠閱讀檔案、猜測架構或一次性 prompt 容易產生沒有證據支撐的結論。",
+  "problem": "需要理解陌生或缺乏原始碼的軟體功能，但單靠閱讀檔案、猜測架構或一次性 prompt 容易產生沒有證據支撐的結論。 外部行為與內部實作不可等同；觀察工具與版本也可能造成偏差。",
   "goal": "讓 agent 以可追溯 evidence 逐步建立跨層行為模型，最後把理解轉譯成可實作的 reconstruction plan。",
-  "solutionStrategy": "把 reverse engineering 當成 evidence-driven investigation：先界定問題，再選工具、觀察、記錄 evidence、形成 hypothesis、交叉驗證，最後才重建。",
+  "solutionStrategy": "把 reverse engineering 當成 evidence-driven investigation：先界定問題，再選工具、觀察、記錄 evidence、形成 hypothesis、交叉驗證，最後才重建。 限自有或明確授權目標，保存可追溯、可反駁的行為證據；以獨立實作規格及測試驗證，不複製受保護原始碼或繞過限制。",
   "conceptRefs": [
     {
       "type": "concept",
@@ -33,7 +33,7 @@
     {
       "id": "scope",
       "title": "Scope the target",
-      "purpose": "定義要理解的功能、行為與邊界。",
+      "purpose": "定義要理解的功能、行為與邊界。。補充執行契約：以自有或明確授權目標、版本、功能、測試資料、許可觀察方式與禁區為輸入，定義要回答的行為問題。",
       "uses": [
         {
           "type": "resource",
@@ -41,13 +41,15 @@
         }
       ],
       "outputs": [
-        "investigation-scope"
-      ]
+        "investigation-scope",
+        "授權、版本、範圍與不適用清單"
+      ],
+      "gate": "無合法授權或需繞過存取控制時停止；只在核准範圍調查。"
     },
     {
       "id": "select-tools",
       "title": "Select investigation tools",
-      "purpose": "依 artifact 與問題選擇 static、runtime、binary、web 或其他工具。",
+      "purpose": "依 artifact 與問題選擇 static、runtime、binary、web 或其他工具。。補充執行契約：按資料類型與問題選擇核准的靜態、執行期或介面觀察方法；REA 為既有引用，先核對能力、版本、環境及權限。",
       "uses": [
         {
           "type": "resource",
@@ -55,13 +57,15 @@
         }
       ],
       "outputs": [
-        "tool-plan"
-      ]
+        "tool-plan",
+        "工具／輸入／觀察方法與限制"
+      ],
+      "gate": "工具能力未確認時先用合成或自有樣本驗證；不執行未核准操作。"
     },
     {
       "id": "collect-evidence",
       "title": "Collect evidence",
-      "purpose": "執行觀察並保存可引用的 evidence，而不是只保留 agent 結論。",
+      "purpose": "執行觀察並保存可引用的 evidence，而不是只保留 agent 結論。。補充執行契約：記錄可重現的輸入、輸出、版本、環境、時間與錯誤，保留必要的遮罩證據與定位；區分原始觀察與工具推論。",
       "uses": [
         {
           "type": "resource",
@@ -69,22 +73,26 @@
         }
       ],
       "outputs": [
-        "evidence-set"
-      ]
+        "evidence-set",
+        "版本化證據索引、原始觀察與缺口"
+      ],
+      "gate": "觀察可回查且未含未核准資料；無證據不寫成事實。"
     },
     {
       "id": "form-hypothesis",
       "title": "Form hypotheses",
-      "purpose": "根據 evidence 建立控制流、資料流與責任邊界假設。",
+      "purpose": "根據 evidence 建立控制流、資料流與責任邊界假設。。補充執行契約：以證據建立控制流、資料流及責任邊界假設，列支持、反例、替代解釋與下一個可反駁測試。",
       "uses": [],
       "outputs": [
-        "hypotheses"
-      ]
+        "hypotheses",
+        "假設／證據／反例矩陣"
+      ],
+      "gate": "每項假設有可檢驗條件；不可從外部輸出唯一推定內部實作。"
     },
     {
       "id": "cross-check",
       "title": "Cross-check",
-      "purpose": "用不同工具或不同層 evidence 驗證 hypothesis，區分已觀察事實與 inference。",
+      "purpose": "用不同工具或不同層 evidence 驗證 hypothesis，區分已觀察事實與 inference。。補充執行契約：以獨立方法及不同輸入交叉驗證正常、邊界與錯誤行為；記錄矛盾及未驗假設，更新行為模型。",
       "uses": [
         {
           "type": "resource",
@@ -92,18 +100,21 @@
         }
       ],
       "outputs": [
-        "validated-behavior-model"
+        "validated-behavior-model",
+        "交叉測試紀錄與事實／推論分級"
       ],
-      "gate": "關鍵結論具有可追溯 evidence，未驗證推論被明確標示。"
+      "gate": "關鍵結論具有可追溯 evidence，未驗證推論被明確標示。 補充：衝突或關鍵缺口未解時不升格為已驗證行為。"
     },
     {
       "id": "reconstruct",
       "title": "Reconstruct in target stack",
-      "purpose": "依驗證後的行為模型設計自己的實作，不假設取得原始 source code。",
+      "purpose": "依驗證後的行為模型設計自己的實作，不假設取得原始 source code。。補充執行契約：將已支持行為轉成獨立實作規格、介面契約、相容性及測試；保留未知、授權限制及不重建範圍。",
       "uses": [],
       "outputs": [
-        "reconstruction-plan"
-      ]
+        "reconstruction-plan",
+        "獨立實作規格、驗收案例與缺口"
+      ],
+      "gate": "計畫不等於已實作；不得複製無授權程式或資料，實際重建須另核准與驗收。"
     }
   ],
   "classification": {
@@ -120,5 +131,49 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow 與其正式引用、來源說明及本庫既有 Resource／Skill／Prompt 摘要補強；原始外部來源、實際工具版本、環境及執行結果未重新驗證。詳見第五批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 的原文，針對證據、權限、停止及回復條件增量補強，未與其他 Workflow 合併或重複原理。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host 及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行所述第三方工具、外部操作、付費模型、實際遷移或部署；不可將 Gate 視為外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議在獲授權隔離環境或自有合成專案中核對逐階段產物、停止／回復、權限及驗收證據；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

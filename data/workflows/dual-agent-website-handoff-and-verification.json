@@ -4,13 +4,13 @@
   "entityType": "workflow",
   "title": "Dual Agent Website Build — Planner → Handoff → Implementer → Reviewer",
   "goal": "讓規劃 Agent 與實作 Agent 共用一份可追溯專案交接文件，完成 Landing Page、素材與 SEO 實作後再由獨立 Reviewer 驗證。",
-  "problem": "同一個 Agent 規劃、寫網頁、產生素材與自我驗證可能使需求丟失、變更無法稽核，並浪費高階模型費用。",
-  "solutionStrategy": "使用單一 handoff.md 作為任務及驗收界線。規劃 Agent 只產出任務與驗收要求；實作 Agent 在既有 Repo 中執行；QA 在實際瀏覽器及工具中確認；寫回證據後交規劃／Review Agent 決定接受或下一輪。角色可用 Codex、Claude Code、MiniMax Code 等實際授權模型替換，不強制特定模型版本。",
+  "problem": "同一個 Agent 規劃、寫網頁、產生素材與自我驗證可能使需求丟失、變更無法稽核，並浪費高階模型費用。 交接摘要可能過期，實作 Agent 的自報與實際瀏覽器結果也可能不一致。",
+  "solutionStrategy": "使用單一 handoff.md 作為任務及驗收界線。規劃 Agent 只產出任務與驗收要求；實作 Agent 在既有 Repo 中執行；QA 在實際瀏覽器及工具中確認；寫回證據後交規劃／Review Agent 決定接受或下一輪。角色可用 Codex、Claude Code、MiniMax Code 等實際授權模型替換，不強制特定模型版本。 以版本化 handoff、基準 SHA、明確角色及獨立驗收連接規劃、實作與 Review，不預設模型、Skill 或成本優勢。",
   "stages": [
     {
       "id": "define-spec",
       "title": "Planner creates scoped handoff",
-      "purpose": "先確認網站目標、使用者、區塊順序、文案、CTA、素材需求與成功條件；寫入 handoff.md，但不直接實作",
+      "purpose": "先確認網站目標、使用者、區塊順序、文案、CTA、素材需求與成功條件；寫入 handoff.md，但不直接實作。補充執行契約：以真實網站功能、內容、設計參考及 Repo 基準建立版本化 handoff；指定不變條件、owner、素材授權、測試尺寸、互動及 DoD。",
       "uses": [
         {
           "type": "skill",
@@ -23,14 +23,15 @@
       ],
       "outputs": [
         "handoff.md",
-        "需求、素材和驗收標準"
+        "需求、素材和驗收標準",
+        "版本化 handoff、基準 SHA 與驗收矩陣"
       ],
-      "gate": "需求與驗收可被另一 Agent 重現"
+      "gate": "需求與驗收可被另一 Agent 重現 補充：接手者能復述範圍與下一步；需求未決先詢問，不直接實作。"
     },
     {
       "id": "implement-assets-site",
       "title": "Implement UI, assets & SEO",
-      "purpose": "實作 Agent 讀 handoff.md，在 Repo 建立頁面及素材、SEO/GEO、可選 Pitch Deck；五個 MiniMax market skills 屬社群名稱參考、未驗證可安裝性，不作執行承諾",
+      "purpose": "實作 Agent 讀 handoff.md，在 Repo 建立頁面及素材、SEO/GEO、可選 Pitch Deck；五個 MiniMax market skills 屬社群名稱參考、未驗證可安裝性，不作執行承諾。補充執行契約：接手者讀回 handoff 並確認可用工作區、工具、授權及基準；在隔離分支實作核准頁面、素材與 SEO，保存 diff 與測試。",
       "uses": [
         {
           "type": "resource",
@@ -40,25 +41,27 @@
       "outputs": [
         "網站程式碼",
         "實際素材",
-        "基本 SEO 結構"
+        "基本 SEO 結構",
+        "接收確認、實際 diff 與素材來源"
       ],
-      "gate": "檔案、路由和資產完整，沒有未經授權外部讀寫"
+      "gate": "檔案、路由和資產完整，沒有未經授權外部讀寫 補充：不虛構 Skill 能力、SEO 效果或模型費用；未核准外部操作停止。"
     },
     {
       "id": "browser-check",
       "title": "Browser QA and responsive verification",
-      "purpose": "實際瀏覽器檢查桌面／手機、404、Console、互動控制與核心流程，必要時記錄 Playwright 結果",
+      "purpose": "實際瀏覽器檢查桌面／手機、404、Console、互動控制與核心流程，必要時記錄 Playwright 結果。補充執行契約：以候選 commit 實際啟動頁面，按核准尺寸、路由、鍵盤、CTA、Console、資產、SEO metadata 及核心任務驗收；未測環境列明。",
       "uses": [],
       "outputs": [
         "Browser QA evidence",
-        "待修問題"
+        "待修問題",
+        "版本／尺寸／路由對應截圖及測試紀錄"
       ],
-      "gate": "無阻礙級錯誤；未執行的檢查不得宣稱通過"
+      "gate": "無阻礙級錯誤；未執行的檢查不得宣稱通過 補充：實際操作符合標準；重大缺陷退回，截圖不能代替互動驗證。"
     },
     {
       "id": "handoff-verify",
       "title": "Review back against acceptance criteria",
-      "purpose": "實作 Agent 將異動檔案、測試證據、未完成事項寫回交接文件；Reviewer 逐項驗收，決定是否繼續",
+      "purpose": "實作 Agent 將異動檔案、測試證據、未完成事項寫回交接文件；Reviewer 逐項驗收，決定是否繼續。補充執行契約：Reviewer 以同一 handoff 及候選 SHA 獨立核對差異、實際畫面與測試；更新決策、缺口、回復與下一步。",
       "uses": [
         {
           "type": "skill",
@@ -67,9 +70,10 @@
       ],
       "outputs": [
         "完整交接與 QA 事實",
-        "Review 決策"
+        "Review 決策",
+        "逐項驗收矩陣、接受／退回及後續紀錄"
       ],
-      "gate": "驗收清單有證據支持，敏感資訊未寫入 Repo"
+      "gate": "驗收清單有證據支持，敏感資訊未寫入 Repo 補充：接手與審查須有獨立證據；無部署證據不宣稱已上線。"
     }
   ],
   "resourceRefs": [
@@ -147,5 +151,54 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source",
+      "resourceRefs",
+      "skillRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow 與其正式引用、來源說明及本庫既有 Resource／Skill／Prompt 摘要補強；原始外部來源、實際工具版本、環境及執行結果未重新驗證。詳見第五批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "resourceRefs",
+        "skillRefs",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 的原文，針對證據、權限、停止及回復條件增量補強，未與其他 Workflow 合併或重複原理。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host 及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行所述第三方工具、外部操作、付費模型、實際遷移或部署；不可將 Gate 視為外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議在獲授權隔離環境或自有合成專案中核對逐階段產物、停止／回復、權限及驗收證據；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }

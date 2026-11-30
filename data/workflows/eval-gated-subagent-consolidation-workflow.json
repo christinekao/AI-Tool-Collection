@@ -4,13 +4,13 @@
   "entityType": "workflow",
   "title": "Measured Subagent Consolidation — Audit → Baseline → Fold/Merge → Eval",
   "goal": "安全且可回滾地評估多 Agent 架構是否能簡化，僅在端到端任務品質不退化、成本與延遲有實測支持的情況下，逐項合併或將 Subagent 轉成主 Agent 可按需載入的 Skill／Tool。",
-  "problem": "組織依專家角色堆疊 Router、Planner 和 Subagents，造成上下文在轉交時流失與多餘模型呼叫；但未經評估就把 Agent 全併入主 Loop 也可能破壞必要的操作依賴、權限或專家判斷。",
-  "solutionStrategy": "採 Anthropic 2026-10-22 官方方法及 Single Agent Loop Kit 的測試導向遷移：先盤點與 Baseline，再一次改動一個 Subagent 或高度耦合的一對；遵守 Chain Coverage、權限、付費與人工核准 Gate，並根據 Task Flip 與實際指標保留、修正或回滾。這是通用的工作流程描述，不等於已在特定使用者系統執行。",
+  "problem": "組織依專家角色堆疊 Router、Planner 和 Subagents，造成上下文在轉交時流失與多餘模型呼叫；但未經評估就把 Agent 全併入主 Loop 也可能破壞必要的操作依賴、權限或專家判斷。 平均成本或總體通過率可能遮蔽關鍵任務退化、隔離失效及樣本變異。",
+  "solutionStrategy": "採 Anthropic 2026-10-22 官方方法及 Single Agent Loop Kit 的測試導向遷移：先盤點與 Baseline，再一次改動一個 Subagent 或高度耦合的一對；遵守 Chain Coverage、權限、付費與人工核准 Gate，並根據 Task Flip 與實際指標保留、修正或回滾。這是通用的工作流程描述，不等於已在特定使用者系統執行。 固定評估集、環境、模型與可比較預算，逐次修改一個邊界；依逐任務差異、關鍵鏈路、安全及人工核准決策，不將模擬測試當生產模型成果。",
   "stages": [
     {
       "id": "inventory-and-decision",
       "title": "Audit Agent Topology",
-      "purpose": "盤點 Router、每個 Subagent 的 Prompt／Tools、Context、呼叫鏈、流量、資料與負責人，分類 fold／merge／as-tool／keep；保留來源證據。",
+      "purpose": "盤點 Router、每個 Subagent 的 Prompt／Tools、Context、呼叫鏈、流量、資料與負責人，分類 fold／merge／as-tool／keep；保留來源證據。。補充執行契約：記錄每個 Agent 的角色、獨立上下文、平行／安全隔離需求、工具、權限、依賴及實際呼叫鏈；依證據提出候選，不以角色數量推斷冗餘。",
       "uses": [
         {
           "type": "skill",
@@ -19,14 +19,15 @@
       ],
       "outputs": [
         "Inventory",
-        "候選分類與待核對規則"
+        "候選分類與待核對規則",
+        "拓樸與權限矩陣、關鍵鏈路及候選理由"
       ],
-      "gate": "使用者已檢查並確認每個 Subagent 的分類；未改動正式程式。"
+      "gate": "使用者已檢查並確認每個 Subagent 的分類；未改動正式程式。 補充：缺必要鏈路或安全證據先保留邊界；候選須有人工核准。"
     },
     {
       "id": "end-to-end-baseline",
       "title": "Build End-to-End Eval Baseline",
-      "purpose": "沿用並補齊可執行的 Golden Tasks、End-to-End 評分、關鍵 Agent Chain 與負面限制；蒐集多次執行的品質、延遲、模型呼叫與成本。",
+      "purpose": "沿用並補齊可執行的 Golden Tasks、End-to-End 評分、關鍵 Agent Chain 與負面限制；蒐集多次執行的品質、延遲、模型呼叫與成本。。補充執行契約：固定 task ID、版本、評分 rubric、測試資料、模型、重複次數與成本計算；分開 fake-model smoke 和真實模型 baseline。",
       "uses": [
         {
           "type": "skill",
@@ -36,14 +37,15 @@
       "outputs": [
         "Baseline tasks and rubric",
         "Chain coverage",
-        "Measured baseline"
+        "Measured baseline",
+        "可重現 eval 設定、逐任務基準與變異"
       ],
-      "gate": "有安全測試環境、正確結果定義和付費使用許可；Baseline 能覆蓋將被修改的 Chain。"
+      "gate": "有安全測試環境、正確結果定義和付費使用許可；Baseline 能覆蓋將被修改的 Chain。 補充：關鍵鏈路及負面約束均有可判定測試；未核准付費模型不得呼叫。"
     },
     {
       "id": "candidate-migration",
       "title": "Merge, Fold or Preserve One Boundary",
-      "purpose": "針對一個候選，選擇合併耦合 Agent、將 Domain Procedure 轉成 Skill 並把 API 轉成 Tools、保留原 Subagent 或將它改為 Structured Tool Call；一次一項可回滾變更。",
+      "purpose": "針對一個候選，選擇合併耦合 Agent、將 Domain Procedure 轉成 Skill 並把 API 轉成 Tools、保留原 Subagent 或將它改為 Structured Tool Call；一次一項可回滾變更。。補充執行契約：只修改一項或經核准的高度耦合一對，保存基準與候選 diff；驗 Skill 觸發、Tool 介面、權限、上下文及回復路徑。",
       "uses": [
         {
           "type": "skill",
@@ -56,14 +58,15 @@
       ],
       "outputs": [
         "Single scoped change",
-        "Skill／Tool 規格或保留理由"
+        "Skill／Tool 規格或保留理由",
+        "候選 commit、權限差異與回復基準"
       ],
-      "gate": "不存在未涵蓋的關鍵 Chain／業務限制；每個可寫入 Tool 有必要的權限與確認。"
+      "gate": "不存在未涵蓋的關鍵 Chain／業務限制；每個可寫入 Tool 有必要的權限與確認。 補充：不得犧牲必要獨立驗證、隔離或平行能力；無法驗收先保留原架構。"
     },
     {
       "id": "compare-and-approve",
       "title": "Run Eval, Compare and Decide",
-      "purpose": "與上一個獲准保留的版本比較總體 Task Completion、個別 Task Flip、延遲、Token、模型呼叫與成本；抽查 Regression 並要求人工判定 Keep、Fix、Revert 或 Rerun。",
+      "purpose": "與上一個獲准保留的版本比較總體 Task Completion、個別 Task Flip、延遲、Token、模型呼叫與成本；抽查 Regression 並要求人工判定 Keep、Fix、Revert 或 Rerun。。補充執行契約：使用相同任務集及可比條件，逐任務記錄成功轉失敗與失敗轉成功，報告品質、延遲、token、呼叫與真實成本分布；由人工選 Keep／Fix／Revert／Rerun。",
       "uses": [
         {
           "type": "skill",
@@ -72,14 +75,15 @@
       ],
       "outputs": [
         "Per-task comparison",
-        "Human decision and rollback evidence"
+        "Human decision and rollback evidence",
+        "逐任務翻轉、分布、實際成本及核准理由"
       ],
-      "gate": "關鍵任務無未接受 Regression，結果與付費模型執行得到人工批准；否則不視為成功遷移。"
+      "gate": "關鍵任務無未接受 Regression，結果與付費模型執行得到人工批准；否則不視為成功遷移。 補充：關鍵任務退化或權限回歸未接受即不放行；小樣本及不一致條件不得宣稱成本效益。"
     },
     {
       "id": "continuous-upkeep",
       "title": "Maintain Skills, Prompts and Ownership",
-      "purpose": "在各候選均有記錄與決策後，精簡過時 Prompt、檢查 Skill 觸發和成本，定義共同 System Prompt／Eval 與各 Domain Skill／Tool 的維護責任。",
+      "purpose": "在各候選均有記錄與決策後，精簡過時 Prompt、檢查 Skill 觸發和成本，定義共同 System Prompt／Eval 與各 Domain Skill／Tool 的維護責任。。補充執行契約：依接受版本維護 Skill、Prompt、Tool、owner 與回歸集；刪除冗餘前核對引用及責任，模型升級重新比較。",
       "uses": [
         {
           "type": "skill",
@@ -93,9 +97,10 @@
       "outputs": [
         "Updated Prompt/Skill governance",
         "Regression eval record",
-        "Owner assignments"
+        "Owner assignments",
+        "版本化維護清冊與再評估觸發條件"
       ],
-      "gate": "變更後仍以端到端 Eval 驗證；保留未通過或尚未執行的項目狀態。"
+      "gate": "變更後仍以端到端 Eval 驗證；保留未通過或尚未執行的項目狀態。 補充：後續改動仍以同一驗收契約與新證據決策，不把歷史結果當永久保證。"
     }
   ],
   "conceptRefs": [
@@ -161,5 +166,53 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "resourceRefs",
+      "skillRefs",
+      "conceptRefs"
+    ],
+    "sourceGap": "依原 Workflow 與其正式引用、來源說明及本庫既有 Resource／Skill／Prompt 摘要補強；原始外部來源、實際工具版本、環境及執行結果未重新驗證。詳見第五批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "solutionStrategy",
+        "stages",
+        "resourceRefs",
+        "skillRefs",
+        "conceptRefs"
+      ],
+      "reason": "保留既有問題、策略、階段目的、全部既有產物及非空 Gate 的原文，針對證據、權限、停止及回復條件增量補強，未與其他 Workflow 合併或重複原理。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對原始受控詞彙與 Tags，保留現行值及順序，不新增或刪除。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain、用途及分類證據；本輪僅完善執行階段、產物及驗收，不新增分類或正式引用。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用既有 Workflow schema，保留原文並增量補前置輸入、可回查證據、放行、阻擋及回復。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "第三方工具、Host 及整合尚未實測，不新增 taxonomy Capability 或正式 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "沿用既有正式 Concept 引用與既有原理，不增加或升格任何候選引用。"
+    },
+    "riskNotes": "本輪僅維護本庫規劃資料，未執行所述第三方工具、外部操作、付費模型、實際遷移或部署；不可將 Gate 視為外部運行結果。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議在獲授權隔離環境或自有合成專案中核對逐階段產物、停止／回復、權限及驗收證據；本庫 CI 與正式站另驗，不代表所述流程已運行。"
+    }
   }
 }
