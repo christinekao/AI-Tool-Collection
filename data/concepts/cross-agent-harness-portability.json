@@ -15,11 +15,10 @@
   ],
   "coreProblem": "不同 coding-agent 的 instruction、skills、hooks、MCP 與 memory surfaces 不同；直接複製設定會造成語意不相容、失效或秘密外洩。",
   "solutionMethods": [
-    "盤點來源與目標 Host 的規則優先序、觸發、工具、Hook、MCP、記憶、權限與支援版本；建立逐項能力對照。",
-    "分類可原樣重用、需原生轉譯、不支援及敏感／高風險項目；低風險依已確認範圍處理，語意或權限變更另經人工核准。",
-    "秘密、Token、個人記憶及認證狀態不直接同步；由使用者或受控憑證服務依目標 Host 重新配置。",
-    "保留原始設定、備份與差異；將共用規則轉譯成目標原生格式並保留平台特有規則，不覆寫未授權內容。",
-    "逐項以目標 Host 正負觸發、Hook 執行、工具 schema、權限拒絕及記憶查詢驗證有效性；定期比較 drift，失敗可回復。"
+    "盤點兩端規則優先序、觸發、Skill、工具、Hook、MCP、記憶、權限與支援版本，建立逐項能力對照。",
+    "分類原樣重用、原生轉譯、不支援與敏感／高風險項目；低風險依已確認範圍處理，語意或權限變更另經人工核准。",
+    "秘密、Token、個人記憶與認證狀態不直接同步，由使用者或受控憑證服務於目標 Host 重新配置。",
+    "保留原始設定、備份及 Diff；以目標原生格式轉譯共用規則，保留平台特有政策，不覆寫未授權內容。"
   ],
   "exampleRefs": [
     {
@@ -38,7 +37,7 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
   },
-  "definition": "將 Coding Agent 的規則、Skill、Hook、MCP 與記憶設定依語意轉譯至另一 Host 的原生介面，保留可比較的來源與目標版本。相同檔名或格式不證執行語意等價；設定移植、記憶可攜與 Session 恢復各需獨立驗收。",
+  "definition": "把 Coding Agent 的執行設定依語意轉譯至另一 Host 的原生介面，保留來源與目標版本，使規則與能力可比較。",
   "tradeoffs": [
     "共用規範方便遷移，但仍須保留平台專屬差異。",
     "同步可減少漂移，卻可能傳播錯誤設定或 Secret。"
@@ -48,19 +47,19 @@
     "希望共用專案不可推知的限制而保留各工具原生格式。"
   ],
   "antiPatterns": [
-    "直接複製 CLAUDE.md、Hook 或 MCP 設定便宣稱其他 Host 完全相容。",
+    "以相同檔名、格式或直接複製 CLAUDE.md、Hook、MCP 設定宣稱執行語意相容。",
     "把 API Key、Secret、私有記憶或原有執行權限寫入 Repo。",
-    "為追求同步一致移除平台特有政策或不支援能力的限制。"
+    "為同步一致而移除平台特有政策或不支援能力的限制。"
   ],
   "applicationScenarios": [
     "示意：不同 Coding Agent 共用驗收標準，但各自維護原生 Hook。",
     "示意：工具遷移先產差異報告，只同步明確批准的非敏感規則。"
   ],
   "validationQuestions": [
-    "是否逐項記錄來源語意、目標版本、支援差異與不移植項目？",
-    "高風險設定、秘密及私人記憶是否有獨立授權及隔離？",
-    "是否實測目標原生規則、Hook、Skill、工具及權限，而非只比較檔案？",
-    "是否保留備份、差異、drift 檢查及可回滾版本？"
+    "是否逐項記錄來源語意、目標版本、支援差異及不移植項目？",
+    "高風險設定、秘密及私人記憶是否有獨立授權與隔離？",
+    "是否以目標 Host 的正負觸發、Skill、Hook、工具 Schema、權限拒絕及記憶查詢實測，而非只比較檔案？",
+    "是否保留備份、Diff、定期 drift 檢查與回滾版本，並分開驗收設定移植、記憶可攜及 Session 恢復？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -76,9 +75,13 @@
       "decision": "update",
       "checkedFields": [
         "id",
-        "title"
+        "title",
+        "definition",
+        "solutionMethods",
+        "antiPatterns",
+        "validationQuestions"
       ],
-      "reason": "核對現有 Concept ID 與標題，只修改既有紀錄不新增同義實體。"
+      "reason": "依執行語意移植、生成介面、局部編輯、快速決策、資源路由及信心校準區分責任；整合重述並保留正式身分與各自驗收契約，逐項對照見第八批品質審查。"
     },
     "tagReview": {
       "decision": "retain-unmapped",

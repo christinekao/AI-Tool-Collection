@@ -1,3 +1,11 @@
+# Knowledge Quality Review 08（2026-11-30）
+
+- #167 更新後 Pages 46368291056 與 P1 46368267827 成功；#168 已通過全部 CI 並合併。#169 八路徑 Git blob 核對無衝突，以非強制合併 commit fb443acc66e323695d29c029c78bcccc10a04141 對齊 main，舊 head 三項 CI 成功，新 head 尚未全部通過；本批暫疊於此，不得先合併。
+- [第八批](CONCEPT_QUALITY_REVIEW_08_20261130.md)：六筆正文整合，累計 37/68 提交、25/68 合併；正文字符 5658→5196；原始來源、案例、情境、ID、分類、Tags、正式引用、19 圖及 System-1 精確覆蓋方法保留。
+- 本批 CI／正式站／獨立閱讀審查待驗。下一批六筆：lease-based-agent-task-coordination、long-running-agent-operations、workflow-agent-system-agent-os-three-layer-architecture、agentic-ci-workflow-compilation、reusable-agent-skills、task-aware-skill-routing。733 雙向證據、443 候選維持；Combination 0/17、Workflow 0/36。
+
+---
+
 # Knowledge Quality Review 07（2026-11-30）
 
 - #166 更新後 Pages 46366711520 與 P1 46366675620 成功；#167 三項 CI 通過且已合併。#168 已用 Git blob identity 核對八個變更路徑無衝突，以非強制合併 commit 946072c5187a3845fbc004edec5f42c0aa20ec44 對齊 main；原三項 CI 通過，新 head CI 待驗。第七批暫疊於此，不得先合併。
