@@ -5,12 +5,12 @@
   "title": "Cognitive Skill Transfer Loop",
   "coreProblem": "Coding Agent 能快速替人完成陌生任務，但如果每次都由 Agent 承擔定位問題、建立模型、做判斷與驗證等認知工作，使用者雖然交付變快，下一次遇到相似問題仍然需要同樣程度的協助。",
   "solutionMethods": [
-    "先辨識使用者已知 anchors 與真正缺口，並把未知分成 concept / API / codebase / behavior，避免用同一種解釋處理不同問題",
-    "只建立完成當前任務需要的 minimum viable mental model，而不是把實作中斷成完整課程",
-    "在實驗或證據揭露前要求 prediction，讓使用者先用 mental model 推導結果，再與實際 evidence 比較",
-    "完成實作後解釋 design decision、invariants 與 failure modes，而不是逐行複述程式碼",
-    "用 transfer questions 檢查能否把概念套到變形情境，而不是只測記憶",
-    "把可轉移 lessons 留進 learning log，並隨熟悉度由 guided → shared → review 逐步減少 Agent 代做比例"
+    "先確認學習者已有知識、當前任務與真正缺口，區分概念、API、程式結構及實際行為；提供最小必要心智模型。",
+    "在展示答案或操作前，請學習者預測結果並說明理由；允許錯誤預測，保留作為理解檢查。",
+    "以小型可重現實驗、資料或執行結果對照預測，解釋差異、根因、設計取捨及失敗模式，而非逐行複述程式。",
+    "讓學習者用自己的語言說明規則與適用限制，再給一個改變條件的新情境，檢查是否能自行推導。",
+    "記錄預測、錯誤、修正及遷移表現，依熟練度從引導、共同操作轉為獨立完成與事後審查；不將回答流暢視為掌握。",
+    "保持教學節奏與實際任務平衡；高風險操作用合成或安全環境練習，具體技能提升須以新案例驗收。"
   ],
   "tradeoffs": [
     "練習和複盤增加當次工作時間，但可能減少長期重複求助。",
@@ -21,15 +21,17 @@
     "相似問題重複發生，解決過程未形成可轉移原理。"
   ],
   "antiPatterns": [
-    "每次直接給最終答案而不讓學習者推理。",
-    "把小型修正變成大量無關教材。"
+    "Agent 直接完成全部工作，學習者只確認結果或背答案。",
+    "一次講完所有相關理論，無法辨識目前真正缺口。",
+    "用原題重做、滿意度或口頭自信當成新情境遷移的證明。"
   ],
   "examples": [
-    "JIT Learning Loop"
+    "局部機制支持：JIT Learning Loop 的版本核對、概念萃取、學習者解釋、理解檢查及 learning log；未實測長期學習成效。",
+    "示意：先預測 SQL Join 後的資料粒度及筆數，再用小型資料驗證，最後換成多對多情境檢查是否能自行推導。"
   ],
   "status": "active",
   "addedAt": "2026-09-29",
-  "updatedAt": "2026-11-22",
+  "updatedAt": "2026-11-30",
   "tags": [
     "learning",
     "cognitive-scaffolding",
@@ -55,14 +57,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "透過建立最小心智模型、先預測再驗證、解釋決策與遷移練習，逐步讓使用者自己掌握 Agent 代做的判斷能力。",
+  "definition": "透過適量的心智模型、預測、實際證據、原因解釋及變形任務，讓學習者逐步掌握原先由 Agent 代做的判斷能力。完成工作、閱讀解答或背誦術語不等於技能遷移；應以學習者在新情境的獨立表現驗證。",
   "applicationScenarios": [
     "示意：SQL Join 錯誤先預測粒度，再看實際重複筆數。",
     "示意：Power Automate 故障先預測 Trigger 與 Output，再比對 Run History。"
   ],
   "validationQuestions": [
-    "換成新案例時，學習者能否提出合理假設與測試？",
-    "是否記錄可重用的錯誤原因，而不只是完成狀態？"
+    "是否先確認知識缺口並取得學習者的預測與理由？",
+    "是否有可重現證據、根因及失敗模式對照，而非只提供答案？",
+    "是否使用不同條件的新任務測試獨立推導能力？",
+    "是否依實際遷移表現調整引導程度，並記錄仍需練習的能力？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -100,10 +104,10 @@
       "decision": "reused",
       "reason": "重用現有 Concept，不推測新增正式 Typed References。"
     },
-    "riskNotes": "所有情境只是尚未實測的示意，第三方來源、授權、Runtime 和外部整合未查證。",
+    "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "僅內容整理，未實際執行外部模型或流程；CI 須另外檢查。"
+      "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
