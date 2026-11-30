@@ -1,3 +1,10 @@
+# Combination 第四批 Intake 修正（2026-11-30）
+
+- #181 初次 Intake job 141744989515：Social PASS，Learning FAIL（notes 非合規 sourceEvidenceFields 路徑，原空 members 不可作非空 dedupe checkedField）。
+- 僅修正 Learning 的審查 metadata：sourceEvidenceFields 使用既有 workflowRefs、conceptRefs，checkedFields 使用實有 unresolvedMembers，理由記錄已核對空 members。原 notes、0 個正式成員、6 個未解析成員及正文完整保留。不放寬 Gate 或捏造成員。CI 待重跑。
+
+---
+
 # Combination Quality Review 04（2026-11-30）
 
 - #178 四項 CI 通過並合併 49fbdaee9d11e91bd1c51172adc82781cc9fcebb；V2、Intake、Catalog Sync、更新後 Pages 46387934198 成功。#179 對齊 main 後三項成功、unit 初查待驗；#180 原三項成功、unit 初查待驗。
