@@ -101,7 +101,7 @@ test('explicit saved workflow keeps every original stage and exact planning iden
   assert.equal(steps.length,w.stages.length);
   assert.deepEqual(steps.map(x=>({title:x.title,action:x.action,check:x.check})),w.stages.map(s=>({title:s.title||s.id,action:s.purpose,check:s.gate})));
   assert.ok(steps.every(s=>s.source.id===id&&s.source.type==='workflow'));
-  assert.ok(result.sources.some(s=>s.id===id&&s.type==='workflow'));
+  assert.deepEqual(result.sources.map(s=>[s.type,s.id]),[['workflow',id]]);
   assert.match(result.notice,/並未執行/);
  }
 });

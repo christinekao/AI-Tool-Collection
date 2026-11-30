@@ -274,16 +274,16 @@ export function createAnswer(query,catalog,problems=[]){
  // Prevent generic query terms yielding a random strong assertion.
  const sourceRecords=ranked.slice(0,9);
  const section=(kind,title,items)=>{if(items?.length)base.sections.push({kind,title,items})};
- const exact=explicitWorkflow(input,records);
- if(exact&&!sourceRecords.some(x=>x.record.type==='workflow'&&x.record.id===exact.id))sourceRecords.unshift({record:exact,score:0});
- if(exact){const i=sourceRecords.findIndex(x=>x.record.type==='workflow'&&x.record.id===exact.id);sourceRecords.unshift(...sourceRecords.splice(i,1));}
+ const exact=intent==='compare'?null:explicitWorkflow(input,records);
+ // Keep the explicit result's cited sources restricted to the actual chosen record.
+ if(exact)sourceRecords.splice(0,sourceRecords.length,{record:exact,score:0});
  const main=relevantFacts(sourceRecords,intent);
  const risks=risksFor(sourceRecords);
  if(exact&&intent!=='compare'){
   base.workflow=makeRef(exact);
   section('facts','已指定的 Workflow',[fact(exact.solutionStrategy||exact.goal,exact,'執行策略')]);
   section('steps','原始 Workflow 完整階段',(exact.stages||[]).map(s=>({title:s.title||s.id,action:s.purpose||'原始資料未提供這一步的做法。',output:joined(s.outputs)||'未定義',check:s.gate||'尚未定義驗收條件',source:makeRef(exact)})));
-  base.notice='這是指定 Workflow 的原始流程及驗收條件，並未執行、安裝工具或驗證工具相容性。';
+  base.notice='僅呈現指定 Workflow 的原始流程及驗收條件，並未執行、安裝工具或驗證工具相容性；其他附加需求需另行核對。';
  }else if(intent==='compare'){
   const comparison=comparisons(sourceRecords,records,input);
   for(const option of comparison.items){
