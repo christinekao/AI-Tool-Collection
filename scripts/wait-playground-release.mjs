@@ -16,6 +16,10 @@ for(const type of types){
  const dir=path.join('data',type);
  expected[type]=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')));
 }
+// Catalog equality alone cannot identify a UI-only Pages release.
+const visualFiles=['index.html','v2.html','knowledge.html','catalog-app.js','knowledge-app.js','knowledge-diagrams.js','knowledge-diagrams.css'];
+const visualExpected=Object.fromEntries(visualFiles.map(file=>[file,fs.readFileSync(file,'utf8')]));
+const diagramExpected=JSON.parse(fs.readFileSync('data/knowledge-diagrams.json','utf8'));
 const attempts=45,delayMs=3000;
 let status='not-requested';
 for(let i=0;i<attempts;i++){
@@ -32,7 +36,16 @@ for(let i=0;i<attempts;i++){
     status='HTTP '+response.status+'; exact canonical catalog='+match;
     if(match){
      console.log('PASS: deployed catalog matches all six canonical collections '+JSON.stringify(Object.fromEntries(types.map(t=>[t,expected[t].length])))+' (attempt '+(i+1)+')');
-     process.exit(0);
+     const checks=await Promise.all([...visualFiles,'data/knowledge-diagrams.json'].map(async file=>{
+      const asset=await fetch(base+'/'+file+suffix,opts);
+      if(!asset.ok)return file+' HTTP '+asset.status;
+      const raw=await asset.text();
+      const same=file==='data/knowledge-diagrams.json'?isDeepStrictEqual(JSON.parse(raw),diagramExpected):raw===visualExpected[file];
+      return same?null:file+' differs from checkout';
+     }));
+     const missing=checks.filter(Boolean);
+     if(!missing.length){console.log('PASS: deployed diagram JSON and all seven visual assets match checkout');process.exit(0);}
+     status='catalog matches; visual release pending: '+missing.join(', ');
     }
    }else status='catalog HTTP '+response.status;
   }else status='Playground HTTP '+page.status+'; historical asset='+html.includes(signature);
