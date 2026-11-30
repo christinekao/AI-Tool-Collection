@@ -154273,11 +154273,12 @@
       "title": "Agentic CI Workflow Compilation",
       "coreProblem": "需要推理的 repository automation 若只靠長時間 Agent session 或直接手寫高權限 workflow，容易缺乏可重現 artifact、事件觸發、權限邊界與安全驗證；但把所有 CI/CD 都交給 LLM 又會破壞 deterministic automation 的可靠性。",
       "solutionMethods": [
-        "把需要 reasoning 的 workflow source 寫成 Markdown + declarative frontmatter，再 compile 成標準 CI workflow artifact",
-        "保留 build / test / lint / deploy 等 deterministic 工作在一般 CI，Agent 只處理 interpretation-heavy tasks",
-        "讓 AI engine 成為可替換 implementation，而 workflow contract 與 trigger 保持穩定",
-        "Agent job 預設 read-only / sandboxed，將寫入意圖轉成 safe outputs",
-        "由獨立 job 使用 scoped permissions 驗證並套用 Agent 的寫入結果"
+        "以 Markdown 與宣告式 frontmatter 定義觸發、任務、工具、資料範圍、權限、預算及 safe outputs；固定編譯器版本與來源。",
+        "將來源編譯為標準 CI Artifact，驗證 YAML、結構、引用、允許的輸出及目標；審查產生的差異，不直接維護互相矛盾的兩份權威。",
+        "執行模型工作的 job 採最小權限，限制不可信內容、網路及工具；模型輸出為結構化提案，而非任意高權限命令。",
+        "由獨立 scoped job 或受控服務驗證提案的類型、參數、目標、身份及允許範圍；必要人審、Git branch policy 及實際寫入授權不得跳過。",
+        "將 Build、Lint、Test、Release 等決定性操作維持於明確 CI 契約；編譯、模型任務、核准、寫入及結果回讀分開記錄。",
+        "以非法 schema、未授權目標、惡意輸入、逾時、重跑及失敗案例驗收，確認生成物可重現且執行層確實拒絕不合政策的操作。"
       ],
       "tradeoffs": [
         "編譯降低重複，但生成器與 Diff 仍需安全審查。",
@@ -154288,15 +154289,17 @@
         "外部 PR 內容不可信且不能直接接觸高權限權杖。"
       ],
       "antiPatterns": [
-        "對 Agent Job 提供完整 CI 寫入 Token。",
-        "依模型文字判斷決定測試失敗是否放行。"
+        "模型任意生成並執行具高權限的 CI 指令。",
+        "將編譯成功視為 Runtime、資料安全或發布已驗收。",
+        "宣告式來源與生成 YAML 分別手工維護，失去版本對照。",
+        "因模型提出操作就繞過獨立 safe-output 驗證與必要人審。"
       ],
       "examples": [
-        "GitHub Agentic Workflows"
+        "局部機制支持：GitHub Agentic Workflows 的 CompileWorkflow、generateAndValidateYAML 與 safe-output 權限／目標驗證；證明編譯及局部契約，未實測完整 CI Runtime 或寫入安全。"
       ],
       "status": "active",
       "addedAt": "2026-09-29",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "agentic-ci",
         "workflow-compiler",
@@ -154316,14 +154319,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.3-semantic-audit"
       },
-      "definition": "以可審核的宣告式來源描述 Agent CI 工作並編譯為標準 Workflow；決定性 Build/Test 仍由傳統 CI 控制。",
+      "definition": "以可審查的宣告式來源描述 Agent 在 CI 中的任務、觸發、權限、輸入及允許輸出，再編譯為可由標準 CI 執行的 Workflow。模型負責需要語意判斷的提案；決定性建置、測試、授權及寫入驗證仍由獨立 CI 工作或受控服務負責。",
       "applicationScenarios": [
         "示意：Agent 產出分類建議，獨立 Job 驗證 Schema 後套標。",
         "示意：Agent 產生文件 Diff，由標準 CI 與人工決定採納。"
       ],
       "validationQuestions": [
-        "編譯來源與最終 Workflow 產物是否可重現？",
-        "模型輸出遭注入或無效時，後續寫入 Job 是否拒絕？"
+        "宣告來源、編譯器版本與生成 Workflow 是否可回查且一致？",
+        "Agent job 與寫入 job 的權限、輸出契約及核准是否分開？",
+        "非法輸出、越權目標、重跑與未知狀態是否有實際拒絕或回讀證據？",
+        "編譯、Build、Test、模型行為、實際寫入與發布是否各自驗收？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -154361,10 +154366,10 @@
           "decision": "reused",
           "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
         },
-        "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+        "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+          "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -154483,7 +154488,7 @@
       "entityType": "concept",
       "title": "AI Coding Tool Stack｜Coding Agent × ADE × Model Gateway × OpenSpec × ADR 的責任分層",
       "coreProblem": "AI 開發工具容易被全部稱為 Agent、Orchestrator 或 Harness，難以分辨誰實際修改程式、誰啟動和監督平行工作區、誰提供模型 API、誰管理需求與任務、誰保留架構決策理由，導致重複導入與責任混淆。",
-      "definition": "將 AI Coding 工具分成五種互補的職責：Coding Agent/Harness 執行讀寫程式與工具呼叫；ADE/Workspace/Orchestration 管理工作樹、平行 Agent 會話和 Diff；Model Gateway 統一模型存取與選定的路由政策；Spec/SDD 管理改動需求、設計與任務；Architecture Knowledge（如 ADR）記錄重要決策背景、取捨和後果。這是理解工具的邏輯分類，不是所有產品強制包含的分層架構，也非所有工具必然互相整合。",
+      "definition": "以五種互補責任理解 AI Coding 工具：Coding Agent／Harness 執行模型及工具；ADE／Workspace 管理會話、工作樹與協作；Model Gateway 管理模型 API 及已配置的路由；Spec／SDD 定義需求與驗收；Architecture Knowledge／ADR 保存重要決策背景與取捨。這是責任分類而非強制五層架構或固定執行順序，產品可能跨多種責任，亦不代表彼此相容。",
       "layers": [
         {
           "id": "coding-agent",
@@ -154543,12 +154548,12 @@
       ],
       "suggestedIntegration": "示意而非已驗證工具整合：需求 → 用 OpenSpec 撰寫 proposal/specs/design/tasks → Orca 建立多個 Git worktrees 並啟動 OMP/OpenCode/Codex/Claude Code → Coding Agent 執行改動與測試（可選擇透過 OpenRouter 接入模型，也可能直接連模型提供者）→ Orca 檢視 diff 並整合 → 將重要設計取捨記成 ADR，並以測試與交付驗收完成。",
       "solutionMethods": [
-        "從工作角色而非品牌分層：先確認是 Coding Agent、工作區協調器、模型閘道、需求文件工具或決策知識庫。",
-        "清楚區分產品功能重疊與核心責任：Orca 可以管理 Agent，Coding Agent 自身也可能支援 subagent；分層用來表達主要用途，不是硬性排他。",
-        "OpenRouter 的 Provider Routing、Fallback 與自動模型選擇是不同設定，不應將模型選擇能力誤歸於 Gateway 的必然行為。",
-        "OpenSpec 的 Specification 管理「需要做什麼與怎麼做」，ADR 管理「為什麼採用這個重大架構決策」，兩者相輔相成。",
-        "只有在產品或用戶工作流程已實際配置連接器、模型 Key、Agent CLI 和安全權限時才可宣稱整合成功；本次僅分類工具。",
-        "以 Git worktree、diff、測試與可檢查證據驗證平行開發的結果，不以多 Agent 同時完成的數量當作品質指標。"
+        "由專案實際問題出發選擇必要責任；小型改動可只需 Agent、Spec 及測試，不為湊齊工具而增加 Gateway 或 ADE。",
+        "以 Spec 定義需求、限制、輸入輸出及 Definition of Done；ADR 另記重大設計選擇、替代方案、原因、後果及修訂狀態。",
+        "由 Coding Agent／Harness 處理推理、工具及受控程式修改；ADE 管理 workspace、Session、並行 worktree、交接與 Diff，不以活動狀態判定成果。",
+        "Model Gateway 按實際支援契約處理模型存取、Provider routing、fallback 或模型選擇；這些能力須分別確認，不能假設所有 Gateway 皆具備。",
+        "核對責任重疊、版本、模型認證、CLI、工作區、權限與資料外送；只在實際可互操作時宣稱整合成功。",
+        "以可回查的 Spec、ADR、Commit、Diff、獨立測試及回歸驗收交付；多 Agent 的數量、工具品牌或使用同一 Gateway 不等於品質。"
       ],
       "tradeoffs": [
         "Orchestration 及多 Worktree 提高平行度，但帶來資源成本、衝突與整合審查負擔。",
@@ -154563,11 +154568,10 @@
         "需求和設計跨多個工作階段，希望 Spec 與重要決策可長期追溯。"
       ],
       "antiPatterns": [
-        "把 Orca 視為與 Codex 完全相同的 Coding Agent，忽略 Workspace 和會話協調能力。",
-        "把 OpenRouter 當作不經配置就會自動替所有 Agent 決定模型。",
-        "只寫 Spec 不保存重要架構取捨，也不透過測試／Diff 驗證實作。",
-        "把 ADR／Solution Notes 當作必然可直接執行的 Agent 工具。",
-        "尚未實際安裝配置即聲稱這些產品已串成一套可運作的整合平台。"
+        "將五種責任硬套為所有產品必須具備的五層架構。",
+        "把 ADE 的任務管理、Gateway 的模型路由或 Agent 的程式執行互相混為一談。",
+        "用 Spec 取代 ADR 決策原因，或用 ADR 當成具體工作排程。",
+        "未驗 Connector、版本、權限及工具契約就宣稱完整跨產品整合。"
       ],
       "originalUserTable": "| 工具                            | 定位                                    | 主要負責                                             |\n| ----------------------------- | ------------------------------------- | ------------------------------------------------ |\n| **OMP / Oh My Pi**            | Coding Agent / Agent Harness          | 讀 code、改 code、跑工具、呼叫 subagent、LSP、browser、skills |\n| **OpenCode**                  | Coding Agent                          | 跟 OMP 同一層，直接執行 coding task                       |\n| **Codex / Claude Code**       | Coding Agent                          | 也是同一層                                            |\n| **Orca**                      | ADE / Agent Workspace / Orchestration | 建 worktree、開 agent、平行執行、看 diff、管理 session        |\n| **OpenRouter**                | Model Gateway                         | 決定 agent 背後接 GPT / Claude / Gemini / DeepSeek 等  |\n| **OpenSpec**                  | Spec / SDD                            | Proposal → Spec → Design → Tasks                 |\n| **ADR / Decision / Solution** | Architecture Knowledge                | 保存「為什麼這樣設計」                                      |",
       "originalNote": "使用者提供一張工具定位表，本文逐字保留於 originalUserTable；補充內容和外部來源屬後續核對，不修改原始表述。",
@@ -154604,11 +154608,12 @@
         }
       ],
       "examples": [
-        "一份 OpenSpec 變更說明交給 Orca 開三個 Worktree，分別使用三個 Coding Agents 產出 diff，再由人工 Review 與測試決定採用哪個實作。"
+        "示意：OpenSpec 變更說明作為需求入口，Orca 協調獨立 Worktree，Coding Agent 產出差異，再以測試與人工 Review 決定採用方案；原始案例保留於基準版本，未實測三者整合。",
+        "既有反向引用 Orca、OpenRouter、OpenAI Codex 僅支持各自部分責任；本 Concept 無 Resource→Concept 出向配對，不把分類表升格為整合實證。"
       ],
       "status": "active",
       "addedAt": "2026-11-10",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "ai-coding",
         "agent-stack",
@@ -154666,8 +154671,10 @@
         "示意：大型功能透過 Spec、隔離 Worktree 與 ADR 分別管理需求、執行和決策。"
       ],
       "validationQuestions": [
-        "各工具職責是否有產品文件與設定證據？",
-        "多工具連接是實際驗證，還是僅有概念架構？"
+        "是否依專案問題區分需求、決策、協作、模型存取與實際執行責任？",
+        "各產品實際支援的能力、重疊與不支援部分是否有來源及版本？",
+        "整合時是否核對工作區、模型、工具、資料政策與授權，而非只依分類？",
+        "是否能從 Spec 與 ADR 追到實際 Diff、驗收、測試及可回復版本？"
       ],
       "intakeReview": {
         "policyVersion": "1.0",
@@ -154701,10 +154708,10 @@
           "decision": "reused",
           "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
         },
-        "riskNotes": "情境均為未實測示意，沒有驗證外部整合、Runtime、安全性、來源作者或授權。",
+        "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
         "verification": {
           "status": "not-tested",
-          "evidence": "只完成內容補強，Runtime／模型／外部整合與授權未測試；CI 另外確認。"
+          "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -155155,12 +155162,12 @@
       "title": "Cognitive Skill Transfer Loop",
       "coreProblem": "Coding Agent 能快速替人完成陌生任務，但如果每次都由 Agent 承擔定位問題、建立模型、做判斷與驗證等認知工作，使用者雖然交付變快，下一次遇到相似問題仍然需要同樣程度的協助。",
       "solutionMethods": [
-        "先辨識使用者已知 anchors 與真正缺口，並把未知分成 concept / API / codebase / behavior，避免用同一種解釋處理不同問題",
-        "只建立完成當前任務需要的 minimum viable mental model，而不是把實作中斷成完整課程",
-        "在實驗或證據揭露前要求 prediction，讓使用者先用 mental model 推導結果，再與實際 evidence 比較",
-        "完成實作後解釋 design decision、invariants 與 failure modes，而不是逐行複述程式碼",
-        "用 transfer questions 檢查能否把概念套到變形情境，而不是只測記憶",
-        "把可轉移 lessons 留進 learning log，並隨熟悉度由 guided → shared → review 逐步減少 Agent 代做比例"
+        "先確認學習者已有知識、當前任務與真正缺口，區分概念、API、程式結構及實際行為；提供最小必要心智模型。",
+        "在展示答案或操作前，請學習者預測結果並說明理由；允許錯誤預測，保留作為理解檢查。",
+        "以小型可重現實驗、資料或執行結果對照預測，解釋差異、根因、設計取捨及失敗模式，而非逐行複述程式。",
+        "讓學習者用自己的語言說明規則與適用限制，再給一個改變條件的新情境，檢查是否能自行推導。",
+        "記錄預測、錯誤、修正及遷移表現，依熟練度從引導、共同操作轉為獨立完成與事後審查；不將回答流暢視為掌握。",
+        "保持教學節奏與實際任務平衡；高風險操作用合成或安全環境練習，具體技能提升須以新案例驗收。"
       ],
       "tradeoffs": [
         "練習和複盤增加當次工作時間，但可能減少長期重複求助。",
@@ -155171,15 +155178,17 @@
         "相似問題重複發生，解決過程未形成可轉移原理。"
       ],
       "antiPatterns": [
-        "每次直接給最終答案而不讓學習者推理。",
-        "把小型修正變成大量無關教材。"
+        "Agent 直接完成全部工作，學習者只確認結果或背答案。",
+        "一次講完所有相關理論，無法辨識目前真正缺口。",
+        "用原題重做、滿意度或口頭自信當成新情境遷移的證明。"
       ],
       "examples": [
-        "JIT Learning Loop"
+        "局部機制支持：JIT Learning Loop 的版本核對、概念萃取、學習者解釋、理解檢查及 learning log；未實測長期學習成效。",
+        "示意：先預測 SQL Join 後的資料粒度及筆數，再用小型資料驗證，最後換成多對多情境檢查是否能自行推導。"
       ],
       "status": "active",
       "addedAt": "2026-09-29",
-      "updatedAt": "2026-11-22",
+      "updatedAt": "2026-11-30",
       "tags": [
         "learning",
         "cognitive-scaffolding",
@@ -155205,14 +155214,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "透過建立最小心智模型、先預測再驗證、解釋決策與遷移練習，逐步讓使用者自己掌握 Agent 代做的判斷能力。",
+      "definition": "透過適量的心智模型、預測、實際證據、原因解釋及變形任務，讓學習者逐步掌握原先由 Agent 代做的判斷能力。完成工作、閱讀解答或背誦術語不等於技能遷移；應以學習者在新情境的獨立表現驗證。",
       "applicationScenarios": [
         "示意：SQL Join 錯誤先預測粒度，再看實際重複筆數。",
         "示意：Power Automate 故障先預測 Trigger 與 Output，再比對 Run History。"
       ],
       "validationQuestions": [
-        "換成新案例時，學習者能否提出合理假設與測試？",
-        "是否記錄可重用的錯誤原因，而不只是完成狀態？"
+        "是否先確認知識缺口並取得學習者的預測與理由？",
+        "是否有可重現證據、根因及失敗模式對照，而非只提供答案？",
+        "是否使用不同條件的新任務測試獨立推導能力？",
+        "是否依實際遷移表現調整引導程度，並記錄仍需練習的能力？"
       ],
       "source": {
         "type": "existing-canonical-material",
@@ -155250,10 +155261,10 @@
           "decision": "reused",
           "reason": "重用現有 Concept，不推測新增正式 Typed References。"
         },
-        "riskNotes": "所有情境只是尚未實測的示意，第三方來源、授權、Runtime 和外部整合未查證。",
+        "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
         "verification": {
           "status": "not-tested",
-          "evidence": "僅內容整理，未實際執行外部模型或流程；CI 須另外檢查。"
+          "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -159010,7 +159021,7 @@
       "title": "Progressive Context Recall",
       "status": "active",
       "addedAt": "2026-10-04",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "context-management",
         "agent-memory",
@@ -159019,10 +159030,12 @@
       ],
       "coreProblem": "Shared memory 若每次全部灌進 agent context，記憶愈多反而愈昂貴、愈吵雜，也容易讓不相關歷史干擾當前任務。",
       "solutionMethods": [
-        "第一層只注入小型 navigation/index，先讓 agent 判斷哪些記憶可能相關",
-        "第二層依當前 task 選擇少量摘要或 matching records，而不是載入整個 memory store",
-        "需要細節時才按需取得完整記憶內容，形成 pointer → summary → full record 的漸進式 disclosure",
-        "把 recall 是否被使用與結果回饋給 ranking，持續改善下一次 context selection"
+        "為記憶條目提供穩定 ID、來源版本、適用範圍、短索引及摘要；索引與摘要是導航，不取代原始證據。",
+        "第一層只載入任務及已授權範圍內的索引，以查詢定位候選；不先注入整個記憶庫。",
+        "第二層讀取必要摘要，檢查相關性、新鮮度、矛盾及是否足以判定；若缺少關鍵限制或原句，展開完整來源。",
+        "為各層定義 Context 預算、權限、停止及回查條件；授權不足、索引過期或證據缺漏時停止或澄清，不以摘要猜測。",
+        "記錄查詢、實際展開的條目及版本、Token 用量、漏召回和回答支持性；用相同案例比較全量與漸進召回的成本及品質。",
+        "以需要原始例外、過期摘要、無匹配及越權負例測試，確認節省 Token 不犧牲必要證據；排序改善須另以結果驗證。"
       ],
       "exampleRefs": [
         {
@@ -159041,7 +159054,7 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "採索引→摘要→完整紀錄的分層召回，只按需求展開脈絡；控制 Context 量不同於記憶持久化與排序。",
+      "definition": "依目前任務逐步展開所需脈絡：先讀短索引定位可能相關的記憶，再讀少量摘要判斷適用性，必要時取得完整來源。漸進召回的重點是按需取得細節並保留來源，而非單純壓縮、向量排序或記憶持久化。",
       "tradeoffs": [
         "節省 Token 但增加多輪查詢延遲。",
         "小索引容易導航卻可能漏掉重要長文。"
@@ -159051,16 +159064,19 @@
         "多數任務只需少數背景事實。"
       ],
       "antiPatterns": [
-        "每次注入整份歷史對話。",
-        "摘要沒有原文追溯路徑。"
+        "把索引摘要直接當成完整原文或已確認事實。",
+        "為節省 Token 固定停在第一層，遺失例外、來源與關鍵限制。",
+        "把分層召回與持久化、權限隔離或成效學習視為同一能力。"
       ],
       "applicationScenarios": [
         "示意：交接先看專案目錄再展開決策證據。",
         "示意：法規檢索先讀索引後讀原條文。"
       ],
       "validationQuestions": [
-        "摘要能否回溯完整原文？",
-        "是否量測 Token、延遲及漏召回？"
+        "何時只讀索引、何時讀摘要、何時必須展開原始記錄，是否有清楚條件？",
+        "每層能否保留來源、版本、權限及過期狀態？",
+        "缺少細節、矛盾或無匹配時是否能回查或停止，而非猜測？",
+        "是否比較實際 Token、漏召回、回答支持性及任務品質，而非只量測縮短比例？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -159098,10 +159114,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -159112,7 +159128,7 @@
       "title": "Prompt-to-Output Comparative Learning",
       "status": "active",
       "addedAt": "2026-10-07",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "prompt",
         "output",
@@ -159122,10 +159138,11 @@
       ],
       "coreProblem": "只保存 prompt 看不到它實際造成什麼結果；只保存成品又不知道哪些 instruction、context 或工具造成差異。",
       "solutionMethods": [
-        "把 prompt／instruction 與可觀察 output 綁在同一個 reference record。",
-        "在可能時保留 original 與 controlled remake，建立可比較結果。",
-        "比較結構、視覺、節奏、技術實作與失敗點，而不是只做主觀好不好看評價。",
-        "將差異轉成下一輪可測試的 instruction、workflow 或 acceptance rule。"
+        "固定任務、原始素材、Prompt、模型及版本、可取得的設定、工具環境、輸出與評估標準；區分缺失資訊與已知條件。",
+        "先建立 baseline，再只調整欲比較的指令或明確記錄多項變因；需要時重複生成並保留失敗、成本及隨機性。",
+        "依任務比較結構、事實、視覺、節奏、可操作性或其他可判定項目；盲評或固定準則可降低對作者與版本的偏好。",
+        "將觀察差異、可能原因與未控制變因分開，形成可修訂的 instruction 假設，不因單次重製較好就宣稱普遍有效。",
+        "以新素材或保留案例重測，記錄適用範圍、反例、取捨及版本；只有可重現的規則才納入後續 Prompt 或 Workflow。"
       ],
       "exampleRefs": [
         {
@@ -159149,7 +159166,7 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.2-review"
       },
-      "definition": "保存 Prompt、輸入、模型環境與實際輸出配對，控制條件比較差異並轉成可測規則，而非只收藏好結果。",
+      "definition": "將 Prompt、輸入、模型版本、設定與實際輸出綁定，再於盡可能一致的條件下比較單一或明確記錄的變因，萃取可測試的提示規則。保存成功案例不是因果證明；模型隨機性、素材差異與未控制設定皆可能影響輸出。",
       "tradeoffs": [
         "配對提升歸因性但模型非決定性影響重現。",
         "控制變因提高可信度卻增加實驗成本。"
@@ -159159,16 +159176,19 @@
         "已有原作品、再製輸出與可評分指標。"
       ],
       "antiPatterns": [
-        "只保留成品並事後虛構 Prompt。",
-        "同時換模型和素材卻聲稱單句 Prompt 有效。"
+        "只收藏漂亮輸出、不保存 Prompt、素材與模型設定。",
+        "同時更換多個條件卻將效果全部歸因於一句指令。",
+        "只挑成功樣本，忽略生成隨機性、失敗與人工評估偏差。"
       ],
       "applicationScenarios": [
         "示意：UI 團隊比較相同素材下的 Prompt 與截圖。",
         "示意：資料摘要比較版本間的事實正確率。"
       ],
       "validationQuestions": [
-        "是否保留原 Prompt、輸入、環境與實際輸出？",
-        "是否保留失敗樣本並控制重要變因？"
+        "每個比較結果能否回查 Prompt、輸入、版本、設定與實際輸出？",
+        "是否區分受控變因、未控制差異及單次結果？",
+        "評估規則是否在比較前確定，且保留失敗、成本與反例？",
+        "歸納出的指令規則是否在未使用過的素材或保留案例重新驗證？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -159206,10 +159226,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
@@ -159667,11 +159687,12 @@
       "title": "Reflective Agent Learning",
       "coreProblem": "只會 recall 過去片段的 Agent 仍然只是『記得』，不會把多次 episodic experience 整理成更穩定的觀點、偏好、規則或 domain model，因此長期使用後知識仍然碎片化。",
       "solutionMethods": [
-        "把 memory lifecycle 拆成 retain、recall、reflect，而不是只有 store / search",
-        "從 episodic memories 與 observations 生成持續更新的 mental models",
-        "用 knowledge pages 把 mental models 組織成可直接閱讀與注入的長期知識",
-        "增量 refresh 只處理新 facts，避免每次重新摘要整份歷史",
-        "將不同 user / project / agent memory 放進獨立 banks，同時允許匯出與移轉"
+        "保留任務目標、實際輸入、工具行為、結果、失敗及驗收；區分使用者確認、原始觀察、模型推論及未驗證反思。",
+        "在任務結案或取得新證據時提取可遷移的原因與候選規則，指出適用條件、反例及原始來源；避免每次重寫整份歷史。",
+        "將候選規則與既有知識、政策及矛盾證據比較；未確認的反思標記假設，敏感或高風險變更需人工審查。",
+        "使用未參與歸納的案例及可判定的結果，測試規則是否降低錯誤、返工或改善品質；記錄成本與負面影響。",
+        "核准後以版本化方式保存、按任務召回，持續監測實際效果；失效、矛盾或退化時撤回或修訂，不覆寫原始觀察。",
+        "保持專案、使用者、Agent 及權限範圍隔離；模型反思不能自行放寬執行權限或把猜測當成使用者偏好。"
       ],
       "tradeoffs": [
         "反思提高可重用性但可能過度概括。",
@@ -159682,15 +159703,18 @@
         "已有來源與結果可供跨案例分析。"
       ],
       "antiPatterns": [
-        "把模型猜測的偏好標成使用者確認。",
-        "只留最新規則而丟失原始事件。"
+        "將模型自我反思直接寫成已確認事實或使用者政策。",
+        "只依成功案例歸納，沒有保留反例及獨立測試。",
+        "反覆改寫歷史來源或無條件保存所有推論，導致記憶污染。",
+        "用反思功能、記憶數量或摘要生成宣稱 Agent 已持續學習。"
       ],
       "examples": [
-        "Hindsight"
+        "局部機制支持：Microsoft TokenEconomizer 的跨任務環境事實提煉、after_task 與後續提示契約；未證長期策略成效。",
+        "部分支持：Hindsight 的 retain／recall／reflect 及記憶更新；尚缺實際成敗回饋、獨立比較及長期改善證據。"
       ],
       "status": "active",
       "addedAt": "2026-09-29",
-      "updatedAt": "2026-11-23",
+      "updatedAt": "2026-11-30",
       "tags": [
         "agent-memory",
         "learning",
@@ -159710,14 +159734,16 @@
         "classifiedAt": "2026-11-19",
         "rulesVersion": "v0.1"
       },
-      "definition": "由多次可追溯經驗歸納可修訂的決策規則與領域模型；模型反思屬推論，不能冒充使用者確認。",
+      "definition": "由可追溯的任務、實際結果與失敗經驗提出可修訂的行動規則，透過獨立驗證及必要人工審查決定是否納入長期知識，之後檢查規則在新任務的效果。反思與記憶整理可產生假設，不等於策略已改善，也不得自行改寫安全或使用者政策。",
       "applicationScenarios": [
         "示意：客服從已核實工單歸納常見根因。",
         "示意：開發 Agent 從失敗修復提出回歸案例。"
       ],
       "validationQuestions": [
-        "規則是否能追溯支持和反對的事件？",
-        "衝突出現時能否回滾或標待審？"
+        "每條候選規則能否追溯原始任務、觀察、結果及反例？",
+        "是否清楚區分候選推論、已核准知識及不可自動變更的政策？",
+        "規則是否在新案例與基準比較，且保留失敗、成本與適用範圍？",
+        "若新證據推翻規則，是否能撤回、修訂並避免後續召回舊值？"
       ],
       "source": {
         "type": "previously-collected-material",
@@ -159755,10 +159781,10 @@
           "decision": "reused",
           "reason": "保留原有 Typed References，未新增 Graph Edge。"
         },
-        "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+        "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
         "verification": {
           "status": "not-tested",
-          "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+          "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
         }
       }
     },
