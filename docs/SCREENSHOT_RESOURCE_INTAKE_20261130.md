@@ -38,7 +38,7 @@
 | 22 | `IMG_7640.PNG` | Harness Relay | 既有 `agentic-system-lab-harness-relay` · [候選來源](https://agentic-system-lab.github.io/harness-relay/) |
 | 23 | `IMG_7653.PNG` | RSSHub | [已建立 Resource](../data/resources/rsshub.json)，實作待核 · [DIYgod/RSSHub](https://github.com/DIYgod/RSSHub/blob/master/README.md)（README 可讀） |
 | 24 | `IMG_7654.PNG` | AI 姿勢參考圖庫 | 候選待審 · [anhao/ai-pose-gallery-zh](https://github.com/anhao/ai-pose-gallery-zh/blob/main/README.md)（README 可讀） |
-| 25 | `IMG_7655.PNG` | Kestra | 候選待審 · [kestra-io/kestra](https://github.com/kestra-io/kestra/blob/develop/README.md)（README 可讀） |
+| 25 | `IMG_7655.PNG` | Kestra | [已建立 Resource](../data/resources/kestra.json)，實作待核 · [kestra-io/kestra](https://github.com/kestra-io/kestra/blob/develop/README.md)（README 可讀） |
 | 26 | `IMG_7657.PNG` | Helicone | 候選待審 · [Helicone/helicone](https://github.com/Helicone/helicone/blob/main/README.md)（README 可讀） |
 | 27 | `IMG_7659.PNG` | Portkey AI Gateway | 候選待審 · [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway/blob/main/README.md)（README 可讀） |
 | 28 | `IMG_7660.PNG` | Dagster | [已建立 Resource](../data/resources/dagster.json)，實作待核 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） |
