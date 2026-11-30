@@ -492,6 +492,31 @@ try{
  const fit=await evaluate('({scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth})');
  assert.ok(fit.scroll<=fit.client+3,'Main index overflows at 375px '+JSON.stringify(fit));
 
+ // Explicit intent handoffs: keep the existing three destinations and preserve typed query.
+ assert.equal(await evaluate('document.querySelectorAll("#knowledge-paths .knowledge-path-grid a").length'),3);
+ const handoffQuery='AI Usage Bar';
+ for(const entry of ['index.html','v2.html']){
+  await send('Page.navigate',{url:origin+'/'+entry+'#/explore'});
+  await waitFor('document.querySelector("#app .card")!==null','Browse entry '+entry);
+  await evaluate('(()=>{const input=document.querySelector("#q");input.value='+JSON.stringify(handoffQuery)+';input.dispatchEvent(new Event("input",{bubbles:true}));return true})()');
+  const href=await evaluate('document.querySelector("#catalog-ask-link").getAttribute("href")');
+  assert.equal(new URL(href,origin+'/').searchParams.get('q'),handoffQuery);
+  await evaluate('document.querySelector("#catalog-ask-link").click()');
+  await waitFor('document.querySelector("#ask-output .ask-head h2")?.textContent==='+JSON.stringify(handoffQuery),'Preserved catalog query '+entry);
+ }
+ await send('Page.navigate',{url:origin+'/knowledge.html'});
+ await waitFor('document.querySelector("#kg-count")?.textContent.includes("正式知識")','Knowledge search loaded');
+ await evaluate('(()=>{const input=document.querySelector("#kg-search");input.value='+JSON.stringify(handoffQuery)+';input.dispatchEvent(new Event("input",{bubbles:true}));return true})()');
+ await evaluate('document.querySelector("#kg-ask-link").click()');
+ await waitFor('document.querySelector("#ask-output .ask-head h2")?.textContent==='+JSON.stringify(handoffQuery),'Preserved knowledge query');
+ for(const entry of ['index.html','v2.html']){
+  await send('Page.navigate',{url:origin+'/'+entry+'#/workflows/agent-stack'});
+  await waitFor('document.querySelector(".workflow-plan-link")!==null','Direct workflow planning '+entry);
+  assert.equal(await evaluate('document.querySelector(".workflow-plan-link").getAttribute("href")'),'playground.html?workflow=agent-stack');
+ }
+ await send('Page.navigate',{url:origin+'/index.html#/explore'});
+ await waitFor('document.querySelectorAll("#topics > .topic-card").length===11','Return to catalog');
+ console.log('PASS: three existing intent entrypoints, preserved query across catalog and knowledge, exact Workflow planning link, v2 browse');
  // Verify a topic click is actually visible to the user, not just a green border.
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await evaluate('document.querySelector("#topics [data-topic=learning] strong").click();true');
