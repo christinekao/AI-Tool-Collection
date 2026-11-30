@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "Web Research Agent Stack",
   "goal": "讓 Agent 能穩定取得多平台公開資訊，整理成可查詢或可持續累積的研究資料。",
-  "problem": "",
-  "rationale": "",
+  "problem": "不同網站的存取方式、內容品質及版本不一致；只取得摘要或模型回答，難以回查原文、確認失敗原因與比較歷史研究結果。",
+  "rationale": "Agent Reach 提供平台 channel 發現、正規化讀取與路由／fallback 的候選入口；Crawl4AI 可補合法網頁擷取及 Markdown 轉換；LLM 提供模型呼叫、插件與本機回應日誌能力。存取與擷取可能重疊，可依來源能力擇用，不需每個 URL 同時經兩者。共用研究紀錄須含原始 URL、平台、取得／發布時間、內容範圍、作者、狀態、原文定位、模型版本及主張對照；SQLite 日誌只保留模型紀錄，不自動成為完整來源庫。未取得內容不可用模型補成事實，fallback 不得繞過授權、頻率、robots 或平台限制；網頁及插件輸入均不可信，外送範圍與日誌保留須另核准。可用於競品、公開社群及長期主題研究；平台可用性、插件安全及整合未實測。",
   "members": [
     {
       "type": "resource",
@@ -55,5 +55,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "alternatives": [
+    "可直接使用人工查閱、官方 API 或合規搜尋；核對原始網址、存取權及時間，不以聚合摘要取代來源。",
+    "若平台已有完整正規化內容，可省略額外 crawler；若僅有公開 HTML，可採經核准的單一擷取器。",
+    "LLM 可替換為受控模型或人工分析；保存獨立來源表與查詢紀錄，明確設定模型日誌與保留政策。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "沿用同名 Workflow 及本庫已保存的成員局部來源；實際版本、資料治理、授權、隔離與跨工具整合尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "比對同名 Workflow、既有 Concept 與組合，整合原問題及搭配理由，保留執行順序於 Workflow，不重述階段。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 及分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Combination 欄位，說明獨立責任、相容性、候選替代及證據限制。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "跨工具能力尚無實測契約，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關原理：evidence-backed-agent-investigation、data-ingestion-normalization、point-in-time-retrieval、retrieval-grounded-knowledge-layer。既有正式 Typed References 原樣保留；其他僅候選，不新增 Graph Edge。"
+    },
+    "riskNotes": "第三方整合、資料隔離、授權、費用及成效未實測；未安裝工具、未外送資料、未執行付費服務。原始資料、憑證及外部寫入須獨立授權。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：以合法公開或合成頁測成功、拒絕、失敗、來源缺失、重複頁、時間與引用，核對分析結果可回查、日誌不留不必要敏感資料。 本庫 CI 與正式站另驗，不代表工具互通。"
+    }
   }
 }

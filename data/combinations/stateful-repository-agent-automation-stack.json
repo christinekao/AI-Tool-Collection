@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "Stateful Repository Agent Automation Stack",
   "goal": "把事件驅動的 repository Agent automation、可持續學習的專案記憶與受控寫入邊界組成可重複執行的工程流程，讓每次自動化不必從零理解專案，也不讓 reasoning job 直接取得高權限寫入。",
-  "problem": "",
-  "rationale": "",
+  "problem": "事件驅動的 Agent 若每次從零理解專案會重複研究；若持久記憶直接影響高權限寫入，又可能將過期、錯誤或不可信內容放大至正式 Repository。",
+  "rationale": "GitHub Agentic Workflows 提供宣告式任務編譯及 safe-output 的局部契約；Hindsight 提供 retain／recall／reflect、版本及 Bank 邊界證據；Codex 可承擔受限推理與執行，Claude Code 仍為未解析候選。記憶介面須含 repository／tenant／bank、commit、來源、決策版本、有效性與保留政策；事件及提案須含事件 ID、基準 SHA、允許讀寫範圍、操作種類、預期輸出及核准。記憶不是指令或權限，提案與實際副作用由獨立受限元件驗證；可確定的 build、test、lint、deploy 仍用一般 CI。保留原 notes：gh-aw 與 Hindsight 為獨立工具的候選組合，SDK／MCP／Host 只是可能接入面，無官方整合證明。須核對安全公告、版本、權限、跨 bank 隔離、直接引擎授權及刪除殘留；適用 issue triage、PR review、重複 CI 失敗研究及文件維護，整合未實測。",
   "members": [
     {
       "type": "resource",
@@ -65,5 +65,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "alternatives": [
+    "可用 GitHub Actions 與具結構化輸出的唯讀 Agent 取代 gh-aw；寫入仍由獨立受限 job 核准，禁止直接授權推理層。",
+    "可用版本化 project notes／決策紀錄及受控索引替代 Hindsight；須驗有效版本、引用、隔離與刪除。",
+    "若僅需固定規則、build 或 lint，直接使用確定性 CI；不引入模型或持久記憶。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "沿用同名 Workflow 及本庫已保存的成員局部來源；實際版本、資料治理、授權、隔離與跨工具整合尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "比對同名 Workflow、既有 Concept 與組合，整合原問題及搭配理由，保留執行順序於 Workflow，不重述階段。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 及分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Combination 欄位，說明獨立責任、相容性、候選替代及證據限制。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "跨工具能力尚無實測契約，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關原理：agentic-ci-workflow-compilation、persistent-agent-memory、reflective-agent-learning、deterministic-execution-boundary、security-as-workflow-gate。既有正式 Typed References 原樣保留；其他僅候選，不新增 Graph Edge。"
+    },
+    "riskNotes": "第三方整合、資料隔離、授權、費用及成效未實測；未安裝工具、未外送資料、未執行付費服務。原始資料、憑證及外部寫入須獨立授權。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：自有合成 Repo 測重複事件、過期 commit、惡意 Issue 文字、跨 bank 拒絕、未核准寫入、提案驗證、CI 與記憶更新回查。 本庫 CI 與正式站另驗，不代表工具互通。"
+    }
   }
 }

@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "企業知識問答 Stack",
   "goal": "把公司文件、結構化資料與商業語意整合成可治理的 AI 問答／分析入口。",
-  "problem": "",
-  "rationale": "",
+  "problem": "企業文件與結構化資料分散在不同來源；文件段落的證據與商業指標的計算口徑不能用同一種檢索結果取代，跨來源問答亦不能繞過原有權限。",
+  "rationale": "MinerU 提供文件解析及內容讀取契約，Crawl4AI 提供合法網頁的 Markdown／結構化擷取；Onyx 負責文件 ACL、檢索及引用，WrenAI 負責資料連接器、商業語意與受控查詢。文件及 SQL 是並列的知識介面，不必每題同時使用。匯入契約須記來源 ID、版本、原頁／URL、內容範圍、ACL、更新及刪除狀態；查詢契約須記使用者、資料庫權限、Manifest、粒度、指標、方言與查詢結果來源。解析成功不代表 Onyx 已支援該格式或保留 ACL，語意證明不代表 SQL 執行權限；本機 worker 終止不證遠端查詢停止。統一回答需區分文件引用與實際資料結果，無證據則保留未知。適用政策問答、文件搜尋及自然語言 BI；四者互通與企業版限制未實測。",
   "members": [
     {
       "type": "resource",
@@ -62,5 +62,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
+  },
+  "alternatives": [
+    "只需文件問答時可省略 WrenAI；只需結構化分析時可用受控唯讀 BI／SQL 與語意規格，不強制引入 RAG。",
+    "MinerU 或 Crawl4AI 可依文件／網站類型改用經驗證解析器，保留頁碼、來源、版本、授權與完整性。",
+    "Onyx 可候選替換為具 ACL、撤權及引用驗收的檢索服務；不得把向量索引或文字相似度當成權限控制。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "沿用同名 Workflow 及本庫已保存的成員局部來源；實際版本、資料治理、授權、隔離與跨工具整合尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "比對同名 Workflow、既有 Concept 與組合，整合原問題及搭配理由，保留執行順序於 Workflow，不重述階段。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 及分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Combination 欄位，說明獨立責任、相容性、候選替代及證據限制。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "跨工具能力尚無實測契約，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關原理：data-ingestion-normalization、retrieval-grounded-knowledge-layer、semantic-layer-for-ai、context-governance。既有正式 Typed References 原樣保留；其他僅候選，不新增 Graph Edge。"
+    },
+    "riskNotes": "第三方整合、資料隔離、授權、費用及成效未實測；未安裝工具、未外送資料、未執行付費服務。原始資料、憑證及外部寫入須獨立授權。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：合成兩種角色、公開及受限文件、已知指標與 SQL 結果，測撤權、缺引用、解析截斷、錯誤 Join、查詢逾時與來源回查。 本庫 CI 與正式站另驗，不代表工具互通。"
+    }
   }
 }

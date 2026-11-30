@@ -1,3 +1,11 @@
+# Combination Quality Review 03（2026-11-30）
+
+- #178／#179 最新修正 head 的 validate、intake、live-site 成功，unit 初查執行中；未合併，需依序處理。
+- [第三批](COMBINATION_QUALITY_REVIEW_03_20261130.md)：五筆 Combination、五筆同名 Workflow、12 Resource；累計15/17提交（PR 建立後），本輪基準查詢時0/17合併。保留 goal、正式引用及未解析成員；15筆三入口45頁測試待驗。Local PII 唯一正式 Resource，不升格其餘候選。
+- 最後兩筆：goal-build-evidence-learning-loop、voice-publish-evidence-social-content-loop。Workflow 0/36，19圖、733雙向證據、443候選不變。獨立閱讀、正式站及第三方整合另驗。
+
+---
+
 # Combination Quality Review 02（2026-11-30）
 
 - #177 主線 P1、Live、Pages 成功，228圖解交叉驗收通過。#178 兩項原始 CI 失敗已修正，head 73a2fa2ad1ab4ed9b09a2993e2256cac87c414e8 待重驗，未合併。

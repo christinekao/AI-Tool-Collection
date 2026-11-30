@@ -4,8 +4,8 @@
   "entityType": "combination",
   "title": "System 1 → System 2 Agent Routing Stack",
   "goal": "先用快速、便宜、結構化的 decision layer 處理分類、風險與 routing，只在必要時才把請求送進昂貴的生成式 Agent，並用 confidence gate 控制自動化風險。",
-  "problem": "",
-  "rationale": "",
+  "problem": "所有請求直接交給大型模型可能浪費成本，單純使用小模型又可能錯判複雜或高風險需求；分類信心、模型可用性及行為授權不可共用一個判定。",
+  "rationale": "Laya 提供型別化選項、序列及校準機制的局部證據；OmniRoute 提供模型目錄新鮮度、快取及篩選的候選入口；Codex 是具操作核准的深度任務 Host。Claude Code 與 Human Review 仍是未解析成員。分類介面需記 schema、模型／標註版本、decision、confidence 及 abstain；路由介面需記任務能力、模型 ID、quota、實際成本／延遲及失敗條件；執行介面另記工具權限、輸入資料範圍、核准及驗收。高信心不能放行高風險行為，prompt injection 判斷也不是完整安全控制。目錄命中不等於模型可用，未載入模型不代表已完成校準；實際 Host 接入、模型工具能力及供應商備援另驗。適用客服分類、低風險 routing 與需要深度推理的工程任務；整合及成本效益未實測。",
   "members": [
     {
       "type": "resource",
@@ -61,5 +61,55 @@
     ],
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.1"
+  },
+  "alternatives": [
+    "明確低歧義規則可替代部分模型分類；不確定、衝突及高風險需拒答或升級，保留錯誤案例。",
+    "可使用 Host 原生模型選擇或受控 Gateway 替代 OmniRoute；驗實際模型可用、價格、工具能力與備援。",
+    "System 2 可採其他核准模型或人工；仍需同一驗收條件及獨立授權，不以信心值代替審查。"
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "workflowRefs"
+    ],
+    "sourceGap": "沿用同名 Workflow 及本庫已保存的成員局部來源；實際版本、資料治理、授權、隔離與跨工具整合尚未驗證。詳見第三批報告。",
+    "dedupeReview": {
+      "decision": "update",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal",
+        "problem",
+        "rationale",
+        "members",
+        "workflowRefs",
+        "alternatives"
+      ],
+      "reason": "比對同名 Workflow、既有 Concept 與組合，整合原問題及搭配理由，保留執行順序於 Workflow，不重述階段。"
+    },
+    "tagReview": {
+      "decision": "retain-unmapped",
+      "reason": "核對現行受控詞彙，保留原始 Tags，未增刪。"
+    },
+    "classificationReason": "保留既有 Primary／Secondary Domain 及分類證據，不新增分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Combination 欄位，說明獨立責任、相容性、候選替代及證據限制。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "跨工具能力尚無實測契約，不新增 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "相關原理：system-1-decision-layer、confidence-gated-automation、capability-cost-routing、security-as-workflow-gate。既有正式 Typed References 原樣保留；其他僅候選，不新增 Graph Edge。"
+    },
+    "riskNotes": "第三方整合、資料隔離、授權、費用及成效未實測；未安裝工具、未外送資料、未執行付費服務。原始資料、憑證及外部寫入須獨立授權。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "建議驗收（未執行）：獨立標註資料分風險、類別及低信心，核對校準、拒答、升級、錯判成本、實際模型帳單及未核准行為拒絕。 本庫 CI 與正式站另驗，不代表工具互通。"
+    }
   }
 }
