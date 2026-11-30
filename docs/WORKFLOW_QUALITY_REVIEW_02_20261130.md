@@ -10,3 +10,6 @@
 | [agentic-video-production-stack](https://github.com/christinekao/AI-Tool-Collection/blob/9ce62a46844b158fcc3b1530998fbe19f11a4732/data/workflows/agentic-video-production-stack.json) | 4 | 以版本化腳本、素材 manifest、費用回執及時間碼管理媒體相依；分階段驗收素材、轉錄、剪輯工程及最終輸出，不推定工具可直接往返。 |
 
 保留 19 圖、Graph 與 Audit06 review-only 矩陣，不新增正式邊。既有階段結構足以表達時序，暫不重畫。擴充原有結構 regression 與三入口瀏覽器驗收（新增12頁，累計30頁）；CI、正式站、獨立閱讀及第三方執行尚待驗。下一批 C：stack、web-research-agent-stack、local-pii-ai-processing-loop、system-1-system-2-agent-routing-stack、stateful-repository-agent-automation-stack。
+
+## CI 修正
+原 head 的 V2／P1／Live 三項通過；Unified Intake Gate run 46396454059、job 141771586097 四筆 classificationReason 太短。僅補分類保留理由，不改分類、不放寬 gate、不改階段或正式引用；新 head CI 待驗。
