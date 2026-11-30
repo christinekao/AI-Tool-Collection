@@ -5,10 +5,12 @@
   "title": "Outbound Private Tool Bridge",
   "coreProblem": "雲端 Agent 若要安全呼叫使用者電腦內的工具，直接開公開 inbound port 會增加網路暴露面、NAT / firewall 設定與憑證管理負擔。",
   "solutionMethods": [
-    "由本機 runtime 主動建立 outbound secure tunnel，而不是公開本機 inbound endpoint",
-    "雲端 Agent 只連到受控 tunnel / relay，再把 tool request 轉送到本機",
-    "把 tunnel control-plane credential 存在 OS credential store，而不是放進專案檔案",
-    "本機工具仍以使用者權限執行，因此要搭配最小權限、tool trust 與 audit"
+    "盤點允許遠端使用的本機工具、資料範圍、執行身份與副作用；優先提供有限唯讀能力，不直接暴露任意 Shell 或管理介面。",
+    "由本機端依受控網路政策建立外連，驗證 Relay 身份、通道與 Session；控制平面憑證獨立保存並設定期限及撤銷。",
+    "Relay 與本機執行端分別驗證請求者、工具、資源、參數及授權；不允許通道身份自動取得本機全部權限。",
+    "限制本機子程序環境、工作目錄、網路、資料回傳及日誌；敏感資料最小化，高風險動作需要獨立批准與可停止機制。",
+    "定義逾時、斷線、重連、重放、撤銷與未知結果的處理；具副作用請求需核對實際狀態後再重試。",
+    "以合成環境確認外連方向、無意外公開入站、不同身份、越權、憑證撤銷及中斷拒絕；完整網路與工具隔離須分別驗收。"
   ],
   "tradeoffs": [
     "減少 inbound 暴露，卻增加 relay 信任與撤銷成本。",
@@ -19,15 +21,18 @@
     "環境禁止公開本機 port。"
   ],
   "antiPatterns": [
-    "將 tunnel 加密視為所有命令皆授權。",
-    "對遠端請求開放完整本機管理員權限。"
+    "將 Tunnel 加密或成功連線當成任意工具執行授權。",
+    "對遠端請求提供完整本機管理員、Shell 或專案資料權限。",
+    "將長期憑證放入專案或模型 Context；斷線後不核對結果就重送具副作用操作。"
   ],
   "examples": [
-    "OpenChatX + Secure MCP Tunnel"
+    "部分支持：OpenChatX 的 Tunnel 說明及本機執行環境契約；尚未驗證網路方向、Relay／本機身份、權限隔離與撤銷。",
+    "示意：遠端設計 Agent 經受控 Relay 使用指定本機預覽唯讀工具，禁止其他檔案與任意命令。",
+    "現有唯一出向關聯為部分支持；不宣稱 Secure MCP Tunnel 已通過完整端到端安全驗收。"
   ],
   "status": "active",
   "addedAt": "2026-09-28",
-  "updatedAt": "2026-11-23",
+  "updatedAt": "2026-11-30",
   "tags": [
     "secure-tunnel",
     "mcp",
@@ -50,14 +55,16 @@
     "classifiedAt": "2026-11-19",
     "rulesVersion": "v0.2-review"
   },
-  "definition": "由本機主動建立安全外連通道，讓雲端 Agent 經受控 relay 使用私有工具；通道安全不等於工具執行授權。",
+  "definition": "由可信本機端主動建立受控外連通道，經 Relay 將獲授權的遠端工具請求轉交本機執行，避免直接公開本機入站服務。連線方向、傳輸加密、身份驗證及工具執行權限是不同契約；安全 Tunnel 不代表所有遠端操作安全或已獲授權。",
   "applicationScenarios": [
     "示意：設計 Agent 透過 relay 讀取指定本機預覽。",
     "示意：資料工作站提供可稽核的唯讀工具。"
   ],
   "validationQuestions": [
-    "Relay 與本機工具是否分別驗證身分及授權？",
-    "中斷或越權時能否拒絕並保留日誌？"
+    "是否有實際證據證明本機主動外連及沒有非預期公開入站服務？",
+    "Relay 與本機執行端是否各自驗證身份、資源、工具及有效授權？",
+    "越權、撤銷、斷線、重放及未知結果是否能受控拒絕或恢復？",
+    "是否分別驗收傳輸、憑證、執行隔離、資料外送及稽核？"
   ],
   "source": {
     "type": "previously-collected-material",
@@ -95,10 +102,10 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "應用情境僅為未實測示意，不代表外部授權與實際整合已核實。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "本批未執行第三方實際效果、整合或授權查核；GitHub CI 另行驗證。"
+      "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     }
   }
 }
