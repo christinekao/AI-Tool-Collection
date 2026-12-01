@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-02）重新回看並更新第 3–32 筆，共核對「知識整理」30/153 張；另已核對 Repo 推薦原圖 `IMG_1237.PNG`、`IMG_1283.PNG`，共 2/40 張。其餘未註明「原圖已回看」的項目仍待逐張比對。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
+本輪（2026-12-02）已回看第 3–32、34–36 筆，共核對「知識整理」33/153 張；另已核對 Repo 推薦 `IMG_1237.PNG`、`IMG_1283.PNG`，共 2/40 張，合計 35/226 張、尚有 191 張待逐張比對。其他未註明「原圖已回看」的項目仍待逐張覆核。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
 
 ## Agent 工作環境與 Harness
 
@@ -80,12 +80,12 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 
 ## 正式條目整合進度
 
-| 主題 | 更新的正式條目 | 已寫入內容 | 驗收狀態 |
+| 主題 | 相關正式條目 | 已寫入內容 | 驗收狀態 |
 |---|---|---|---|
 | Context、Skill 與記憶 | [Context Governance](../data/concepts/context-governance.json) | 任務素材、可重用操作步驟與跨回合記憶的載入責任及更新驗收 | 條目收錄檢查通過 |
 | Context、Skill 與記憶 | [Progressive Context Recall](../data/concepts/progressive-context-recall.json) | 以分支、交接摘要與原始測試紀錄示範何時展開來源 | 條目收錄檢查通過 |
-| Agent 工作環境與 Harness | [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) | 固定流程與動態路由的選用，沿用同組測例比較品質、延遲和成本 | 條目收錄檢查通過 |
-| 工作交接與決策紀錄 | [專案 Vault 與跨 Session 交接](../data/prompts/knowledge-vault-session-handoff.json) | 在改良版 Prompt 補上 ADR 欄位與交接摘要引用，保留原始 Prompt | 條目收錄檢查通過 |
+| Agent 工作環境與 Harness | [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) | 固定流程與動態路由的選用、沿用同組測例比較品質／延遲／成本；補入可逆實作細節自主判斷、關鍵缺口或超出授權時停止、完成後列假設與驗證 | 條目已更新；CI 待驗 |
+| Agent 工作環境與 Harness | [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json) | 將 `IMG_1292.PNG` 的 Implement → Run → Verify → Fix 摘要對照既有驗證概念；原圖未帶來需另建的概念 | 既有條目相符；未重複建立 |
 | 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 | Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離限制，並連結既有 Agent Runtime & Harness Concept | 來源核對通過；未安裝執行 |
 | 安全、金鑰與執行隔離 | [Agent Credential Isolation](../data/concepts/agent-credential-isolation.json) | 對照高層次金鑰管理原則；工作背景與敏感配置細節不公開 | 既有 Concept；原圖已回看 |
@@ -130,9 +130,9 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 31 | `IMG_1247.PNG` | Agent 工作環境與 Harness | **原圖已回看**：貼文轉述 Rachel Woods 的建議，先把熟悉的重複工作拆成 playbook／Skill，跑過後再判斷是否需要 Agent；不要先建 Agent 再找任務。截圖顯示 The Calum Johnson Show，但影片網址裁切，精確影片無法回查；原作者及授權未確認。對照既有 [Reusable Agent Skills](../data/concepts/reusable-agent-skills.json) 與 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建重複 Concept。 |
 | 32 | `IMG_1256.PNG` | 內容與影音製作 | **原圖已回看**：社群貼文聲稱 Codex 可透過 Motion MCP，依素材與簡短需求建立場景、動畫及轉場；畫面顯示一個渲染中的專案。找不到可回查的原貼文連結或官方整合文件，因此不把相容性、產品功能或授權當成已證實，不新增 Resource。對照既有 [Agentic Media Pipeline](../data/concepts/agentic-media-pipeline.json) 與 [Editable Agentic Timeline](../data/concepts/editable-agentic-timeline.json)；其他無關動態內容不納入。 |
 | 33 | `IMG_1257.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 34 | `IMG_1273.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 35 | `IMG_1275.PNG` | API、雲端與部署 | 已歸類及彙整 |
-| 36 | `IMG_1292.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
+| 34 | `IMG_1273.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 貼文提出一種 Codex 任務提示方式：給定目標後，讓 Agent 依專案慣例決定一般、可逆的實作細節，持續執行及驗證；只有缺少的關鍵需求會改變結果時才詢問，完成後列出假設。工具權限仍按 Host 的核准政策處理。截圖聲稱此建議來自 OpenAI GPT-6 Astra，但沒有原貼文 permalink 或官方引用，未核實且不作產品行為主張；貼文作者與圖像授權未知。只留自撰摘要，對照 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建重複 Concept。 |
+| 35 | `IMG_1275.PNG` | 課程、認證與活動 | **原圖已回看**：社群貼文分享 Udemy 課程 *Docker for the Absolute Beginner – Hands On – DevOps*；截圖中的連結雖被截斷，已按課名對到[官方課程頁](https://www.udemy.com/course/learn-docker/)，列出的講師為 Mumshad Mannambeth、KodeKloud Training。課程頁載明包含 Docker 指令、Dockerfile、Compose 的 coding exercises，並提供 Code Cloud 瀏覽器實作；這修正了貼文所述「沒有實作環境」的印象。課程內容受原平台條款保護，未複製教材；截圖貼文作者及再散布授權未知。畫面其他商品／飲食貼文不納入。 |
+| 36 | `IMG_1292.PNG` | Agent 工作環境與 Harness | **原圖已回看**：社群貼文轉述 Lauren Tan（@poteto）的 *The Complete Guide to pstack Pt. 1*，圖卡可辨識的工作迴圈為 Implement → Run → Verify → Fix，重點是實際執行並依驗證結果修正，而非把程式生成當作完成。已找到[原文連結](https://x.com/poteto/article/2094457600259842065)，但 X 頁面回應 403，無法核對全文；轉述圖卡中的產出數字不採用。原圖作者及轉載授權未確認；只留自撰摘要，對照既有 [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json)，不另建重複 Concept。 |
 | 37 | `IMG_1299.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 38 | `IMG_7056.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 39 | `IMG_7057.PNG` | 課程、認證與活動 | 已歸類及彙整 |
