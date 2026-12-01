@@ -84,7 +84,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 |---|---|---|---|
 | Context、Skill 與記憶 | [Context Governance](../data/concepts/context-governance.json) | 任務素材、可重用操作步驟與跨回合記憶的載入責任及更新驗收 | 條目收錄檢查通過 |
 | Context、Skill 與記憶 | [Progressive Context Recall](../data/concepts/progressive-context-recall.json) | 以分支、交接摘要與原始測試紀錄示範何時展開來源 | 條目收錄檢查通過 |
-| Agent 工作環境與 Harness | [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) | 固定流程與動態路由的選用、沿用同組測例比較品質／延遲／成本；補入可逆實作細節自主判斷、關鍵缺口或超出授權時停止、完成後列假設與驗證 | 條目已更新；CI 待驗 |
+| Agent 工作環境與 Harness | [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) | 固定流程與動態路由的選用、沿用同組測例比較品質／延遲／成本；補入可逆實作細節自主判斷、關鍵缺口或超出授權時停止、完成後列假設與驗證 | PR head `73c0c1184d6ffb7a2f37c09f7733a2a1a1901e1e` 的 V2 Data Validate、Unified Intake Gate、P1 與瀏覽器 smoke 均通過；正式站未驗 |
 | Agent 工作環境與 Harness | [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json) | 將 `IMG_1292.PNG` 的 Implement → Run → Verify → Fix 摘要對照既有驗證概念；原圖未帶來需另建的概念 | 既有條目相符；未重複建立 |
 | 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 | Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離限制，並連結既有 Agent Runtime & Harness Concept | 來源核對通過；未安裝執行 |
