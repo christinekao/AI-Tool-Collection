@@ -90,3 +90,23 @@ test('newly saved smolagents is discoverable without claiming runtime verificati
  const r=createAnswer('我想學習 smolagents framework',catalog,problems);
  assert.ok(r.sources.some(x=>x.id==='huggingface-smolagents'),'Answer must cite the saved source, not an invented tutorial');
 });
+
+test('explicit saved workflow keeps every original stage and exact planning identity',()=>{
+ for(const id of ['goal-build-evidence-learning-loop','reference-agent-implementation','stack','verification-first-agent-inner-loop']){
+  const w=catalog.workflows.find(x=>x.id===id);
+  const result=createAnswer('我想實作 '+w.title,catalog,problems);
+  assert.equal(result.workflow?.id,id);
+  assert.equal(result.workflow?.href,'index.html#/workflows/'+id);
+  const steps=result.sections.find(x=>x.kind==='steps').items;
+  assert.equal(steps.length,w.stages.length);
+  assert.deepEqual(steps.map(x=>({title:x.title,action:x.action,check:x.check})),w.stages.map(s=>({title:s.title||s.id,action:s.purpose,check:s.gate})));
+  assert.ok(steps.every(s=>s.source.id===id&&s.source.type==='workflow'));
+  assert.deepEqual(result.sources.map(s=>[s.type,s.id]),[['workflow',id]]);
+  assert.match(result.notice,/並未執行/);
+ }
+});
+test('short ID in another query, comparison and unknown query never select a workflow by guess',()=>{
+ for(const q of ['我想了解 tech stack','比較 企業知識問答 Stack 與 RAG','zzzxxyynoexistenttechnicalterm']){
+  const r=createAnswer(q,catalog,problems);assert.equal(r.workflow,undefined);
+ }
+});

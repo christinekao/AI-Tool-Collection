@@ -517,6 +517,27 @@ try{
  await send('Page.navigate',{url:origin+'/index.html#/explore'});
  await waitFor('document.querySelectorAll("#topics > .topic-card").length===11','Return to catalog');
  console.log('PASS: three existing intent entrypoints, preserved query across catalog and knowledge, exact Workflow planning link, v2 browse');
+ // End-to-end exact named Workflow: home -> Ask -> complete source -> planning.
+ for(const id of ['goal-build-evidence-learning-loop','reference-agent-implementation','stack']){
+  const flow=JSON.parse(fs.readFileSync(path.join(root,'data/workflows',id+'.json'),'utf8'));
+  await send('Page.navigate',{url:origin+'/index.html#/explore'});
+  await waitFor('document.querySelector("#knowledge-paths a[href=\\"ask.html\\"]")!==null','Home solution entry');
+  await evaluate('document.querySelector("#knowledge-paths a[href=\\"ask.html\\"]").click()');
+  await waitFor('document.querySelector("#ask-meta")?.textContent.includes("已載入")','Ask ready');
+  await evaluate('document.querySelector("#ask-query").value='+JSON.stringify('我想實作 '+flow.title)+';document.querySelector("#ask-form").requestSubmit();true');
+  await waitFor('document.querySelector("[data-ask-plan]")?.getAttribute("href")==='+JSON.stringify('playground.html?workflow='+id),'Exact named workflow '+id);
+  assert.equal(await evaluate('document.querySelectorAll("#ask-output [data-section=steps] .ask-step").length'),flow.stages.length);
+  const text=await evaluate('document.querySelector("#ask-output [data-section=steps]").innerText');
+  for(const s of flow.stages)assert.ok(text.includes(s.purpose)&&text.includes(s.gate),id+' incomplete stage evidence');
+  await evaluate('document.querySelector("#ask-output a.ask-source[href=\\"index.html#/workflows/'+id+'\\"]").click()');
+  await waitFor('document.querySelector("[data-workflow-reading]")?.dataset.workflowReading==='+JSON.stringify(id),'Read canonical workflow '+id);
+  await evaluate('document.querySelector(".workflow-plan-link").click()');
+  await waitFor('document.querySelector("#pg-flows [data-flow-id=\\"'+id+'\\"]")?.getAttribute("aria-pressed")==="true"','Actual Playground selection '+id);
+  assert.ok(await evaluate('new URLSearchParams(location.search).get("workflow")==='+JSON.stringify(id)));
+ }
+ await send('Page.navigate',{url:origin+'/index.html#/explore'});
+ await waitFor('document.querySelectorAll("#topics > .topic-card").length===11','Return after task acceptance');
+ console.log('PASS: three exact named workflow tasks from home through complete Ask stages and source detail into Playground');
  // Verify a topic click is actually visible to the user, not just a green border.
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  await evaluate('document.querySelector("#topics [data-topic=learning] strong").click();true');

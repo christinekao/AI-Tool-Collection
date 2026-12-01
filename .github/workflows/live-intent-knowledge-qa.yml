@@ -26,6 +26,12 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: live-baseline
+      - name: Verify public release matches checked-out base before Chromium
+        if: github.event_name == 'pull_request'
+        working-directory: live-baseline
+        env:
+          LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
+        run: node ../scripts/wait-playground-release.mjs
       - name: Run full Chromium browser tests against public site (base release)
         if: github.event_name == 'pull_request'
         working-directory: live-baseline

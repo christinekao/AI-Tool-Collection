@@ -8,7 +8,7 @@ const targets=[
  ['learning-detail.css','css',text=>text.includes('.learn-decision-check')&&text.includes('.learn-decision-scroll')&&text.includes('.learn-module-inline')],
  ['catalog-app.js','javascript',text=>text.includes('function learningGuideHtml')&&text.includes('三個判斷原則')&&text.includes('learn-principle-check')&&!text.includes('<div class="learn-header">')],
  ['knowledge.html','text/html',text=>text.includes('knowledge-learning.js?v=20261118')&&/knowledge-app\.js\?v=[^"']+/.test(text)],
- ['ask.html','text/html',text=>text.includes('knowledge-answer-app.mjs?v=1')&&text.includes('從收藏找答案')],
+ ['ask.html','text/html',text=>/knowledge-answer-app\.mjs\?v=[^"']+/.test(text)&&text.includes('從收藏找答案')],
  ['knowledge-answer-app.mjs','javascript',text=>text.includes('createAnswer')&&text.includes('ask-form')],
  ['knowledge-answer-core.mjs','javascript',text=>text.includes('export function createAnswer')&&text.includes('searchKnowledge')],
  ['knowledge-answer.css','text/css',text=>text.includes('.ask-panel')&&text.includes('@media')],

@@ -17,7 +17,7 @@ for(const type of types){
  expected[type]=fs.readdirSync(dir).filter(f=>f.endsWith('.json')).sort().map(f=>JSON.parse(fs.readFileSync(path.join(dir,f),'utf8')));
 }
 // Catalog equality alone cannot identify a UI-only Pages release.
-const visualFiles=['index.html','v2.html','knowledge.html','catalog-app.js','knowledge-app.js','knowledge-diagrams.js','knowledge-diagrams.css','workflow-reading.js','workflow-reading.css','workflow-review.js'];
+const visualFiles=['index.html','v2.html','knowledge.html','catalog-app.js','knowledge-app.js','knowledge-diagrams.js','knowledge-diagrams.css','workflow-reading.js','workflow-reading.css','workflow-review.js','catalog-style.css','ask.html','knowledge-answer-app.mjs','knowledge-answer-core.mjs','knowledge-answer.css','playground.html','playground-app.js','playground-style.css'];
 const visualExpected=Object.fromEntries(visualFiles.map(file=>[file,fs.readFileSync(file,'utf8')]));
 const jsonFiles=['data/knowledge-diagrams.json','docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'];
 const jsonExpected=Object.fromEntries(jsonFiles.map(file=>[file,JSON.parse(fs.readFileSync(file,'utf8'))]));

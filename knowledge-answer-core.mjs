@@ -181,6 +181,17 @@ function stepsFor(r){
   title:s.title,action:s.action,output:s.output||'未定義',check:s.check||'尚未定義',source:makeRef(r)
  }));
 }
+// An explicitly named saved workflow must not be replaced by unrelated installation steps.
+function explicitWorkflow(query,records){
+ const q=normalize(query);
+ const candidates=records.filter(r=>r.type==='workflow'&&Array.isArray(r.stages)&&r.stages.length&&
+  [r.title,r.id].some(value=>{
+   const term=normalize(value);
+   // Bare short IDs such as "stack" are not enough for an explicit match inside a longer query.
+   return term&&(q===term||(term.length>=8&&q.includes(term)));
+  }));
+ return candidates.length===1?candidates[0]:null;
+}
 function implementationSteps(ranked){
  const resource=byKind(ranked,'resource',4).find(x=>x.implementationKnowledge?.extensionInstructions?.length||x.implementationKnowledge?.extensionPath?.length||x.installationNotes)||null;
  if(resource){
@@ -263,9 +274,17 @@ export function createAnswer(query,catalog,problems=[]){
  // Prevent generic query terms yielding a random strong assertion.
  const sourceRecords=ranked.slice(0,9);
  const section=(kind,title,items)=>{if(items?.length)base.sections.push({kind,title,items})};
+ const exact=intent==='compare'?null:explicitWorkflow(input,records);
+ // Keep the explicit result's cited sources restricted to the actual chosen record.
+ if(exact)sourceRecords.splice(0,sourceRecords.length,{record:exact,score:0});
  const main=relevantFacts(sourceRecords,intent);
  const risks=risksFor(sourceRecords);
- if(intent==='compare'){
+ if(exact&&intent!=='compare'){
+  base.workflow=makeRef(exact);
+  section('facts','已指定的 Workflow',[fact(exact.solutionStrategy||exact.goal,exact,'執行策略')]);
+  section('steps','原始 Workflow 完整階段',(exact.stages||[]).map(s=>({title:s.title||s.id,action:s.purpose||'原始資料未提供這一步的做法。',output:joined(s.outputs)||'未定義',check:s.gate||'尚未定義驗收條件',source:makeRef(exact)})));
+  base.notice='僅呈現指定 Workflow 的原始流程及驗收條件，並未執行、安裝工具或驗證工具相容性；其他附加需求需另行核對。';
+ }else if(intent==='compare'){
   const comparison=comparisons(sourceRecords,records,input);
   for(const option of comparison.items){
    const match=records.find(r=>r.type===option.source.type&&r.id===option.source.id);

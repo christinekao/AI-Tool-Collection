@@ -1,3 +1,9 @@
+# 全庫整合審查 06（2026-11-30）
+
+- [需求到來源及規劃驗收](LIBRARY_INTEGRATION_REVIEW_06_20261130.md)：#195 全 CI PASS 並已合併；#196 已對齊 main。修正明確指名 Workflow 時優先選錯資源安裝步驟及截斷階段的風險；三條端到端測試與發布資產檢查，待 CI／部署。保留原始資料及全部責任，準備結束整合改善階段。
+
+---
+
 # 全庫整合審查 05（2026-11-30）
 
 - [需求導覽與接續](LIBRARY_INTEGRATION_REVIEW_05_20261130.md)：首頁三既有入口、搜尋詞傳遞至 ask、Workflow 直達 Playground、修補 v2 feedback 缺失；#195 P1 204 cases PASS，最後 CI 待驗。新導覽為 stacked PR，尚未上線；不更改分類、正式資料與搜尋排名。
