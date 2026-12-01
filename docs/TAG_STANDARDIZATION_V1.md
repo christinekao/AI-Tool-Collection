@@ -62,3 +62,21 @@
 - 舊版 5,407 次 Raw Tags **不刪除**，仍可全文搜尋、進行來源查閱及檢查；但不再自動灌到卡片和詳情，未映射只是歷史關鍵字，**不代表分類失敗或待修問題**。
 - 89 個 Vocabulary 是兼容舊有資料的 Metadata 映射字典，不等於 89 個 UI Tags。後續能否新增精選 Tag，需證明其有明確檢索價值、不能由 Domain／Type／Capability／Metadata 取代，且不與既有 Tag 重複；不因原始頻率高就自動新增。
 - 此規則在網站呈現時**套用全部 548 筆記錄**。搜尋與 Domain、Type、Typed References 保持原有路徑。
+
+## 標籤精簡治理（Lean Tags）｜適用所有 Agent
+
+原則：**Tag 是補充搜尋線索，不是資料的摘要全文。先重用，再建別名；沒有確切需要就不新增。** 不追求每筆 Tag 數量，也不以覆蓋率上升作為目標。分類應優先放在 Domain、Content Format、Purpose、Capability、Source、Technology 等適當欄位；重複描述的 Tag 不值得新增。
+
+- 不從標題／介紹／文章關鍵字逐字自動產生 Tags；不因遇到新工具、產品名、Repo Owner、泛用詞就擴充全域詞庫。
+- 新增資料建議 **3–5 個有辨識價值的 Tags**；CI 暫以最多 **6 個**作為防膨脹上限。可以少於 3 個甚至 0 個；不為填滿配額而添加。
+- 既有紀錄每次更新，最多只能**新增 2 個** Raw Tags；原有 20+ Tags 不會被強迫刪除，也不會僅因歷史較多而驗收失敗。
+- 不允許新增 `misc`／`important`／`day` 等沒有分類意義的泛用詞；不能將既有 Domain 再重複當 Tag，也不能用同義別名在同一筆內重複計數。
+- 未對應受控詞彙的特定來源術語保留為 Raw Tags／`unmapped`，不會因其存在就自動建立新分類。
+- 想擴充**全域 Tag Vocabulary** 時，必須已有至少 **3 筆不同 Canonical 實際使用該詞／別名**，並說明「為何現有 Tag 無法表達」、「改善哪種搜尋／使用情境」、記錄至少 3 個具體 Entity IDs；CI 會交叉比對；語意必要性仍須獨立審查。只出現一次或兩次的專有名稱繼續保留，不升格全域 Tag。
+- 既有 Vocabulary 只補真正有用且出現在資料中的別名；不為別名製造額外 Canonical ID。
+- `data/taxonomy-v1.json` 的 `tagGovernance` 是統一數量與治理門檻；`scripts/check-tag-governance.mjs` 是差異檢查、`scripts/test-tag-governance.mjs` 是負案例／回歸檢驗。**測試通過不表示語意正確，也不等於允許 Agent 自行核准擴充標準。**
+- 以上預設上限針對**新資料與新增的 Tag**，不是回溯改寫或刪除既有資料；如少量具體例外確有必要，先提政策修改供審查，不自行繞過 Gate。
+
+## 舊 Tags 的限定批次精簡
+
+預設保留歷史 Tags。只有使用者明確授權的限定批次，才可刪除已有其他欄位佐證的冗餘詞；不得刪除唯一技術內容、來源、受控分類或使用者標記。保留逐項依據及 Git diff，從 Canonical 重建所有衍生索引，不以 UI 隱藏替代清理。未確認項目保留。見 [首批核對紀錄](TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md)。
