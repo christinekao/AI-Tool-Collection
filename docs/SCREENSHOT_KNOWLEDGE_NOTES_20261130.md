@@ -93,25 +93,25 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 
 | 編號 | 原圖 | 主題 | 判讀狀態 |
 |---:|---|---|---|
-| 1 | `Codex 圖像 2026年8月24日 下午01_54_54.png` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
+| 1 | `Codex 圖像 2026年8月24日 下午01_54_54.png` | 程式庫索引、Git 與驗收 | 圖解 worktree、分支與 PR 的關係。各工作目錄分別修改與提交，送出 PR 後再審查合併。 |
 | 2 | `Codex 圖像 2026年8月29日 下午10_53_00.png` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 3 | `IMG_0753.JPG` | API、雲端與部署 | 已歸類及彙整 |
+| 3 | `IMG_0753.JPG` | API、雲端與部署 | API 入門圖整理請求方法、回應狀態與資料格式，可用來逐項檢查一組請求與回應。 |
 | 4 | `IMG_0910.PNG` | API、雲端與部署 | 已歸類及彙整 |
 | 5 | `IMG_0911.JPG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 6 | `IMG_0944.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
+| 6 | `IMG_0944.PNG` | 個人知識庫與檢索 | 貼文描述先建檔案索引，索引保存摘要，中繼資料與全文分開；搜尋時透過 SQLite 全文檢索定位來源，再開原檔。見 [檢索知識層](../data/concepts/retrieval-grounded-knowledge-layer.json)。 |
 | 7 | `IMG_0946.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 8 | `IMG_0995.JPG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
+| 8 | `IMG_0995.JPG` | 程式庫索引、Git 與驗收 | 圖解 Codex 與 ChatGPT Pro 的審查迴圈，把實作送交獨立審查，再將意見帶回修正。圖中的連線方式與產品功能仍待版本查證。 |
 | 9 | `IMG_1056.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 10 | `IMG_1058.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
+| 10 | `IMG_1058.JPG` | Context、Skill 與記憶 | 同一份 SKILL.md 可作為工作區、專案或單次聊天的參考；應依任務確認實際載入方式及作用範圍。見 [Context Governance](../data/concepts/context-governance.json)。 |
 | 11 | `IMG_1059.JPG` | Context、Skill 與記憶 | 記憶保存稱呼、偏好與背景；Skill 保存完成任務的步驟、範例與輸出格式。見 [Context Governance](../data/concepts/context-governance.json)。 |
 | 12 | `IMG_1088.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
 | 13 | `IMG_1096.JPG` | 程式庫索引、Git 與驗收 | 圖中兩個 worktree 各有分支與工作目錄；另一例中多個 Session 共用同一工作目錄。平行修改前先確認各 Session 指向的路徑，以免互相覆寫。 |
 | 14 | `IMG_1169.PNG` | Agent 工作環境與 Harness | 以報表規則、資料檢索、模型判讀及動態工具選擇說明選型。見 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。 |
 | 15 | `IMG_1170.PNG` | Agent 工作環境與 Harness | 同組四層應用對照表，與第 14 張合併收錄於 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。 |
 | 16 | `IMG_1196.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 17 | `IMG_1197.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 18 | `IMG_1198.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 19 | `IMG_1199.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
+| 17 | `IMG_1197.PNG` | Agent 工作環境與 Harness | 貼文建議先以簡單版本試做，再決定哪些重複操作值得整理成 Skill；舉 Blender、Krita 與 DaVinci Resolve 說明既有製作工具的角色。 |
+| 18 | `IMG_1198.PNG` | Agent 工作環境與 Harness | 貼文建議依任務難度選擇推理設定；先寫下交付條件，再檢查結果能否直接使用。模型表現屬作者經驗。 |
+| 19 | `IMG_1199.PNG` | Agent 工作環境與 Harness | 同一串貼文的結語：以熟悉的工具、經驗與明確完成條件提供任務脈絡，再用真實專案比較結果。與前兩列合併閱讀。 |
 | 20 | `IMG_1200.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 21 | `IMG_1202.PNG` | API、雲端與部署 | 已歸類及彙整 |
 | 22 | `IMG_1203.PNG` | API、雲端與部署 | 已歸類及彙整 |
