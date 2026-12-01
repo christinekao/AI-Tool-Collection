@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-01）重新回看原圖並更新第 11、13、14、15 筆；表格中未註明「原圖已回看」的項目仍待逐張比對。截圖未附可驗證來源或授權時，公開內容僅保留自撰摘要。
+本輪（2026-12-01）重新回看原圖並更新第 3、4、5、6、11、13、14、15 筆；表格中未註明「原圖已回看」的項目仍待逐張比對。截圖未附可驗證來源或授權時，公開內容僅保留自撰摘要。
 
 ## Agent 工作環境與 Harness
 
@@ -89,7 +89,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 工作交接與決策紀錄 | [專案 Vault 與跨 Session 交接](../data/prompts/knowledge-vault-session-handoff.json) | 在改良版 Prompt 補上 ADR 欄位與交接摘要引用，保留原始 Prompt | 條目收錄檢查通過 |
 | 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 
-以上是部分主張已寫入既有條目，仍須驗證整體建置、部署及逐張清理資格。
+| Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離的限制；原圖作者與授權未確認 | 來源核對通過；未安裝執行 |\n\n以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
 
 ## 原圖對照
 
@@ -97,10 +97,10 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 |---:|---|---|---|
 | 1 | `Codex 圖像 2026年8月24日 下午01_54_54.png` | 程式庫索引、Git 與驗收 | 圖解 worktree、分支與 PR 的關係。各工作目錄分別修改與提交，送出 PR 後再審查合併。 |
 | 2 | `Codex 圖像 2026年8月29日 下午10_53_00.png` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 3 | `IMG_0753.JPG` | API、雲端與部署 | API 入門圖整理請求方法、回應狀態與資料格式，可用來逐項檢查一組請求與回應。 |
-| 4 | `IMG_0910.PNG` | API、雲端與部署 | 已歸類及彙整 |
-| 5 | `IMG_0911.JPG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 6 | `IMG_0944.PNG` | 個人知識庫與檢索 | 貼文描述先建檔案索引，索引保存摘要，中繼資料與全文分開；搜尋時透過 SQLite 全文檢索定位來源，再開原檔。見 [檢索知識層](../data/concepts/retrieval-grounded-knowledge-layer.json)。 |
+| 3 | `IMG_0753.JPG` | API、雲端與部署 | **原圖已回看**：圖解 endpoint、GET／POST／PUT／PATCH／DELETE、query／path／body 參數、JSON 請求與回應、常見狀態碼及 CRUD 流程。範例姓名與電子郵件未複製。圖像來源與授權未辨識；只留自撰摘要。 |
+| 4 | `IMG_0910.PNG` | API、雲端與部署 | **原圖已回看（歷史資訊）**：社群貼文提及瀏覽器工具權限、模型 context 注入時機及 WebMCP 挑戰；內容含特定版本、舊 PR 和已截止活動，未獨立確認，故不作目前產品功能或活動資訊收錄。原作者／貼文連結及授權未確認。 |
+| 5 | `IMG_0911.JPG` | Agent 工作環境與 Harness | **原圖已回看**：Pi Coding Agent 圖解 coding agent 的目標理解、規劃、執行、觀察及修正循環。已對照正式條目 [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) 與固定版本官方 README／MIT LICENSE；官方目前明載沒有內建檔案、程序、網路或憑證權限隔離，截圖本身的作者／授權未確認，圖中的費用說明不收錄。 |
+| 6 | `IMG_0944.PNG` | 個人知識庫與檢索 | **原圖已回看**：流程將原始檔案保留在原處，另建摘要與索引；以 SQLite 全文檢索定位來源，再開原檔；另以唯讀方式取 Notion 標題與連結作引用，並提供搜尋、關聯及更新索引指令。貼文作者未驗證，截圖中的個人資料夾路徑不公開；作者／授權未知，僅留自撰摘要。PDF、簡報圖片及音檔在貼文中仍未處理，故標示為部分涵蓋。見 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json)。 |
 | 7 | `IMG_0946.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
 | 8 | `IMG_0995.JPG` | 程式庫索引、Git 與驗收 | 圖解 Codex 與 ChatGPT Pro 的審查迴圈，把實作送交獨立審查，再將意見帶回修正。圖中的連線方式與產品功能仍待版本查證。 |
 | 9 | `IMG_1056.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
