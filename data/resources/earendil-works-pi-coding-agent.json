@@ -11,8 +11,8 @@
   "url": "https://github.com/earendil-works/pi",
   "repo": "earendil-works/pi",
   "license": "MIT",
-  "purpose": "可擴充的 coding agent harness，提供互動式終端 CLI，並可透過 print／JSON、RPC 或 TypeScript SDK 使用。",
-  "recommendation": "適合想依自身工作方式組合 coding agent 的開發者。先在可丟棄的測試 repository 評估，並在外部限制檔案、程序、網路及憑證權限。",
+  "purpose": "讓開發者在終端機以 AI 協助處理程式開發任務，並可依工作方式擴充。",
+  "recommendation": "想自訂 coding agent 工作方式時可評估。先在隔離的測試 repository 試用，並由外部工具限制檔案、程序、網路與憑證權限。",
   "features": [
     "官方 README 列出互動 CLI、print／JSON 模式、RPC 及 TypeScript SDK 等使用方式。",
     "可透過 extensions、skills、prompt templates、themes 和 Pi packages 擴充與分享自訂工作流程。"
@@ -41,7 +41,7 @@
   },
   "source": {
     "url": "https://github.com/earendil-works/pi",
-    "readmeUrl": "https://github.com/earendil-works/pi/blob/b05dec16801916dbe5007a90cbb3bd946486a2a7/packages/coding-agent/README.md",
+    "readmeUrl": "https://github.com/earendil-works/pi/blob/b05dec16801916dbe5007a90cbb3bd946486a2a7/README.md",
     "licenseUrl": "https://github.com/earendil-works/pi/blob/b05dec16801916dbe5007a90cbb3bd946486a2a7/LICENSE",
     "reviewedAt": "2026-12-01",
     "upstreamCommit": "b05dec16801916dbe5007a90cbb3bd946486a2a7",
@@ -49,22 +49,23 @@
     "providedMaterial": {
       "path": "docs/SCREENSHOT_KNOWLEDGE_NOTES_20261130.md",
       "item": 5
-    }
+    },
+    "packageReadmeUrl": "https://github.com/earendil-works/pi/blob/b05dec16801916dbe5007a90cbb3bd946486a2a7/packages/coding-agent/README.md"
   },
   "readerGuide": {
     "mappingVersion": 2,
     "useCases": [
       {
         "id": "first-evaluation",
-        "title": "適用情境",
-        "detail": "先在可丟棄的測試 repository 啟動 CLI，確認擴充方式與所需外部權限邊界，再決定是否納入開發流程。",
+        "title": "在隔離專案中評估 coding agent",
+        "detail": "提供一項程式開發需求並在可丟棄的測試 repository 啟動 Pi 互動 CLI；檢查輸出與檔案變更，再決定是否採用。這是建議的評估方式，並非已執行測試。",
         "evidenceRefs": [
           "documented-interface"
         ]
       }
     ],
     "start": [
-      "從官方安裝文件選擇安裝方式，再於隔離的測試 repository 試用。"
+      "依官方文件安裝後，在隔離的測試 repository 啟動 CLI；先確認外部權限邊界，再提供範例任務。"
     ],
     "limits": [
       "Pi 本身不限制檔案、程序、網路或憑證存取；請由外部執行隔離層提供限制。"
@@ -73,12 +74,13 @@
   "agentEvidence": [
     {
       "id": "documented-interface",
-      "detail": "官方文件列出 coding agent CLI、互動使用、print／JSON、RPC 與 TypeScript SDK，並說明 extensions、skills、prompt templates、themes 和 packages。",
-      "locator": "固定版本 packages/coding-agent/README.md 的使用方式、擴充方式與權限說明",
+      "detail": "官方文件將 Pi 描述為可擴充的 agent harness，列出 coding agent CLI、互動使用、print／JSON、RPC、TypeScript SDK，以及 extensions、skills、prompt templates、themes 和 packages。",
+      "locator": "固定版本 README.md 的使用方式、擴充方式與 Permissions & Containerization；packages/coding-agent/README.md 的 CLI 說明",
       "evidenceFields": [
         "features",
         "limitations",
-        "source.readmeUrl"
+        "source.readmeUrl",
+        "source.packageReadmeUrl"
       ],
       "limitations": "文件核對，不代表已安裝、執行或測試。",
       "evidenceStatus": "source-reviewed",
@@ -92,6 +94,7 @@
     "sourceEvidenceFields": [
       "repo",
       "source.readmeUrl",
+      "source.packageReadmeUrl",
       "source.licenseUrl",
       "source.upstreamCommit"
     ],
@@ -99,10 +102,12 @@
       "decision": "new",
       "checkedFields": [
         "id",
+        "title",
         "canonicalName",
-        "repo"
+        "repo",
+        "url"
       ],
-      "reason": "現有資源中未找到 earendil-works/pi；既有 Pi Sidebar TUI 是不同的外掛 repository，並非此 coding agent。"
+      "reason": "在 main 全庫以 pi-coding-agent、Pi Coding Agent 與 earendil-works/pi 查重均無匹配；既有 bi0h4z4rd88/pi-sidebar-tui 是不同外掛 repository。"
     },
     "tagReview": {
       "decision": "all-mapped",
@@ -119,8 +124,8 @@
       "reason": "只收錄官方文件明載的介面，未對未讀程式碼宣稱可驗證的細項能力。"
     },
     "conceptReview": {
-      "decision": "none",
-      "reason": "此 Resource 先記錄官方工具與安全限制；Concept 關係待完整逐圖比對後再確認。"
+      "decision": "reused",
+      "reason": "連結既有 Agent Runtime & Harness；官方文件描述 Pi 為 agent harness。此關聯不代表其權限隔離已驗證。"
     },
     "riskNotes": "此工具預設沿用啟動程序的權限，不能當作 sandbox。",
     "verification": {
@@ -129,9 +134,15 @@
     },
     "layerReview": {
       "status": "deferred",
-      "reason": "來源與授權已核對，實作深度及執行時權限行為尚未測試。",
-      "gap": "未檢查完整程式碼、相依項目或 runtime 行為。",
-      "nextAction": "若要推薦實際部署，先檢查外部 sandbox 與權限拒絕測試。"
+      "reason": "已有可回查的官方用途與限制，可先做文件證據映射；程式碼深度及 runtime 行為未查核。",
+      "gap": "尚未逐檔核對執行迴圈、工具 I/O、擴充載入、失敗處理與權限隔離實作。",
+      "nextAction": "固定版本後查核上述程式與測試，再決定是否升級為 repoGuide mappingVersion=1。"
     }
-  }
+  },
+  "conceptRefs": [
+    {
+      "type": "concept",
+      "id": "agent-runtime-harness"
+    }
+  ]
 }
