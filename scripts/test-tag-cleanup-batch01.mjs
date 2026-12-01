@@ -28,6 +28,8 @@ test('exact migration removes only documented historical duplicates and preserve
  assert.deepEqual(current,previous);
  const catalog=read('data/catalog-v2.json');
  const index=read('data/tag-index-v1.json');
+ const graph=read('data/knowledge-graph-v1.json');
+ assert.ok(!fs.existsSync('data/featured-tags-v1.json'));
  assert.equal(index.summary.records,565);
  for(const row of rows){
   const p='data/resources/'+row.id+'.json',before=at(fixture.base,p),after=read(p);
@@ -44,6 +46,12 @@ test('exact migration removes only documented historical duplicates and preserve
    assert.ok(item.fields.every(f=>f!=='tags'&&match(JSON.stringify(after[f]),item.tag)));
   }
   assert.ok(row.retained.every(x=>after.tags.includes(x.tag)));
-  assert.deepEqual(catalog.resources.find(x=>x.id===row.id).tags,after.tags);
+  assert.deepEqual(catalog.resources.find(x=>x.id===row.id),after);
+  assert.ok(after.url||after.repo);
+  assert.deepEqual(graph.nodes.find(x=>x.key==='resource:'+row.id)?.tags,after.tags);
+  const indexed=index.records['resource/'+row.id];
+  assert.deepEqual(indexed.normalized,normalizeTags(after.tags,taxonomy).normalized);
+  assert.deepEqual(indexed.unmapped,normalizeTags(after.tags,taxonomy).unmapped);
+  assert.equal(indexed.normalized.flatMap(x=>x.sourceTags).length+indexed.unmapped.length,after.tags.length);
  }
 });
