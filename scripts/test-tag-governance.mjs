@@ -62,3 +62,10 @@ test('equivalent alias replacements remain valid; newly added repeated aliases f
  const expanded=structuredClone(other);expanded.tags.push('MIT','mit-license');
  assert.ok(recordTagProblems(other,expanded,tax).some(x=>x.includes('repeats canonical Tag')));
 });
+
+test('existing raw duplicate additions and vocabulary ID replacement cannot bypass governance',()=>{
+ const old=base(), next=structuredClone(old);next.tags.push('python');
+ assert.ok(recordTagProblems(old,next,tax).some(x=>x.includes('duplicate canonical Tag count')));
+ const removed=structuredClone(tax);removed.tagVocabulary.shift();removed.tagVocabulary.push({id:'replacement',dimension:'technology',aliases:[]});
+ assert.ok(vocabularyProblems(tax,removed,{}).some(x=>x.includes('removing vocabulary')));
+});
