@@ -32,7 +32,7 @@
 | 14 | `IMG_1304.PNG` | AI Continuity Plugin | 候選待審 · [vikcena01/ai-continuity-plugin](https://github.com/vikcena01/ai-continuity-plugin/blob/main/README.md)（README 可讀） · [ai-continuity-plugin 根目錄授權 MIT](https://github.com/vikcena01/ai-continuity-plugin/blob/main/LICENSE) |
 | 15 | `IMG_1306.PNG` | Addy Osmani Agent Skills | 已對應站內條目 [addyosmani/agent-skills](../data/resources/addyosmani-agent-skills.json) · [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills/blob/main/README.md)（README 可讀） · [agent-skills 根目錄授權 MIT](https://github.com/addyosmani/agent-skills/blob/main/LICENSE) |
 | 16 | `IMG_1312.PNG` | Anthropic Financial Services | 候選待審 · [anthropics/financial-services](https://github.com/anthropics/financial-services/blob/main/README.md)（README 可讀） · [financial-services 根目錄授權 Apache-2.0](https://github.com/anthropics/financial-services/blob/main/LICENSE) |
-| 17 | `IMG_7523.PNG` | Playwright MCP；Tavily MCP；Firecrawl MCP | 候選待審 · [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp/blob/main/README.md)（README 可讀）、[tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp/blob/main/README.md)（README 可讀）、[firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/README.md)（README 可讀） · [playwright-mcp 根目錄授權 Apache-2.0](https://github.com/microsoft/playwright-mcp/blob/main/LICENSE)、[firecrawl-mcp-server 根目錄授權 MIT](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE) |
+| 17 | `IMG_7523.PNG` | Playwright MCP；Tavily MCP；Firecrawl MCP | [三種 MCP 的選用方式](#web-mcp-tools) · [microsoft/playwright-mcp](https://github.com/microsoft/playwright-mcp/blob/main/README.md)（README 可讀）、[tavily-ai/tavily-mcp](https://github.com/tavily-ai/tavily-mcp/blob/main/README.md)（README 可讀）、[firecrawl/firecrawl-mcp-server](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/README.md)（README 可讀） · [playwright-mcp 根目錄授權 Apache-2.0](https://github.com/microsoft/playwright-mcp/blob/main/LICENSE)、[firecrawl-mcp-server 根目錄授權 MIT](https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE) |
 | 18 | `IMG_7566.PNG` | Herd Desktop；Herd Gallery | 候選待審 |
 | 19 | `IMG_7594.PNG` | Codex Plugin for Claude Code | 候選待審 · [openai/codex-plugin-cc](https://github.com/openai/codex-plugin-cc/blob/main/README.md)（README 可讀） · [codex-plugin-cc 根目錄授權 Apache-2.0](https://github.com/openai/codex-plugin-cc/blob/main/LICENSE) |
 | 20 | `IMG_7603.PNG` | Claude 專案接手與 Repo 研究筆記 | 候選待審 |
@@ -100,3 +100,14 @@ Prepare Interview Pack 是可在 Codex 或 WorkBuddy 使用的面試準備 Skill
 ## 本機備份驗收
 
 已將知識整理 153 張、Repo 推薦 40 張、軟體與工具推薦 33 張的分類相對路徑，逐一與本機備份 ZIP 的成員清單比對。兩側均為 226 個檔案，每一對解壓內容與原圖的 SHA-256 均相符。226 個原圖雜湊值皆不同。逐檔雜湊清單存於本機 `work/verified-originals-sha256.json`。此項驗收涵蓋檔案完整性；內容收錄與正式站可查性仍須分別驗證。
+
+<a id="web-mcp-tools"></a>
+### IMG_7523.PNG 的三種網頁工具
+
+| 手上的任務 | 工具與操作 | 得到的結果 |
+|---|---|---|
+| 須開啟頁面並操作按鈕或表單 | Playwright MCP 先讀頁面的無障礙結構快照，定位控制項後操作，再讀取更新後的頁面。 | 可確認操作前後的頁面狀態。 |
+| 只有研究問題，尚無來源網址 | Tavily MCP 先用 `tavily-search` 找候選來源，再用 `tavily-extract` 讀取選定頁面。 | 可分開檢查搜尋結果與來源內文。 |
+| 已有網址，需要整理全文或同站多頁 | Firecrawl MCP 可用 `firecrawl_scrape` 取得單頁 Markdown；同站多頁使用 `firecrawl_crawl`，限制路徑、深度或頁數。 | 取得指定範圍的網頁內容。 |
+
+以上為第 17 列所連三份上游 README 的整理。原圖中的額外操作細節仍待本機覆核，授權證據以各專案分別記錄。
