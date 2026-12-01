@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-01）重新回看並更新第 3–24 筆，共核對「知識整理」22/153 張；另已核對 Repo 推薦清單中的 `IMG_1237.PNG`。其餘未註明「原圖已回看」的項目仍待逐張比對。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
+本輪（2026-12-01）重新回看並更新第 3–28 筆，共核對「知識整理」26/153 張；另已核對 Repo 推薦清單中的 `IMG_1237.PNG`。其餘未註明「原圖已回看」的項目仍待逐張比對。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
 
 ## Agent 工作環境與 Harness
 
@@ -50,7 +50,7 @@ API 整合先辨識方法、認證、欄位契約與錯誤回應。部署時分�
 
 ## SQL、分析、BI 與統計
 
-SQL 練習由實務指標開始，先定義資料粒度，再練 JOIN、CTE 與視窗函數。分析產出要能回到問題、資料來源、假設與驗證。面試也可練習由資料發現模式、提出關鍵問題及根因假設，再說明商業判斷；這是社群回覆建議，不代表所有面試流程。Power BI 提示可補足比較基準與商業意義；發布前用實際版本確認介面支援。
+SQL 練習由實務指標開始，先定義資料粒度，再練 JOIN、CTE 與視窗函數（含 RANK、DENSE_RANK、ROW_NUMBER）。分析產出要能回到問題、資料來源、假設與驗證。面試也可練習由資料發現模式、提出關鍵問題及根因假設，再說明商業判斷；這是社群回覆建議，不代表所有面試流程。Power BI 提示可補足比較基準與商業意義；發布前用實際版本確認介面支援。
 
 **整合位置與待核項目**　合併 SQL 討論串與統計課程經驗；第 126 號 HEIC 細字未完整辨讀，原圖保留待核。
 
@@ -118,12 +118,12 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 20 | `IMG_1200.PNG` | Agent 工作環境與 Harness | **原圖已回看**：社群貼文列出工具分工案例：Claude 協助程式除錯、NotebookLM 回答 API 文件問題、Zapier 自動化 Jira 通知與文件更新、Fomofly 從分享會錄影整理架構／效能／踩坑摘要。貼文無 permalink；作者、工具當前功能與再散布授權未確認，個人效率說法不採為成果。僅留待核線索，不新增推薦 Resource；對照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 與 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json)。 |
 | 21 | `IMG_1202.PNG` | API、雲端與部署 | **原圖已回看**：貼文提供出遠門前的遠端 Mac 工作站檢查方向：驗證私有網路與 SSH／Mosh 連線、維持可連線的電源／睡眠與自動重啟狀態、設定需要的檔案存取、先確認 CLI 登入有效，並保留另一裝置作故障備援。公開摘要不含帳號、主機、家庭網路或存取細節。貼文無 permalink；作者與授權未確認，Herd 相關模式未獨立核對；不新增 Resource。 |
 | 22 | `IMG_1203.PNG` | API、雲端與部署 | **原圖已回看**：Cloudflare 服務清單列出 Workers、Pages、R2、D1、Vectorize、Workers AI、AI Gateway、Browser Rendering、Turnstile、Tunnel 與 Zero Trust，嘗試按運算、網站、儲存／資料、AI 與安全服務分組。官方文件目前可回查 [Workers 產品說明](https://developers.cloudflare.com/workers/)及 [AI 相關產品](https://developers.cloudflare.com/ai/related-products/)；截圖所稱「免費」未納入，方案、限制與名稱需逐項依官方文件確認。畫面另有社群帳號資料擷取貼文，因來源連結、資料授權及同意均未確認，不納入公開摘要。原截圖作者與授權未知，只保留自撰摘要。 |
-| 23 | `IMG_1207.PNG` | SQL、分析、BI 與統計 | **原圖已回看**：社群提問者詢問如何快速提升 SQL 面試能力，提到 LeetCode 與 DataLemur 練習；回覆建議面試除寫查詢外，也要展示洞察、模式、關鍵問題與根因分析，再提出策略。圖中案例資料表與 SQL 程式只作背景，未複製可識別資料。原討論 permalink 未取得，作者及授權未確認；僅留自撰摘要。 |
-| 24 | `IMG_1208.PNG` | SQL、分析、BI 與統計 | **原圖已回看（同一討論串續圖）**：出現一個標示為 SQL quiz 的 Google 文件預覽，以及進階 LeetCode 練習建議；實際網址被截斷，未下載或轉載文件內容。與第 23 筆合併作同一討論來源，不重複建立條目；原作者及分享文件授權未確認。 |
-| 25 | `IMG_1209.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 26 | `IMG_1210.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 27 | `IMG_1212.PNG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 28 | `IMG_1225.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
+| 23 | `IMG_1207.PNG` | SQL、分析、BI 與統計 | **原圖已回看**：社群提問詢問如何準備 SQL 面試，提到 LeetCode 與 DataLemur；回覆建議除查詢能力外，也要展示洞察、模式、關鍵問題與根因分析，再說明策略。畫面資料表和程式碼只作背景，未複製可識別資料。第 23–26 筆是同一討論串；permalink、作者與授權未確認，僅留自撰摘要。 |
+| 24 | `IMG_1208.PNG` | SQL、分析、BI 與統計 | **原圖已回看（同一討論串續圖）**：畫面有 SQL quiz 的 Google 文件預覽與進階 LeetCode 練習建議；實際網址被截斷，未下載或轉載文件內容。與第 23、25、26 筆合併為同一來源；作者及分享文件授權未確認。 |
+| 25 | `IMG_1209.PNG` | SQL、分析、BI 與統計 | **原圖已回看（同一討論串）**：回覆建議練習常用函數及視窗函數，特別比較 RANK、DENSE_RANK、ROW_NUMBER；另有人建議熟悉 CTE 與視窗函數。這是面試經驗交流，不是題庫或錄取保證；來源與授權狀態見第 23 筆。 |
+| 26 | `IMG_1210.PNG` | SQL、分析、BI 與統計 | **原圖已回看（同一討論串續圖）**：討論延伸至 LeetCode／HackerRank 練習、CTE 與視窗函數，並質疑以「每天寫兩年 SQL」作為能力標準；對話沒有證據支持固定年資門檻。與第 23–25 筆合併去重；未複製程式練習資料，來源及授權見第 23 筆。 |
+| 27 | `IMG_1212.PNG` | 程式庫索引、Git 與驗收 | **原圖已回看**：社群貼文整理 AI Coding 教學主題：AI 編輯器、規格驅動開發、自動化測試、Agent Skills、Git Worktree、多 Agent 協作、OpenSpec 與 Docker 隔離。縮圖連到 YouTube，但網址不完整；已找到疑似的[頻道頁](https://www.youtube.com/@dlcorner)，仍無法確認是哪一支影片。原帖作者與授權未確認；Docker 圖示不當作完整安全設計。對照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)、[Reusable Agent Skills](../data/concepts/reusable-agent-skills.json) 與 [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json)，不另建重複條目。 |
+| 28 | `IMG_1225.PNG` | 個人知識庫與檢索 | **原圖已回看**：討論如何管理社群靈感、草稿與發布狀態，列出 Google Sheets、Obsidian Bases、Trello、Things 等候選；回覆者描述用 Obsidian、Claude／Codex Skills 與 Typefully 管理內容並批次起稿。貼文連結、作者及授權未確認，回覆中的流量與產量數字不採用；只保留自撰流程摘要。對照既有 [Composable Content Production Pipeline](../data/concepts/content-production-pipeline.json) 與 [Closed-Loop Social Content System](../data/concepts/closed-loop-social-content-system.json)，不重複建立工具條目。 |
 | 29 | `IMG_1241.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
 | 30 | `IMG_1243.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 31 | `IMG_1247.PNG` | 內容與影音製作 | 已歸類及彙整 |
