@@ -43,7 +43,7 @@
 | 25 | `IMG_7655.PNG` | Kestra | [已建立 Resource](../data/resources/kestra.json)，實作待核 · [kestra-io/kestra](https://github.com/kestra-io/kestra/blob/develop/README.md)（README 可讀） · [kestra 根目錄授權 Apache-2.0](https://github.com/kestra-io/kestra/blob/develop/LICENSE) |
 | 26 | `IMG_7657.PNG` | Helicone | 候選待審 · [Helicone/helicone](https://github.com/Helicone/helicone/blob/main/README.md)（README 可讀） · [helicone 根目錄授權 Apache-2.0](https://github.com/Helicone/helicone/blob/main/LICENSE) |
 | 27 | `IMG_7659.PNG` | Portkey AI Gateway | 候選待審 · [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway/blob/main/README.md)（README 可讀） · [gateway 根目錄授權 MIT](https://github.com/Portkey-AI/gateway/blob/main/LICENSE) |
-| 28 | `IMG_7660.PNG` | Dagster | [已建立 Resource](../data/resources/dagster.json)，實作待核 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） · [dagster 根目錄授權 Apache-2.0](https://github.com/dagster-io/dagster/blob/master/LICENSE) |
+| 28 | `IMG_7660.PNG` | Dagster | [已建立 Resource](../data/resources/dagster.json)，已查核 @asset 的輸入、依賴、分割與重試參數，尚未執行測試 · [dagster-io/dagster](https://github.com/dagster-io/dagster/blob/master/README.md)（README 可讀） · [dagster 根目錄授權 Apache-2.0](https://github.com/dagster-io/dagster/blob/master/LICENSE) |
 | 29 | `IMG_7672.PNG` | Agentic Awesome Skills | 候選待審 |
 | 30 | `IMG_7674.PNG` | AstrBot | 候選待審 · [AstrBotDevs/AstrBot](https://github.com/AstrBotDevs/AstrBot/blob/master/README.md)（README 可讀） |
 | 31 | `IMG_7684.PNG` | Editkin | 已對應站內條目 [Editkin v0.16.0 — 本機優先 AI 協作影片剪輯器（可編輯時間軸／MCP）](../data/resources/hao0321-editkin.json) · [Hao0321/EditKin](https://github.com/Hao0321/Editkin/blob/main/README.md)（README 可讀） |
