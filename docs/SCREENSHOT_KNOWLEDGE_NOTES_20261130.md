@@ -89,7 +89,9 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 工作交接與決策紀錄 | [專案 Vault 與跨 Session 交接](../data/prompts/knowledge-vault-session-handoff.json) | 在改良版 Prompt 補上 ADR 欄位與交接摘要引用，保留原始 Prompt | 條目收錄檢查通過 |
 | 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 
-| Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離的限制；原圖作者與授權未確認 | 來源核對通過；未安裝執行 |\n\n以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
+| Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離的限制；原圖作者與授權未確認 | 來源核對通過；未安裝執行 |
+
+以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
 
 ## 原圖對照
 
