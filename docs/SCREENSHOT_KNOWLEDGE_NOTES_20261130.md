@@ -2,11 +2,11 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-01）重新回看原圖並更新第 3、4、5、6、7、8、9、10、11、13、14、15 筆；其他未註明「原圖已回看」的項目仍待逐張比對。截圖未附可驗證來源或授權時，公開內容僅保留自撰摘要。
+本輪（2026-12-01）重新回看並更新第 3–11、13–20 筆，共核對「知識整理」18/153 張；另已核對 Repo 推薦清單中的 `IMG_1237.PNG`。其餘未註明「原圖已回看」的項目仍待逐張比對。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
 
 ## Agent 工作環境與 Harness
 
-把模型、工具、狀態、驗收拆開。步驟固定的流程先用規則或排程，只有路徑需動態判斷時才交給 Agent。把固定 I/O 和驗收條件放在 Harness；模型可換，測例及輸出格式應保持可比較。代理編排先以單 Agent 基準量測，再比較多角色的品質、延遲和成本。
+把模型、工具、狀態、驗收拆開。步驟固定的流程先用規則或排程，只有路徑需動態判斷時才交給 Agent。把固定 I/O 和驗收條件放在 Harness；模型可換，測例及輸出格式應保持可比較。代理編排先以單 Agent 基準量測，再比較多角色的品質、延遲和成本。快速原型可先交由熟悉的可操作工具完成，再讓人實際試用並用回饋修正；明確寫出完成、檢查及交還控制的條件。這是個人文章提供的工作方式示例，成效需按具體任務另驗。
 
 已回看 `IMG_1169.PNG`、`IMG_1170.PNG` 原圖。前圖是社群貼文，但截圖沒有可驗證的貼文連結；後圖是「美妝業的四層應用」投影片，無法由截圖確認作者。兩圖可用摘要已對照正式條目 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)：按下一步是否需要動態判斷選擇 Agent；流程預先設計、部分步驟交給模型時選工作流；模型需接資料檢索或工具時採 Augmented LLM；輸入與處理規則穩定時使用規則自動化。美妝案例分別是缺貨時查庫存並選替代品、新品資料整理與宣稱審核、依成分／膚質／庫存推薦，以及按規則更新促銷價和通知。帳號與原作者授權未獨立確認；僅收錄自撰摘要，不轉載原圖或原文。
 
@@ -14,7 +14,7 @@
 
 ## Context、Skill 與記憶
 
-Context 放當前任務所需材料，Skill 保存可反覆執行的步驟與驗收方式，記憶保存跨回合仍有效的事實和決策。個人偏好、專案狀態和操作規則應分開更新。相同規則可以透過全域工作區、專案檔案或單次對話提供，但實際載入範圍依 Host 與版本而異；不可只憑檔名假設已載入。先顯示摘要與索引，再依需求載入原文。工作切換時，保留決策與測試證據後再開新回合。
+Context 放當前任務所需材料，Skill 保存可反覆執行的步驟與驗收方式，記憶保存跨回合仍有效的事實和決策。個人偏好、專案狀態和操作規則應分開更新。相同規則可以透過全域工作區、專案檔案或單次對話提供，但實際載入範圍依 Host 與版本而異；不可只憑檔名假設已載入。先顯示摘要與索引，再依需求載入原文。工作切換時，保留決策與測試證據後再開新回合。社群貼文對 Codex 實驗性 Context Management 的設定與 Token 節省說法，只作版本線索；目前行為需回查官方文件和實測，見第 12 筆。
 
 **整合位置與待核項目**　Concept `context-governance`、`progressive-context-recall`；產品快捷指令和模型行為需依版本確認。
 
@@ -107,15 +107,15 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 9 | `IMG_1056.PNG` | Agent 工作環境與 Harness | **原圖已回看**：圖解 Session、任務編排、提示規則、記憶／狀態、工具路由、安全守護、執行環境與觀測日誌，並列外部模型、API、工具及資料系統；下方另列評估、監控、設定和 CI/CD。這是單一架構示意清單，不視為標準架構或已驗證實作。圖角標有 Nexus AI Club，無可驗證原文連結，授權未確認；對應 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)。 |
 | 10 | `IMG_1058.JPG` | Context、Skill 與記憶 | **原圖已回看**：比較 ChatGPT Work 已安裝 Skill、專案內的 `SKILL.md`、以及一般新聊天臨時附檔三種提供方式，並說明長期、專案或單次用途。這些載入行為會依 Host 與版本改變，未逐項查核；圖像來源及授權未辨識。概念摘要對應 [Context Governance](../data/concepts/context-governance.json)。 |
 | 11 | `IMG_1059.JPG` | Context、Skill 與記憶 | **原圖已回看**：圖解以「記住誰」與「記住怎麼做」區分 Memory 和 Skill。Memory 保存偏好、習慣、背景，允許整理濃縮；Skill 保存 SOP、固定步驟、輸出格式與 QA 規則，可版控、搬移及分享。對應 [Context Governance](../data/concepts/context-governance.json)。原圖沒有可驗證作者或來源連結；授權未確認，公開版採自撰摘要。 |
-| 12 | `IMG_1088.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
+| 12 | `IMG_1088.JPG` | Context、Skill 與記憶 | **原圖已回看**：截圖主張 Codex 的實驗性 Context Management 以筆記及可搜尋歷史協助延續長任務，並稱 Token 消耗下降；模型版本、設定及效益不視為目前功能承諾。找到同主題的 [OpenAI Developer Community 討論](https://community.openai.com/t/experimental-context-management-compaction-in-codex/1395578)，但它不是正式產品文件，仍需官方說明或實測佐證。原貼文／圖像作者與授權未確認。只對照既有 [Progressive Context Recall](../data/concepts/progressive-context-recall.json)；未據此新增功能或效能主張。 |
 | 13 | `IMG_1096.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**：上半圖示同一 Git repository 的 feature-a／feature-b 分支各有工作目錄；下半圖示多個 Claude Code Session 共用資料夾，並提示協調修改以避免衝突。Git 官方文件確認 worktree 可讓同一 repository 同時在多個工作目錄 checkout 不同分支（[git-worktree](https://git-scm.com/docs/git-worktree)）。圖中產品行為未另行測試；截圖未提供作者／授權資料，公開版只留自撰摘要。 |
 | 14 | `IMG_1169.PNG` | Agent 工作環境與 Harness | **原圖已回看**：依下一步是否固定，分成 Agent 動態決策、Augmented Workflow、Augmented LLM 與規則自動化。已對照 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。截圖可見帳號 `ivychenhb`，但沒有貼文 permalink；作者及授權未確認，採自撰摘要。 |
 | 15 | `IMG_1170.PNG` | Agent 工作環境與 Harness | **原圖已回看**：補充美妝情境：Agent 查各店庫存並決定替代品；工作流整理新品資料、生成文案並檢查宣稱；Augmented LLM 連結成分、膚質需求和庫存來產生推薦；規則自動化更新促銷價格、彙整銷售並通知庫存。與第 14 張合併收錄於 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。投影片作者／授權未確認，僅留自撰摘要。 |
-| 16 | `IMG_1196.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 17 | `IMG_1197.PNG` | Agent 工作環境與 Harness | 貼文建議先以簡單版本試做，再決定哪些重複操作值得整理成 Skill；舉 Blender、Krita 與 DaVinci Resolve 說明既有製作工具的角色。 |
-| 18 | `IMG_1198.PNG` | Agent 工作環境與 Harness | 貼文建議依任務難度選擇推理設定；先寫下交付條件，再檢查結果能否直接使用。模型表現屬作者經驗。 |
-| 19 | `IMG_1199.PNG` | Agent 工作環境與 Harness | 同一串貼文的結語：以熟悉的工具、經驗與明確完成條件提供任務脈絡，再用真實專案比較結果。與前兩列合併閱讀。 |
-| 20 | `IMG_1200.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
+| 16 | `IMG_1196.PNG` | Agent 工作環境與 Harness | **原圖已回看**：同一社群分享串的導言與文章預覽，回顧先前用大量 Skill／規則仍難完成 3D 樂高模型，提出改用新模型搭配既有工具的個人經驗。原文可回查至 OpenAI DevX 工程師 Dominik Kundel 的[LinkedIn 分享](https://www.linkedin.com/posts/dkundel_five-things-i-learned-from-using-astra-activity-7501743287230406657-tIeL)；效能主張不作一般結論，文章授權未確認，僅留自撰摘要。對照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)。 |
+| 17 | `IMG_1197.PNG` | Agent 工作環境與 Harness | **原圖已回看（同一分享串）**：建議先以新模型原生能力試做，再按失敗點添加 Skill；把 AI 交給合適的既有工具（截圖舉 Blender、BrickLink Studio、DaVinci Resolve）；先做可操作原型，再由人試用並提供回饋。這是作者個人經驗，工具整合與成效未獨立驗證；同串來源及授權見第 16 筆。 |
+| 18 | `IMG_1198.PNG` | Agent 工作環境與 Harness | **原圖已回看（同一分享串後段）**：建議不要預設使用最高推理設定，可先從較低等級試作；也要求說明何謂完成、應驗證什麼，以及何時停止並交還控制。作者並提到改以工具、參考資料和完成標準改善成果；這些屬個人觀察，未獨立測試。來源及授權見第 16 筆。 |
+| 19 | `IMG_1199.PNG` | Agent 工作環境與 Harness | **原圖已回看（同一分享串結尾）**：結尾指出先前作品可用新模型再試一次，並列出原文章名稱及作者，完成來源回查。第 16–19 筆視為同一文章及分享串，合併去重，不視為四份獨立證據；授權未確認。 |
+| 20 | `IMG_1200.PNG` | Agent 工作環境與 Harness | **原圖已回看**：社群貼文列出工具分工案例：Claude 協助程式除錯、NotebookLM 回答 API 文件問題、Zapier 自動化 Jira 通知與文件更新、Fomofly 從分享會錄影整理架構／效能／踩坑摘要。貼文無 permalink；作者、工具當前功能與再散布授權未確認，個人效率說法不採為成果。僅留待核線索，不新增推薦 Resource；對照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 與 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json)。 |
 | 21 | `IMG_1202.PNG` | API、雲端與部署 | 已歸類及彙整 |
 | 22 | `IMG_1203.PNG` | API、雲端與部署 | 已歸類及彙整 |
 | 23 | `IMG_1207.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
