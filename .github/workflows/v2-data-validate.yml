@@ -83,6 +83,11 @@ jobs:
           node-version: '22'
       - name: Rebuild derived data from canonical records before validation
         run: node scripts/build-v2.mjs
+      - name: Verify exact authorized #21 cleanup migration
+        if: github.event_name == 'pull_request' && github.head_ref == 'fix/tag-cleanup-batch01-current-main-20261201'
+        run: |
+          git fetch --no-tags --depth=1 origin 69bc929d7966affc660e56a837f5b38cf77cb492
+          node --test scripts/test-tag-cleanup-batch01.mjs
       - name: Validate Domain, Format and Capability taxonomy
         run: node --test scripts/test-taxonomy-v1.mjs
       - name: Validate normalized Tags and historical evidence boundaries
