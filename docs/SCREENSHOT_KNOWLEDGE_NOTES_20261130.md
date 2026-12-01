@@ -2,13 +2,15 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
+本輪（2026-12-01）重新回看原圖並更新第 11、13、14、15 筆；表格中未註明「原圖已回看」的項目仍待逐張比對。截圖未附可驗證來源或授權時，公開內容僅保留自撰摘要。
+
 ## Agent 工作環境與 Harness
 
 把模型、工具、狀態、驗收拆開。步驟固定的流程先用規則或排程，只有路徑需動態判斷時才交給 Agent。把固定 I/O 和驗收條件放在 Harness；模型可換，測例及輸出格式應保持可比較。代理編排先以單 Agent 基準量測，再比較多角色的品質、延遲和成本。
 
-已核對 `IMG_1169.PNG` 與 `IMG_1170.PNG`。兩圖屬於同一組說明，前圖說明如何按任務選型，後圖整理四種做法。已將規則自動化、檢索增強模型、固定工作流內的模型判讀，以及 Agent 動態決策的選型示例整合到 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)。
+已回看 `IMG_1169.PNG`、`IMG_1170.PNG` 原圖。前圖是社群貼文，帳號顯示 `ivychenhb`，但截圖沒有可驗證的貼文連結；後圖是「美妝業的四層應用」投影片，無法由截圖確認作者。兩圖可用摘要已對照正式條目 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)：按下一步是否需要動態判斷選擇 Agent；流程預先設計、部分步驟交給模型時選工作流；模型需接資料檢索或工具時採 Augmented LLM；輸入與處理規則穩定時使用規則自動化。美妝案例分別是缺貨時查庫存並選替代品、新品資料整理與宣稱審核、依成分／膚質／庫存推薦，以及按規則更新促銷價和通知。帳號與原作者授權未獨立確認；僅收錄自撰摘要，不轉載原圖或原文。
 
-**整合位置與待核項目**　Concept `agent-runtime-harness`；與 `cross-agent-harness-portability` 比對相容性。模型名稱與社群成效數字待核。
+**整合位置與待核項目**　Concept `agent-runtime-harness`；與 `cross-agent-harness-portability` 比對相容性。模型名稱、社群成效數字及投影片來源待核。
 
 ## Context、Skill 與記憶
 
@@ -103,11 +105,11 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 8 | `IMG_0995.JPG` | 程式庫索引、Git 與驗收 | 圖解 Codex 與 ChatGPT Pro 的審查迴圈，把實作送交獨立審查，再將意見帶回修正。圖中的連線方式與產品功能仍待版本查證。 |
 | 9 | `IMG_1056.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 10 | `IMG_1058.JPG` | Context、Skill 與記憶 | 同一份 SKILL.md 可作為工作區、專案或單次聊天的參考；應依任務確認實際載入方式及作用範圍。見 [Context Governance](../data/concepts/context-governance.json)。 |
-| 11 | `IMG_1059.JPG` | Context、Skill 與記憶 | 記憶保存稱呼、偏好與背景；Skill 保存完成任務的步驟、範例與輸出格式。見 [Context Governance](../data/concepts/context-governance.json)。 |
+| 11 | `IMG_1059.JPG` | Context、Skill 與記憶 | **原圖已回看**：圖解以「記住誰」與「記住怎麼做」區分 Memory 和 Skill。Memory 保存偏好、習慣、背景，允許整理濃縮；Skill 保存 SOP、固定步驟、輸出格式與 QA 規則，可版控、搬移及分享。對應 [Context Governance](../data/concepts/context-governance.json)。原圖沒有可驗證作者或來源連結；授權未確認，公開版採自撰摘要。 |
 | 12 | `IMG_1088.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 13 | `IMG_1096.JPG` | 程式庫索引、Git 與驗收 | 圖中兩個 worktree 各有分支與工作目錄；另一例中多個 Session 共用同一工作目錄。平行修改前先確認各 Session 指向的路徑，以免互相覆寫。 |
-| 14 | `IMG_1169.PNG` | Agent 工作環境與 Harness | 以報表規則、資料檢索、模型判讀及動態工具選擇說明選型。見 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。 |
-| 15 | `IMG_1170.PNG` | Agent 工作環境與 Harness | 同組四層應用對照表，與第 14 張合併收錄於 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。 |
+| 13 | `IMG_1096.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**：上半圖示同一 Git repository 的 feature-a／feature-b 分支各有工作目錄；下半圖示多個 Claude Code Session 共用資料夾，並提示協調修改以避免衝突。Git 官方文件確認 worktree 可讓同一 repository 同時在多個工作目錄 checkout 不同分支（[git-worktree](https://git-scm.com/docs/git-worktree)）。圖中產品行為未另行測試；截圖未提供作者／授權資料，公開版只留自撰摘要。 |
+| 14 | `IMG_1169.PNG` | Agent 工作環境與 Harness | **原圖已回看**：依下一步是否固定，分成 Agent 動態決策、Augmented Workflow、Augmented LLM 與規則自動化。已對照 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。截圖可見帳號 `ivychenhb`，但沒有貼文 permalink；作者及授權未確認，採自撰摘要。 |
+| 15 | `IMG_1170.PNG` | Agent 工作環境與 Harness | **原圖已回看**：補充美妝情境：Agent 查各店庫存並決定替代品；工作流整理新品資料、生成文案並檢查宣稱；Augmented LLM 連結成分、膚質需求和庫存來產生推薦；規則自動化更新促銷價格、彙整銷售並通知庫存。與第 14 張合併收錄於 [Harness 選型示例](../data/concepts/agent-runtime-harness.json)。投影片作者／授權未確認，僅留自撰摘要。 |
 | 16 | `IMG_1196.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 17 | `IMG_1197.PNG` | Agent 工作環境與 Harness | 貼文建議先以簡單版本試做，再決定哪些重複操作值得整理成 Skill；舉 Blender、Krita 與 DaVinci Resolve 說明既有製作工具的角色。 |
 | 18 | `IMG_1198.PNG` | Agent 工作環境與 Harness | 貼文建議依任務難度選擇推理設定；先寫下交付條件，再檢查結果能否直接使用。模型表現屬作者經驗。 |
