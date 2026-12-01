@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-01）重新回看並更新第 3–28 筆，共核對「知識整理」26/153 張；另已核對 Repo 推薦清單中的 `IMG_1237.PNG`。其餘未註明「原圖已回看」的項目仍待逐張比對。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
+本輪（2026-12-02）重新回看並更新第 3–32 筆，共核對「知識整理」30/153 張；另已核對 Repo 推薦原圖 `IMG_1237.PNG`、`IMG_1283.PNG`，共 2/40 張。其餘未註明「原圖已回看」的項目仍待逐張比對。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
 
 ## Agent 工作環境與 Harness
 
@@ -89,6 +89,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 | Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離限制，並連結既有 Agent Runtime & Harness Concept | 來源核對通過；未安裝執行 |
 | 安全、金鑰與執行隔離 | [Agent Credential Isolation](../data/concepts/agent-credential-isolation.json) | 對照高層次金鑰管理原則；工作背景與敏感配置細節不公開 | 既有 Concept；原圖已回看 |
+| 安全、金鑰與執行隔離 | [Cloudflare Security Audit Skill](../data/resources/cloudflare-security-audit-skill.json) | 正式記錄官方文件所述六階段程式庫審查流程及 MIT 授權；未查核程式碼、權限隔離或執行結果 | 與 Repo 原圖 `IMG_1283.PNG` 去重；來源已固定版本，未安裝或執行 |
 
 以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
 
@@ -124,10 +125,10 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 26 | `IMG_1210.PNG` | SQL、分析、BI 與統計 | **原圖已回看（同一討論串續圖）**：討論延伸至 LeetCode／HackerRank 練習、CTE 與視窗函數，並質疑以「每天寫兩年 SQL」作為能力標準；對話沒有證據支持固定年資門檻。與第 23–25 筆合併去重；未複製程式練習資料，來源及授權見第 23 筆。 |
 | 27 | `IMG_1212.PNG` | 程式庫索引、Git 與驗收 | **原圖已回看**：社群貼文整理 AI Coding 教學主題：AI 編輯器、規格驅動開發、自動化測試、Agent Skills、Git Worktree、多 Agent 協作、OpenSpec 與 Docker 隔離。縮圖連到 YouTube，但網址不完整；已找到疑似的[頻道頁](https://www.youtube.com/@dlcorner)，仍無法確認是哪一支影片。原帖作者與授權未確認；Docker 圖示不當作完整安全設計。對照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)、[Reusable Agent Skills](../data/concepts/reusable-agent-skills.json) 與 [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json)，不另建重複條目。 |
 | 28 | `IMG_1225.PNG` | 個人知識庫與檢索 | **原圖已回看**：討論如何管理社群靈感、草稿與發布狀態，列出 Google Sheets、Obsidian Bases、Trello、Things 等候選；回覆者描述用 Obsidian、Claude／Codex Skills 與 Typefully 管理內容並批次起稿。貼文連結、作者及授權未確認，回覆中的流量與產量數字不採用；只保留自撰流程摘要。對照既有 [Composable Content Production Pipeline](../data/concepts/content-production-pipeline.json) 與 [Closed-Loop Social Content System](../data/concepts/closed-loop-social-content-system.json)，不重複建立工具條目。 |
-| 29 | `IMG_1241.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 30 | `IMG_1243.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 31 | `IMG_1247.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 32 | `IMG_1256.PNG` | 內容與影音製作 | 已歸類及彙整 |
+| 29 | `IMG_1241.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**：社群貼文以四步概述 security audit skill：建立架構與信任邊界、驗證候選漏洞、獨立核對來源與安全影響，再產生報告。已與正式條目 [Cloudflare Security Audit Skill](../data/resources/cloudflare-security-audit-skill.json) 的固定版本 README 對照；官方 README 描述六階段，畫面是簡化整理，不能視為安全保證。Cloudflare 原始碼庫 MIT 授權已核對；社群貼文作者及圖像授權未知。與 Repo 類原圖 `IMG_1283.PNG` 指向同一專案，只建一筆 Resource。 |
+| 30 | `IMG_1243.PNG` | 工作與其他素材 | **原圖已回看**：貼文建議依職缺內容挑出作品集亮點與思考方式，整合成個人網站，再實際確認頁面及按鈕可用；並提及 AI 工作模式與 Cloudflare 部署。這是未附 permalink 的社群建議，工具配置、成效、作者及授權未核實。只留自撰摘要，對照既有 [Outcome-first Minimal Brief AI Web Design](../data/concepts/outcome-first-minimal-brief-ai-web-design.json)，不建立新 Resource。 |
+| 31 | `IMG_1247.PNG` | Agent 工作環境與 Harness | **原圖已回看**：貼文轉述 Rachel Woods 的建議，先把熟悉的重複工作拆成 playbook／Skill，跑過後再判斷是否需要 Agent；不要先建 Agent 再找任務。截圖顯示 The Calum Johnson Show，但影片網址裁切，精確影片無法回查；原作者及授權未確認。對照既有 [Reusable Agent Skills](../data/concepts/reusable-agent-skills.json) 與 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建重複 Concept。 |
+| 32 | `IMG_1256.PNG` | 內容與影音製作 | **原圖已回看**：社群貼文聲稱 Codex 可透過 Motion MCP，依素材與簡短需求建立場景、動畫及轉場；畫面顯示一個渲染中的專案。找不到可回查的原貼文連結或官方整合文件，因此不把相容性、產品功能或授權當成已證實，不新增 Resource。對照既有 [Agentic Media Pipeline](../data/concepts/agentic-media-pipeline.json) 與 [Editable Agentic Timeline](../data/concepts/editable-agentic-timeline.json)；其他無關動態內容不納入。 |
 | 33 | `IMG_1257.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 34 | `IMG_1273.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 35 | `IMG_1275.PNG` | API、雲端與部署 | 已歸類及彙整 |
