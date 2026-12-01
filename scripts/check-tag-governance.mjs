@@ -4,7 +4,6 @@
  * Historical Canonical tags are preserved, including large existing lists.
  * New controlled vocab requires evidence + explicit adoption review.
  */
-import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
@@ -28,6 +27,7 @@ export function recordTagProblems(before,after,taxonomy){
  for(const t of proposed){const id=identity(t);nextCounts.set(id,(nextCounts.get(id)||0)+1);}
  // A one-for-one equivalent alias replacement is not a new semantic Tag.
  const added=proposed.filter(t=>!previous.has(normalizeTagKey(t))&&(!priorCounts.has(identity(t))||nextCounts.get(identity(t))>priorCounts.get(identity(t))));
+ if(before)for(const [id,count] of nextCounts){if(count>1&&count>(priorCounts.get(id)||0))err.push('existing record increases duplicate canonical Tag count: '+id);}
  if(!before&&proposed.length>rule.maxTagsForNewRecord)err.push('new Canonical record exceeds '+rule.maxTagsForNewRecord+' raw Tags');
  if(before&&added.length>rule.maxAddedTagsForExistingRecord)err.push('existing record adds more than '+rule.maxAddedTagsForExistingRecord+' Tags in one update');
  const seen=new Set();
@@ -65,7 +65,7 @@ export function vocabularyProblems(before,after,catalog){
   names.add(item.id);
   const old=baseEntries.get(item.id), addedAliases=(item.aliases||[]).filter(x=>!old?.aliases?.includes(x));
   if(old&&addedAliases.length===0)continue;
-  const count=matchingRecords(item);
+  const count=[...new Set(matchingRecords(item))];
   if(!old){
    if(rules.genericTagsToReject.includes(item.id))errors.push('generic Tag cannot be adopted: '+item.id);
    if(count.length<rules.minRecordsForNewVocabulary)errors.push('new vocabulary '+item.id+' needs at least '+rules.minRecordsForNewVocabulary+' distinct existing records; currently '+count.length);
@@ -103,7 +103,6 @@ if(invoked){
  if(!base||!head||base.startsWith('--')||head.startsWith('--'))throw Error('Usage: --base SHA --head SHA');
  const git=(args)=>execFileSync('git',args,{cwd:root,encoding:'utf8',stdio:['ignore','pipe','ignore']});
  const at=(ref,p)=>{try{return JSON.parse(git(['show',ref+':'+p]));}catch{return null;}};
- const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
  const oldTax=JSON.parse(git(['show',base+':data/taxonomy-v1.json'])),newTax=JSON.parse(git(['show',head+':data/taxonomy-v1.json']));
  const files=git(['diff','--name-only','--diff-filter=AM','--no-renames',base,head,'--',...dirs.map(x=>'data/'+x+'/')]).trim().split('\n').filter(x=>canonical.test(x));
  const changes=files.map(file=>[file,JSON.parse(git(['show',head+':'+file]))]),previous=new Map(files.map(file=>[file,at(base,file)]));
