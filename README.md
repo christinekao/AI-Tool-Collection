@@ -378,3 +378,6 @@ Website: https://christinekao.github.io/AI-Tool-Collection/
 
 **最後核對日期：2026-11-17（Asia/Taipei）**。此文件描述的是當時核實的 Repo 結構，未來若 Schema 或 Actions 改變，應以最新程式碼與 Schema 為準更新 README。
 
+
+
+**精簡 Tag 原則：**先重用既有詞彙，不自動擴充全域分類。新紀錄最多六個 Tag，既有紀錄每次最多新增兩個；受控詞彙擴充須具至少三筆實際使用與書面證據，並經獨立審查。詳見 [Tag Standardization](docs/TAG_STANDARDIZATION_V1.md) 與 Unified Intake Gate。
