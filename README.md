@@ -381,3 +381,6 @@ Website: https://christinekao.github.io/AI-Tool-Collection/
 
 
 **精簡 Tag 原則：**先重用既有詞彙，不自動擴充全域分類。新紀錄最多六個 Tag，既有紀錄每次最多新增兩個；受控詞彙擴充須具至少三筆實際使用與書面證據，並經獨立審查。詳見 [Tag Standardization](docs/TAG_STANDARDIZATION_V1.md) 與 Unified Intake Gate。
+
+
+**舊 Tags 精簡：**經使用者明確授權，可逐批刪除已證實冗餘的舊 Tags；保留唯一技術知識、來源、分類與使用者標記。首批 12 筆的核對及變更依據見 [批次核對紀錄](docs/TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md)。

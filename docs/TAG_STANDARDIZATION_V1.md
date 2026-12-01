@@ -76,3 +76,7 @@
 - 既有 Vocabulary 只補真正有用且出現在資料中的別名；不為別名製造額外 Canonical ID。
 - `data/taxonomy-v1.json` 的 `tagGovernance` 是統一數量與治理門檻；`scripts/check-tag-governance.mjs` 是差異檢查、`scripts/test-tag-governance.mjs` 是負案例／回歸檢驗。**測試通過不表示語意正確，也不等於允許 Agent 自行核准擴充標準。**
 - 以上預設上限針對**新資料與新增的 Tag**，不是回溯改寫或刪除既有資料；如少量具體例外確有必要，先提政策修改供審查，不自行繞過 Gate。
+
+## 舊 Tags 的限定批次精簡
+
+預設保留歷史 Tags。只有使用者明確授權的限定批次，才可刪除已有其他欄位佐證的冗餘詞；不得刪除唯一技術內容、來源、受控分類或使用者標記。保留逐項依據及 Git diff，從 Canonical 重建所有衍生索引，不以 UI 隱藏替代清理。未確認項目保留。見 [首批核對紀錄](TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md)。
