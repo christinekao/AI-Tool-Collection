@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-01）重新回看原圖並更新第 3、4、5、6、11、13、14、15 筆；表格中未註明「原圖已回看」的項目仍待逐張比對。截圖未附可驗證來源或授權時，公開內容僅保留自撰摘要。
+本輪（2026-12-01）重新回看原圖並更新第 3、4、5、6、7、8、9、10、11、13、14、15 筆；其他未註明「原圖已回看」的項目仍待逐張比對。截圖未附可驗證來源或授權時，公開內容僅保留自撰摘要。
 
 ## Agent 工作環境與 Harness
 
@@ -14,7 +14,7 @@
 
 ## Context、Skill 與記憶
 
-Context 放當前任務所需材料，Skill 保存可反覆執行的步驟與驗收方式，記憶保存跨回合仍有效的事實和決策。個人偏好、專案狀態和操作規則應分開更新。先顯示摘要與索引，再依需求載入原文。工作切換時，保留決策與測試證據後再開新回合。
+Context 放當前任務所需材料，Skill 保存可反覆執行的步驟與驗收方式，記憶保存跨回合仍有效的事實和決策。個人偏好、專案狀態和操作規則應分開更新。相同規則可以透過全域工作區、專案檔案或單次對話提供，但實際載入範圍依 Host 與版本而異；不可只憑檔名假設已載入。先顯示摘要與索引，再依需求載入原文。工作切換時，保留決策與測試證據後再開新回合。
 
 **整合位置與待核項目**　Concept `context-governance`、`progressive-context-recall`；產品快捷指令和模型行為需依版本確認。
 
@@ -38,7 +38,7 @@ Context 放當前任務所需材料，Skill 保存可反覆執行的步驟與驗
 
 ## 安全、金鑰與執行隔離
 
-列出 Agent 可讀、可寫與可呼叫的資源；依任務採最小權限。把憑證存放在系統或受管金鑰庫，檢查可否撤銷及追蹤。Worktree 可隔離檔案改動，執行隔離還要檢查檔案掛載、網路和憑證邊界。帳號保護應同時考慮防釣魚、復原與設備遺失。
+列出 Agent 可讀、可寫與可呼叫的資源；依任務採最小權限。把憑證按用途分開，檢查授權範圍、輪替、撤銷及存取紀錄。金鑰庫或簽章機制不等同逐 Agent 權限隔離。Worktree 可隔離檔案改動，執行隔離還要檢查檔案掛載、網路和憑證邊界。帳號保護應同時考慮防釣魚、復原與設備遺失。
 
 **整合位置與待核項目**　依現有安全條目補充；社群來源的產品配置與風險描述需官方核對。
 
@@ -88,6 +88,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 工作交接與決策紀錄 | [專案 Vault 與跨 Session 交接](../data/prompts/knowledge-vault-session-handoff.json) | 在改良版 Prompt 補上 ADR 欄位與交接摘要引用，保留原始 Prompt | 條目收錄檢查通過 |
 | 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 | Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離限制，並連結既有 Agent Runtime & Harness Concept | 來源核對通過；未安裝執行 |
+| 安全、金鑰與執行隔離 | [Agent Credential Isolation](../data/concepts/agent-credential-isolation.json) | 對照高層次金鑰管理原則；工作背景與敏感配置細節不公開 | 既有 Concept；原圖已回看 |
 
 以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
 
@@ -101,10 +102,10 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 4 | `IMG_0910.PNG` | API、雲端與部署 | **原圖已回看（歷史資訊）**：社群貼文提及瀏覽器工具權限、模型 context 注入時機及 WebMCP 挑戰；內容含特定版本、舊 PR 和已截止活動，未獨立確認，故不作目前產品功能或活動資訊收錄。原作者／貼文連結及授權未確認。 |
 | 5 | `IMG_0911.JPG` | Agent 工作環境與 Harness | **原圖已回看**：Pi Coding Agent 圖解 coding agent 的目標理解、規劃、執行、觀察及修正循環。已對照正式條目 [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) 與固定版本官方 README／MIT LICENSE；官方目前明載沒有內建檔案、程序、網路或憑證權限隔離，截圖本身的作者／授權未確認，圖中的費用說明不收錄。 |
 | 6 | `IMG_0944.PNG` | 個人知識庫與檢索 | **原圖已回看**：流程將原始檔案保留在原處，另建摘要與索引；以 SQLite 全文檢索定位來源，再開原檔；另以唯讀方式取 Notion 標題與連結作引用，並提供搜尋、關聯及更新索引指令。貼文作者未驗證，截圖中的個人資料夾路徑不公開；作者／授權未知，僅留自撰摘要。PDF、簡報圖片及音檔在貼文中仍未處理，故標示為部分涵蓋。見 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json)。 |
-| 7 | `IMG_0946.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 8 | `IMG_0995.JPG` | 程式庫索引、Git 與驗收 | 圖解 Codex 與 ChatGPT Pro 的審查迴圈，把實作送交獨立審查，再將意見帶回修正。圖中的連線方式與產品功能仍待版本查證。 |
-| 9 | `IMG_1056.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 10 | `IMG_1058.JPG` | Context、Skill 與記憶 | 同一份 SKILL.md 可作為工作區、專案或單次聊天的參考；應依任務確認實際載入方式及作用範圍。見 [Context Governance](../data/concepts/context-governance.json)。 |
+| 7 | `IMG_0946.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**：社群討論包含憑證、金鑰庫與授權撤銷的實務細節，其中有工作系統背景；公開版不保留帳號、服務配置或內部經驗，只留安全原則摘要，並對應既有 [Agent Credential Isolation](../data/concepts/agent-credential-isolation.json)。原作者、貼文連結及授權未確認。 |
+| 8 | `IMG_0995.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**：示意 Codex 執行與驗證、ChatGPT 做計畫／審查，另以唯讀 MCP 和安全通道讀取本機專案；圖注明確把最終執行留給 Codex。這是架構提案，不是已部署或產品支援證據；連線方式、權限及當前版本仍待官方核對。作者／授權未確認，對應 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)。 |
+| 9 | `IMG_1056.PNG` | Agent 工作環境與 Harness | **原圖已回看**：圖解 Session、任務編排、提示規則、記憶／狀態、工具路由、安全守護、執行環境與觀測日誌，並列外部模型、API、工具及資料系統；下方另列評估、監控、設定和 CI/CD。這是單一架構示意清單，不視為標準架構或已驗證實作。圖角標有 Nexus AI Club，無可驗證原文連結，授權未確認；對應 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)。 |
+| 10 | `IMG_1058.JPG` | Context、Skill 與記憶 | **原圖已回看**：比較 ChatGPT Work 已安裝 Skill、專案內的 `SKILL.md`、以及一般新聊天臨時附檔三種提供方式，並說明長期、專案或單次用途。這些載入行為會依 Host 與版本改變，未逐項查核；圖像來源及授權未辨識。概念摘要對應 [Context Governance](../data/concepts/context-governance.json)。 |
 | 11 | `IMG_1059.JPG` | Context、Skill 與記憶 | **原圖已回看**：圖解以「記住誰」與「記住怎麼做」區分 Memory 和 Skill。Memory 保存偏好、習慣、背景，允許整理濃縮；Skill 保存 SOP、固定步驟、輸出格式與 QA 規則，可版控、搬移及分享。對應 [Context Governance](../data/concepts/context-governance.json)。原圖沒有可驗證作者或來源連結；授權未確認，公開版採自撰摘要。 |
 | 12 | `IMG_1088.JPG` | Context、Skill 與記憶 | 已歸類及彙整 |
 | 13 | `IMG_1096.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**：上半圖示同一 Git repository 的 feature-a／feature-b 分支各有工作目錄；下半圖示多個 Claude Code Session 共用資料夾，並提示協調修改以避免衝突。Git 官方文件確認 worktree 可讓同一 repository 同時在多個工作目錄 checkout 不同分支（[git-worktree](https://git-scm.com/docs/git-worktree)）。圖中產品行為未另行測試；截圖未提供作者／授權資料，公開版只留自撰摘要。 |
