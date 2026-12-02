@@ -2,13 +2,15 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-02）已回看第 3–32、34–36 筆，共核對「知識整理」33/153 張；另已核對 Repo 推薦 `IMG_1237.PNG`、`IMG_1283.PNG`，共 2/40 張，合計 35/226 張，尚有 191 張待逐張比對。此執行環境未掛載 Mac 上的原圖資料夾，無法開始下一張 `IMG_1299.PNG`；原圖保留。其他未註明「原圖已回看」的項目仍待逐張覆核。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。
+本輪（2026-12-02）已回看第 3–32、34–37 筆，共核對「知識整理」34/153 張；另已核對 Repo 推薦 `IMG_1237.PNG`、`IMG_1283.PNG`，共 2/40 張，合計 36/226 張，尚有 190 張待逐張比對。本機原圖目錄可讀，三個目標分類檔案數為 153、40、33。其他未註明「原圖已回看」的項目仍待逐張覆核。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。下一張為 `IMG_7056.PNG`（第 38 筆）。
 
 ## Agent 工作環境與 Harness
 
 把模型、工具、狀態、驗收拆開。步驟固定的流程先用規則或排程，只有路徑需動態判斷時才交給 Agent。把固定 I/O 和驗收條件放在 Harness；模型可換，測例及輸出格式應保持可比較。代理編排先以單 Agent 基準量測，再比較多角色的品質、延遲和成本。快速原型可先交由熟悉的可操作工具完成，再讓人實際試用並用回饋修正；明確寫出完成、檢查及交還控制的條件。這是個人文章提供的工作方式示例，成效需按具體任務另驗。
 
 已回看 `IMG_1169.PNG`、`IMG_1170.PNG` 原圖。前圖是社群貼文，但截圖沒有可驗證的貼文連結；後圖是「美妝業的四層應用」投影片，無法由截圖確認作者。兩圖可用摘要已對照正式條目 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)：按下一步是否需要動態判斷選擇 Agent；流程預先設計、部分步驟交給模型時選工作流；模型需接資料檢索或工具時採 Augmented LLM；輸入與處理規則穩定時使用規則自動化。美妝案例分別是缺貨時查庫存並選替代品、新品資料整理與宣稱審核、依成分／膚質／庫存推薦，以及按規則更新促銷價和通知。帳號與原作者授權未獨立確認；僅收錄自撰摘要，不轉載原圖或原文。
+
+已回看 `IMG_1299.PNG`。Threads 貼文介紹 Chat On Steroids，畫面描述透過 MCP 在 ChatGPT 對話中操作本機專案；上游文件確認檔案與終端功能，但明確表示 ChatGPT Work 和 Codex 共用用量限制，因此不採信貼文的「免費／無限」說法。已新增正式 Resource [Chat On Steroids](../data/resources/chat-on-steroids.json)，並連結本節的 Harness Concept。貼文 permalink 與再散布授權未確認；只留自撰摘要，不公開截圖、原文或嵌入的私人工作區內容。程式碼未檢視，工具未安裝或執行。
 
 **整合位置與待核項目**　Concept `agent-runtime-harness`；與 `cross-agent-harness-portability` 比對相容性。模型名稱、社群成效數字及投影片來源待核。
 
@@ -88,6 +90,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | Agent 工作環境與 Harness | [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json) | 將 `IMG_1292.PNG` 的 Implement → Run → Verify → Fix 摘要對照既有驗證概念；原圖未帶來需另建的概念 | 既有條目相符；未重複建立 |
 | 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) | 保留掃描、逐字稿的頁碼／時間碼與文字辨識缺口 | 條目收錄檢查通過 |
 | Agent 工作環境與 Harness | [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) | 已核對固定版本官方 README 與 MIT 授權；補上無內建權限隔離限制，並連結既有 Agent Runtime & Harness Concept | 來源核對通過；未安裝執行 |
+| Agent 工作環境與 Harness | [Chat On Steroids](../data/resources/chat-on-steroids.json) | 官方固定版本文件、MIT LICENSE、核准資料夾／終端權限與用量限制摘要；連結既有 Agent Runtime & Harness Concept | Resource 已建立；程式碼與執行未測；Threads permalink／授權未知；本次 CI 待確認 |
 | 安全、金鑰與執行隔離 | [Agent Credential Isolation](../data/concepts/agent-credential-isolation.json) | 對照高層次金鑰管理原則；工作背景與敏感配置細節不公開 | 既有 Concept；原圖已回看 |
 | 安全、金鑰與執行隔離 | [Cloudflare Security Audit Skill](../data/resources/cloudflare-security-audit-skill.json) | 正式記錄官方文件所述六階段程式庫審查流程及 MIT 授權；未查核程式碼、權限隔離或執行結果 | 與 Repo 原圖 `IMG_1283.PNG` 去重；來源已固定版本，未安裝或執行 |
 
@@ -133,7 +136,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 34 | `IMG_1273.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 貼文提出一種 Codex 任務提示方式：給定目標後，讓 Agent 依專案慣例決定一般、可逆的實作細節，持續執行及驗證；只有缺少的關鍵需求會改變結果時才詢問，完成後列出假設。工具權限仍按 Host 的核准政策處理。截圖聲稱此建議來自 OpenAI GPT-6 Astra，但沒有原貼文 permalink 或官方引用，未核實且不作產品行為主張；貼文作者與圖像授權未知。只留自撰摘要，對照 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建重複 Concept。 |
 | 35 | `IMG_1275.PNG` | 課程、認證與活動 | **原圖已回看**：社群貼文分享 Udemy 課程 *Docker for the Absolute Beginner – Hands On – DevOps*；截圖中的連結雖被截斷，已按課名對到[官方課程頁](https://www.udemy.com/course/learn-docker/)，列出的講師為 Mumshad Mannambeth、KodeKloud Training。課程頁載明包含 Docker 指令、Dockerfile、Compose 的 coding exercises，並提供 Code Cloud 瀏覽器實作；這修正了貼文所述「沒有實作環境」的印象。課程內容受原平台條款保護，未複製教材；截圖貼文作者及再散布授權未知。畫面其他商品／飲食貼文不納入。 |
 | 36 | `IMG_1292.PNG` | Agent 工作環境與 Harness | **原圖已回看**：社群貼文轉述 Lauren Tan（@poteto）的 *The Complete Guide to pstack Pt. 1*，圖卡可辨識的工作迴圈為 Implement → Run → Verify → Fix，重點是實際執行並依驗證結果修正，而非把程式生成當作完成。已找到[原文連結](https://x.com/poteto/article/2094457600259842065)，但 X 頁面回應 403，無法核對全文；轉述圖卡中的產出數字不採用。原圖作者及轉載授權未確認；只留自撰摘要，對照既有 [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json)，不另建重複 Concept。 |
-| 37 | `IMG_1299.PNG` | Agent 工作環境與 Harness | 待回看原圖：本輪工作區只提供 scratch，常見掛載路徑未找到原圖；檔案庫也未找到同名副本。圖文、來源／授權及重複項目皆未核對；原圖保留，須在可讀取 Mac 原圖的環境逐項覆核。 |
+| 37 | `IMG_1299.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 貼文可見作者帳號 `inkchen.rvrpa`，介紹 Chat On Steroids 透過 MCP 將 ChatGPT 對話連到本機專案；官方固定版本 README／Setup／Security policy 確認檔案及終端功能，同時明載帳戶用量限制仍適用，故不採信貼文的「免費／無限」說法。已建立正式 [Chat On Steroids Resource](../data/resources/chat-on-steroids.json)，重用 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)；GitHub Code Search 未找到同名或同 upstream Resource。上游程式與文件 MIT 已核對；Threads 原貼文 permalink、貼文／截圖授權未知，沒有轉載截圖或原文，嵌入的私人工作區畫面不公開。未安裝、執行或檢視完整程式碼。 |
 | 38 | `IMG_7056.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 39 | `IMG_7057.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 40 | `IMG_7073.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
