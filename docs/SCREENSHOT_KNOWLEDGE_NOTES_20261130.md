@@ -133,7 +133,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 34 | `IMG_1273.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 貼文提出一種 Codex 任務提示方式：給定目標後，讓 Agent 依專案慣例決定一般、可逆的實作細節，持續執行及驗證；只有缺少的關鍵需求會改變結果時才詢問，完成後列出假設。工具權限仍按 Host 的核准政策處理。截圖聲稱此建議來自 OpenAI GPT-6 Astra，但沒有原貼文 permalink 或官方引用，未核實且不作產品行為主張；貼文作者與圖像授權未知。只留自撰摘要，對照 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建重複 Concept。 |
 | 35 | `IMG_1275.PNG` | 課程、認證與活動 | **原圖已回看**：社群貼文分享 Udemy 課程 *Docker for the Absolute Beginner – Hands On – DevOps*；截圖中的連結雖被截斷，已按課名對到[官方課程頁](https://www.udemy.com/course/learn-docker/)，列出的講師為 Mumshad Mannambeth、KodeKloud Training。課程頁載明包含 Docker 指令、Dockerfile、Compose 的 coding exercises，並提供 Code Cloud 瀏覽器實作；這修正了貼文所述「沒有實作環境」的印象。課程內容受原平台條款保護，未複製教材；截圖貼文作者及再散布授權未知。畫面其他商品／飲食貼文不納入。 |
 | 36 | `IMG_1292.PNG` | Agent 工作環境與 Harness | **原圖已回看**：社群貼文轉述 Lauren Tan（@poteto）的 *The Complete Guide to pstack Pt. 1*，圖卡可辨識的工作迴圈為 Implement → Run → Verify → Fix，重點是實際執行並依驗證結果修正，而非把程式生成當作完成。已找到[原文連結](https://x.com/poteto/article/2094457600259842065)，但 X 頁面回應 403，無法核對全文；轉述圖卡中的產出數字不採用。原圖作者及轉載授權未確認；只留自撰摘要，對照既有 [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json)，不另建重複 Concept。 |
-| 37 | `IMG_1299.PNG` | Agent 工作環境與 Harness | 待回看原圖：本輪執行環境未掛載 Mac 原圖資料夾，圖文、來源／授權及重複項目皆未核對；原圖保留，須在可讀取 Mac 原圖的環境逐項覆核。 |
+| 37 | `IMG_1299.PNG` | Agent 工作環境與 Harness | 待回看原圖：本輪工作區只提供 scratch，常見掛載路徑未找到原圖；檔案庫也未找到同名副本。圖文、來源／授權及重複項目皆未核對；原圖保留，須在可讀取 Mac 原圖的環境逐項覆核。 |
 | 38 | `IMG_7056.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 39 | `IMG_7057.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 40 | `IMG_7073.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
