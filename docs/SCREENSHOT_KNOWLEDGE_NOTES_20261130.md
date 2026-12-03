@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-截至 2026-12-03，已實際開圖回看知識整理第 3–32、34–52 筆，共 49/153 張；第 1、2、33 筆尚未列為「原圖已回看」，仍待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 51/226，尚有 175 張待核。#43 與 #45–47 已按官方來源建立 Resource；#44、#48–52 已自撰摘要、記錄來源缺口及去重結果。下一張依清單為 `IMG_7382.PNG`（#53）。截圖／社群內容授權不明時不轉載原圖或原文。
+截至 2026-12-03，已實際開圖回看知識整理 #3–32、#34–93，共 90/153 張；#1–2、#33 尚待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 92/226，尚有 134 張待核，下一張為知識整理 `IMG_7587.PNG`（#94）。#53–93 已逐圖記錄來源、作者／授權、去重與正式條目或完整自撰摘要；社群素材授權不明時不轉載原圖或原文。
 
 2026-12-03 本輪可讀取指定 Mac 原圖目錄。三個目標資料夾分別有知識整理 153、Repo 推薦 40、軟體與工具推薦 33 張。逐一比對 manifest、原圖及本機備份 ZIP：226 個檔名完全相同、原圖 SHA-256 226/226 相符，ZIP 內 226/226 檔名與 SHA-256 皆相符；未移動原圖。
 
@@ -168,47 +168,47 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 50 | `IMG_7360.PNG` | 工作與其他素材 | **原圖已回看**：Threads 貼文（可見帳號 `johnny850807`）分享面試回答的自我整理框架：先說明問題及 before／after 成效，再交代採取方式、實驗／挫折與突破點。畫面另列「回答缺口可反思影響力、成效衡量或研究細節」等個人觀察；不作錄取預測或通用能力評分。原貼文 permalink 未取得，作者身分未獨立確認，貼文／截圖授權未知；不轉載留言或原文。去重：檢查既有[面試追問與回饋 Workflow](../data/workflows/multi-model-interview-followup-and-feedback-practice.json)，保留本列摘要，不新增同義 Prompt。 |
 | 51 | `IMG_7361.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 討論（可見帳號 `mianyang.me`、`yangmorpheus`）將 Agent 成功運作歸於三項設計：Context Engineering、流程／工具路由，以及用 eval、測試與 guardrails 驗證。這是個人整理，未提供完整方法、效能數據或可驗證實作；原帖 permalink 和授權未確認。以自撰摘要重用既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不新增同義 Concept；畫面中的其他貼文不納入。 |
 | 52 | `IMG_7378.PNG` | 個人知識庫與檢索 | **原圖已回看**：Threads 貼文（可見帳號 `homuchen.build.ai`）以個人知識庫為例，分成不可改動的 raw 素材、由 LLM 整理並互連的 wiki，以及規定 LLM 整理方式的 `CLAUDE.md`；畫面示例含重複概念成頁與來源衝突標記規則。貼文提到的使用週期與頁數是作者自述，未驗證且不當作效果證據。原貼文 permalink／再散布授權未知；只保留自撰摘要，忽略截圖上下方無關商品與其他動態。去重：重用 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) 與 [Context Governance](../data/concepts/context-governance.json)，不新增同義條目。 |
-| 53 | `IMG_7382.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 54 | `IMG_7383.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 55 | `IMG_7402.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 56 | `IMG_7403.JPG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 57 | `IMG_7420.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 58 | `IMG_7442.JPG` | 工作交接與決策紀錄 | 已歸類及彙整 |
-| 59 | `IMG_7454.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 60 | `IMG_7455.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 61 | `IMG_7477.jpg` | 工作與其他素材 | 公開範圍待核 |
-| 62 | `IMG_7480.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 63 | `IMG_7481.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 64 | `IMG_7482.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 65 | `IMG_7483.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 66 | `IMG_7484.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 67 | `IMG_7485.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 68 | `IMG_7486.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 69 | `IMG_7487.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 70 | `IMG_7488.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 71 | `IMG_7489.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 72 | `IMG_7495.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 73 | `IMG_7497.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 74 | `IMG_7512.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 75 | `IMG_7525.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 76 | `IMG_7526.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 77 | `IMG_7548.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 78 | `IMG_7549.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 79 | `IMG_7551.JPG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 80 | `IMG_7552.JPG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 81 | `IMG_7560.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 82 | `IMG_7561.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 83 | `IMG_7564.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 84 | `IMG_7565.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 85 | `IMG_7574.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 86 | `IMG_7576.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 87 | `IMG_7580.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
-| 88 | `IMG_7581.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
-| 89 | `IMG_7582.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
-| 90 | `IMG_7583.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
-| 91 | `IMG_7584.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
-| 92 | `IMG_7585.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
-| 93 | `IMG_7586.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
+| 53 | `IMG_7382.PNG` | SQL、分析、BI 與統計 | **原圖已回看**：Threads 課程分享串的第一張；畫面指向 Analyst Builder 的 *Statistics for Data Professionals*。已查官方[課程頁](https://analystbuilder.com/courses/statistics-for-data-professionals)，可回查描述統計、分布、信賴區間、相關、離群值與抽樣誤差等單元。作者 handle 由續圖 #54 可見為 `yihuei.wu`；原貼文 permalink 與社群圖文授權未知。與 #54 合併為一筆 [Statistics for Data Professionals Resource](../data/resources/analystbuilder-statistics-for-data-professionals.json)；課程教材授權未見聲明，不複製教材。 |
+| 54 | `IMG_7383.PNG` | SQL、分析、BI 與統計 | **原圖已回看（同一分享串）**：補充作者 `yihuei.wu` 的學習心得，提到完成第五門統計課程及喜歡程式與統計結合；這是作者自述，不作能力或成效證據。官方課程內容與授權缺口見 #53 及 [正式 Resource](../data/resources/analystbuilder-statistics-for-data-professionals.json)。貼文 permalink、貼文／截圖再利用授權未取得；與 #53 去重，不轉載原文或教材。 |
+| 55 | `IMG_7402.PNG` | 內容與影音製作 | **原圖已回看**：Threads 帳號 `clementtang` 分享以 Muse Space 建置繁中優惠／送禮資訊彙整的個人做法，包含設定納入與排除類別、檢視結果數及資訊新鮮度。畫面未提供可核實的產品頁、完整提示或資料來源；作者所示結果不視為已驗證功能。原貼文 permalink、作者身分與再散布授權未確認；只保留上述自撰流程摘要，不公開商家清單或原提示。未找到足以建立正式產品 Resource 的可核實來源。 |
+| 56 | `IMG_7403.JPG` | 安全、金鑰與執行隔離 | **原圖已回看**：私人分享／權限對話畫面含工作資訊及可識別的姓名、電子郵件與存取設定。為保護隱私，公開記錄只保留「含敏感分享權限資訊，內容排除」；不轉錄、摘要或公開任何識別資料、權限細節或原圖。來源是私人工作畫面，作者／再利用授權不適用於公開；沒有建立 Resource。 |
+| 57 | `IMG_7420.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**：Threads 帳號 `perkin0909` 聲稱 ChatGPT Desktop 會把私人 SSH 金鑰送到遠端機器，讓 Agent 存取私人 GitHub。此為未證實的社群說法，不能當作產品行為事實。OpenAI [Work 與 Codex 說明](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)及[Codex Cloud 說明](https://help.openai.com/en/articles/20001545-using-codex-cloud)區分本機資料存取與雲端工作環境，但未支持截圖對私鑰轉送的具體描述。原貼文 permalink／再散布授權未知；只留自撰查核結論，重用既有安全與 Harness Concepts，不新增產品條目。 |
+| 58 | `IMG_7442.JPG` | 工作交接與決策紀錄 | **原圖已回看**：Project Hub 流程示意，串起任務、Hub／AI 工作副本、正式版本及發布／核准步驟。圖像看來是自製流程圖，但無法確認其中是否含第三方素材；未轉載原圖。與既有 [Project Hub Resource](../data/resources/kieiken-project-hub.json) 完全去重，該條目保留可回查的文字說明；圖中超出正式條目範圍的個人工作流不另作產品事實。 |
+| 59 | `IMG_7454.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**：Threads 帳號 `luijunyi3517` 分享 Synology NAS 安全建議第一部分，重點為先建立並測試替代管理員再停用預設 admin、啟用 MFA、限制遠端暴露並使用防火牆。已對照 Synology [官方 NAS 安全指南](https://kb.synology.com/en-us/DSM/tutorial/How_to_add_extra_security_to_your_Synology_NAS)；以官方目前文件為準，不複製圖中網路／IP 細節。與 #60 合併建立 [Synology NAS Security Resource](../data/resources/synology-nas-security-guide.json)。原貼文 permalink 與貼文／圖卡授權未知，僅用自撰摘要。 |
+| 60 | `IMG_7455.PNG` | 安全、金鑰與執行隔離 | **原圖已回看（同一安全建議串）**：續列 DSM 帳戶保護、自動封鎖、更新及備份等安全層次；具體設定須依官方文件與 NAS 型號核對。已查 Synology [官方安全指南](https://kb.synology.com/en-us/DSM/tutorial/How_to_add_extra_security_to_your_Synology_NAS)，不採用或轉錄截圖中的精確網路範圍。與 #59 去重，共用 [正式 Resource](../data/resources/synology-nas-security-guide.json)；社群作者／貼文授權缺口見 #59。 |
+| 61 | `IMG_7477.jpg` | 工作與其他素材 | **原圖已回看**：私人訊息含可識別個人、雇用系統與家庭資訊的敏感主張。為保護當事人，只記錄「私人訊息含個資／工作資訊，排除公開」；不記人名、郵件、家庭細節、系統查詢內容或未經驗證的安全說法。來源與授權未知，不建立公開 Resource；原文只留本機受保護備份。 |
+| 62 | `IMG_7480.PNG` | Context、Skill 與記憶 | **原圖已回看**：Threads 帳號 `hao0321_studio` 提出以 Claude 規劃、Codex 執行、Claude 整合驗收並持續處理技術債的協作分工。這是個人建議，沒有對照測試或相容性證據；只保留角色分工與整合驗收的自撰摘要。原貼文連結／再散布授權未知；去重連結既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不新增同義 Concept。 |
+| 63 | `IMG_7481.PNG` | 個人知識庫與檢索 | **原圖已回看**：Threads 帳號 `mocoo.lee` 介紹第二大腦檔案整理影片，主題依 PARA 分成 Projects、Areas、Resources、Archives。已對照 Tiago Forte 的[官方 PARA 說明](https://fortelabs.com/blog/para/)。原貼文連結／圖文授權未知；#63–70 是同一方法的連續畫面，合併建立 [CODE 與 PARA Resource](../data/resources/tiago-forte-code-para-methods.json)，只引用官方文章、不複製書籍或影片。 |
+| 64 | `IMG_7482.PNG` | 個人知識庫與檢索 | **原圖已回看（同一影片）**：畫面標示 Tiago Forte 的《打造第二大腦》，作為 PARA／CODE 方法的來源線索；沒有轉載書頁或影片內容。作者方法已用 Tiago Forte [官方 PARA 頁](https://fortelabs.com/blog/para/)及[官方 CODE 文章](https://fortelabs.com/blog/why-the-most-successful-people-sharpen-their-memory-power-cnbc-oped/)核對。與 #63、#65–70 合併於 [正式 Resource](../data/resources/tiago-forte-code-para-methods.json)；社群作者與再利用授權未知。 |
+| 65 | `IMG_7483.PNG` | 個人知識庫與檢索 | **原圖已回看（同一影片）**：示範用 Project、Area、Resource、Archive 四類判斷新資訊的歸屬。官方 PARA 方法支持這四類名稱；本摘要自撰，未把影片演示視為唯一適用分類法。與 #63–64、#66–70 去重，詳見 [CODE 與 PARA Resource](../data/resources/tiago-forte-code-para-methods.json)。原 Threads permalink 與影像授權未知，不重製影片畫面。 |
+| 66 | `IMG_7484.PNG` | 個人知識庫與檢索 | **原圖已回看（同一影片）**：列出 CODE 的 Capture、Organize、Distill、Express 四步。已對照 Tiago Forte [官方 CODE 說明](https://fortelabs.com/blog/why-the-most-successful-people-sharpen-their-memory-power-cnbc-oped/)；這是方法名稱與簡述，不複製課程、書籍或影片文字。與 #63–65、#67–70 合併於 [正式 Resource](../data/resources/tiago-forte-code-para-methods.json)；原社群貼文授權未知。 |
+| 67 | `IMG_7485.PNG` | 個人知識庫與檢索 | **原圖已回看（同一影片）**：延伸整理時遇到不適用分類的項目可先存檔，避免為分類而過度思考。這是影片中的工作建議，不是已驗證的通用規則；保存原意的自撰摘要。對照 #63 的 [PARA 官方來源](https://fortelabs.com/blog/para/)，與 #63–66、#68–70 去重，共用 [正式 Resource](../data/resources/tiago-forte-code-para-methods.json)。作者／再利用授權未知。 |
+| 68 | `IMG_7486.PNG` | 個人知識庫與檢索 | **原圖已回看（同一影片）**：建議把桌面檔案移入 Archive，以清空工作桌面並保留可回找的材料；此為該影片的個人操作示例，不代表要刪除來源或清空備份。與 #63–67、#69–70 合併於 [CODE 與 PARA Resource](../data/resources/tiago-forte-code-para-methods.json)。方法名以官方 PARA 頁核對；原影片／貼文授權未知，沒有複製畫面。 |
+| 69 | `IMG_7487.PNG` | 個人知識庫與檢索 | **原圖已回看（同一影片）**：再次顯示 CODE 流程，與 #66 為同一方法的重複畫面；保留逐圖對照但不另建內容或 Resource。採自撰摘要並連結 [Tiago Forte 官方 CODE 說明](https://fortelabs.com/blog/why-the-most-successful-people-sharpen-their-memory-power-cnbc-oped/)及[正式 Resource](../data/resources/tiago-forte-code-para-methods.json)。社群來源及圖像再利用授權未知。 |
+| 70 | `IMG_7488.PNG` | 個人知識庫與檢索 | **原圖已回看（同一影片結尾）**：補充以 PARA 分類資料的影片示例，與 #63–69 合併為一筆方法索引。四類與 CODE 四步均已對照官方文章，細節見 [CODE 與 PARA Resource](../data/resources/tiago-forte-code-para-methods.json)。原 Threads permalink 與影片／截圖授權未取得；未轉載影像、逐字稿或書籍段落。 |
+| 71 | `IMG_7489.PNG` | Agent 工作環境與 Harness | **原圖已回看**：畫面截取 AVENTUS（可見名稱，handle 不完整）的模型分工主張，提到以 Fable 作規劃者、Opus 作執行者及 `/model`／`/advisor` 指令。與 #73 都談模型角色分工，但原始貼文連結不足以判斷是否同一貼文；分別保留逐圖紀錄，不另建 Resource。官方 Anthropic 文件可回查一般子代理概念，未支持圖中精確指令與模型對應。貼文／截圖授權未知，摘要自撰。 |
+| 72 | `IMG_7495.PNG` | Context、Skill 與記憶 | **原圖已回看**：Threads 帳號 `peter_career_hack` 主張將重複工作整理成 Skill、反覆迭代後再協調多個 Skill。畫面中的自動化比例屬作者自述，未驗證且不採為成效數字。原貼文 permalink／再散布授權未知；自撰摘要重用 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 的測試與編排概念，不複製原文。 |
+| 73 | `IMG_7497.PNG` | Agent 工作環境與 Harness | **原圖已回看**：X 驗證帳號 AVENTUS（完整 handle 僅部分可見）分享 Fable 5.2 規劃者、Opus 5.5 工作者的 Claude Code 設定，包含 `/model fable`、`.claude/agents/worker.md` 的 `model: opus` 及任務分派提示。模型名稱、指令與版本尚無官方文件佐證，全部標記為未核實，不作可執行指引。原貼文網址／圖文授權未知；只摘要其「規劃與執行分工」概念，連結既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不新增工具或能力條目。 |
+| 74 | `IMG_7512.PNG` | 工作流程與團隊採用 | **原圖已回看**：Threads 帳號 `homuchen.build.ai` 自述以 Claude Code 建立個人台股監看程式：定期讀 watchlist 條件、取得報價、檢查條件並經 Telegram 通知，另提醒其 FinMind 即時資料方案限制。這是個人案例，程式、資料方案現況與結果未獨立驗證；不提供交易建議，不公開投資標的或績效。連結僅顯示截斷的 `homuchen.com/posts...`，原貼文與截圖授權未知。留存自撰架構摘要，重用既有 Agent/Harness Concept，不新增 Resource。 |
+| 75 | `IMG_7525.PNG` | 內容與影音製作 | **原圖已回看**：帳號 `ai.lanrenbao` 分享 AI 內容製作與商業化經驗；圖中文字含創作者自行陳述的成長／收入主張，沒有可供獨立核對的資料。本列不公開或重述數字，只留下「個人內容自動化與推廣案例，成效未驗證」作為查核索引。原貼文 permalink、作者身分及再散布授權未知；不新增 Resource，不轉載圖卡或原文。 |
+| 76 | `IMG_7526.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 動態中 `hsu_wenyen` 描述 Claude Code `/advisor fable` 指令及特定版本的顧問／執行模型分工。官方 Anthropic 文件可支持一般子代理協作概念，未支持截圖所示精確指令或 2.1.321+ 相容性；標為未核實且版本敏感，不提供安裝／使用指引。原貼文 permalink 與授權未知；概念去重連結既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不建立同義 Resource。 |
+| 77 | `IMG_7548.PNG` | 內容與影音製作 | **原圖已回看**：Threads 帳號 `ai5h6ly.k.126` 分享數個自行製作的產品與推廣經驗。時間、成長、合作及觸及等數字皆屬作者自述，沒有獨立證據；不把它們轉寫為可驗證成果。原貼文連結及再利用授權未知；只保留「個人產品探索與推廣案例」的自撰摘要，不公開截圖或原文，不新增 Resource。 |
+| 78 | `IMG_7549.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 帳號 `ci.fullstack` 分享 Google Cloud Tech 的 *AI Harness Crash Course*。已查[官方影片頁](https://www.youtube.com/watch?v=2C_CefSQEAQ)，可回查 context／state／memory、tools／execution、runtime／security／privacy／approval 與 evaluation 等主題。與 #82 的同一影片／討論去重，建立一筆 [Google AI Harness Crash Course Resource](../data/resources/google-cloud-ai-harness-crash-course.json)。原 Threads permalink／貼文授權未知；影片維持官方連結，不複製縮圖或逐字稿。 |
+| 79 | `IMG_7551.JPG` | 安全、金鑰與執行隔離 | **原圖已回看**：未署名的 2FA 資安資訊圖比較硬體金鑰、Passkey、密碼管理器搭配 TOTP、驗證器、電子郵件及 SMS 等方式。作者、原始來源與授權均看不出；不複製圖卡或沿用其絕對名次。改以自撰說明指出認證方式有不同安全與可用性取捨，帳號風險也受復原流程影響；對照 [FIDO Alliance 官方 Passkeys 說明](https://fidoalliance.org/passkeys/)並建立 [Passkeys Reference Resource](../data/resources/fido-alliance-passkeys-reference.json)。與 #80 合併查核。 |
+| 80 | `IMG_7552.JPG` | 安全、金鑰與執行隔離 | **原圖已回看（同一張未署名資訊圖的續頁）**：補充帳號保護優先次序與不同 2FA 方式的比較；原圖沒有可驗證作者、來源或再利用授權，不引用其名次作一般安全結論。FIDO 官方頁只用來核對 Passkey 的 phishing-resistant 設計及裝置綁定／同步的取捨，不代表涵蓋所有 MFA 方法。與 #79 去重，共用 [FIDO Passkeys Resource](../data/resources/fido-alliance-passkeys-reference.json)，不轉載原圖。 |
+| 81 | `IMG_7560.PNG` | 課程、認證與活動 | **原圖已回看**：Threads 帳號 `yingwei.pao` 推薦臺大科學表達工作坊「駕馭 AI：學術寫作實務」。臺大演講網[官方活動索引](https://speech.ntu.edu.tw/ntuspeech/)列出江介維講者及相關場次，說明以 AI 協助學術寫作、評估並修訂生成文字，同時保留作者判斷。沒有取回精確影片直連或逐字稿；建立 [NTU Academic Writing with AI Resource](../data/resources/ntu-academic-writing-with-ai-workshop.json)，只連官方索引，不複製影音／教材。原貼文 permalink／授權未知。 |
+| 82 | `IMG_7561.PNG` | Agent 工作環境與 Harness | **原圖已回看（同一 Google 影片分享串）**：`ci.fullstack` 的續圖與 #78 指向同一官方 *AI Harness Crash Course*，沒有新增獨立來源或內容；依影片頁保留自撰課程摘要，連結 [正式 Resource](../data/resources/google-cloud-ai-harness-crash-course.json)。Threads permalink／作者貼文授權仍未知；兩張合併一筆，不轉載縮圖、貼文文字或逐字稿。 |
+| 83 | `IMG_7564.PNG` | Agent 工作環境與 Harness | **原圖已回看**：面試題截圖詢問如何用 LLM API 設計 Agent；回答提議先用 ReAct 處理任務，再找出重複工作、抽成 Skill／工具、以 function calling 包裝並反覆測試。這是未署名的個人解題建議，沒有可核對的原文連結或實作證據，不視為唯一架構。只保留自撰摘要並對照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)；作者與授權未知，不新增 Resource。 |
+| 84 | `IMG_7565.PNG` | Context、Skill 與記憶 | **原圖已回看**：社群討論中可見留言帳號 `che.pen` 提到 Skill 應用黃金測例與預期答案比對版本，財務類輸出另由人覆核。這是實務建議，未提供測試集或成效數據；不宣稱可保證準確。原貼文作者、permalink 與再散布授權未確認；自撰整理連結既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不新增重複條目。 |
+| 85 | `IMG_7574.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 貼文提出由一個主 Agent 建立／管理多個角色 Agent，以維持職責與人格一致，並用 HR 作比喻。作者帳號與原始貼文連結在截圖中不可辨識，沒有實作或評估證據；只作社群構想留存，不宣稱產品已具備該功能。再利用授權未知；自撰摘要對照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不建立同義 Concept。 |
+| 86 | `IMG_7576.PNG` | Context、Skill 與記憶 | **原圖已回看**：Threads 帳號 `wei_yu_0414` 自述用 Claude 與 GitHub 開源 Skills 製作影片並獲得收入。此為個人案例且沒有獨立因果證據；不公開其收入數字，也不據此推薦特定開源專案。原貼文 permalink／授權未知；只保留「以 Skill 輔助影片製作的個人經驗，成效未驗證」作查核摘要，不新增 Resource。 |
+| 87 | `IMG_7580.PNG` | 工作交接與決策紀錄 | **原圖已回看**：Threads 討論串作者 `kaicheng.chang` 說明長對話會受早期錯誤決策污染；建議規格書之外另記 ADR，逐項記錄改了什麼、原因與放棄的方案。作者表示若 AI 解釋不出合理決策原因，就應保存狀態並以乾淨規格和決策紀錄重新開始。這是作者實務建議，原貼文 permalink／再利用授權未知；#87–93 合併作一組自撰摘要，重用 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 與 [Progressive Context Recall](../data/concepts/progressive-context-recall.json)。 |
+| 88 | `IMG_7581.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論串）**：作者補充規格 Markdown 與 ADR 作為上下文護欄；每完成一個功能，要求 AI 記錄變更、決策理由及放棄的方案。畫面中的特定輪數是作者經驗法則，不能當通用門檻。來源／授權缺口見 #87；與 #87、#89–93 去重，不複製原文。 |
+| 89 | `IMG_7582.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論串）**：示範雙向護欄工作法：起始以兩份 Markdown 規格固定 UI／UX 與資料結構，執行階段按規格修改，每版更新 ADR；作者提出對話超過五輪或 AI 說不出修改理由時清空上下文重開。這個「五輪」是作者個人門檻，未經測試，不能泛化。原貼文 permalink／授權未知；與 #87–88、#90–93 合併去重。 |
+| 90 | `IMG_7583.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論串留言）**：作者回覆建議跨功能時開新 Session 隔離前後文，避免不同功能決策互相干擾；其他留言提及上下文壓縮。這些是社群經驗，未比較工具行為或品質；不宣稱每個功能都必須開新 Session。來源／授權見 #87，連結既有 Context Recall 與 Harness Concepts。 |
+| 91 | `IMG_7584.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論串留言）**：留言提出用經過測試的程式碼作強制接管，限制上下文、固定 Schema、驗證輸出、失敗單步重試，並避免授予非必要權限；作者補充 LLM 不應直接掌握控制權。這是安全設計觀點，並非本圖證明的產品功能或已驗證架構。原貼文授權未知；自撰摘要重用 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不複製留言。 |
+| 92 | `IMG_7585.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論串續圖）**：回覆討論系統提示、外部規劃文件與最大上下文限制如何配合自動壓縮，並主張設計時保留決策邊界，而非只做表面摘要。各 Host 的自動壓縮行為未核實；不將其描述為通用功能。來源／授權見 #87；與 #87–91、#93 去重。 |
+| 93 | `IMG_7586.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論串結尾）**：作者將此作法稱為把 Stateless 對話轉成 Stateful 專案管理，並討論以 System Prompt、外部規劃檔與上下文壓縮持續保存狀態；留言另問不同開發工具的實際表現。這是社群討論，未跨 Host 實測；不宣稱自動壓縮已普遍支援。保留自撰摘要，重用既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不複製原文；permalink／授權未知。 |
 | 94 | `IMG_7587.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
 | 95 | `IMG_7588.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
 | 96 | `IMG_7589.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
