@@ -2,9 +2,9 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-截至 2026-12-03，已實際開啟回看第 3–32、34–41 筆，共完成「知識整理」38/153 張；另已回看 Repo 推薦 `IMG_1237.PNG`、`IMG_1283.PNG` 2/40 張，合計 40/226 張，尚有 186 張待逐圖核對。此數只計畫面已實際檢視，不代表每張來源授權均已確認。第 38、39 張以官方課程頁自撰整理並新增 Resource；第 40 張保留整合主張尚未證實的查核結果；第 41 張含個人認證／考試經驗，只記錄排除原因，不公開細節。原貼文或截圖授權不明時，公開資料只用自撰摘要和官方回查連結。下一張是 `IMG_7136.PNG`（第 42 筆）。
+截至 2026-12-03，已實際開圖回看知識整理第 3–32、34–42 筆，共 39/153 張；第 1、2、33 筆尚未列為「原圖已回看」，仍待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 41/226，尚有 185 張待核。#42 已以自撰摘要留於逐圖表，沒有建立未證實的工具條目；下一張依清單為 `IMG_7174.PNG`（#43）。截圖／社群內容授權不明時不轉載原圖或原文。
 
-本輪執行器目前未掛載使用者提供的 `~/Desktop/Kao_oaK/Projects/Knowledge/picture_to_knowledge`；`/Users` 不存在，在 `/workspace` 與 `/tmp` 也找不到原圖、ZIP 或 SHA-256 清單。此前單張抽查的 `IMG_1299.PNG`、`IMG_7056.PNG`、`IMG_7057.PNG` 曾與備份比對相符；本輪不能重跑這些比對或檢視下一張。未做任何原圖移動或刪除。完整 226 張檔案／SHA-256 比對仍未驗收。
+2026-12-03 本輪可讀取指定 Mac 原圖目錄。三個目標資料夾分別有知識整理 153、Repo 推薦 40、軟體與工具推薦 33 張。逐一比對 manifest、原圖及本機備份 ZIP：226 個檔名完全相同、原圖 SHA-256 226/226 相符，ZIP 內 226/226 檔名與 SHA-256 皆相符；未移動原圖。
 
 ## Agent 工作環境與 Harness
 
@@ -147,7 +147,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 39 | `IMG_7057.PNG` | 課程、認證與活動 | **原圖已回看**：Threads 貼文介紹 Harvard CS2680 的五階段 Agent 學習路線。Harvard 官方頁核實作業順序涵蓋觀察 coding agent、建立 loop、改善成本與延遲、自己提供模型 serving，再最佳化整體系統；見 [正式 Resource](../data/resources/harvard-cs2680-modern-ai-systems-agent-optimization.json)、[官方課程頁](https://cs2680.seas.harvard.edu/) 和 [作業頁](https://cs2680.seas.harvard.edu/assignments/)。畫面可見作者 handle `reyne7_`；原貼文連結未取回，貼文／截圖授權未知；已檢視課程頁未找到教材再利用授權，未複製教材。去重：PR 分支 manifest 無同課程 Resource，連結既有 Harness Concept。 |
 | 40 | `IMG_7073.PNG` | Context、Skill 與記憶 | **原圖已回看**：貼文提出在 Claude Code 工作中使用 OpenCode 與 DeepSeek V4.1 Flash 作為子代理的做法。官方資料分別確認 DeepSeek-V4.1-Flash 與 OpenCode 的支援，以及 OpenCode 可為自己的 agent 指定模型；這些頁面不證明 OpenCode 可作為 Claude Code 子代理互通執行，故不把它記為已驗證流程。見既有 [OpenCode Resource](../data/resources/anomalyco-opencode.json)、[DeepSeek 官方公告](https://www.deepseek.com/en/news/deepseek-v4-1-flash/)、[OpenCode Agents 文件](https://opencode.ai/docs/agents/) 和 [Claude Code 子代理文件](https://code.claude.com/docs/en/sub-agents)。原作者／貼文連結無法辨清或取回，授權未知；不轉錄留言、不新增重複 Resource，查核摘要留於此列。 |
 | 41 | `IMG_7112.PNG` | 課程、認證與活動 | **原圖已回看**：包含個人認證與考試經驗；因為涉及個人資訊，只記錄此項排除判斷，不公開貼文內容、結果或帳號細節，也不新增正式 Resource。畫面中的作者身分未獨立確認，原貼文連結與再散布授權未取得。原圖／敏感原文應只留在使用者本機備份；目前執行器無法再次讀取或比對此圖的 SHA-256。 |
-| 42 | `IMG_7136.PNG` | 內容與影音製作 | 已歸類及彙整 |
+| 42 | `IMG_7136.PNG` | 工作與其他素材 | **原圖已回看**：社群貼文提出以 AI 協助製作可自訂的履歷編輯器；畫面列出 TeX 樣板與 React／Node.js／Tectonic，並展示中／英履歷草稿。此為貼文構想及範例畫面，沒有程式碼、部署資料流或安全驗證，不能據此認定個資留在本機或不會外流；底圖中的示範履歷欄位未轉錄。原作者與 permalink 未能確認；貼文／截圖再利用授權未知，不轉載原圖或原文。去重：不新增 Resource／Prompt；連結既有 [Local-First Sensitive Data Processing](../data/concepts/local-first-sensitive-data-processing.json)、[Reactive Resume](../data/resources/reactive-resume.json) 及現有 CV Prompt 條目。完整留存於本列，作為可回查的使用者提供材料摘要。 |
 | 43 | `IMG_7174.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 44 | `IMG_7175.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
 | 45 | `IMG_7189.PNG` | 課程、認證與活動 | 已歸類及彙整 |
