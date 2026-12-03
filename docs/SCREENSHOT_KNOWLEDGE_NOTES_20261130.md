@@ -4,7 +4,7 @@
 
 截至 2026-12-03，已實際開圖回看知識整理 #3–32、#34–99，共 96/153 張；#1–2、#33 尚待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 98/226，尚有 128 張待核，下一張為知識整理 `IMG_7600.PNG`（#100）。#53–99 已逐圖記錄來源、作者／授權、去重與正式條目或完整自撰摘要；社群素材授權不明時不轉載原圖或原文。
 
-2026-12-03 本次接續的執行環境目前 unavailable，無法重新讀取指定路徑。對 `IMG_7600.PNG` 的讀圖請求回傳 `exec-server transport closed`；shell 回報 `No usable execution environment is available`，因此本輪未能列出本機檔案。這不表示路徑或檔案不存在。進度仍為 98/226，下一張是 `IMG_7600.PNG`（#100），不可計入已回看。前一個可用本機工作階段曾完成 manifest、原圖與 ZIP 的 226/226 SHA-256 比對；這是先前核對證據，本次無法重跑。本輪未移動或刪除原圖。
+2026-12-03 本次接續執行環境已啟動，工作目錄為 `/workspace/scratch/7531a8743837`，但未掛載 Mac 原圖資料夾：`rg --files` 無輸出，`/Users`、`/Volumes`、`/mnt` 均不存在，指定路徑 `/Users/kao_oak/Desktop/Kao_oaK/Projects/Knowledge/picture_to_knowledge` 在此環境不可見。這不表示原圖在 Mac 上不存在。進度維持 98/226，下一張是 `IMG_7600.PNG`（#100），本次沒有新增逐圖核對。前一個可用本機工作階段曾完成 manifest、原圖與 ZIP 的 226/226 SHA-256 比對；這是先前證據，本次無法重跑。本輪未移動或刪除原圖。
 
 ## Agent 工作環境與 Harness
 
