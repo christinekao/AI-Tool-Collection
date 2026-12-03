@@ -95,9 +95,8 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | Agent 工作環境與 Harness | [Chat On Steroids](../data/resources/chat-on-steroids.json) | 官方固定版本文件、MIT LICENSE、核准資料夾／終端權限與用量限制摘要；連結既有 Agent Runtime & Harness Concept | Resource 已建立；程式碼與執行未測；Threads permalink／授權未知；本次 CI 待確認 |
 | 安全、金鑰與執行隔離 | [Agent Credential Isolation](../data/concepts/agent-credential-isolation.json) | 對照高層次金鑰管理原則；工作背景與敏感配置細節不公開 | 既有 Concept；原圖已回看 |
 | 安全、金鑰與執行隔離 | [Cloudflare Security Audit Skill](../data/resources/cloudflare-security-audit-skill.json) | 正式記錄官方文件所述六階段程式庫審查流程及 MIT 授權；未查核程式碼、權限隔離或執行結果 | 與 Repo 原圖 `IMG_1283.PNG` 去重；來源已固定版本，未安裝或執行 |
-
-| 課程、認證與活動 | [Stanford CS329Z — Engineering AI Agents](../data/resources/stanford-cs329z-engineering-ai-agents.json) | 依官方 Fall 2026 overview、logistics、project 頁自撰整理課程範圍與時效限制 | Resource 新增；課程頁來源已核，原貼文與教材再利用授權未知；CI／部署待驗 |
-| 課程、認證與活動 | [Harvard CS2680 — Modern AI Systems](../data/resources/harvard-cs2680-modern-ai-systems-agent-optimization.json) | 依官方課程及 assignments 頁自撰整理五階段系統學習路線 | Resource 新增；官方課程頁已核，原貼文與教材再利用授權未知；CI／部署待驗 |
+| 課程、認證與活動 | [Stanford CS329Z — Engineering AI Agents](../data/resources/stanford-cs329z-engineering-ai-agents.json) | 依官方 Fall 2026 overview、logistics、project 頁自撰整理課程範圍與時效限制 | Resource 新增；官方來源已核，V2 Data Validate run 502、Unified Intake Gate run 433、P1 Graph Unit Tests run 564 均 PASS；未合併／部署，原貼文與教材授權未知 |
+| 課程、認證與活動 | [Harvard CS2680 — Modern AI Systems](../data/resources/harvard-cs2680-modern-ai-systems-agent-optimization.json) | 依官方課程及 assignments 頁自撰整理五階段系統學習路線 | Resource 新增；官方來源已核，V2 Data Validate run 502、Unified Intake Gate run 433、P1 Graph Unit Tests run 564 均 PASS；未合併／部署，原貼文與教材授權未知 |
 | Context、Skill 與記憶 | IMG_7073.PNG 查核筆記 | 將 OpenCode、DeepSeek 與 Claude Code 的互通主張列為未證實；僅連結既有 OpenCode Resource 與官方文件 | 不新增重複 Resource；原貼文作者、連結及授權缺口已記錄 |
 | 課程、認證與活動 | IMG_7112.PNG 個人內容排除紀錄 | 只保留隱私排除理由，不公開個人認證／考試內容 | 無正式公開條目；原圖僅應留在本機備份 |
 
