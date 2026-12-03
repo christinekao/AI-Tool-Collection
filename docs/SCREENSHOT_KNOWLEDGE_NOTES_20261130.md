@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-截至 2026-12-03，已實際開圖回看知識整理第 3–32、34–42 筆，共 39/153 張；第 1、2、33 筆尚未列為「原圖已回看」，仍待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 41/226，尚有 185 張待核。#42 已以自撰摘要留於逐圖表，沒有建立未證實的工具條目；下一張依清單為 `IMG_7174.PNG`（#43）。截圖／社群內容授權不明時不轉載原圖或原文。
+截至 2026-12-03，已實際開圖回看知識整理第 3–32、34–48 筆，共 45/153 張；第 1、2、33 筆尚未列為「原圖已回看」，仍待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 47/226，尚有 179 張待核。#43、#45–47 已按官方來源建立或補入正式 Resource；#44 與 #48 已自撰摘要、記錄來源缺口及去重結果。下一張依清單為 `IMG_7349.PNG`（#49）。截圖／社群內容授權不明時不轉載原圖或原文。
 
 2026-12-03 本輪可讀取指定 Mac 原圖目錄。三個目標資料夾分別有知識整理 153、Repo 推薦 40、軟體與工具推薦 33 張。逐一比對 manifest、原圖及本機備份 ZIP：226 個檔名完全相同、原圖 SHA-256 226/226 相符，ZIP 內 226/226 檔名與 SHA-256 皆相符；未移動原圖。
 
@@ -100,6 +100,11 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | Context、Skill 與記憶 | IMG_7073.PNG 查核筆記 | 將 OpenCode、DeepSeek 與 Claude Code 的互通主張列為未證實；僅連結既有 OpenCode Resource 與官方文件 | 不新增重複 Resource；原貼文作者、連結及授權缺口已記錄 |
 | 課程、認證與活動 | IMG_7112.PNG 個人內容排除紀錄 | 只保留隱私排除理由，不公開個人認證／考試內容 | 無正式公開條目；原圖僅應留在本機備份 |
 
+| 課程、認證與活動 | [NVIDIA Certified Professional: AI Infrastructure](../data/resources/nvidia-certified-professional-ai-infrastructure.json) | 依 NVIDIA 官方認證頁自撰整理認證範圍、考試資訊及準備方式；不納入個人應考細節或考題 | 官方頁已核；台灣價格／供應與個人貼文連結及授權未確認 |
+| 課程、認證與活動 | [Create AI Agents Championship](../data/resources/create-ai-agents-championship-dubai-chambers.json) | 將 #45–47 三張同活動截圖合併為一筆；整理官方規則、時程、開發成本及學習活動 | Dubai Chambers 官方頁已核；活動資料具時效，原貼文與宣傳圖授權未知 |
+| Context、Skill 與記憶 | #44 SQLite 記憶與檢索摘要 | 以自撰摘要記錄儲存層與檢索架構需分開評估，未採用無基準的速度或語意搜尋主張 | 重用既有 Progressive Context Recall 與 Retrieval-Grounded Knowledge Layer；原貼文來源／授權未知 |
+| 工作交接與決策紀錄 | #48 原型與需求探索摘要 | 依 Matt Pocock 官方影片及 Agile 3 Uncles 官方課程頁核對；合併至既有原型／人工回饋原則，不建立同義條目 | 官方頁可回查；Threads permalink 與貼文／截圖再散布授權未知；影片與教材未複製 |
+
 以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
 
 ## 原圖對照
@@ -148,12 +153,12 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 40 | `IMG_7073.PNG` | Context、Skill 與記憶 | **原圖已回看**：貼文提出在 Claude Code 工作中使用 OpenCode 與 DeepSeek V4.1 Flash 作為子代理的做法。官方資料分別確認 DeepSeek-V4.1-Flash 與 OpenCode 的支援，以及 OpenCode 可為自己的 agent 指定模型；這些頁面不證明 OpenCode 可作為 Claude Code 子代理互通執行，故不把它記為已驗證流程。見既有 [OpenCode Resource](../data/resources/anomalyco-opencode.json)、[DeepSeek 官方公告](https://www.deepseek.com/en/news/deepseek-v4-1-flash/)、[OpenCode Agents 文件](https://opencode.ai/docs/agents/) 和 [Claude Code 子代理文件](https://code.claude.com/docs/en/sub-agents)。原作者／貼文連結無法辨清或取回，授權未知；不轉錄留言、不新增重複 Resource，查核摘要留於此列。 |
 | 41 | `IMG_7112.PNG` | 課程、認證與活動 | **原圖已回看**：包含個人認證與考試經驗；因為涉及個人資訊，只記錄此項排除判斷，不公開貼文內容、結果或帳號細節，也不新增正式 Resource。畫面中的作者身分未獨立確認，原貼文連結與再散布授權未取得。原圖／敏感原文應只留在使用者本機備份；目前執行器無法再次讀取或比對此圖的 SHA-256。 |
 | 42 | `IMG_7136.PNG` | 工作與其他素材 | **原圖已回看**：社群貼文提出以 AI 協助製作可自訂的履歷編輯器；畫面列出 TeX 樣板與 React／Node.js／Tectonic，並展示中／英履歷草稿。此為貼文構想及範例畫面，沒有程式碼、部署資料流或安全驗證，不能據此認定個資留在本機或不會外流；底圖中的示範履歷欄位未轉錄。原作者與 permalink 未能確認；貼文／截圖再利用授權未知，不轉載原圖或原文。去重：不新增 Resource／Prompt；連結既有 [Local-First Sensitive Data Processing](../data/concepts/local-first-sensitive-data-processing.json)、[Reactive Resume](../data/resources/reactive-resume.json) 及現有 CV Prompt 條目。完整留存於本列，作為可回查的使用者提供材料摘要。 |
-| 43 | `IMG_7174.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 44 | `IMG_7175.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 45 | `IMG_7189.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 46 | `IMG_7190.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 47 | `IMG_7191.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 48 | `IMG_7276.PNG` | 工作交接與決策紀錄 | 已歸類及彙整 |
+| 43 | `IMG_7174.PNG` | 課程、認證與活動 | **原圖已回看**：Threads 貼文（畫面可見帳號 `dorothyc515`）分享個人 NVIDIA Certified Professional: AI Infrastructure（NCP-AII）應考與準備經驗；不公開個人背景、應考過程或結果。已查 NVIDIA [官方認證頁](https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-professional/)並以自撰摘要建立 [NCP-AII Resource](../data/resources/nvidia-certified-professional-ai-infrastructure.json)。美國頁列出的考試安排及費用不代表台灣，且可能變動。原貼文 permalink 未取回；貼文／截圖再散布授權未知，不轉載截圖、原文、考題或課程教材。 |
+| 44 | `IMG_7175.PNG` | Context、Skill 與記憶 | **原圖已回看**：Threads 討論（可見帳號 `chinghanyu`）提出以 SQLite 儲存記憶，減少分散的 Markdown 檔；回覆提醒資料庫選型與檢索架構是不同問題。截圖未提供基準測試，不能據此推論 SQLite 保證語意搜尋、特定時間複雜度或檢索成效。原貼文連結未取得，作者／再散布授權待核；僅留自撰摘要。去重後連結既有 [Progressive Context Recall](../data/concepts/progressive-context-recall.json) 與 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json)，不新增重複條目。 |
+| 45 | `IMG_7189.PNG` | 課程、認證與活動 | **原圖已回看**：與 #46–47 為同一 Create AI Agents Championship 宣傳串，畫面可見帳號 `trpgtaiwan`，並有截斷的 Howspace 連結。已按 Dubai Chambers [官方競賽頁](https://www.dubaichamberdigital.com/en/create-ai-agents)核對時程、參與規則、原創要求與學習活動，自撰整理於 [Create AI Agents Championship Resource](../data/resources/create-ai-agents-championship-dubai-chambers.json)。官方頁 2026-11-24 更新資訊列出全球參與、個人或最多 6 人組隊、免報名費但須自負開發成本；活動時程具時效，參與前須回查。原貼文 permalink／原作者未能確認，貼文及活動圖像授權未知；三張合併為一筆，不轉載宣傳圖或教材。 |
+| 46 | `IMG_7190.PNG` | 課程、認證與活動 | **原圖已回看（同一活動）**：補充同一 Create AI Agents Championship 的活動資訊與宣傳內容；與 #45、#47 去重，共用 [正式 Resource](../data/resources/create-ai-agents-championship-dubai-chambers.json)。來源及授權缺口、官方規則查核與不轉載決定見 #45。 |
+| 47 | `IMG_7191.PNG` | 課程、認證與活動 | **原圖已回看（同一活動）**：為 Create AI Agents Championship 同一宣傳串的續圖；合併連結 #45 的單一正式 Resource，不另建條目或重複保存宣傳圖。原貼文 permalink 與再散布授權未知；詳細來源查核見 #45。 |
+| 48 | `IMG_7276.PNG` | 工作交接與決策紀錄 | **原圖已回看**：Threads 貼文（畫面顯示帳號 `kojenchieh`）以 spec-driven development 為題，主張當不確定點涉及互動與使用感受時，先做可操作原型並用它回答問題、取得回饋；不把「減少 spec」解讀為不做需求探索或驗收。已找到 Matt Pocock 的[官方 YouTube 影片 *Don't waste time on specs: /prototype instead*](https://www.youtube.com/watch?v=n0VhIVtviC0)，可回查其原型迭代與 fidelity 討論；另按截圖連結找到[敏捷三叔公「GenAI 時代的敏捷需求探索力」官方課程頁](https://agile3uncles.com/products/p003/)，頁面列出產品探索、使用者研究與快速實作／Pretotyping，截圖所示 2026-11-21 場次已過，官方頁目前另列 2027-05-29 場次。只摘述並連結官方來源，不複製影片縮圖、逐字稿或課程教材。Threads permalink 與貼文／截圖再散布授權未知。去重後連結既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 原型與回饋原則；保留本列作完整可回查摘要，不新增同義 Concept 或工具 Resource。 |
 | 49 | `IMG_7349.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 50 | `IMG_7360.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
 | 51 | `IMG_7361.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
