@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-截至 2026-12-03，已實際開圖回看知識整理 #3–32、#34–96，共 93/153 張；#1–2、#33 尚待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 95/226，尚有 131 張待核，下一張為知識整理 `IMG_7593.PNG`（#97）。#53–96 已逐圖記錄來源、作者／授權、去重與正式條目或完整自撰摘要；社群素材授權不明時不轉載原圖或原文。
+截至 2026-12-03，已實際開圖回看知識整理 #3–32、#34–99，共 96/153 張；#1–2、#33 尚待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 98/226，尚有 128 張待核，下一張為知識整理 `IMG_7600.PNG`（#100）。#53–99 已逐圖記錄來源、作者／授權、去重與正式條目或完整自撰摘要；社群素材授權不明時不轉載原圖或原文。
 
 2026-12-03 本輪可讀取指定 Mac 原圖目錄。三個目標資料夾分別有知識整理 153、Repo 推薦 40、軟體與工具推薦 33 張。逐一比對 manifest、原圖及本機備份 ZIP：226 個檔名完全相同、原圖 SHA-256 226/226 相符，ZIP 內 226/226 檔名與 SHA-256 皆相符；未移動原圖。
 
@@ -212,9 +212,9 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 94 | `IMG_7587.PNG` | 工作交接與決策紀錄 | **原圖已回看**：Threads 留言串中，`feng152112` 建議任務完成後同步更新訊息與開發日誌；作者 `kaicheng.chang` 說明以任務結尾更新進度和日誌，讓新 Session 從外部狀態接續，並詢問如何精簡紀錄以控制 Context。這是個人工作經驗，未驗證跨 Host 或 Token 成效。畫面可見帳號但原貼文 permalink 未見；社群貼文／截圖再利用授權未知。與 #87–93 去重，重用既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 及 [Progressive Context Recall](../data/concepts/progressive-context-recall.json)；只留自撰摘要，不轉錄原文。 |
 | 95 | `IMG_7588.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論串）**：`eric_rookie_ceo` 認為 PRD、SDD、ADR 能留存已完成事項、決策原因、回退理由及下一步，並指出長對話可能使 Session 混入錯誤上下文；`kaicheng.chang` 回覆以檔案中的 SSOT 作為專案狀態依據。這是社群觀點，不代表所有團隊都應採同一文件格式，也未驗證其效果。原貼文 permalink／再利用授權未知；與 #87–94 去重，連結既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建同義條目。 |
 | 96 | `IMG_7589.PNG` | 工作交接與決策紀錄 | **原圖已回看（同一討論延伸）**：留言詢問把決策寫進 commit 是否足夠，另一留言只可辨識到跨裝置同步開發過程的個人經驗，畫面文字在句中截斷；`vanessachan20261001` 提到用 ADR 留決策理由並分享 AIToolMart。已查閱 [AIToolMart 官方首頁](https://aitoolmart.net/)及[服務條款](https://aitoolmart.net/terms.html)：網站自述提供 AI 工具目錄、分類與搜尋；條款表示資料整理自公開資訊且可能不完整或過時，應以各工具官方頁為準。已新增 [AIToolMart Resource](../data/resources/aitoolmart-ai-tools-directory.json) 作候選工具索引，不作品質背書；未測試登入／搜尋。Threads 原貼文 permalink 未見、可見推薦者與原串作者關係不明，貼文／截圖授權未知；只留自撰摘要，不轉載社群原文或網站內容，並與 #87–95 去重。 |
-| 97 | `IMG_7593.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 98 | `IMG_7596.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 99 | `IMG_7599.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
+| 97 | `IMG_7593.PNG` | Context、Skill 與記憶 | **原圖已回看**：Threads 帳號 `good_job_ai` 提議回看近期對話與工作材料，把重複且每次都需重新解釋的任務列為 Skill 候選，把步驟固定、每次相同的任務列為程式／腳本候選；再記錄用途、頻率、原因和下一步，先挑最有價值的一項。這是社群整理方法，未提供可重現的判定門檻或 Skill 實作。畫面建議把近期聊天及工作資料貼入模型，未說明機密、個資或公司資料的處理邊界；不得據此外送未授權資料。原 Threads permalink／貼文和截圖授權未知；與既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 的固定流程／動態任務區分相連，不另建 Skill 或 Resource，只留自撰摘要。 |
+| 98 | `IMG_7596.PNG` | 內容創作與影片 | **原圖已回看**：Threads 留言 `bugei.design` 描述以 Claude Desktop 的 Code 介面處理影片：挑選影片資料夾、說明片段／長度／節奏／字幕，先看腳本大綱再決定剪輯，完成後以回饋迭代。官方 [Claude Code 方案說明](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)及[桌面入門文件](https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code)核實付費方案可用 Code tab、Pro 目前含 Claude Code；但官方將其描述為 coding tool，截圖未指明剪輯器、媒體工具或可驗證操作，不能據此宣稱 Claude 原生具備剪片功能。重用既有 [Claude Code 動畫 Reels Workflow](../data/workflows/claude-code-animation-reels-production-workflow.json)，不另建同義 Workflow；原貼文 permalink／再利用授權未知，未複製原文或截圖。方案內容可能變更。 |
+| 99 | `IMG_7599.PNG` | 資料、搜尋與企業 Agent | **原圖已回看**：Threads 貼文 `allisonbibi` 詢問公司 AI 比賽點子；留言帳號 `vibeaico.tw` 提出以文件 chunking／embedding 建內部 RAG、用 Azure AI Search hybrid search 檢索，再由 Microsoft Foundry Agent Service 透過工具連接內部系統，並加上來源引用與人工核對準確度／權限。這是泛用建議，沒有該公司的資料、權限模型、成本或實測，不構成已驗證的企業方案。Microsoft 官方文件分別支持 [Azure AI Search hybrid search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)、[Foundry IQ 的 Agent grounding](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search)、[MCP 連線](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol)及[Function calling](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling)的存在；Function calling 與 MCP 是不同工具接法，實際權限、引用與資料隔離仍需按環境設計。原 Threads permalink／授權未知，只留自撰摘要，重用既有 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) 與 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建 Concept 或 Resource。 |
 | 100 | `IMG_7600.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
 | 101 | `IMG_7601.PNG` | 內容與影音製作 | 已歸類及彙整 |
 | 102 | `IMG_7604.JPG` | Agent 工作環境與 Harness | 已歸類及彙整 |
