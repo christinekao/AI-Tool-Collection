@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 2,
+  "id": "cloudflare-security-audit-skill",
+  "entityType": "resource",
+  "title": "Cloudflare Security Audit Skill",
+  "canonicalName": "Cloudflare Security Audit Skill",
+  "status": "active",
+  "addedAt": "2026-12-02",
+  "updatedAt": "2026-12-02",
+  "tags": [],
+  "url": "https://github.com/cloudflare/security-audit-skill",
+  "repo": "cloudflare/security-audit-skill",
+  "license": "MIT",
+  "purpose": "將一個程式庫的安全審查拆成可追蹤的偵察、覆蓋導向檢查、候選弱點驗證、獨立紀錄核對及報告。",
+  "recommendation": "適合想為 coding agent 設計分階段程式庫安全審查的人；先確認審查授權、資料邊界與宿主環境的權限隔離，再用非正式環境評估。",
+  "features": [
+    "README 描述六階段審查：偵察、依覆蓋清單找尋弱點、由新的 verifier 嘗試否證候選、結構化標示結果、獨立核對來源紀錄，以及產生報告。",
+    "將結果分為 confirmed、needs_validation、rejected，並以 coverage ledger 記錄已檢查範圍及待補缺口。",
+    "README 列出 coverage ledger 與 findings 的驗證腳本，並說明多次審查可延續既有紀錄、針對變更來源重新檢查。"
+  ],
+  "limitations": [
+    "本次只核對固定版本 README 與 MIT LICENSE，未安裝 Skill、閱讀完整程式碼或執行審查。",
+    "文件描述的多 Agent 分工不等於已驗證的作業系統或容器隔離；實際檔案、網路、程序與憑證權限取決於宿主環境。",
+    "結構化報告與獨立檢查不保證找齊弱點或結論正確；正式採用前仍需授權確認、人工覆核及實際測試。"
+  ],
+  "classification": {
+    "primaryDomain": "security",
+    "secondaryDomains": [
+      "ai-agent",
+      "software"
+    ],
+    "purposeFacets": [
+      "reference"
+    ],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/cloudflare/security-audit-skill",
+    "readmeUrl": "https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/README.md",
+    "licenseUrl": "https://github.com/cloudflare/security-audit-skill/blob/c1c8a8c1471069fb0e188eeaff69b8e8db6564a8/LICENSE",
+    "reviewedAt": "2026-12-02",
+    "upstreamCommit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+    "reviewScope": "已核對固定版本 README 所述六階段流程與 LICENSE；未讀完整程式碼、安裝或執行。",
+    "providedMaterial": {
+      "path": "docs/SCREENSHOT_KNOWLEDGE_NOTES_20261130.md",
+      "item": 29
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "review-one-authorized-repository",
+        "title": "分階段檢查一個有授權的程式庫",
+        "detail": "先整理架構、信任邊界及檢查範圍，再依清單執行檢查，讓新的 verifier 嘗試否證候選弱點，最後把結果分成已確認、待驗證或已否證。這是 README 描述的流程，本次未執行。",
+        "evidenceRefs": [
+          "six-stage-audit-workflow"
+        ]
+      }
+    ],
+    "start": [
+      "先讀固定版本 README，定義可審查的程式庫與授權範圍；確認宿主 Agent 的檔案、網路、程序及憑證界線後，再於非正式環境評估。"
+    ],
+    "limits": [
+      "請勿把這個 Skill 當成已驗證的安全隔離或完整性保證；候選結果仍需人工覆核。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "six-stage-audit-workflow",
+      "detail": "固定版本 README 描述六階段程式庫安全審查流程、coverage ledger、結構化 findings 狀態，以及獨立來源紀錄核對。",
+      "locator": "README.md 的 What it does、verdicts 與 multiple runs 段落",
+      "evidenceFields": [
+        "features",
+        "limitations",
+        "source.readmeUrl",
+        "source.upstreamCommit"
+      ],
+      "limitations": "README 文件證據；未執行列出的驗證腳本，亦未查核宿主隔離及實際審查結果。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-02",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl",
+      "source.upstreamCommit"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "canonicalName",
+        "repo",
+        "url"
+      ],
+      "reason": "檢查 main 分支完整檔案樹與 data/resources，沒有同名或同 upstream URL 的 Resource；IMG_1241.PNG 與 Repo 推薦 IMG_1283.PNG 指向同一 upstream，合併為一筆正式資源。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "使用既有 security、ai-agent、software Domain；不新增標籤。"
+    },
+    "classificationReason": "官方 README 將專案描述為 coding-agent security audit skill；截圖中的專業等級與成效形容不作為分類或能力保證。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只核對固定版本 README 與 LICENSE，未檢視程式碼或測試。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未檢查程式碼及工具契約，不宣稱有可重建或已測試的執行能力。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "連結既有 Agent Runtime & Harness、Evidence-Gated Verification 與 Evidence-Backed Agent Investigation，不新增重複 Concept。"
+    },
+    "riskNotes": "README 描述的多 Agent 分工及 verifier 不等於已驗證隔離或安全保證；使用者仍須控制目標範圍、宿主權限及結果核實。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "已查核 upstream commit c1c8a8c1471069fb0e188eeaff69b8e8db6564a8 的 README 與 MIT LICENSE；未安裝或執行。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "已有可回查的官方 README 和授權，可先對照文件宣稱；程式碼與執行權限尚未深查。",
+      "gap": "尚未查核 Skill 腳本、工具呼叫、命令權限、資料流與隔離機制，也未執行驗證腳本。",
+      "nextAction": "固定版本後檢視 Skill 入口、驗證腳本及工具權限；僅在隔離的測試 Repository 中，於明確授權下驗證完整流程。"
+    }
+  },
+  "conceptRefs": [
+    {
+      "type": "concept",
+      "id": "agent-runtime-harness"
+    },
+    {
+      "type": "concept",
+      "id": "quality-gates-verification"
+    },
+    {
+      "type": "concept",
+      "id": "evidence-backed-agent-investigation"
+    }
+  ]
+}
