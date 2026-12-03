@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-截至 2026-12-03，已實際開圖回看知識整理第 3–32、34–48 筆，共 45/153 張；第 1、2、33 筆尚未列為「原圖已回看」，仍待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 47/226，尚有 179 張待核。#43、#45–47 已按官方來源建立或補入正式 Resource；#44 與 #48 已自撰摘要、記錄來源缺口及去重結果。下一張依清單為 `IMG_7349.PNG`（#49）。截圖／社群內容授權不明時不轉載原圖或原文。
+截至 2026-12-03，已實際開圖回看知識整理第 3–32、34–52 筆，共 49/153 張；第 1、2、33 筆尚未列為「原圖已回看」，仍待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 51/226，尚有 175 張待核。#43 與 #45–47 已按官方來源建立 Resource；#44、#48–52 已自撰摘要、記錄來源缺口及去重結果。下一張依清單為 `IMG_7382.PNG`（#53）。截圖／社群內容授權不明時不轉載原圖或原文。
 
 2026-12-03 本輪可讀取指定 Mac 原圖目錄。三個目標資料夾分別有知識整理 153、Repo 推薦 40、軟體與工具推薦 33 張。逐一比對 manifest、原圖及本機備份 ZIP：226 個檔名完全相同、原圖 SHA-256 226/226 相符，ZIP 內 226/226 檔名與 SHA-256 皆相符；未移動原圖。
 
@@ -105,6 +105,11 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | Context、Skill 與記憶 | #44 SQLite 記憶與檢索摘要 | 以自撰摘要記錄儲存層與檢索架構需分開評估，未採用無基準的速度或語意搜尋主張 | 重用既有 Progressive Context Recall 與 Retrieval-Grounded Knowledge Layer；原貼文來源／授權未知 |
 | 工作交接與決策紀錄 | #48 原型與需求探索摘要 | 依 Matt Pocock 官方影片及 Agile 3 Uncles 官方課程頁核對；合併至既有原型／人工回饋原則，不建立同義條目 | 官方頁可回查；Threads permalink 與貼文／截圖再散布授權未知；影片與教材未複製 |
 
+| 工作流程與團隊採用 | #49 AgeTech 數位友善大賞摘要 | 核對 115 年公告及申請須知；更正「每案 20 萬」的初審撥付條件並註明截止日期已過 | 官方來源可回查；Threads 作者、permalink 與再散布授權未確認；完整摘要留於逐圖列 |
+| 職涯、招聘與面試 | [履歷導向模擬面試 Workflow](../data/workflows/multi-model-interview-followup-and-feedback-practice.json)＋#50 留存摘要 | 保存 before／after、影響與執行細節的自撰回答提示；不將社群意見當錄取預測 | Workflow 去重已查；原帖來源／授權未知，未新增 Prompt |
+| Agent 工作環境與 Harness | [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)＋#51 留存摘要 | 將 Context、流程／工具路由及驗證框架歸回既有 Harness Concept | 個人社群整理；permalink、實作與授權未核實，不新增 Concept |
+| 個人知識庫與檢索 | [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) 與 [Context Governance](../data/concepts/context-governance.json)＋#52 留存摘要 | 記錄 raw／wiki／LLM 規則三層例子及來源衝突處理，忽略截圖內無關動態 | 個人使用案例，成效未驗；permalink／再散布授權未知，不新增重複條目 |
+
 以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
 
 ## 原圖對照
@@ -159,10 +164,10 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 46 | `IMG_7190.PNG` | 課程、認證與活動 | **原圖已回看（同一活動）**：補充同一 Create AI Agents Championship 的活動資訊與宣傳內容；與 #45、#47 去重，共用 [正式 Resource](../data/resources/create-ai-agents-championship-dubai-chambers.json)。來源及授權缺口、官方規則查核與不轉載決定見 #45。 |
 | 47 | `IMG_7191.PNG` | 課程、認證與活動 | **原圖已回看（同一活動）**：為 Create AI Agents Championship 同一宣傳串的續圖；合併連結 #45 的單一正式 Resource，不另建條目或重複保存宣傳圖。原貼文 permalink 與再散布授權未知；詳細來源查核見 #45。 |
 | 48 | `IMG_7276.PNG` | 工作交接與決策紀錄 | **原圖已回看**：Threads 貼文（畫面顯示帳號 `kojenchieh`）以 spec-driven development 為題，主張當不確定點涉及互動與使用感受時，先做可操作原型並用它回答問題、取得回饋；不把「減少 spec」解讀為不做需求探索或驗收。已找到 Matt Pocock 的[官方 YouTube 影片 *Don't waste time on specs: /prototype instead*](https://www.youtube.com/watch?v=n0VhIVtviC0)，可回查其原型迭代與 fidelity 討論；另按截圖連結找到[敏捷三叔公「GenAI 時代的敏捷需求探索力」官方課程頁](https://agile3uncles.com/products/p003/)，頁面列出產品探索、使用者研究與快速實作／Pretotyping，截圖所示 2026-11-21 場次已過，官方頁目前另列 2027-05-29 場次。只摘述並連結官方來源，不複製影片縮圖、逐字稿或課程教材。Threads permalink 與貼文／截圖再散布授權未知。去重後連結既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 原型與回饋原則；保留本列作完整可回查摘要，不新增同義 Concept 或工具 Resource。 |
-| 49 | `IMG_7349.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 50 | `IMG_7360.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 51 | `IMG_7361.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 52 | `IMG_7378.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
+| 49 | `IMG_7349.PNG` | 工作流程與團隊採用 | **原圖已回看**：Threads 貼文（可見帳號 `sberrychang`）介紹數位發展部數位產業署 115 年度 AgeTech 數位友善大賞，並看好 AI 樂齡學習與生活服務；後者是貼文觀點，不是官方指定技術。已查[數產署公告](https://moda.gov.tw/ADI/news/events/21088)及[官方申請須知 PDF](https://www-api.moda.gov.tw/File/Get/adi/zh-tw/FTsEgU7quUKbtNP)：以 55 歲以上使用者需求為核心，分「健康安全」「友善生活」兩組，並非 AI 限定。申請截止為 2026-11-13，已截止；官方須知列初審每組 15 案、每案 20 萬元，但撥付須完成共創工作坊、階段 PoS 成果及領據等條件。另有合格業者、至少 3 人團隊、指定 PoS 場域 MOU 及供應鏈限制；完整資格以官方須知為準。官方公告頁標示 CC0；Threads 貼文 permalink／再散布授權未知，不轉載原文或圖卡。去重：GitHub 搜尋未找到既有 AgeTech 條目；因本屆已截止，完整查核摘要留於此列，不新增過期活動 Resource。 |
+| 50 | `IMG_7360.PNG` | 工作與其他素材 | **原圖已回看**：Threads 貼文（可見帳號 `johnny850807`）分享面試回答的自我整理框架：先說明問題及 before／after 成效，再交代採取方式、實驗／挫折與突破點。畫面另列「回答缺口可反思影響力、成效衡量或研究細節」等個人觀察；不作錄取預測或通用能力評分。原貼文 permalink 未取得，作者身分未獨立確認，貼文／截圖授權未知；不轉載留言或原文。去重：檢查既有[面試追問與回饋 Workflow](../data/workflows/multi-model-interview-followup-and-feedback-practice.json)，保留本列摘要，不新增同義 Prompt。 |
+| 51 | `IMG_7361.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 討論（可見帳號 `mianyang.me`、`yangmorpheus`）將 Agent 成功運作歸於三項設計：Context Engineering、流程／工具路由，以及用 eval、測試與 guardrails 驗證。這是個人整理，未提供完整方法、效能數據或可驗證實作；原帖 permalink 和授權未確認。以自撰摘要重用既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不新增同義 Concept；畫面中的其他貼文不納入。 |
+| 52 | `IMG_7378.PNG` | 個人知識庫與檢索 | **原圖已回看**：Threads 貼文（可見帳號 `homuchen.build.ai`）以個人知識庫為例，分成不可改動的 raw 素材、由 LLM 整理並互連的 wiki，以及規定 LLM 整理方式的 `CLAUDE.md`；畫面示例含重複概念成頁與來源衝突標記規則。貼文提到的使用週期與頁數是作者自述，未驗證且不當作效果證據。原貼文 permalink／再散布授權未知；只保留自撰摘要，忽略截圖上下方無關商品與其他動態。去重：重用 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) 與 [Context Governance](../data/concepts/context-governance.json)，不新增同義條目。 |
 | 53 | `IMG_7382.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
 | 54 | `IMG_7383.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
 | 55 | `IMG_7402.PNG` | 內容與影音製作 | 已歸類及彙整 |
