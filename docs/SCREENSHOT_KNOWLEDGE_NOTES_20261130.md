@@ -2,7 +2,9 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-本輪（2026-12-02）已回看第 3–32、34–37 筆，共核對「知識整理」34/153 張；另已核對 Repo 推薦 `IMG_1237.PNG`、`IMG_1283.PNG`，共 2/40 張，合計 36/226 張，尚有 190 張待逐張比對。本機原圖目錄可讀，三個目標分類檔案數為 153、40、33。其他未註明「原圖已回看」的項目仍待逐張覆核。截圖或社群文章無法確認再散布授權時，公開文件只保留自撰摘要和可回查來源。下一張為 `IMG_7056.PNG`（第 38 筆）。
+截至 2026-12-03，已實際開啟回看第 3–32、34–41 筆，共完成「知識整理」38/153 張；另已回看 Repo 推薦 `IMG_1237.PNG`、`IMG_1283.PNG` 2/40 張，合計 40/226 張，尚有 186 張待逐圖核對。此數只計畫面已實際檢視，不代表每張來源授權均已確認。第 38、39 張以官方課程頁自撰整理並新增 Resource；第 40 張保留整合主張尚未證實的查核結果；第 41 張含個人認證／考試經驗，只記錄排除原因，不公開細節。原貼文或截圖授權不明時，公開資料只用自撰摘要和官方回查連結。下一張是 `IMG_7136.PNG`（第 42 筆）。
+
+本輪執行器目前未掛載使用者提供的 `~/Desktop/Kao_oaK/Projects/Knowledge/picture_to_knowledge`；`/Users` 不存在，在 `/workspace` 與 `/tmp` 也找不到原圖、ZIP 或 SHA-256 清單。此前單張抽查的 `IMG_1299.PNG`、`IMG_7056.PNG`、`IMG_7057.PNG` 曾與備份比對相符；本輪不能重跑這些比對或檢視下一張。未做任何原圖移動或刪除。完整 226 張檔案／SHA-256 比對仍未驗收。
 
 ## Agent 工作環境與 Harness
 
@@ -94,6 +96,11 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 安全、金鑰與執行隔離 | [Agent Credential Isolation](../data/concepts/agent-credential-isolation.json) | 對照高層次金鑰管理原則；工作背景與敏感配置細節不公開 | 既有 Concept；原圖已回看 |
 | 安全、金鑰與執行隔離 | [Cloudflare Security Audit Skill](../data/resources/cloudflare-security-audit-skill.json) | 正式記錄官方文件所述六階段程式庫審查流程及 MIT 授權；未查核程式碼、權限隔離或執行結果 | 與 Repo 原圖 `IMG_1283.PNG` 去重；來源已固定版本，未安裝或執行 |
 
+| 課程、認證與活動 | [Stanford CS329Z — Engineering AI Agents](../data/resources/stanford-cs329z-engineering-ai-agents.json) | 依官方 Fall 2026 overview、logistics、project 頁自撰整理課程範圍與時效限制 | Resource 新增；課程頁來源已核，原貼文與教材再利用授權未知；CI／部署待驗 |
+| 課程、認證與活動 | [Harvard CS2680 — Modern AI Systems](../data/resources/harvard-cs2680-modern-ai-systems-agent-optimization.json) | 依官方課程及 assignments 頁自撰整理五階段系統學習路線 | Resource 新增；官方課程頁已核，原貼文與教材再利用授權未知；CI／部署待驗 |
+| Context、Skill 與記憶 | IMG_7073.PNG 查核筆記 | 將 OpenCode、DeepSeek 與 Claude Code 的互通主張列為未證實；僅連結既有 OpenCode Resource 與官方文件 | 不新增重複 Resource；原貼文作者、連結及授權缺口已記錄 |
+| 課程、認證與活動 | IMG_7112.PNG 個人內容排除紀錄 | 只保留隱私排除理由，不公開個人認證／考試內容 | 無正式公開條目；原圖僅應留在本機備份 |
+
 以上是部分主張已寫入正式條目，仍須驗證整體建置、部署及逐張清理資格。
 
 ## 原圖對照
@@ -137,10 +144,10 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 35 | `IMG_1275.PNG` | 課程、認證與活動 | **原圖已回看**：社群貼文分享 Udemy 課程 *Docker for the Absolute Beginner – Hands On – DevOps*；截圖中的連結雖被截斷，已按課名對到[官方課程頁](https://www.udemy.com/course/learn-docker/)，列出的講師為 Mumshad Mannambeth、KodeKloud Training。課程頁載明包含 Docker 指令、Dockerfile、Compose 的 coding exercises，並提供 Code Cloud 瀏覽器實作；這修正了貼文所述「沒有實作環境」的印象。課程內容受原平台條款保護，未複製教材；截圖貼文作者及再散布授權未知。畫面其他商品／飲食貼文不納入。 |
 | 36 | `IMG_1292.PNG` | Agent 工作環境與 Harness | **原圖已回看**：社群貼文轉述 Lauren Tan（@poteto）的 *The Complete Guide to pstack Pt. 1*，圖卡可辨識的工作迴圈為 Implement → Run → Verify → Fix，重點是實際執行並依驗證結果修正，而非把程式生成當作完成。已找到[原文連結](https://x.com/poteto/article/2094457600259842065)，但 X 頁面回應 403，無法核對全文；轉述圖卡中的產出數字不採用。原圖作者及轉載授權未確認；只留自撰摘要，對照既有 [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json)，不另建重複 Concept。 |
 | 37 | `IMG_1299.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 貼文可見作者帳號 `inkchen.rvrpa`，介紹 Chat On Steroids 透過 MCP 將 ChatGPT 對話連到本機專案；官方固定版本 README／Setup／Security policy 確認檔案及終端功能，同時明載帳戶用量限制仍適用，故不採信貼文的「免費／無限」說法。已建立正式 [Chat On Steroids Resource](../data/resources/chat-on-steroids.json)，重用 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)；GitHub Code Search 未找到同名或同 upstream Resource。上游程式與文件 MIT 已核對；Threads 原貼文 permalink、貼文／截圖授權未知，沒有轉載截圖或原文，嵌入的私人工作區畫面不公開。未安裝、執行或檢視完整程式碼。 |
-| 38 | `IMG_7056.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 39 | `IMG_7057.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 40 | `IMG_7073.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 41 | `IMG_7112.PNG` | 課程、認證與活動 | 已歸類及彙整 |
+| 38 | `IMG_7056.PNG` | 課程、認證與活動 | **原圖已回看**：Threads 貼文提到 Stanford CS329Z Engineering AI Agents。Stanford 官方課程頁確認 Fall 2026，內容從 RAG、工具使用與 Agent loop 開始，包含應用作業及專題；見 [正式 Resource](../data/resources/stanford-cs329z-engineering-ai-agents.json)、[官方課程頁](https://cs329z.stanford.edu/) 和 [課程專案](https://cs329z.stanford.edu/project.html)。畫面可見作者 handle `whiteboardvy`；原貼文連結未取回，貼文／截圖授權未知；官方頁未找到教材再利用授權，未複製投影片或作業。去重：PR 分支 manifest 無同課程 Resource，連結既有 Harness Concept。 |
+| 39 | `IMG_7057.PNG` | 課程、認證與活動 | **原圖已回看**：Threads 貼文介紹 Harvard CS2680 的五階段 Agent 學習路線。Harvard 官方頁核實作業順序涵蓋觀察 coding agent、建立 loop、改善成本與延遲、自己提供模型 serving，再最佳化整體系統；見 [正式 Resource](../data/resources/harvard-cs2680-modern-ai-systems-agent-optimization.json)、[官方課程頁](https://cs2680.seas.harvard.edu/) 和 [作業頁](https://cs2680.seas.harvard.edu/assignments/)。畫面可見作者 handle `reyne7_`；原貼文連結未取回，貼文／截圖授權未知；已檢視課程頁未找到教材再利用授權，未複製教材。去重：PR 分支 manifest 無同課程 Resource，連結既有 Harness Concept。 |
+| 40 | `IMG_7073.PNG` | Context、Skill 與記憶 | **原圖已回看**：貼文提出在 Claude Code 工作中使用 OpenCode 與 DeepSeek V4.1 Flash 作為子代理的做法。官方資料分別確認 DeepSeek-V4.1-Flash 與 OpenCode 的支援，以及 OpenCode 可為自己的 agent 指定模型；這些頁面不證明 OpenCode 可作為 Claude Code 子代理互通執行，故不把它記為已驗證流程。見既有 [OpenCode Resource](../data/resources/anomalyco-opencode.json)、[DeepSeek 官方公告](https://www.deepseek.com/en/news/deepseek-v4-1-flash/)、[OpenCode Agents 文件](https://opencode.ai/docs/agents/) 和 [Claude Code 子代理文件](https://code.claude.com/docs/en/sub-agents)。原作者／貼文連結無法辨清或取回，授權未知；不轉錄留言、不新增重複 Resource，查核摘要留於此列。 |
+| 41 | `IMG_7112.PNG` | 課程、認證與活動 | **原圖已回看**：包含個人認證與考試經驗；因為涉及個人資訊，只記錄此項排除判斷，不公開貼文內容、結果或帳號細節，也不新增正式 Resource。畫面中的作者身分未獨立確認，原貼文連結與再散布授權未取得。原圖／敏感原文應只留在使用者本機備份；目前執行器無法再次讀取或比對此圖的 SHA-256。 |
 | 42 | `IMG_7136.PNG` | 內容與影音製作 | 已歸類及彙整 |
 | 43 | `IMG_7174.PNG` | 課程、認證與活動 | 已歸類及彙整 |
 | 44 | `IMG_7175.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
