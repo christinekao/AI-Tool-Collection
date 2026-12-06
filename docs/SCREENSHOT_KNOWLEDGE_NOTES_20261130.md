@@ -2,9 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-截至 2026-12-03，已實際開圖回看知識整理 #3–32、#34–99，共 96/153 張；#1–2、#33 尚待補核。Repo 推薦已回看 2/40 張（`IMG_1237.PNG`、`IMG_1283.PNG`），軟體與工具推薦 0/33；合計 98/226，尚有 128 張待核，下一張為知識整理 `IMG_7600.PNG`（#100）。#53–99 已逐圖記錄來源、作者／授權、去重與正式條目或完整自撰摘要；社群素材授權不明時不轉載原圖或原文。
-
-2026-12-03 本次接續執行環境已啟動，工作目錄為 `/workspace/scratch/7531a8743837`，但未掛載 Mac 原圖資料夾：`rg --files` 無輸出，`/Users`、`/Volumes`、`/mnt` 均不存在，指定路徑 `/Users/kao_oak/Desktop/Kao_oaK/Projects/Knowledge/picture_to_knowledge` 在此環境不可見。這不表示原圖在 Mac 上不存在。進度維持 98/226，下一張是 `IMG_7600.PNG`（#100），本次沒有新增逐圖核對。前一個可用本機工作階段曾完成 manifest、原圖與 ZIP 的 226/226 SHA-256 比對；這是先前證據，本次無法重跑。本輪未移動或刪除原圖。
+截至 2026-12-06，知識整理 153/153、Repo 推薦 40/40、軟體與工具推薦 33/33，合計 226/226 張均已開圖。此次接續 #100–153 並補核 #1、#2、#33。本機原圖 SHA-256 與既有清單相符 226/226。逐圖記錄以畫面為來源，帳號是畫面署名；未見原文永久連結或明示轉載許可時，只保留自撰摘要。相同來源的連續畫面以列號互引，未獨立證實的案例不升格為產品能力。
 
 ## Agent 工作環境與 Harness
 
@@ -56,7 +54,7 @@ API 整合先辨識方法、認證、欄位契約與錯誤回應。部署時分�
 
 SQL 練習由實務指標開始，先定義資料粒度，再練 JOIN、CTE 與視窗函數（含 RANK、DENSE_RANK、ROW_NUMBER）。分析產出要能回到問題、資料來源、假設與驗證。面試也可練習由資料發現模式、提出關鍵問題及根因假設，再說明商業判斷；這是社群回覆建議，不代表所有面試流程。Power BI 提示可補足比較基準與商業意義；發布前用實際版本確認介面支援。
 
-**整合位置與待核項目**　合併 SQL 討論串與統計課程經驗；第 126 號 HEIC 細字未完整辨讀，原圖保留待核。
+**整合位置與待核項目**　合併 SQL 討論串與統計課程經驗；第 126 號已從 HEIC 原圖辨認為咖啡書頁，排除於本主題。
 
 ## 內容與影音製作
 
@@ -116,8 +114,8 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 
 | 編號 | 原圖 | 主題 | 判讀狀態 |
 |---:|---|---|---|
-| 1 | `Codex 圖像 2026年8月24日 下午01_54_54.png` | 程式庫索引、Git 與驗收 | 圖解 worktree、分支與 PR 的關係。各工作目錄分別修改與提交，送出 PR 後再審查合併。 |
-| 2 | `Codex 圖像 2026年8月29日 下午10_53_00.png` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
+| 1 | `Codex 圖像 2026年8月24日 下午01_54_54.png` | 程式庫索引、Git 與驗收 | **原圖已回看**。未署名 worktree 流程圖區分工作目錄、分支與 PR，依是否有未保存或待審變更決定保留；省略專案內部清單。 [官方來源](https://git-scm.com/docs/git-worktree)。 |
+| 2 | `Codex 圖像 2026年8月29日 下午10_53_00.png` | 程式庫索引、Git 與驗收 | **原圖已回看**。建立 worktree 的介面圖區分程式碼起點與側欄父層，兩者可各自選定。與 #1 合讀，省略內部路徑及分支。 |
 | 3 | `IMG_0753.JPG` | API、雲端與部署 | **原圖已回看**：圖解 endpoint、GET／POST／PUT／PATCH／DELETE、query／path／body 參數、JSON 請求與回應、常見狀態碼及 CRUD 流程。範例姓名與電子郵件未複製。圖像來源與授權未辨識；只留自撰摘要。 |
 | 4 | `IMG_0910.PNG` | API、雲端與部署 | **原圖已回看（歷史資訊）**：社群貼文提及瀏覽器工具權限、模型 context 注入時機及 WebMCP 挑戰；內容含特定版本、舊 PR 和已截止活動，未獨立確認，故不作目前產品功能或活動資訊收錄。原作者／貼文連結及授權未確認。 |
 | 5 | `IMG_0911.JPG` | Agent 工作環境與 Harness | **原圖已回看**：Pi Coding Agent 圖解 coding agent 的目標理解、規劃、執行、觀察及修正循環。已對照正式條目 [Pi Coding Agent](../data/resources/earendil-works-pi-coding-agent.json) 與固定版本官方 README／MIT LICENSE；官方目前明載沒有內建檔案、程序、網路或憑證權限隔離，截圖本身的作者／授權未確認，圖中的費用說明不收錄。 |
@@ -148,7 +146,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 30 | `IMG_1243.PNG` | 工作與其他素材 | **原圖已回看**：貼文建議依職缺內容挑出作品集亮點與思考方式，整合成個人網站，再實際確認頁面及按鈕可用；並提及 AI 工作模式與 Cloudflare 部署。這是未附 permalink 的社群建議，工具配置、成效、作者及授權未核實。只留自撰摘要，對照既有 [Outcome-first Minimal Brief AI Web Design](../data/concepts/outcome-first-minimal-brief-ai-web-design.json)，不建立新 Resource。 |
 | 31 | `IMG_1247.PNG` | Agent 工作環境與 Harness | **原圖已回看**：貼文轉述 Rachel Woods 的建議，先把熟悉的重複工作拆成 playbook／Skill，跑過後再判斷是否需要 Agent；不要先建 Agent 再找任務。截圖顯示 The Calum Johnson Show，但影片網址裁切，精確影片無法回查；原作者及授權未確認。對照既有 [Reusable Agent Skills](../data/concepts/reusable-agent-skills.json) 與 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建重複 Concept。 |
 | 32 | `IMG_1256.PNG` | 內容與影音製作 | **原圖已回看**：社群貼文聲稱 Codex 可透過 Motion MCP，依素材與簡短需求建立場景、動畫及轉場；畫面顯示一個渲染中的專案。找不到可回查的原貼文連結或官方整合文件，因此不把相容性、產品功能或授權當成已證實，不新增 Resource。對照既有 [Agentic Media Pipeline](../data/concepts/agentic-media-pipeline.json) 與 [Editable Agentic Timeline](../data/concepts/editable-agentic-timeline.json)；其他無關動態內容不納入。 |
-| 33 | `IMG_1257.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
+| 33 | `IMG_1257.PNG` | 寫作回饋與修訂 | **原圖已回看**。frede.richhh 建議保留人工修改草稿的差異，作為下一次改稿回饋；未展示儲存或訓練實作。 |
 | 34 | `IMG_1273.PNG` | Agent 工作環境與 Harness | **原圖已回看**：Threads 貼文提出一種 Codex 任務提示方式：給定目標後，讓 Agent 依專案慣例決定一般、可逆的實作細節，持續執行及驗證；只有缺少的關鍵需求會改變結果時才詢問，完成後列出假設。工具權限仍按 Host 的核准政策處理。截圖聲稱此建議來自 OpenAI GPT-6 Astra，但沒有原貼文 permalink 或官方引用，未核實且不作產品行為主張；貼文作者與圖像授權未知。只留自撰摘要，對照 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建重複 Concept。 |
 | 35 | `IMG_1275.PNG` | 課程、認證與活動 | **原圖已回看**：社群貼文分享 Udemy 課程 *Docker for the Absolute Beginner – Hands On – DevOps*；截圖中的連結雖被截斷，已按課名對到[官方課程頁](https://www.udemy.com/course/learn-docker/)，列出的講師為 Mumshad Mannambeth、KodeKloud Training。課程頁載明包含 Docker 指令、Dockerfile、Compose 的 coding exercises，並提供 Code Cloud 瀏覽器實作；這修正了貼文所述「沒有實作環境」的印象。課程內容受原平台條款保護，未複製教材；截圖貼文作者及再散布授權未知。畫面其他商品／飲食貼文不納入。 |
 | 36 | `IMG_1292.PNG` | Agent 工作環境與 Harness | **原圖已回看**：社群貼文轉述 Lauren Tan（@poteto）的 *The Complete Guide to pstack Pt. 1*，圖卡可辨識的工作迴圈為 Implement → Run → Verify → Fix，重點是實際執行並依驗證結果修正，而非把程式生成當作完成。已找到[原文連結](https://x.com/poteto/article/2094457600259842065)，但 X 頁面回應 403，無法核對全文；轉述圖卡中的產出數字不採用。原圖作者及轉載授權未確認；只留自撰摘要，對照既有 [Evidence-Gated Verification](../data/concepts/quality-gates-verification.json)，不另建重複 Concept。 |
@@ -215,57 +213,57 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 97 | `IMG_7593.PNG` | Context、Skill 與記憶 | **原圖已回看**：Threads 帳號 `good_job_ai` 提議回看近期對話與工作材料，把重複且每次都需重新解釋的任務列為 Skill 候選，把步驟固定、每次相同的任務列為程式／腳本候選；再記錄用途、頻率、原因和下一步，先挑最有價值的一項。這是社群整理方法，未提供可重現的判定門檻或 Skill 實作。畫面建議把近期聊天及工作資料貼入模型，未說明機密、個資或公司資料的處理邊界；不得據此外送未授權資料。原 Threads permalink／貼文和截圖授權未知；與既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json) 的固定流程／動態任務區分相連，不另建 Skill 或 Resource，只留自撰摘要。 |
 | 98 | `IMG_7596.PNG` | 內容創作與影片 | **原圖已回看**：Threads 留言 `bugei.design` 描述以 Claude Desktop 的 Code 介面處理影片：挑選影片資料夾、說明片段／長度／節奏／字幕，先看腳本大綱再決定剪輯，完成後以回饋迭代。官方 [Claude Code 方案說明](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)及[桌面入門文件](https://support.claude.com/en/articles/14552382-your-first-day-in-claude-code)核實付費方案可用 Code tab、Pro 目前含 Claude Code；但官方將其描述為 coding tool，截圖未指明剪輯器、媒體工具或可驗證操作，不能據此宣稱 Claude 原生具備剪片功能。重用既有 [Claude Code 動畫 Reels Workflow](../data/workflows/claude-code-animation-reels-production-workflow.json)，不另建同義 Workflow；原貼文 permalink／再利用授權未知，未複製原文或截圖。方案內容可能變更。 |
 | 99 | `IMG_7599.PNG` | 資料、搜尋與企業 Agent | **原圖已回看**：Threads 貼文 `allisonbibi` 詢問公司 AI 比賽點子；留言帳號 `vibeaico.tw` 提出以文件 chunking／embedding 建內部 RAG、用 Azure AI Search hybrid search 檢索，再由 Microsoft Foundry Agent Service 透過工具連接內部系統，並加上來源引用與人工核對準確度／權限。這是泛用建議，沒有該公司的資料、權限模型、成本或實測，不構成已驗證的企業方案。Microsoft 官方文件分別支持 [Azure AI Search hybrid search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)、[Foundry IQ 的 Agent grounding](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search)、[MCP 連線](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol)及[Function calling](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling)的存在；Function calling 與 MCP 是不同工具接法，實際權限、引用與資料隔離仍需按環境設計。原 Threads permalink／授權未知，只留自撰摘要，重用既有 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) 與 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建 Concept 或 Resource。 |
-| 100 | `IMG_7600.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 101 | `IMG_7601.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 102 | `IMG_7604.JPG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 103 | `IMG_7608.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 104 | `IMG_7630拷貝.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 105 | `IMG_7631.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 106 | `IMG_7635.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 107 | `IMG_7636.PNG` | 工作與其他素材 | 公開範圍待核 |
-| 108 | `IMG_7637.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 109 | `IMG_7639.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 110 | `IMG_7643.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 111 | `IMG_7644.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 112 | `IMG_7645.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 113 | `IMG_7652.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 114 | `IMG_7673.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 115 | `IMG_7682.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 116 | `IMG_7685.PNG` | 內容與影音製作 | 已歸類及彙整 |
-| 117 | `IMG_7689.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 118 | `IMG_7691.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 119 | `IMG_7692.PNG` | API、雲端與部署 | 已歸類及彙整 |
-| 120 | `IMG_7693.PNG` | API、雲端與部署 | 已歸類及彙整 |
-| 121 | `IMG_7699.PNG` | 工作與其他素材 | 公開範圍待核 |
-| 122 | `IMG_7704.PNG` | 個人知識庫與檢索 | 已歸類及彙整 |
-| 123 | `IMG_7705.PNG` | 課程、認證與活動 | 已歸類及彙整 |
-| 124 | `IMG_7995.PNG` | API、雲端與部署 | 已歸類及彙整 |
-| 125 | `IMG_7996.PNG` | API、雲端與部署 | 已歸類及彙整 |
-| 126 | `IMG_8008.HEIC` | SQL、分析、BI 與統計 | 細字待核 |
-| 127 | `IMG_8029.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 128 | `IMG_8030.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 129 | `IMG_8048.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 130 | `IMG_8267.PNG` | Context、Skill 與記憶 | 已歸類及彙整 |
-| 131 | `IMG_8458.PNG` | API、雲端與部署 | 已歸類及彙整 |
-| 132 | `IMG_8525.JPG` | 工作流程與團隊採用 | 已歸類及彙整 |
-| 133 | `IMG_8657.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 134 | `IMG_8756.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 135 | `IMG_8767.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 136 | `IMG_8783.PNG` | SQL、分析、BI 與統計 | 已歸類及彙整 |
-| 137 | `IMG_8828.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 138 | `IMG_8998.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 139 | `IMG_9006.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 140 | `IMG_9010.PNG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 141 | `IMG_9011.PNG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 142 | `IMG_9012.PNG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 143 | `IMG_9013.PNG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 144 | `IMG_9014.PNG` | Agent 工作環境與 Harness | 已歸類及彙整 |
-| 145 | `IMG_9015.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 146 | `IMG_9016.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 147 | `IMG_9017.PNG` | 安全、金鑰與執行隔離 | 已歸類及彙整 |
-| 148 | `IMG_9019.JPG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 149 | `IMG_9020.JPG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 150 | `IMG_9021.JPG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
-| 151 | `IMG_9100.PNG` | 工作流程與團隊採用 | 已歸類及彙整 |
-| 152 | `IMG_9101.PNG` | 工作流程與團隊採用 | 已歸類及彙整 |
-| 153 | `IMG_9961.JPG` | 程式庫索引、Git 與驗收 | 已歸類及彙整 |
+| 100 | `IMG_7600.PNG` | Notion 專案索引與 NAS 檔案 | **原圖已回看**。Threads 留言者 `andesnice` 建議用 Notion 追蹤進度，將客戶／專案檔案留在 NAS，在索引記錄資料夾名稱或網址。[Notion 官方欄位文件](https://www.notion.com/help/database-properties)可核對 Status 與 URL 的用途。畫面未展示可用的 NAS 連結、存取權限或 Agent 串接實作。以帳號及 Notion／NAS 組合查站內 Resource 未見同案，保留為工作方法摘要。原留言永久連結與轉載授權未確認。 |
+| 101 | `IMG_7601.PNG` | 內容與影音製作 | **原圖已回看**。ivan_novxxi 自述把剪輯、網站維護與廣告分析放進一人行銷流程；與 #98 同談剪輯，但本圖多了投放與網站搬遷，省下的人力未量測。 |
+| 102 | `IMG_7604.JPG` | Agent 工作環境與 Harness | **原圖已回看**。無署名權責圖把工程派工、獨立測試、權限審查與稽核拆開，以 Git、CI、工單留痕；屬組織設計示意。 |
+| 103 | `IMG_7608.PNG` | Agent 工作環境與 Harness | **原圖已回看**。howtowen 描述旅館每日彙整網站流量、房價及社群報告，最後由人決策；亦提到覆核造成決策疲勞。 |
+| 104 | `IMG_7630拷貝.PNG` | 內容與影音製作 | **原圖已回看**。社群整理者將 Lauren Tan 的演講與文章編成含時間戳的 PDF，再整理成驗證 Skill；已比對整理者公開文章；未取得圖文再利用授權。 [來源對照](https://cablate.com/articles/lauren-tan-ai-trust-pdf/)。 |
+| 105 | `IMG_7631.PNG` | 內容與影音製作 | **原圖已回看**。vinterchang 與 wizerd.bache 討論透過外部工具生圖與直接產生 SVG；未展示實作或可核實的配額。 |
+| 106 | `IMG_7635.PNG` | Agent 工作環境與 Harness | **原圖已回看**。johnny850807 以 Plan、Truths、Delivery 分類 AI 產出；只有課程介紹與白板預覽，沒有評量或完整教材。 |
+| 107 | `IMG_7636.PNG` | 工作與其他素材 | **原圖已回看**。針對真實服務的權限疑慮。僅留防守層面的分類：服務端應驗證請求者對物件的存取權。截圖不能證明漏洞成立，排除個案細節。 |
+| 108 | `IMG_7637.PNG` | Agent 工作環境與 Harness | **原圖已回看**。未署名貼文描述將轉存文章寫入 Notion，交由 AI 篩選、整理 Skill 並回報每日結果；查證品質及測試環境未知。 |
+| 109 | `IMG_7639.PNG` | 個人知識庫與檢索 | **原圖已回看**。ninacheng222 自述本機 Whisper 轉錄，以 Claude 或本機 Qwen 摘要再寫入 Notion，並人工覆核模型評分；整條流程仍有外部資料傳輸。 |
+| 110 | `IMG_7643.PNG` | Context、Skill 與記憶 | **原圖已回看**。無署名圖文建議按最近失誤及自動檢查覆蓋度，把規則分為保留、升級為檢查或備存；盤點與修改分兩步。 |
+| 111 | `IMG_7644.PNG` | 內容與影音製作 | **原圖已回看**。限時貼文列出演唱會錄影參數，使用 SDR、4K、60 fps、點測光與固定色溫。機型及現場光線未交代，與 #112 合併。 |
+| 112 | `IMG_7645.PNG` | 內容與影音製作 | **原圖已回看**。續 #111，同張設定表下半列出白平衡、防手震、自動降幀與鏡頭切換等選項；僅作特定場景設定紀錄。 |
+| 113 | `IMG_7652.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**。無署名貼文提出 Agent 權限盤點練習，記錄資源、最低權限、核准與撤銷，再檢查自行擴權的可能；參照 OWASP GenAI 風險分類。 |
+| 114 | `IMG_7673.PNG` | 課程、認證與活動 | **原圖已回看**。aiposthub 推薦 walkinglabs/learn-harness-engineering 入門課程，畫面含儲存庫卡片；星數為截圖當時資訊。 [上游專案](https://github.com/walkinglabs/learn-harness-engineering)（GitHub 授權欄位：MIT）。 |
+| 115 | `IMG_7682.PNG` | 內容與影音製作 | **原圖已回看**。aiposthub 比較程式動畫製作選項，將數學視覺化、2D 動態、互動 3D 與材質渲染分配給不同工具；未提供可重現的成品專案。 |
+| 116 | `IMG_7685.PNG` | 內容與影音製作 | **原圖已回看**。無署名貼文描述以盲評比較繁中改稿 Skill，保護客戶原句是具體評分條件；沿用站內 blader/humanizer，試題與樣本未公開。 [上游專案](https://github.com/blader/humanizer)（GitHub 授權欄位：MIT）。 對應[既有條目](../data/resources/blader-humanizer.json)。 |
+| 117 | `IMG_7689.PNG` | Agent 工作環境與 Harness | **原圖已回看**。nitramsaint666 等討論先閱讀第三方 Skill、區分需教導的自製工具與既有工具。權限設定與安全效果未測。 |
+| 118 | `IMG_7691.PNG` | Agent 工作環境與 Harness | **原圖已回看**。devork_bu 自述以 Claude Code 語音模式練習後端與基礎設施面試；未附題庫或評分紀錄。 |
+| 119 | `IMG_7692.PNG` | API、雲端與部署 | **原圖已回看**。obenroute 分享 Oracle Cloud VM 作為聊天機器人主機的構想，留言另提節點用途；資源與取得時間屬個案。 |
+| 120 | `IMG_7693.PNG` | API、雲端與部署 | **原圖已回看**。telecom_zhizhi 比較外接 SSD、iCloud 與換機的容量成本；只見截短的教材網址，價格與使用年限不作現況資料。 |
+| 121 | `IMG_7699.PNG` | 排除收錄 | **原圖已回看**。隱私排除。畫面是可識別當事人的司法文書，與 AI 工具無關。 |
+| 122 | `IMG_7704.PNG` | 個人知識庫與檢索 | **原圖已回看**。aiposthub 介紹家庭知識庫構想，由 NAS 儲存、迷你桌機運算，用於相片搜尋和文件問答；不同於 #100 的進度索引。 |
+| 123 | `IMG_7705.PNG` | 課程、認證與活動 | **原圖已回看**。aiwithshin 分享報考 Claude Certified Architect – Foundations 的動機；個人經歷及發證日期無獨立證據。 [官方來源](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification)。 |
+| 124 | `IMG_7995.PNG` | API、雲端與部署 | **原圖已回看**。Gemini 回答把記憶體頻寬、TPU 封裝與量化並列為效能因素；沒有附研究或測試條件，與 #125 合讀。 |
+| 125 | `IMG_7996.PNG` | API、雲端與部署 | **原圖已回看**。續 #124，模型回答從垂直整合延伸至能耗和 RAG 成本，未提供比較基準；不採用節能百分比。 |
+| 126 | `IMG_8008.HEIC` | 排除收錄 | **原圖已回看**。書頁實為義式咖啡萃取的流速與顏色觀察，與資料分析或 AI 無關。排除；書名及權利人未見於該頁。 |
+| 127 | `IMG_8029.PNG` | SQL、分析、BI 與統計 | **原圖已回看**。gary.05cx 建議從一個能收資料的 Python 專案練習，再按需要加入 PostgreSQL、API、前端與容器；保留為學習路徑示例。 |
+| 128 | `IMG_8030.PNG` | SQL、分析、BI 與統計 | **原圖已回看**。kemie.lin 分享 Gemini 上的 Python 練習教練，以提問引導解題；卡片僅顯示平台網域，無法定位具體教練。 |
+| 129 | `IMG_8048.PNG` | Agent 工作環境與 Harness | **原圖已回看**。gazai.ai 將 Harness 分為指令、工具、Hooks、上下文、持久記憶與驗證；併入既有 Agent Runtime & Harness 主題。 [來源對照](../data/concepts/agent-runtime-harness.json)。 |
+| 130 | `IMG_8267.PNG` | Context、Skill 與記憶 | **原圖已回看**。未署名 Claude 教學圖依任務狀態整理繼續、回退、清除、壓縮與子代理；圖腳指向 Anthropic 文章，圖卡作者未確認。 [官方來源](https://claude.com/resources/articles/using-claude-code-session-management-and-1m-context)。 |
+| 131 | `IMG_8458.PNG` | API、雲端與部署 | **原圖已回看**。jason8607 等討論 Vercel、Supabase 及由代理協助部署，留言提醒維運預算；不採個人免費額度或交付金鑰的建議。 |
+| 132 | `IMG_8525.JPG` | 工作流程與團隊採用 | **原圖已回看**。台北 Lenny’s Newsletter 聚會圖解由 Obsidian 整理需求，經原型、Playwright 驗證，必要時在 Figma 往返；圖為活動筆記。 |
+| 133 | `IMG_8657.PNG` | Agent 工作環境與 Harness | **原圖已回看**。vin.ycl 描述 GTC 工作坊觀察，把資料、權限、監控與雲地分工列為企業 Agent 所需條件；就業預測屬個人判斷。 |
+| 134 | `IMG_8756.PNG` | Agent 工作環境與 Harness | **原圖已回看**。pro_ai.news 轉述工程師工作法，包括先釐清目標、比較方案、確認 mockup、定義驗收；模型命名及指令來源未證實。 |
+| 135 | `IMG_8767.PNG` | SQL、分析、BI 與統計 | **原圖已回看**。la_lin_land 描述先定義分析範圍、清理規則及預期輸出，再透過 MCP 查資料倉儲，用 Clarilayer 記錄指標與 SQL；未驗實際資料流。 |
+| 136 | `IMG_8783.PNG` | SQL、分析、BI 與統計 | **原圖已回看**。Warren Dean 在 LinkedIn 示範 Power BI 工具提示以句子呈現指標與同儕差距；可辨認格式面板，正式推出時間未核。 [來源對照](https://learn.microsoft.com/en-us/power-bi/create-reports/desktop-visual-tooltips)。 |
+| 137 | `IMG_8828.PNG` | Agent 工作環境與 Harness | **原圖已回看**。無署名貼文區分長任務的完成條件、輪詢頻率與平行規模；僅留設計觀點，指令可用性視產品版本。 |
+| 138 | `IMG_8998.PNG` | Agent 工作環境與 Harness | **原圖已回看**。memo.cubee 示意在 VS Code 串聯受眾分析、文案、旁白、配圖與 Notion 交付；未提供可執行設定。 |
+| 139 | `IMG_9006.PNG` | Agent 工作環境與 Harness | **原圖已回看**。shinychang.tw 描述以 Astro、Cloudflare Pages、天氣與地圖來源生成離線行程頁，並以路線視覺化檢查錯誤；未見成品網址。 |
+| 140 | `IMG_9010.PNG` | 程式庫索引、Git 與驗收 | **原圖已回看**。q_kangber 工程詞彙串第 1 頁，從前後端、API、語言與框架說明分工，並提醒後端驗證輸入；與 #141–143 合併。 |
+| 141 | `IMG_9011.PNG` | 程式庫索引、Git 與驗收 | **原圖已回看**。同 #140 第 2 頁，介紹環境設定、開發測試與正式環境、部署、CI/CD 與回滾。 |
+| 142 | `IMG_9012.PNG` | 程式庫索引、Git 與驗收 | **原圖已回看**。同 #140 第 3 頁，區分本機提交、遠端同步、分支、PR、rebase；PR 是否強制審查依專案設定。 |
+| 143 | `IMG_9013.PNG` | 程式庫索引、Git 與驗收 | **原圖已回看**。同 #140 第 4 頁，補合併衝突、靜態分析、人工審查、重構與單元測試；與前頁重疊部分只計一次。 |
+| 144 | `IMG_9014.PNG` | Agent 工作環境與 Harness | **原圖已回看**。oldliu.vibes 分享 PAPAYA 的 Hermes Agent 教學心得，重點是將常駐程序放雲端，再經通訊介面操作；未取得影片永久連結。 [上游專案](https://github.com/NousResearch/hermes-agent)（GitHub 授權欄位：MIT）。 |
+| 145 | `IMG_9015.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**。vincent.chanw 的 Docker Sandboxes 串首先區分模型與執行層，以 microVM 隔離代理工作；同串 #146–147。 |
+| 146 | `IMG_9016.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**。續 #145，描述主機端代理處理憑證及隔離 Docker daemon 的目的；隔離保證仍取決於實際設定。 [官方來源](https://docs.docker.com/ai/sandboxes/configuration/credentials)。 |
+| 147 | `IMG_9017.PNG` | 安全、金鑰與執行隔離 | **原圖已回看**。續 #145–146，討論直接編輯工作樹與在隔離副本作業後審查差異；未在本機執行範例。 |
+| 148 | `IMG_9019.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**。未署名圖卡以 CLAUDE.md 為關鍵檔案列出路徑與用途；與 #149–150 為同一索引教學系列。 |
+| 149 | `IMG_9020.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**。續 #148，建議用領域註記標明檔案職責。圖中 @domain 是作者慣例。 |
+| 150 | `IMG_9021.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**。續 #148–149，以資料庫索引比喻增加導覽資訊；改善定位速度的幅度未量測。 |
+| 151 | `IMG_9100.PNG` | 工作流程與團隊採用 | **原圖已回看**。未署名活動筆記以會議工具與財務作業為例，談選題、效率與利害關係人溝通；成效數字僅屬轉述。 |
+| 152 | `IMG_9101.PNG` | 工作流程與團隊採用 | **原圖已回看**。續 #151，顧問案例強調先理解現場問題、取得使用者信任，再估算方案價值；不留可識別客戶資訊。 |
+| 153 | `IMG_9961.JPG` | 程式庫索引、Git 與驗收 | **原圖已回看**。小咖小教室圖卡以工作目錄、暫存區、本機與遠端倉庫比較 Git 指令；與 #140–143 同題，但此圖重在操作位置。 |
