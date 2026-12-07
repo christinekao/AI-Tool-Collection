@@ -2,7 +2,7 @@
 
 將「知識整理」153 張歸入 12 個主題，合併連續截圖的觀點。來源以使用者提供的截圖為主，社群經驗只作參考，版本、活動、成效與產品細節需另核。本文收錄可辨識的知識摘要與逐圖回查，原圖仍保留供後續驗收。
 
-截至 2026-12-06，知識整理 153/153、Repo 推薦 40/40、軟體與工具推薦 33/33，合計 226/226 張均已開圖。此次接續 #100–153 並補核 #1、#2、#33。本機原圖 SHA-256 與既有清單相符 226/226。逐圖記錄以畫面為來源，帳號是畫面署名；未見原文永久連結或明示轉載許可時，只保留自撰摘要。相同來源的連續畫面以列號互引，未獨立證實的案例不升格為產品能力。
+截至 2026-12-06，知識整理 153/153、Repo 推薦 40/40、軟體與工具推薦 33/33，合計 226/226 張均已開圖。此次接續 #100–153 並補核 #1、#2、#33。本機原圖 SHA-256 與既有清單相符 226/226。逐圖記錄以畫面為來源，帳號是畫面署名；未見原文永久連結或明示轉載許可時，只保留自撰摘要。相同來源的連續畫面以列號互引，未獨立證實的案例只作可回查摘要。逐列處置可由本表判讀，有正式條目時以站內連結回查，其餘採自撰摘要或保留排除理由。
 
 ## Agent 工作環境與 Harness
 
@@ -215,7 +215,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 99 | `IMG_7599.PNG` | 資料、搜尋與企業 Agent | **原圖已回看**：Threads 貼文 `allisonbibi` 詢問公司 AI 比賽點子；留言帳號 `vibeaico.tw` 提出以文件 chunking／embedding 建內部 RAG、用 Azure AI Search hybrid search 檢索，再由 Microsoft Foundry Agent Service 透過工具連接內部系統，並加上來源引用與人工核對準確度／權限。這是泛用建議，沒有該公司的資料、權限模型、成本或實測，不構成已驗證的企業方案。Microsoft 官方文件分別支持 [Azure AI Search hybrid search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)、[Foundry IQ 的 Agent grounding](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/ai-search)、[MCP 連線](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/model-context-protocol)及[Function calling](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/function-calling)的存在；Function calling 與 MCP 是不同工具接法，實際權限、引用與資料隔離仍需按環境設計。原 Threads permalink／授權未知，只留自撰摘要，重用既有 [Retrieval-Grounded Knowledge Layer](../data/concepts/retrieval-grounded-knowledge-layer.json) 與 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)，不另建 Concept 或 Resource。 |
 | 100 | `IMG_7600.PNG` | Notion 專案索引與 NAS 檔案 | **原圖已回看**。Threads 留言者 `andesnice` 建議用 Notion 追蹤進度，將客戶／專案檔案留在 NAS，在索引記錄資料夾名稱或網址。[Notion 官方欄位文件](https://www.notion.com/help/database-properties)可核對 Status 與 URL 的用途。畫面未展示可用的 NAS 連結、存取權限或 Agent 串接實作。以帳號及 Notion／NAS 組合查站內 Resource 未見同案，保留為工作方法摘要。原留言永久連結與轉載授權未確認。 |
 | 101 | `IMG_7601.PNG` | 內容與影音製作 | **原圖已回看**。ivan_novxxi 自述把剪輯、網站維護與廣告分析放進一人行銷流程；與 #98 同談剪輯，但本圖多了投放與網站搬遷，省下的人力未量測。 |
-| 102 | `IMG_7604.JPG` | Agent 工作環境與 Harness | **原圖已回看**。無署名權責圖把工程派工、獨立測試、權限審查與稽核拆開，以 Git、CI、工單留痕；屬組織設計示意。 |
+| 102 | `IMG_7604.JPG` | Agent 工作環境與 Harness | **原圖已回看**。無署名權責圖把工程派工、獨立測試、權限審查與稽核拆開，以 Git、CI、工單留痕。可把派工、驗收與放行交給不同角色，讓每步有可查紀錄；屬無法定位原始來源的設計示意。參照既有 [Agent Runtime & Harness](../data/concepts/agent-runtime-harness.json)。 |
 | 103 | `IMG_7608.PNG` | Agent 工作環境與 Harness | **原圖已回看**。howtowen 描述旅館每日彙整網站流量、房價及社群報告，最後由人決策；亦提到覆核造成決策疲勞。 |
 | 104 | `IMG_7630拷貝.PNG` | 內容與影音製作 | **原圖已回看**。社群整理者將 Lauren Tan 的演講與文章編成含時間戳的 PDF，再整理成驗證 Skill；已比對整理者公開文章；未取得圖文再利用授權。 [來源對照](https://cablate.com/articles/lauren-tan-ai-trust-pdf/)。 |
 | 105 | `IMG_7631.PNG` | 內容與影音製作 | **原圖已回看**。vinterchang 與 wizerd.bache 討論透過外部工具生圖與直接產生 SVG；未展示實作或可核實的配額。 |
@@ -234,7 +234,7 @@ Agent 課程可用同一個小案例比較工具呼叫、記憶、評估與驗�
 | 118 | `IMG_7691.PNG` | Agent 工作環境與 Harness | **原圖已回看**。devork_bu 自述以 Claude Code 語音模式練習後端與基礎設施面試；未附題庫或評分紀錄。 |
 | 119 | `IMG_7692.PNG` | API、雲端與部署 | **原圖已回看**。obenroute 分享 Oracle Cloud VM 作為聊天機器人主機的構想，留言另提節點用途；資源與取得時間屬個案。 |
 | 120 | `IMG_7693.PNG` | API、雲端與部署 | **原圖已回看**。telecom_zhizhi 比較外接 SSD、iCloud 與換機的容量成本；只見截短的教材網址，價格與使用年限不作現況資料。 |
-| 121 | `IMG_7699.PNG` | 排除收錄 | **原圖已回看**。隱私排除。畫面是可識別當事人的司法文書，與 AI 工具無關。 |
+| 121 | `IMG_7699.PNG` | 排除收錄 | **原圖已回看**。隱私排除。原圖含可識別個資，排除公開收錄。 |
 | 122 | `IMG_7704.PNG` | 個人知識庫與檢索 | **原圖已回看**。aiposthub 介紹家庭知識庫構想，由 NAS 儲存、迷你桌機運算，用於相片搜尋和文件問答；不同於 #100 的進度索引。 |
 | 123 | `IMG_7705.PNG` | 課程、認證與活動 | **原圖已回看**。aiwithshin 分享報考 Claude Certified Architect – Foundations 的動機；個人經歷及發證日期無獨立證據。 [官方來源](https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification)。 |
 | 124 | `IMG_7995.PNG` | API、雲端與部署 | **原圖已回看**。Gemini 回答把記憶體頻寬、TPU 封裝與量化並列為效能因素；沒有附研究或測試條件，與 #125 合讀。 |
