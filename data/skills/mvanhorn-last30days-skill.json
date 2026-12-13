@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 2,
+  "id": "mvanhorn-last30days-skill",
+  "entityType": "skill",
+  "title": "last30days：近 30 天真人討論與市場訊號研究 Skill",
+  "purpose": "針對一個主題，同時搜尋近 30 天 Reddit、X、YouTube、Hacker News、Polymarket、GitHub 等來源，依互動與真實資金訊號加權，彙整成有根據的研究簡報。",
+  "problem": "一般 AI 搜尋常抓到舊文章或廠商稿；此 Skill 改看近一個月真人討論的熱度與互動，濾掉雜音。",
+  "inputs": [
+    "研究主題、人名或公司名（例如 /last30days <topic>）",
+    "選用：各來源的 API Key、登入工作階段與 CLI（依來源而定）"
+  ],
+  "outputs": [
+    "依來源與互動加權的研究簡報",
+    "選用：探索模式下的熱門主題清單與後續指令"
+  ],
+  "execution": "README 描述：平行搜尋多個來源、依按讚數／觀看數／預測市場賠率等訊號計分，再由 Agent 判斷彙整為一份簡報；Reddit、HN、Polymarket、GitHub 零設定可用，其他來源需金鑰或工具。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "data",
+    "secondaryDomains": [
+      "content"
+    ],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "要了解某主題、人物或公司最近 30 天社群真實討論，例如會議前、競品比較、產業調研。",
+    "要查歷史脈絡或長期事實時不適用；多數來源需自備金鑰，登入類來源涉及帳號授權。"
+  ],
+  "constraints": [
+    "帳號與金鑰｜部分來源需 API Key、瀏覽器登入工作階段或 CLI；README 提到經同意可用使用者自己的 Reddit 登入搜尋，授權前須確認範圍",
+    "抓取合規｜社群平台條款與資料使用限制未查",
+    "效果未驗證｜排序與彙整品質僅為上游宣稱",
+    "版本漂移｜README 隨 main 變動，貼文截圖的來源清單已過時"
+  ],
+  "source": {
+    "url": "https://github.com/mvanhorn/last30days-skill",
+    "type": "Official README, repo metadata",
+    "versionEvidence": "README 現行 v4；main 最新提交 2f6d243（2026-12-13）",
+    "reviewScope": "2026-12-14 以 gh api 閱讀 README 前段與 repo 授權；未讀 skills/last30days/SKILL.md，未安裝或執行。",
+    "reviewedAt": "2026-12-14",
+    "upstreamCommit": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7",
+    "license": "MIT",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/last30days-skill.md"
+    }
+  },
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "針對一個主題，同時搜尋近 30 天 Reddit、X、YouTube、Hacker News、Polymarket、GitHub 等來源，依互動與真實資金訊號加權，彙整成有根據的研究簡報。",
+    "introNote": "貼文只提 Reddit／YouTube／X／GitHub；現行 README（v4）已列出遠多於此的來源，且 README 明言以 skills/last30days/SKILL.md 為最新指令準則。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "要了解某主題、人物或公司最近 30 天社群真實討論，例如會議前、競品比較、產業調研。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "README 現行 v4；main 最新提交 2f6d243（2026-12-13）"
+      },
+      {
+        "label": "觸發方式",
+        "value": "/last30days <主題>"
+      },
+      {
+        "label": "授權",
+        "value": "MIT（GitHub API 標示）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED (README)／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "要了解某主題、人物或公司最近 30 天社群真實討論，例如會議前、競品比較、產業調研。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "要查歷史脈絡或長期事實時不適用；多數來源需自備金鑰，登入類來源涉及帳號授權。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "主題",
+        "detail": "明確的人、公司或主題名稱"
+      },
+      {
+        "title": "選用來源設定",
+        "detail": "依需要設定各來源金鑰或登入；未設定時僅用零設定來源"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "平行搜尋",
+        "detail": "對多個社群與市場來源同時查詢近 30 天內容",
+        "result": "各來源候選結果"
+      },
+      {
+        "number": "02",
+        "title": "依訊號計分",
+        "detail": "以讚數、觀看、討論量與預測市場資金等排序",
+        "result": "加權排名"
+      },
+      {
+        "number": "03",
+        "title": "彙整簡報",
+        "detail": "Agent 綜合成附引用的研究簡報",
+        "result": "研究簡報"
+      }
+    ],
+    "howToUse": {
+      "trigger": "/last30days <主題>",
+      "meaning": "README 的主要入口；也可用自然語言詢問「最近什麼在爆紅」切換探索模式。",
+      "usageNote": "安裝方式（plugin marketplace 或 npx skills）見上游 README；此處不自動安裝。"
+    },
+    "deliverables": [
+      {
+        "name": "研究簡報",
+        "description": "依來源分段並附引用的當月研究結果（輸出位置與格式以上游 SKILL.md 為準，未查）"
+      }
+    ],
+    "composition": {
+      "problem": "一般 AI 搜尋常抓到舊文章或廠商稿；此 Skill 改看近一個月真人討論的熱度與互動，濾掉雜音。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "來源文件層級描述",
+          "input": "研究主題、人名或公司名（例如 /last30days <topic>）；選用：各來源的 API Key、登入工作階段與 CLI（依來源而定）",
+          "output": "依來源與互動加權的研究簡報；選用：探索模式下的熱門主題清單與後續指令",
+          "gate": "有引用且訊號數字可回查的簡報才採用"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "帳號與金鑰",
+        "action": "部分來源需 API Key、瀏覽器登入工作階段或 CLI；README 提到經同意可用使用者自己的 Reddit 登入搜尋，授權前須確認範圍"
+      },
+      {
+        "title": "控制 2",
+        "risk": "抓取合規",
+        "action": "社群平台條款與資料使用限制未查"
+      },
+      {
+        "title": "控制 3",
+        "risk": "效果未驗證",
+        "action": "排序與彙整品質僅為上游宣稱"
+      },
+      {
+        "title": "控制 4",
+        "risk": "版本漂移",
+        "action": "README 隨 main 變動，貼文截圖的來源清單已過時"
+      }
+    ],
+    "acceptance": [
+      "簡報引用可回查到原貼文或影片",
+      "日期範圍確實在近 30 天內",
+      "登入或金鑰類來源的使用已先取得使用者同意"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/mvanhorn/last30days-skill",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "README 現行 v4；main 最新提交 2f6d243（2026-12-13）",
+      "execution": "NOT_EXECUTED",
+      "notes": "README／文件閱讀；未安裝或執行。",
+      "upstreamCommit": "2f6d2437a734eb96b99efe5e6f6ae3c86ac461f7"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、title、url、repo 與關鍵詞（last30days、mvanhorn）搜尋六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是研究與資料蒐集，歸入 data，次要 content。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "deferred",
+      "reason": "僅讀 README，未讀 skills/last30days/SKILL.md 與腳本，維持 deferred。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已依檔名與定義摘要比對 reusable-agent-skills、task-aware-skill-routing、explicit-visual-system、motion-interaction-layer、design-to-code-loop 等最接近的 Concept，尚未逐篇精讀，不建立正式引用。"
+    },
+    "riskNotes": "部分來源涉及登入工作階段與外部服務金鑰；未安裝或執行任何程式；社群內容蒐集需遵守各平台條款。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "2026-12-14 以 gh api 閱讀 README 與授權；未執行 Build／Runtime／Security 測試。star 數為查詢時快照，貼文與 README 隨時間變動。"
+    }
+  }
+}

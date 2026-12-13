@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 2,
+  "id": "vercel-labs-web-design-guidelines",
+  "entityType": "skill",
+  "title": "Web Design Guidelines（Vercel）：依 Web Interface Guidelines 審查 UI 程式碼的 Skill",
+  "purpose": "依 Vercel 的 Web Interface Guidelines 逐條檢查指定的 UI 程式碼，以精簡的 file:line 格式回報違規，涵蓋可及性、對比、間距等細節。",
+  "problem": "做完介面後要檢查細節（對比、按鈕尺寸、間距、可及性）很零碎；此 Skill 把一份固定規則集交給 Agent 逐條核對。",
+  "inputs": [
+    "要審查的檔案或 glob 模式（未指定時 Skill 會詢問）"
+  ],
+  "outputs": [
+    "逐條違規清單（file:line 格式）"
+  ],
+  "execution": "SKILL.md：先讀隨 Skill 附帶的 references/command.md 規則（釘在上游 web-interface-guidelines 特定 commit，附 SHA-256），再讀指定檔案，逐條比對並依規則檔的格式輸出；規則不從網路抓取。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "design",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "UI 做完後要檢查是否符合 Web Interface Guidelines，或審查可及性與 UX 細節。",
+    "要產生設計稿或選配色字體時不適用，它只審查。"
+  ],
+  "constraints": [
+    "規則快照｜規則集是釘住的快照，更新需人工替換並重算 SHA-256",
+    "範圍限制｜只依規則檔審查，不保證完整可及性或設計品質",
+    "授權未確認｜GitHub API 與根目錄 LICENSE 皆未查到授權資訊，使用前需自行確認"
+  ],
+  "source": {
+    "url": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+    "type": "Official SKILL.md, repo metadata",
+    "versionEvidence": "SKILL.md metadata version 1.1.0；repo main 最新提交 18e8440（2026-12-11）",
+    "reviewScope": "2026-12-14 以 gh api 閱讀完整 SKILL.md 與 repo 授權資訊；未讀 references/command.md 規則內文，未安裝或執行。",
+    "reviewedAt": "2026-12-14",
+    "upstreamCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "providedMaterial": {
+      "inboxId": "bookmark:Design/Web Design Guidelines.md"
+    }
+  },
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "依 Vercel 的 Web Interface Guidelines 逐條檢查指定的 UI 程式碼，以精簡的 file:line 格式回報違規，涵蓋可及性、對比、間距等細節。",
+    "introNote": "位於 vercel-labs/agent-skills 的 skills/web-design-guidelines；該 repo 是 Vercel 的 agent skills 集合，同層還有 react-best-practices 等 Skill。貼文是「設計後丟程式碼或截圖給它檢查」；SKILL.md 實際以檔案或 glob 為輸入，未提及截圖。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "UI 做完後要檢查是否符合 Web Interface Guidelines，或審查可及性與 UX 細節。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "SKILL.md metadata version 1.1.0；repo main 最新提交 18e8440（2026-12-11）"
+      },
+      {
+        "label": "觸發方式",
+        "value": "審查需求描述（description 列出「review my UI」「check accessibility」等）或帶檔案／模式參數"
+      },
+      {
+        "label": "授權",
+        "value": "未查到（GitHub API 無授權欄位，根目錄無 LICENSE）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED (README)／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "UI 做完後要檢查是否符合 Web Interface Guidelines，或審查可及性與 UX 細節。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "要產生設計稿或選配色字體時不適用，它只審查。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "審查範圍",
+        "detail": "檔案路徑或 glob 模式"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "載入規則",
+        "detail": "讀取附帶的 references/command.md",
+        "result": "規則集"
+      },
+      {
+        "number": "02",
+        "title": "讀取檔案",
+        "detail": "讀使用者指定的檔案",
+        "result": "待審內容"
+      },
+      {
+        "number": "03",
+        "title": "逐條比對",
+        "detail": "依規則檢查並用規則檔指定格式輸出",
+        "result": "file:line 違規清單"
+      }
+    ],
+    "howToUse": {
+      "trigger": "「review my UI」「check accessibility」「audit design」等需求，並指定檔案或模式",
+      "meaning": "SKILL.md 的 description 列出這些觸發語；未指定檔案時會詢問。",
+      "usageNote": "安裝方式見上游 repo；此處不自動安裝。"
+    },
+    "deliverables": [
+      {
+        "name": "違規清單",
+        "description": "依規則檔格式輸出的 file:line 清單，不修改檔案（SKILL.md 未要求寫檔）"
+      }
+    ],
+    "composition": {
+      "problem": "做完介面後要檢查細節（對比、按鈕尺寸、間距、可及性）很零碎；此 Skill 把一份固定規則集交給 Agent 逐條核對。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "來源文件層級描述",
+          "input": "要審查的檔案或 glob 模式（未指定時 Skill 會詢問）",
+          "output": "逐條違規清單（file:line 格式）",
+          "gate": "逐條違規需可對應到規則集條目"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "規則快照",
+        "action": "規則集是釘住的快照，更新需人工替換並重算 SHA-256"
+      },
+      {
+        "title": "控制 2",
+        "risk": "範圍限制",
+        "action": "只依規則檔審查，不保證完整可及性或設計品質"
+      },
+      {
+        "title": "控制 3",
+        "risk": "授權未確認",
+        "action": "GitHub API 與根目錄 LICENSE 皆未查到授權資訊，使用前需自行確認"
+      }
+    ],
+    "acceptance": [
+      "每條違規指到具體檔案與行號",
+      "只依附帶規則審查，不從網路抓取規則"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "SKILL.md metadata version 1.1.0；repo main 最新提交 18e8440（2026-12-11）",
+      "execution": "NOT_EXECUTED",
+      "notes": "README／文件閱讀；未安裝或執行。",
+      "upstreamCommit": "18e8440f8e9eebe072fe1617bf19af957e942a97"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、title、url、repo 與關鍵詞（web-design-guidelines、vercel-labs/agent-skills）搜尋六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要成果是 UI 設計與可及性審查，歸入 design，次要 software。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "applied",
+      "reason": "已完整閱讀 SKILL.md；規則檔 references/command.md 內文未審查，但 Skill 契約（輸入、流程、輸出）已具足，視為套用 skill 規格。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已依檔名與定義摘要比對 reusable-agent-skills、task-aware-skill-routing、explicit-visual-system、motion-interaction-layer、design-to-code-loop 等最接近的 Concept，尚未逐篇精讀，不建立正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何程式；授權資訊未查到，使用前需確認。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "2026-12-14 以 gh api 閱讀 SKILL.md；未執行 Build／Runtime／Security 測試。"
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 2,
+  "id": "jcodesmore-ai-website-cloner-template",
+  "entityType": "skill",
+  "title": "AI Website Cloner Template：用 Agent 把既有網站重建為 Next.js 專案",
+  "purpose": "Next.js 專案模板加上 /clone-website 流程：讓 coding agent 觀察既有網站的版面、字體、顏色、資產與互動，重建成可編輯、可繼續開發的 Next.js 程式碼。",
+  "problem": "設計細節難以逐項口述給 AI，或網站原始碼遺失、想從 WordPress／Wix 等平台搬出；讓 Agent 直接從網站成品擷取並重建。",
+  "inputs": [
+    "要重建的網站 URL",
+    "具瀏覽器存取的 coding agent（Claude Code、Codex、Cursor、OpenCode）",
+    "Node.js 24+"
+  ],
+  "outputs": [
+    "Next.js（App Router、TypeScript、Tailwind、shadcn/ui）網站原始碼",
+    "路由對應與擷取的資產等交付物（細節以 README 為準）"
+  ],
+  "execution": "README 的四步：Map（對應來源路由）→ Observe（檢視桌機與行動版、擷取資產與字體、操作各狀態）→ Build（實作可編輯元件與互動，可委派獨立區塊）→ Compare（在相同尺寸與狀態比對來源與本地頁面並修正，最後跑檢查）。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "design",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "自有網站要從 WordPress／Wix／Webflow 等遷移到自架 Next.js，或原始碼遺失需重建，或學習既有網站的版面與動畫實作。",
+    "README 明列不適用：釣魚或冒充、把他人設計當自己的、違反網站條款的複製。"
+  ],
+  "constraints": [
+    "著作權與條款｜Logo、品牌資產與原文屬原擁有者，複製他人網站前須確認條款與授權；README 明確禁止釣魚與冒充",
+    "工具副作用｜Agent 會瀏覽並擷取目標網站資產，並安裝依賴、執行 npm run check，使用前須審查",
+    "效果未驗證｜重建保真度僅為上游宣稱"
+  ],
+  "source": {
+    "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "type": "Official README, repo metadata",
+    "versionEvidence": "未標版本號；預設分支 master，最新提交 d0aa509（2026-12-12）",
+    "reviewScope": "2026-12-14 以 gh api 閱讀 README 前段與授權；未讀 /clone-website skill 檔，未安裝或執行。",
+    "reviewedAt": "2026-12-14",
+    "upstreamCommit": "d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c",
+    "license": "MIT",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/JCodesMore AI Website Cloner Template.md"
+    }
+  },
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "Next.js 專案模板加上 /clone-website 流程：讓 coding agent 觀察既有網站的版面、字體、顏色、資產與互動，重建成可編輯、可繼續開發的 Next.js 程式碼。",
+    "introNote": "這是 GitHub 模板 repo，核心是 /clone-website skill；貼文標為 article 但 repo 才是主體。貼文的 31k stars 為當時快照，查詢時約 4.1 萬。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "自有網站要從 WordPress／Wix／Webflow 等遷移到自架 Next.js，或原始碼遺失需重建，或學習既有網站的版面與動畫實作。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "未標版本號；預設分支 master，最新提交 d0aa509（2026-12-12）"
+      },
+      {
+        "label": "觸發方式",
+        "value": "/clone-website <URL>（Claude Code、Cursor）"
+      },
+      {
+        "label": "授權",
+        "value": "MIT（GitHub API 標示）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED (README)／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "自有網站要從 WordPress／Wix／Webflow 等遷移到自架 Next.js，或原始碼遺失需重建，或學習既有網站的版面與動畫實作。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "README 明列不適用：釣魚或冒充、把他人設計當自己的、違反網站條款的複製。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "取得模板",
+        "detail": "依 README 以模板建立自己的專案（此處不自動執行）"
+      },
+      {
+        "title": "環境",
+        "detail": "Node.js 24+、具瀏覽器存取的 Agent"
+      },
+      {
+        "title": "權利確認",
+        "detail": "確認有權重建目標網站"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "Map",
+        "detail": "對應來源 URL 與本地路由",
+        "result": "路由對應"
+      },
+      {
+        "number": "02",
+        "title": "Observe",
+        "detail": "擷取版面、字體、資產與互動狀態",
+        "result": "觀察紀錄與資產"
+      },
+      {
+        "number": "03",
+        "title": "Build",
+        "detail": "實作可編輯元件與互動",
+        "result": "Next.js 程式碼"
+      },
+      {
+        "number": "04",
+        "title": "Compare",
+        "detail": "同尺寸比對來源並修正差異，跑生產檢查",
+        "result": "驗收後的專案"
+      }
+    ],
+    "howToUse": {
+      "trigger": "/clone-website https://example.com",
+      "meaning": "README 的主要入口；完成後可再要求 Agent 修改。",
+      "usageNote": "模板建立與依賴安裝見上游 README；此處不自動執行。"
+    },
+    "deliverables": [
+      {
+        "name": "Next.js 專案",
+        "description": "寫入使用者建立的專案資料夾，含元件、路由與擷取資產"
+      }
+    ],
+    "composition": {
+      "problem": "設計細節難以逐項口述給 AI，或網站原始碼遺失、想從 WordPress／Wix 等平台搬出；讓 Agent 直接從網站成品擷取並重建。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "來源文件層級描述",
+          "input": "要重建的網站 URL；具瀏覽器存取的 coding agent（Claude Code、Codex、Cursor、OpenCode）；Node.js 24+",
+          "output": "Next.js（App Router、TypeScript、Tailwind、shadcn/ui）網站原始碼；路由對應與擷取的資產等交付物（細節以 README 為準）",
+          "gate": "Compare 階段來源與本地頁面差異修正後才算完成"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "著作權與條款",
+        "action": "Logo、品牌資產與原文屬原擁有者，複製他人網站前須確認條款與授權；README 明確禁止釣魚與冒充"
+      },
+      {
+        "title": "控制 2",
+        "risk": "工具副作用",
+        "action": "Agent 會瀏覽並擷取目標網站資產，並安裝依賴、執行 npm run check，使用前須審查"
+      },
+      {
+        "title": "控制 3",
+        "risk": "效果未驗證",
+        "action": "重建保真度僅為上游宣稱"
+      }
+    ],
+    "acceptance": [
+      "重建頁面與來源在相同尺寸與狀態下無明顯差異",
+      "來源權利已確認，無冒充或釣魚用途"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/JCodesMore/ai-website-cloner-template",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "未標版本號；預設分支 master，最新提交 d0aa509（2026-12-12）",
+      "execution": "NOT_EXECUTED",
+      "notes": "README／文件閱讀；未安裝或執行。",
+      "upstreamCommit": "d0aa509f43e6f73a06ec391f88f8ab4c2a8aa79c"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、title、url、repo 與關鍵詞（ai-website-cloner、JCodesMore）搜尋六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要成果是依既有網站設計重建前端，歸入 design，次要 software。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "deferred",
+      "reason": "僅讀 README，未讀 clone-website skill 檔，維持 deferred。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已依檔名與定義摘要比對 reusable-agent-skills、task-aware-skill-routing、explicit-visual-system、motion-interaction-layer、design-to-code-loop 等最接近的 Concept，尚未逐篇精讀，不建立正式引用。"
+    },
+    "riskNotes": "會瀏覽與擷取第三方網站資產並執行 npm 指令；涉及著作權與服務條款；未安裝或執行任何程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "2026-12-14 以 gh api 閱讀 README 與授權；未執行 Build／Runtime／Security 測試。"
+    }
+  }
+}

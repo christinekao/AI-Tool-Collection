@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 2,
+  "id": "speechlab0210-video-production-skill",
+  "entityType": "skill",
+  "title": "video-production-skill：旁白教學影片全流程產線 Skill",
+  "purpose": "讓 AI Agent 從腳本一路做出有旁白、字幕與封面的教學投影片影片：投影片生成、TTS 配音、語音辨識回驗、字幕對齊、FFmpeg 組裝。",
+  "problem": "做旁白教學影片要串接投影片、配音、字幕與組裝多個環節，常見錯字、破音與字幕漂移；此 Skill 把實際頻道產線與踩坑教訓打包成 Agent 可照做的程序。",
+  "inputs": [
+    "影片主題與逐頁旁白稿（narration.json）",
+    "config.json（TTS voiceId、ASR 門檻、解析度等）",
+    "ELEVENLABS_API_KEY 與 OPENAI_API_KEY（環境變數）",
+    "Node.js ≥ 18、Python ≥ 3.9、FFmpeg／FFprobe"
+  ],
+  "outputs": [
+    "投影片圖片",
+    "旁白 MP3（逐句 ASR 驗證）",
+    "影片檔 video.mp4",
+    "SRT 字幕（可選燒錄）",
+    "封面圖"
+  ],
+  "execution": "SKILL.md 列出十步 Quick Start：讀教學風格與旁白寫法規則→建專案與 config→寫 narration.json→生成投影片（gpt-image-2 手繪風或 HTML＋Playwright 截圖）→人工檢查每張圖→TTS 並用 Whisper 回譯驗證→FFmpeg 組裝→品質檢查→字幕對齊→封面。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "content",
+    "secondaryDomains": [
+      "automation"
+    ],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "要讓 Agent 自動做「投影片＋AI 旁白＋字幕」型教學影片時。",
+    "只想要影片剪輯軟體操作或純 AI 影片生成時不適用；它保證工程品質（聲字對得上、檔案可播），不保證內容好壞。"
+  ],
+  "constraints": [
+    "外部服務與費用｜需要 ElevenLabs 與 OpenAI API Key，一支 5 分鐘影片約需十餘次生圖與數十次 TTS／轉錄；金鑰只放環境變數，不可寫進腳本或提交",
+    "腳本副作用｜附 9 個腳本會呼叫外部 API、寫檔並執行 FFmpeg，使用前須先審查",
+    "AI 揭露｜README 要求以此流程做的影片需揭露 AI 身分",
+    "語言限制｜破音字表、字幕寬度與 TTS 標點處理針對繁體中文，其他語言需自行調整 ASR 門檻與字幕寬度"
+  ],
+  "source": {
+    "url": "https://github.com/speechlab0210/video-production-skill",
+    "type": "Official README, SKILL.md (header), repo metadata",
+    "versionEvidence": "未標版本號；main 最新提交 8c46c40（2026-07-03）",
+    "reviewScope": "2026-12-14 以 gh api 閱讀 README、SKILL.md 前段與 scripts 檔名、repo 授權；未下載、安裝或執行腳本。",
+    "reviewedAt": "2026-12-14",
+    "upstreamCommit": "8c46c40a3337e2a07323f56c882c0a2820fead20",
+    "license": "MIT",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/video-production-skill.md"
+    }
+  },
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "讓 AI Agent 從腳本一路做出有旁白、字幕與封面的教學投影片影片：投影片生成、TTS 配音、語音辨識回驗、字幕對齊、FFmpeg 組裝。",
+    "introNote": "來源為 YouTube 頻道「蝦說 AI」公開的實際影片產線；以繁體中文內容調校，README 說明工程邏輯可轉用其他語言。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "要讓 Agent 自動做「投影片＋AI 旁白＋字幕」型教學影片時。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "未標版本號；main 最新提交 8c46c40（2026-07-03）"
+      },
+      {
+        "label": "觸發方式",
+        "value": "自然語言：「做一支介紹 X 的影片」；SKILL.md 以 description 讓 Agent 自動載入（Claude Code）"
+      },
+      {
+        "label": "授權",
+        "value": "MIT（GitHub API／README 標示）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED (README)／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "要讓 Agent 自動做「投影片＋AI 旁白＋字幕」型教學影片時。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "只想要影片剪輯軟體操作或純 AI 影片生成時不適用；它保證工程品質（聲字對得上、檔案可播），不保證內容好壞。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "工具與金鑰",
+        "detail": "Node.js、Python、FFmpeg；ELEVENLABS_API_KEY 與 OPENAI_API_KEY 設為環境變數"
+      },
+      {
+        "title": "專案設定",
+        "detail": "複製 references/config-example.json 為 config.json，填入自己的 voiceId"
+      },
+      {
+        "title": "旁白稿",
+        "detail": "每頁一段字串的 narration.json"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "讀規則",
+        "detail": "先讀教學風格與旁白寫法",
+        "result": "內容品質準則"
+      },
+      {
+        "number": "02",
+        "title": "生成投影片",
+        "detail": "手繪風（gpt-image-2）或 HTML＋Playwright 截圖，並逐張目視檢查",
+        "result": "投影片 PNG"
+      },
+      {
+        "number": "03",
+        "title": "配音與驗證",
+        "detail": "ElevenLabs TTS，逐句用 Whisper 回譯，相似度達 0.85 才過關",
+        "result": "旁白 MP3"
+      },
+      {
+        "number": "04",
+        "title": "組裝與字幕",
+        "detail": "FFmpeg 組成影片，字幕用原稿文字加詞級時間戳對齊",
+        "result": "video.mp4、SRT"
+      },
+      {
+        "number": "05",
+        "title": "封面",
+        "detail": "產生封面縮圖並於上傳後確認",
+        "result": "封面圖"
+      }
+    ],
+    "howToUse": {
+      "trigger": "對 Agent 說「做一支介紹 X 的影片」，或在任務提示中明講先完整讀 SKILL.md 並照 checklist 做",
+      "meaning": "README 的經驗法則：派子代理做影片時要明講先讀 skill，否則它會自行發明較差的流程。",
+      "usageNote": "安裝方式見上游 README（clone 到 .claude/skills 等）；此處不自動安裝。"
+    },
+    "deliverables": [
+      {
+        "name": "影片與附屬檔",
+        "description": "投影片、旁白 MP3、video.mp4、SRT 字幕、封面圖，寫入使用者建立的專案資料夾"
+      }
+    ],
+    "composition": {
+      "problem": "做旁白教學影片要串接投影片、配音、字幕與組裝多個環節，常見錯字、破音與字幕漂移；此 Skill 把實際頻道產線與踩坑教訓打包成 Agent 可照做的程序。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "來源文件層級描述",
+          "input": "影片主題與逐頁旁白稿（narration.json）；config.json（TTS voiceId、ASR 門檻、解析度等）；ELEVENLABS_API_KEY 與 OPENAI_API_KEY（環境變數）；Node.js ≥ 18、Python ≥ 3.9、FFmpeg／FFprobe",
+          "output": "投影片圖片；旁白 MP3（逐句 ASR 驗證）；影片檔 video.mp4；SRT 字幕（可選燒錄）；封面圖",
+          "gate": "ASR 回譯相似度達門檻才算過關（作者定義 0.85）"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "外部服務與費用",
+        "action": "需要 ElevenLabs 與 OpenAI API Key，一支 5 分鐘影片約需十餘次生圖與數十次 TTS／轉錄；金鑰只放環境變數，不可寫進腳本或提交"
+      },
+      {
+        "title": "控制 2",
+        "risk": "腳本副作用",
+        "action": "附 9 個腳本會呼叫外部 API、寫檔並執行 FFmpeg，使用前須先審查"
+      },
+      {
+        "title": "控制 3",
+        "risk": "AI 揭露",
+        "action": "README 要求以此流程做的影片需揭露 AI 身分"
+      },
+      {
+        "title": "控制 4",
+        "risk": "語言限制",
+        "action": "破音字表、字幕寬度與 TTS 標點處理針對繁體中文，其他語言需自行調整 ASR 門檻與字幕寬度"
+      }
+    ],
+    "acceptance": [
+      "旁白逐句通過 ASR 門檻",
+      "投影片無亂碼、裁切",
+      "字幕與聲音對齊且可播放",
+      "以上為上游宣稱，本庫未實測"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/speechlab0210/video-production-skill",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "未標版本號；main 最新提交 8c46c40（2026-07-03）",
+      "execution": "NOT_EXECUTED",
+      "notes": "README／文件閱讀；未安裝或執行。",
+      "upstreamCommit": "8c46c40a3337e2a07323f56c882c0a2820fead20"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、title、url、repo 與關鍵詞（speechlab0210、video-production）搜尋六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要成果是旁白教學影片內容，歸入 content，次要 automation（多步驟腳本產線）。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "deferred",
+      "reason": "已讀 README 與 SKILL.md 前段（Quick Start、需求、設定），腳本內容與 references 未逐檔審查，維持 deferred。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已依檔名與定義摘要比對 reusable-agent-skills、task-aware-skill-routing、explicit-visual-system、motion-interaction-layer、design-to-code-loop 等最接近的 Concept，尚未逐篇精讀，不建立正式引用。"
+    },
+    "riskNotes": "會使用付費 API 金鑰並執行 FFmpeg 與外部腳本；未下載或執行任何第三方程式；金鑰勿寫入檔案或提交。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "2026-12-14 以 gh api 閱讀 README、SKILL.md 前段與授權；未執行 Build／Runtime／Security 測試。社群貼文的 star 數為截圖時快照，現值以 repo 為準（查詢時約 107）。"
+    }
+  }
+}
