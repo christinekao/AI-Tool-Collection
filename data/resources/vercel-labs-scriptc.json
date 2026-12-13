@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "id": "vercel-labs-scriptc",
+  "entityType": "resource",
+  "title": "scriptc",
+  "canonicalName": "scriptc",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/vercel-labs/scriptc",
+  "repo": "vercel-labs/scriptc",
+  "license": "Apache-2.0（GitHub API 與 README 徽章）",
+  "purpose": "把 TypeScript／JavaScript 編譯成原生執行檔或 WebAssembly 的實驗性編譯器，輸出不需安裝 Node.js 就能執行。",
+  "recommendation": "想把 TypeScript 小工具或服務打成單一執行檔散布時可試；先用 scriptc coverage 檢查自己的程式能編譯多少，再決定是否採用。",
+  "features": [
+    "以 TypeScript 編譯器的型別資訊產生機器碼，輸出不依賴 Node.js；匯入的 npm 套件一併編譯進執行檔。",
+    "scriptc run 編譯並執行，scriptc build 輸出執行檔；也能建置 WASI 模組。",
+    "scriptc coverage 可先回報既有程式有多少能編譯；不能編譯的程式碼會在建置時給診斷與改寫提示。",
+    "支援部分 Node.js API（如 node:http），並提供 Native FFI 呼叫 C ABI 函式。"
+  ],
+  "requirements": [
+    "安裝需 Node.js 24 以上與 npm；建置執行檔需連結器與平台 SDK／sysroot。"
+  ],
+  "limitations": [
+    "官方標示為 Vercel Labs 實驗專案，只支援 JavaScript、TypeScript 與 Node.js API 的子集。",
+    "npm 套件支援為部分，需逐一檢查。",
+    "貼文的 2300 多星為當時快照，查核時 repo 約 6860 星。"
+  ],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/vercel-labs/scriptc",
+    "readmeUrl": "https://github.com/vercel-labs/scriptc/blob/main/README.md",
+    "licenseUrl": "https://github.com/vercel-labs/scriptc/blob/main/LICENSE",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:軟體工程/scriptc.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "ts-single-binary",
+        "title": "把 TypeScript 工具發佈成不需 Node 的單一執行檔",
+        "detail": "寫好的 CLI 或小型 HTTP 服務，先以 coverage 檢查可編譯範圍，再 build 成執行檔，複製到沒有 Node.js 的機器執行。",
+        "evidenceRefs": [
+          "compile-native"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README 的安裝與 Quick Start，確認 Node.js 版本與平台 SDK 需求。",
+      "用 scriptc coverage 檢查自己的程式能編譯多少，再用 scriptc run 試一個簡單檔案。"
+    ],
+    "limits": [
+      "未安裝或執行；實際可編譯範圍、效能與執行檔大小未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "compile-native",
+      "detail": "README 說明用 TypeScript 型別資訊產生機器碼、輸出免 Node.js 執行，並含 run／build／coverage 用法與限制。",
+      "locator": "README 前段與「Build a program」「Use npm packages」段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "source.readmeUrl"
+      ],
+      "limitations": "編譯器內部、Node 相容範圍與實測行為未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo／url、名稱 scriptc 比對六類目錄，未找到相同項目；僅 vercel-labs-skills-cli 同屬 vercel-labs 組織，為不同專案。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達。"
+    },
+    "classificationReason": "主要用途是編譯器與開發工具，工作單建議 software；格式為原始碼儲存庫。素材未指出與 AI 的關係，是否屬 AI 工具由收藏者再判斷。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README，編譯器原始碼與支援範圍表未讀，尚無固定版本程式碼證據。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對既有 Concept 名稱，編譯器為單一工具功能，非跨工具的 Agent 知識，不建立 Concept 引用。"
+    },
+    "riskNotes": "安裝會取得第三方編譯器並可能需系統 SDK；實驗性專案，行為會變動；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開 README 與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，編譯器實作、支援子集與限制頁未核對。",
+      "nextAction": "固定 commit，讀 scriptc.dev 的 limitations 與 compatibility 頁，並以拋棄式專案驗證 coverage 與 build。"
+    }
+  }
+}

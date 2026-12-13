@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 2,
+  "id": "mattpocock-wait-what",
+  "entityType": "skill",
+  "title": "Matt Pocock /wait-what：把沒聽懂的說明重講一次",
+  "purpose": "Agent 上一則說明你沒看懂時，用 /wait-what 叫它補上你缺的前情，並用簡化英文與專案詞彙表重講，而不是只換同義詞。",
+  "problem": "請 Agent「講簡單一點」常只得到換幾個同義詞的同一段話；需要一個明確的重講動作，補上缺少的背景。",
+  "inputs": [
+    "前一則你看不懂的 Agent 說明（對話上下文）",
+    "專案根目錄的 GLOSSARY.md（有多個詞彙表時由 GLOSSARY-MAP.md 指路）"
+  ],
+  "outputs": [
+    "補充背景後的重新說明，以 ASD-STE100 簡化技術英文撰寫，並沿用 GLOSSARY.md 的統一詞彙"
+  ],
+  "execution": "官方 SKILL.md 僅一段指示：先給一點背景、用 ASD-STE100 Simplified Technical English 重講、使用 GLOSSARY.md 的 ubiquitous language。frontmatter 為 disable-model-invocation: true，只在使用者輸入 /wait-what 時執行。",
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "mattpocock-skills"
+    }
+  ],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "Agent 剛講的內容沒聽懂，想要補背景後的重講，而不是換句話說。",
+    "不用於需要新資訊或新分析的任務；它只重講已說過的內容。Skill 不會自行觸發。"
+  ],
+  "constraints": [
+    "語言限制｜指示要求簡化技術「英文」，非英文使用者需自行確認重講語言是否符合需要",
+    "詞彙表依賴｜沒有 GLOSSARY.md 的專案無法套用統一詞彙，效果未驗證"
+  ],
+  "source": {
+    "url": "https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md",
+    "type": "Official standalone SKILL.md",
+    "versionEvidence": "SKILL.md 最後變更 commit d80fa0f4（2026-08-15，CONTEXT 改名 GLOSSARY）；repo main 查核時為 7dd7987c",
+    "reviewScope": "2026-12-14 以 GitHub API 閱讀官方 SKILL.md、agents/openai.yaml 與 productivity/README.md；未安裝、未執行",
+    "license": "MIT",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Matt Pocock wait-what.md"
+    }
+  },
+  "license": "MIT（repo 授權）",
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "Agent 上一則說明你沒看懂時，用 /wait-what 叫它補上你缺的前情，並用簡化英文與專案詞彙表重講，而不是只換同義詞。",
+    "introNote": "整理自官方 SKILL.md 與 README。貼文所述的「句子短、一句一個動作、主動語態」未在 SKILL.md 內出現，屬貼文作者的描述；貼文的安裝指令未於本次核對。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "Agent 剛講的內容沒聽懂，想要補背景後的重講，而不是換句話說。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "SKILL.md 最後變更 commit d80fa0f4（2026-08-15，CONTEXT 改名 GLOSSARY）；repo main 查核時為 7dd7987c"
+      },
+      {
+        "label": "觸發方式",
+        "value": "/wait-what"
+      },
+      {
+        "label": "授權",
+        "value": "MIT（repo 授權）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "Agent 剛講的內容沒聽懂，想要補背景後的重講，而不是換句話說。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "不用於需要新資訊或新分析的任務；它只重講已說過的內容。Skill 不會自行觸發。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "一則沒聽懂的 Agent 說明",
+        "detail": "需在同一對話內，Skill 重講的是剛剛那段"
+      },
+      {
+        "title": "專案 GLOSSARY.md（選用）",
+        "detail": "有的話會被引用為統一詞彙；來源未說明沒有時如何處理"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "補背景",
+        "detail": "先講你缺少的上下文，不直接改寫原句",
+        "result": "背景段落"
+      },
+      {
+        "number": "02",
+        "title": "簡化重講",
+        "detail": "以 ASD-STE100 簡化技術英文重述",
+        "result": "重講版本"
+      },
+      {
+        "number": "03",
+        "title": "對齊詞彙",
+        "detail": "用 GLOSSARY.md 的詞彙，避免新造名稱",
+        "result": "與專案一致的說明"
+      }
+    ],
+    "howToUse": {
+      "trigger": "/wait-what",
+      "meaning": "使用者明確輸入才執行；Codex 以 policy.allow_implicit_invocation: false 對應同樣限制。",
+      "usageNote": "安裝方式請依官方 README 另行核對；本收藏不自動安裝或執行。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "補了背景、用簡化英文與統一詞彙重講的說明"
+      }
+    ],
+    "composition": {
+      "problem": "請 Agent「講簡單一點」常只得到換幾個同義詞的同一段話；需要一個明確的重講動作，補上缺少的背景。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "前一則你看不懂的 Agent 說明（對話上下文）；專案根目錄的 GLOSSARY.md（有多個詞彙表時由 GLOSSARY-MAP.md 指路）",
+          "output": "補充背景後的重新說明，以 ASD-STE100 簡化技術英文撰寫，並沿用 GLOSSARY.md 的統一詞彙",
+          "gate": "重講內容包含原先缺少的背景，且詞彙與 GLOSSARY.md 一致"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "語言限制",
+        "action": "指示要求簡化技術「英文」，非英文使用者需自行確認重講語言是否符合需要"
+      },
+      {
+        "title": "控制 2",
+        "risk": "詞彙表依賴",
+        "action": "沒有 GLOSSARY.md 的專案無法套用統一詞彙，效果未驗證"
+      }
+    ],
+    "acceptance": [
+      "重講版本含新增的背景，而非只換同義詞",
+      "來源未指示的行為（如句長限制）不被寫成官方規則"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/mattpocock/skills/blob/main/skills/productivity/wait-what/SKILL.md",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "SKILL.md 最後變更 commit d80fa0f4（2026-08-15，CONTEXT 改名 GLOSSARY）；repo main 查核時為 7dd7987c",
+      "execution": "NOT_EXECUTED",
+      "notes": "官方 SKILL.md 與 README 閱讀；第三方安裝、執行、授權與整合均未實測。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "以 id、title、url 與關鍵詞 wait-what 搜尋六類目錄，未找到相同項目；與 mattpocock-skills 為父 repo 關係，另立 Skill 紀錄。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是調整 Agent 說明方式的使用者呼叫技能，歸入 ai-agent。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "applied",
+      "reason": "已閱讀官方 SKILL.md 全文（僅一段指示）與 openai.yaml，契約完整。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 reusable-agent-skills、context-governance 等既有 Concept 名稱，尚未逐篇讀內容，不建立正式引用。"
+    },
+    "riskNotes": "未安裝或執行；指示簡短，效果取決於模型遵循度與專案是否有 GLOSSARY.md。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀官方 SKILL.md；Runtime／Security／Integration NOT TESTED。"
+    }
+  }
+}

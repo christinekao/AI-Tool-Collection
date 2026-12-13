@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "id": "op7418-humanizer-zh",
+  "entityType": "skill",
+  "title": "Humanizer-zh：中文文本去模板化潤色 Skill",
+  "purpose": "編輯既有中文文章、評論與文件中的空話、重複與模板化表達，同時保留事實、確定程度與作者聲音。",
+  "problem": "AI 草稿常有套話、強湊三段式與空泛拔高；但機械去除會改掉事實或作者立場。",
+  "inputs": [
+    "一段中文文字或一個文件",
+    "選用：作者樣本、「只給建議不修改」的指示"
+  ],
+  "outputs": [
+    "預設為最終改寫稿；沒問題的句子可不改",
+    "只審閱模式則給修改建議"
+  ],
+  "execution": "README 描述 31 個檢查點（A–F 六類，含中文補充檢查），原則為保留信息與確定程度優先於模式命中；檔案編輯時保留程式碼、路徑、連結、YAML 與標題；自述不是檢測器，也不保證通過任何 AI 檢測。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "content",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "要潤飾中文草稿，去掉模板化表達又不想動到事實與語氣。",
+    "不用於判斷作者身份或規避檢測。"
+  ],
+  "constraints": [
+    "版本差異｜貼文所述抓三段式與過度排比為舊版；2026-09-23 改版後明確不再機械修改普通排比與破折號",
+    "繁體版說法｜貼文稱為歸藏製作的繁體版，README 未驗證，repo 文字為簡體",
+    "改寫風險｜改檔需確認保留引用與標題錨點"
+  ],
+  "source": {
+    "url": "https://github.com/op7418/Humanizer-zh",
+    "type": "Official repository",
+    "versionEvidence": "SKILL.md revision 2026-09-23；repo main 查核時為 f4518a8e；基於 blader/humanizer v3.0.0",
+    "reviewScope": "2026-12-14 以 GitHub API 閱讀 README 與 SKILL.md 前段；未安裝、未執行",
+    "license": "MIT",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Humanizer-zh.md"
+    }
+  },
+  "license": "MIT",
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "編輯既有中文文章、評論與文件中的空話、重複與模板化表達，同時保留事實、確定程度與作者聲音。",
+    "introNote": "貼文 URL 只顯示 op741...，已由官方 repo 確認為 op7418/Humanizer-zh。與既有 blader-humanizer 為上游與漢化改寫關係，不同紀錄。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "要潤飾中文草稿，去掉模板化表達又不想動到事實與語氣。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "SKILL.md revision 2026-09-23；repo main 查核時為 f4518a8e；基於 blader/humanizer v3.0.0"
+      },
+      {
+        "label": "觸發方式",
+        "value": "/humanizer-zh，或「請用 humanizer-zh 潤色下面的文章」"
+      },
+      {
+        "label": "授權",
+        "value": "MIT"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "要潤飾中文草稿，去掉模板化表達又不想動到事實與語氣。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "不用於判斷作者身份或規避檢測。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "要潤飾的文字或檔案",
+        "detail": "可附作者樣本，但不會搬入樣本的經歷或數據"
+      },
+      {
+        "title": "範圍指示",
+        "detail": "是否允許直接改檔"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "判讀保留項",
+        "detail": "先鎖定事實、否定、條件、歸因與時間",
+        "result": "不可動清單"
+      },
+      {
+        "number": "02",
+        "title": "套用檢查點",
+        "detail": "按 31 個檢查點判斷是否需要改",
+        "result": "改寫稿"
+      },
+      {
+        "number": "03",
+        "title": "交付",
+        "detail": "預設只交最終稿",
+        "result": "改寫結果"
+      }
+    ],
+    "howToUse": {
+      "trigger": "/humanizer-zh，或「請用 humanizer-zh 潤色下面的文章」",
+      "meaning": "安裝後重啟再呼叫；亦可貼文字或指定檔案。",
+      "usageNote": "安裝（npx skills add 或 git clone）為第三方操作，收藏不自動執行。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "潤色後的最終稿或修改建議"
+      }
+    ],
+    "composition": {
+      "problem": "AI 草稿常有套話、強湊三段式與空泛拔高；但機械去除會改掉事實或作者立場。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "一段中文文字或一個文件；選用：作者樣本、「只給建議不修改」的指示",
+          "output": "預設為最終改寫稿；沒問題的句子可不改；只審閱模式則給修改建議",
+          "gate": "不編造功能、數據、來源或第一人稱經歷；「可能」不被改成「確定」"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "版本差異",
+        "action": "貼文所述抓三段式與過度排比為舊版；2026-09-23 改版後明確不再機械修改普通排比與破折號"
+      },
+      {
+        "title": "控制 2",
+        "risk": "繁體版說法",
+        "action": "貼文稱為歸藏製作的繁體版，README 未驗證，repo 文字為簡體"
+      },
+      {
+        "title": "控制 3",
+        "risk": "改寫風險",
+        "action": "改檔需確認保留引用與標題錨點"
+      }
+    ],
+    "acceptance": [
+      "事實、數字與確定程度與原文一致",
+      "文件模式下程式碼、路徑與連結保持不變"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/op7418/Humanizer-zh",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "SKILL.md revision 2026-09-23；repo main 查核時為 f4518a8e；基於 blader/humanizer v3.0.0",
+      "execution": "NOT_EXECUTED",
+      "notes": "README 與 SKILL.md 前段閱讀；tests 目錄未執行。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "以 id、title、url 與關鍵詞 Humanizer-zh／op7418 搜尋六類目錄，僅 guizang-product-video-skill 提及作者帳號但為不同項目；blader-humanizer 為上游，不合併。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是文字潤色，歸入 content。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "deferred",
+      "reason": "只讀 README 與 SKILL.md frontmatter 與開頭，31 個檢查點細節未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 reusable-agent-skills、context-governance 等既有 Concept 名稱，尚未逐篇讀內容，不建立正式引用。"
+    },
+    "riskNotes": "改檔可能影響引用；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀官方文件；Runtime／Security／Integration NOT TESTED。"
+    }
+  }
+}

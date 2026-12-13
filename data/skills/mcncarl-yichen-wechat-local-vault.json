@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 2,
+  "id": "mcncarl-yichen-wechat-local-vault",
+  "entityType": "skill",
+  "title": "yichen-wechat-local-vault：本機微信資料的查詢與匯出 Skill",
+  "purpose": "在使用者自己的電腦上，解析已同步的本機微信資料，查詢、搜尋、統計、匯出聊天、聯絡人、朋友圈與收藏，並支援增量更新。",
+  "problem": "微信資料只存在本機加密資料庫，使用者無法用一般方式搜尋、整理或做摘要。",
+  "inputs": [
+    "使用者本人授權的本機微信資料（macOS 容器，或 Windows 本機採集／離線明文快照）",
+    "查詢條件：聯絡人、群名、時間範圍、訊息類型"
+  ],
+  "outputs": [
+    "會話、未讀、歷史訊息、搜尋結果、統計、Markdown／TXT 匯出",
+    "朋友圈與收藏正文、待回覆檢查、轉帳彙整、群聊摘要素材包、圖片定位與 OCR"
+  ],
+  "execution": "SKILL.md 以 scripts/vault_cli.py 為統一入口，分 Mac vault、Windows 本機採集（windows discover/capture）與離線快照（snapshot）三條路線；Mac 預設微信1；依賴最新資料時須先增量刷新。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "automation",
+    "secondaryDomains": [
+      "security"
+    ],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "要在自己的電腦上搜尋、整理或匯出自己的微信聊天、朋友圈與收藏。",
+    "不用於他人資料或未授權使用；README 明確限定個人使用。"
+  ],
+  "constraints": [
+    "隱私與授權｜會解密本機聊天資料庫並讀取密鑰，只能處理自己的資料，且須先審閱",
+    "平台與版本｜Windows 路線標示為實驗性，且驗證環境有限；推薦者「Mac／Windows 均可」只在 README 現況部分成立",
+    "授權限制｜授權為個人學習與非商業使用"
+  ],
+  "source": {
+    "url": "https://github.com/mcncarl/yichen-skills",
+    "type": "Official repository（skill 位於 yichen-wechat-local-vault/）",
+    "versionEvidence": "repo main 查核時為 796106dc（最後推送 2026-12-07）",
+    "reviewScope": "2026-12-14 以 GitHub API 閱讀 README 與 yichen-wechat-local-vault/SKILL.md 前段；未安裝、未執行、未讀密鑰擷取程式碼",
+    "license": "Personal Learning and Non-Commercial Use License（GitHub 判為 NOASSERTION）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:知識與效率/yichen-wechat-local-vault.md"
+    }
+  },
+  "license": "Personal Learning and Non-Commercial Use License（非 OSI 授權）",
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "在使用者自己的電腦上，解析已同步的本機微信資料，查詢、搜尋、統計、匯出聊天、聯絡人、朋友圈與收藏，並支援增量更新。",
+    "introNote": "原貼文只提 Mac；官方 README 現已標示同時支援 macOS 與 Windows（Windows 為實驗性）。本紀錄以官方現況為準，貼文說法僅作推薦者當時描述。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "要在自己的電腦上搜尋、整理或匯出自己的微信聊天、朋友圈與收藏。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "repo main 查核時為 796106dc（最後推送 2026-12-07）"
+      },
+      {
+        "label": "觸發方式",
+        "value": "自然語言要求查詢或匯出微信資料；操作經 scripts/vault_cli.py"
+      },
+      {
+        "label": "授權",
+        "value": "Personal Learning and Non-Commercial Use License（非 OSI 授權）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "要在自己的電腦上搜尋、整理或匯出自己的微信聊天、朋友圈與收藏。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "不用於他人資料或未授權使用；README 明確限定個人使用。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "本人的微信資料",
+        "detail": "只處理自己的帳號資料；Mac 預設微信1，微信2須明確指定"
+      },
+      {
+        "title": "依賴",
+        "detail": "Mac：Python 3.9+、pycryptodome、zstandard；Windows：CPython 3.12 AMD64 與固定依賴"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "選來源",
+        "detail": "Mac vault、Windows 本機採集或離線快照三選一",
+        "result": "確定資料來源"
+      },
+      {
+        "number": "02",
+        "title": "刷新資料",
+        "detail": "依賴最新時先增量更新私有 vault",
+        "result": "最新的本機明文庫"
+      },
+      {
+        "number": "03",
+        "title": "查詢匯出",
+        "detail": "用 vault_cli 查詢、搜尋、統計、匯出或產生摘要素材",
+        "result": "結果或報告檔"
+      }
+    ],
+    "howToUse": {
+      "trigger": "自然語言要求查詢或匯出微信資料；操作經 scripts/vault_cli.py",
+      "meaning": "依 description 觸發，指令由 SKILL.md 規定。",
+      "usageNote": "安裝與密鑰擷取屬高敏感操作，收藏不自動執行；使用前須審閱 README 與 LICENSE。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "聊天、朋友圈、收藏的查詢結果與匯出檔"
+      },
+      {
+        "name": "私有資料庫",
+        "description": "本機私有的解密資料庫與增量狀態，不應放入專案或雲端資料夾"
+      }
+    ],
+    "composition": {
+      "problem": "微信資料只存在本機加密資料庫，使用者無法用一般方式搜尋、整理或做摘要。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "使用者本人授權的本機微信資料（macOS 容器，或 Windows 本機採集／離線明文快照）；查詢條件：聯絡人、群名、時間範圍、訊息類型",
+          "output": "會話、未讀、歷史訊息、搜尋結果、統計、Markdown／TXT 匯出；朋友圈與收藏正文、待回覆檢查、轉帳彙整、群聊摘要素材包、圖片定位與 OCR",
+          "gate": "只讀本人資料；輸出預設隱藏帳號標識，不外傳密鑰與明文庫"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "隱私與授權",
+        "action": "會解密本機聊天資料庫並讀取密鑰，只能處理自己的資料，且須先審閱"
+      },
+      {
+        "title": "控制 2",
+        "risk": "平台與版本",
+        "action": "Windows 路線標示為實驗性，且驗證環境有限；推薦者「Mac／Windows 均可」只在 README 現況部分成立"
+      },
+      {
+        "title": "控制 3",
+        "risk": "授權限制",
+        "action": "授權為個人學習與非商業使用"
+      }
+    ],
+    "acceptance": [
+      "僅處理使用者本人授權的資料",
+      "輸出不含密鑰、wxid 或未要求的原始聊天內容"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/mcncarl/yichen-skills",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "repo main 查核時為 796106dc（最後推送 2026-12-07）",
+      "execution": "NOT_EXECUTED",
+      "notes": "README 與 SKILL.md 前段閱讀；加解密與擷取程式碼、安全性未審查。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "以 id、title、url 與關鍵詞 wechat／mcncarl 搜尋六類目錄，僅 baoyu-skill 資源提及微信但為不同項目，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是本機資料處理的自動化，次要涉及隱私安全，歸入 automation。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "applied",
+      "reason": "已閱讀 SKILL.md 的隱私邊界、來源選擇、新鮮度閘門與查詢入口段落；程式碼與 references 未讀。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 reusable-agent-skills、context-governance 等既有 Concept 名稱，尚未逐篇讀內容，不建立正式引用。"
+    },
+    "riskNotes": "會解密並讀取聊天資料庫、Windows 路線讀取運行中程序記憶體以取得密鑰；授權為非商業；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀官方文件；Runtime／Security／License／Integration NOT TESTED。"
+    }
+  }
+}

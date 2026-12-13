@@ -1,0 +1,207 @@
+{
+  "schemaVersion": 2,
+  "id": "agentcrew-academy-neat-freak",
+  "entityType": "skill",
+  "title": "agentcrew-academy neat-freak（現已併入 /checkpoint full）",
+  "purpose": "檢查專案檔案之間的事實是否同步，避免 Agent 之後讀到互相矛盾的上下文；官方已將它併入 checkpoint 的 full 模式。",
+  "problem": "專案進度、合約、款項等事實分散在多個檔案，更新一處忘了另一處，之後的 Agent 會吃到衝突的資訊。",
+  "inputs": [
+    "本次 session 變動的檔案與事實清單",
+    "（full 模式）每日紀錄、主檔、專案文件、記憶等需要對帳的檔案"
+  ],
+  "outputs": [
+    "對帳後修正的檔案，依來源以腳本先計數、再改檔",
+    "簡短結案報告；checkpoint 另含 commit、push 與遠端核對"
+  ],
+  "execution": "官方 README（2026-10-25 更新）指出 neat-freak 已併入 checkpoint；原 /neat-freak 的用法改為 /checkpoint full，事實對帳引擎在 references/sync-protocol.md；checkpoint 由乾淨的子 Agent 執行並由主對話複核，full 模式後接 commit＋push。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "長期維護專案紀錄，結束 session 前要確認各檔事實一致。",
+    "不適合沒有每日紀錄、也不把筆記放進 git 的人；官方也說明此類人可略過。"
+  ],
+  "constraints": [
+    "寫入與推送｜checkpoint 會編輯檔案並 commit／push，須先確認範圍與遠端",
+    "來源演進｜獨立的 /neat-freak 已不存在，更新 agentcrew-closure 外掛後會消失"
+  ],
+  "source": {
+    "url": "https://github.com/agentcrew-academy/harness-starter-kit",
+    "type": "Official repository README 與 checkpoint SKILL.md",
+    "versionEvidence": "README 2026-10-25 註明 neat-freak 併入 checkpoint；repo main 查核時為 40563a1b；plugin 名稱 agentcrew-closure",
+    "reviewScope": "2026-12-14 以 GitHub API 閱讀 README 與 skills/checkpoint/SKILL.md 前段；neat-freak 原獨立 SKILL.md 已不在目前樹內；未安裝、未執行",
+    "license": "MIT",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/neat-freak.md"
+    }
+  },
+  "license": "MIT（repo 授權）",
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "檢查專案檔案之間的事實是否同步，避免 Agent 之後讀到互相矛盾的上下文；官方已將它併入 checkpoint 的 full 模式。",
+    "introNote": "貼文的「五套 workflow skills」是舊狀態；目前 repo 為精簡核心組，neat-freak 的對帳功能存在於 checkpoint full。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "長期維護專案紀錄，結束 session 前要確認各檔事實一致。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "README 2026-10-25 註明 neat-freak 併入 checkpoint；repo main 查核時為 40563a1b；plugin 名稱 agentcrew-closure"
+      },
+      {
+        "label": "觸發方式",
+        "value": "/checkpoint full（原 /neat-freak）"
+      },
+      {
+        "label": "授權",
+        "value": "MIT（repo 授權）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "長期維護專案紀錄，結束 session 前要確認各檔事實一致。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "不適合沒有每日紀錄、也不把筆記放進 git 的人；官方也說明此類人可略過。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "專案筆記與日誌",
+        "detail": "假設有每日紀錄且筆記或專案放在 git"
+      },
+      {
+        "title": "範圍確認",
+        "detail": "先決定哪些檔案屬於本次 session，避免提交他人變更"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "盤點",
+        "detail": "主對話一次建立結案清單：變動檔案、事實清單、待辦",
+        "result": "manifest"
+      },
+      {
+        "number": "02",
+        "title": "對帳",
+        "detail": "子 Agent 先用腳本計數現況，再依計數改檔",
+        "result": "同步後的檔案"
+      },
+      {
+        "number": "03",
+        "title": "提交核對",
+        "detail": "選擇性 commit、push 並核對遠端",
+        "result": "結案報告"
+      }
+    ],
+    "howToUse": {
+      "trigger": "/checkpoint full（原 /neat-freak）",
+      "meaning": "使用者呼叫；或要求完整對帳、知識同步、記憶清理時。",
+      "usageNote": "安裝：官方 README 以 /plugin install agentcrew-closure@agentcrew-harness 提供；本收藏不自動安裝或執行。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "事實一致的專案檔案與結案報告"
+      }
+    ],
+    "composition": {
+      "problem": "專案進度、合約、款項等事實分散在多個檔案，更新一處忘了另一處，之後的 Agent 會吃到衝突的資訊。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "本次 session 變動的檔案與事實清單；（full 模式）每日紀錄、主檔、專案文件、記憶等需要對帳的檔案",
+          "output": "對帳後修正的檔案，依來源以腳本先計數、再改檔；簡短結案報告；checkpoint 另含 commit、push 與遠端核對",
+          "gate": "對帳依腳本計數而非記憶；commit 範圍限於本次 session 的檔案"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "寫入與推送",
+        "action": "checkpoint 會編輯檔案並 commit／push，須先確認範圍與遠端"
+      },
+      {
+        "title": "控制 2",
+        "risk": "來源演進",
+        "action": "獨立的 /neat-freak 已不存在，更新 agentcrew-closure 外掛後會消失"
+      }
+    ],
+    "acceptance": [
+      "事實衝突已逐項修正或列為警告",
+      "未提交他人未完成的修改"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/agentcrew-academy/harness-starter-kit",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "README 2026-10-25 註明 neat-freak 併入 checkpoint；repo main 查核時為 40563a1b；plugin 名稱 agentcrew-closure",
+      "execution": "NOT_EXECUTED",
+      "notes": "官方 README 與 checkpoint SKILL.md 前段閱讀；原獨立 neat-freak 技能檔未能取得。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "以 id、title、url 與關鍵詞 neat-freak 搜尋六類目錄，僅 kkkkhazix-khazix-skills 內提及同名項目（另一作者，未確認為同一個），不合併；以 repo 官方來源另立紀錄。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是 Agent 工作流的收尾與對帳，歸入 ai-agent。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "deferred",
+      "reason": "原獨立 neat-freak SKILL.md 已併入 checkpoint 且只讀到前段，sync-protocol.md 未讀。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 reusable-agent-skills、context-governance 等既有 Concept 名稱，尚未逐篇讀內容，不建立正式引用。"
+    },
+    "riskNotes": "會寫檔、commit 與 push；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀官方 README 與 SKILL.md 前段；Runtime／Security／Integration NOT TESTED。"
+    }
+  }
+}

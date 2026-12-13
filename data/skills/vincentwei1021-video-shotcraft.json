@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 2,
+  "id": "vincentwei1021-video-shotcraft",
+  "entityType": "skill",
+  "title": "video-shotcraft：用 Remotion 製作產品宣傳影片的 Skill",
+  "purpose": "給 Claude Code 或 Codex 的影片製作 Skill：擷取你的真實頁面，從鏡頭配方卡庫挑鏡頭、分鏡、以 Remotion 寫成動畫，加上節拍與音效後輸出可再編輯的 MP4。",
+  "problem": "做產品宣傳片需要分鏡、動畫、聲音與驗收；單靠影片生成模型難以編輯與保持品牌一致。",
+  "inputs": [
+    "產品專案路徑、網址、錄屏或頁面截圖",
+    "選用：指定的鏡頭卡名稱（如 Gallery 上的 deck-deal-flyin）、使用 Ink Press 模板的要求"
+  ],
+  "outputs": [
+    "1920×1080、30 fps、h264 的 MP4",
+    "完整 Remotion 專案原始碼、Motion Workbench 編輯器，可選剪映（JianYing）草稿"
+  ],
+  "execution": "SKILL.md 依任務先分範圍：只處理既有影片的音效，或製作完整宣傳片；完整片有三種互斥模式（直接用 Ink Press 模板、自主自由創作、共同創作），未選時先做只讀的產品檢查並請使用者選擇；README 稱含 124 張配方卡、150 個鏡頭。",
+  "resourceRefs": [],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "content",
+    "secondaryDomains": [
+      "design"
+    ],
+    "purposeFacets": [],
+    "evidenceFields": [
+      "purpose"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "whenToUse": [
+    "要為網站或桌面產品做電影感宣傳片，並希望成片可繼續編輯。",
+    "不是影片生成模型；不適合不想處理 Node、ffmpeg 等環境的情境。"
+  ],
+  "constraints": [
+    "環境與授權｜需 Node.js、ffmpeg；Remotion 有自己的授權，公司可能需付費",
+    "音訊授權｜音效來自 Freesound，需遵守各檔授權並保留 CC BY 署名",
+    "發布｜內建模板截圖為示範素材，公開前要換成自家截圖並檢查敏感資料；社群發布須經使用者確認"
+  ],
+  "source": {
+    "url": "https://github.com/Vincentwei1021/video-shotcraft",
+    "type": "Official repository",
+    "versionEvidence": "repo main 查核時為 a05b9b1b（最後推送 2026-12-13）；README 稱 124 張卡／150 個鏡頭，貼文的 2K stars 為當時快照，查核時 repo 星數已更高",
+    "reviewScope": "2026-12-14 以 GitHub API 閱讀 README 與 SKILL.md 前段；references 與程式碼未讀；未安裝、未執行",
+    "license": "Apache-2.0（程式與文件）；音訊與 Remotion 另有授權",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Design/video-shotcraft.md"
+    }
+  },
+  "license": "Apache-2.0（程式與文件）；音訊、Remotion 各自授權",
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "給 Claude Code 或 Codex 的影片製作 Skill：擷取你的真實頁面，從鏡頭配方卡庫挑鏡頭、分鏡、以 Remotion 寫成動畫，加上節拍與音效後輸出可再編輯的 MP4。",
+    "introNote": "貼文數據（約 2K stars、「2 個 skills」）為當時快照；README 現況數字已更新，以官方為準。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "要為網站或桌面產品做電影感宣傳片，並希望成片可繼續編輯。"
+      },
+      {
+        "label": "來源與版本",
+        "value": "repo main 查核時為 a05b9b1b（最後推送 2026-12-13）；README 稱 124 張卡／150 個鏡頭，貼文的 2K stars 為當時快照，查核時 repo 星數已更高"
+      },
+      {
+        "label": "觸發方式",
+        "value": "自然語言，例如「Use video-shotcraft to make a promo for my product」；不需指令"
+      },
+      {
+        "label": "授權",
+        "value": "Apache-2.0（程式與文件）；音訊、Remotion 各自授權"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "要為網站或桌面產品做電影感宣傳片，並希望成片可繼續編輯。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "不是影片生成模型；不適合不想處理 Node、ffmpeg 等環境的情境。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "產品素材",
+        "detail": "專案、網址或截圖；先做只讀檢查"
+      },
+      {
+        "title": "環境",
+        "detail": "Node.js、ffmpeg；BGM 分析需 uv；頁面擷取需 puppeteer"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "產品檢查",
+        "detail": "只讀了解定位與視覺，不修改專案",
+        "result": "創作模式建議"
+      },
+      {
+        "number": "02",
+        "title": "選模式",
+        "detail": "模板／自主／共同創作，由使用者決定",
+        "result": "確定的流程"
+      },
+      {
+        "number": "03",
+        "title": "製作",
+        "detail": "擷取頁面、分鏡、Remotion 動畫、節拍與音效",
+        "result": "成片與原始碼"
+      },
+      {
+        "number": "04",
+        "title": "驗收",
+        "detail": "逐格檢查並交付 MP4 與編輯器",
+        "result": "最終影片"
+      }
+    ],
+    "howToUse": {
+      "trigger": "自然語言，例如「Use video-shotcraft to make a promo for my product」；不需指令",
+      "meaning": "依 description 觸發，並先問使用者選哪種創作模式。",
+      "usageNote": "安裝（對話貼連結、npx skills add 或手動 clone 連結）為第三方操作，收藏不自動執行。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "MP4 與 Remotion 原始碼"
+      },
+      {
+        "name": "選用成果",
+        "description": "剪映草稿；使用者要求時可發佈到社群平台"
+      }
+    ],
+    "composition": {
+      "problem": "做產品宣傳片需要分鏡、動畫、聲音與驗收；單靠影片生成模型難以編輯與保持品牌一致。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "產品專案路徑、網址、錄屏或頁面截圖；選用：指定的鏡頭卡名稱（如 Gallery 上的 deck-deal-flyin）、使用 Ink Press 模板的要求",
+          "output": "1920×1080、30 fps、h264 的 MP4；完整 Remotion 專案原始碼、Motion Workbench 編輯器，可選剪映（JianYing）草稿",
+          "gate": "未選創作模式前不開始製作；音效授權有記錄"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "環境與授權",
+        "action": "需 Node.js、ffmpeg；Remotion 有自己的授權，公司可能需付費"
+      },
+      {
+        "title": "控制 2",
+        "risk": "音訊授權",
+        "action": "音效來自 Freesound，需遵守各檔授權並保留 CC BY 署名"
+      },
+      {
+        "title": "控制 3",
+        "risk": "發布",
+        "action": "內建模板截圖為示範素材，公開前要換成自家截圖並檢查敏感資料；社群發布須經使用者確認"
+      }
+    ],
+    "acceptance": [
+      "成片可編輯且含正確音訊署名",
+      "發布前已確認標題、平台與敏感資料"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/Vincentwei1021/video-shotcraft",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "repo main 查核時為 a05b9b1b（最後推送 2026-12-13）；README 稱 124 張卡／150 個鏡頭，貼文的 2K stars 為當時快照，查核時 repo 星數已更高",
+      "execution": "NOT_EXECUTED",
+      "notes": "README 與 SKILL.md 前段閱讀；references、腳本與程式碼未讀。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "以 id、title、url 與關鍵詞 video-shotcraft／remotion 搜尋六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是產出影片內容，歸入 content，次要為 design。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "deferred",
+      "reason": "只讀 README 與 SKILL.md 前段，六階段 pipeline 與 references 尚未閱讀。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有文件層級閱讀，尚無固定版本的輸入輸出實測證據，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 content-production-pipeline、reusable-agent-skills 等既有 Concept 名稱，未逐篇讀內容，不建立正式引用。"
+    },
+    "riskNotes": "會下載 Remotion 與 Chrome、可擷取頁面、可選擇外部發佈；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀官方文件；Runtime／Security／License／Integration NOT TESTED。"
+    }
+  }
+}
