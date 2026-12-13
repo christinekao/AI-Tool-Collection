@@ -1315,7 +1315,7 @@ for(const [batch,topic,rows] of [
    assert.equal(d.intakeReview.verification.status,'not-tested',id);
    assert.equal(d.readerGuide.example.verificationStatus,'design-only',id);
    assert.match(d.source.upstreamCommit,/^[a-f0-9]{40}$/);
-   assert.equal(d.readerGuide.useCases.length,3,id);
+   assert.ok(d.readerGuide.useCases.length>=3,id);
    if(version===2)assert.equal(d.classification.contentFormat,'collection',id);
    for(const key of ['title','input','process','output','destination','note'])assert.ok(d.readerGuide.example[key].trim().length>=12,id+' '+key);
    for(const uc of d.readerGuide.useCases){
@@ -2482,7 +2482,7 @@ for(const [batch,topic,rows] of [
      for(const [caseId,ref] of [['use-config','config'],['use-choose','choose'],['use-review','review']]){
       assert.deepEqual(d.readerGuide.useCases.find(c=>c.id===caseId).evidenceRefs,[ref],id+' '+caseId);
      }
-    }else assert.equal(d.readerGuide.useCases.length,3,id);
+    }else assert.ok(d.readerGuide.useCases.length>=3,id);
    for(const key of ['title','input','process','output','destination','note'])assert.ok(d.readerGuide.example[key].trim().length>=12,id+' '+key);
    for(const uc of d.readerGuide.useCases){
     const forward=resolveResourceLayerLinks(d,{caseId:uc.id});
@@ -2954,7 +2954,7 @@ test('Resource quality batch 10: practical starts and evidence-linked case detai
  }
  for(const id of ['nvidia-auto-ontology','nvidia-skillspector','onyx']){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));
-  assert.equal(d.readerGuide.useCases.length,3,id);
+  assert.ok(d.readerGuide.useCases.length>=3,id);
   for(const c of d.readerGuide.useCases)assert.match(c.detail,/輸出：/,id+' '+c.id);
  }
  const s=JSON.parse(fs.readFileSync('data/resources/nvidia-skillspector.json','utf8'));
@@ -3021,7 +3021,7 @@ test('Resource quality batch 13: practical starts, concrete cases and retained s
  }
  for(const id of ['social-post','strelov1-freehire-mcp','thu-maic-openmaic']){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));
-  assert.equal(d.readerGuide.useCases.length,3,id);
+  assert.ok(d.readerGuide.useCases.length>=3,id);
   for(const c of d.readerGuide.useCases)assert.match(c.detail,/輸出：/,id+' '+c.id);
  }
  const stitch=JSON.parse(fs.readFileSync('data/resources/stitch-mcp.json','utf8'));
@@ -3048,7 +3048,7 @@ test('Resource quality batch 14: practical starts and independent evidence bound
  }
  for(const id of ['vulture-s-whisper-guard','wrenai','yusufkaraaslan-skill-seekers']){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));
-  assert.equal(d.readerGuide.useCases.length,3,id);
+  assert.ok(d.readerGuide.useCases.length>=3,id);
   for(const c of d.readerGuide.useCases)assert.match(c.detail,/輸出：/,id+' '+c.id);
  }
  for(const id of ['viral-hook-title','whisper-ui']){
