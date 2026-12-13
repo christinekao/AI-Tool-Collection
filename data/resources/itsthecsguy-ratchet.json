@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "id": "itsthecsguy-ratchet",
+  "entityType": "resource",
+  "title": "Ratchet：把 CLAUDE.md／AGENTS.md 的規則變成可攔截的 hook 檢查",
+  "canonicalName": "itsthecsguy/ratchet",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/itsthecsguy/ratchet",
+  "repo": "itsthecsguy/ratchet",
+  "license": "MIT",
+  "purpose": "Rust 命令列工具：檢查 CLAUDE.md、AGENTS.md、SKILL.md 的問題，並把可確定的規則變成在 Agent 執行工具呼叫前攔截的 hook，不需模型判斷。",
+  "recommendation": "文字規則常被 Agent 忘記時，用它把「只用 pnpm」之類規則變成強制或詢問；它只能攔截可解析的命令，不是完整沙箱。",
+  "features": [
+    "ratchet lint 檢查技能與規則檔：frontmatter、壞連結、過時路徑、互相矛盾的規則等，可自動修正部分問題。",
+    "ratchet try 以乾跑方式測試某個命令或寫檔會被允許或攔截，不實際執行。",
+    "ratchet setup 一鍵稽核歷史、安裝規則並接上各 harness 的 hook。",
+    "四種強制等級：shadow（只記錄）、warn、ask（原生確認）、enforce（攔截並建議修正指令）；含糊的「prefer」類規則最多到 warn。",
+    "支援 Claude Code、Codex CLI、Cursor、Gemini CLI、Copilot CLI、OpenCode、Windsurf 等 harness，亦可接 git pre-commit 與 CI；MIT 授權，最新 release v0.3.0。"
+  ],
+  "requirements": [
+    "用 Homebrew、cargo 或 shell／PowerShell 安裝腳本取得；從原始碼建置需 Rust 1.85 以上。"
+  ],
+  "limitations": [
+    "README 自述對 python -c、shell 萬用字元、遞迴搜尋等不透明寫法的讀寫檢查不會追蹤，嚴格處理需另外開啟。",
+    "部分 harness（如 OpenCode、Windsurf）只有部分原生攔截，其餘規則靠 ratchet check 與 CI。",
+    "素材截圖的 5.1 MB 與 35k 檔案 lint 時間來自貼文，README 另寫約 4 MB，數字不一致，未驗證。",
+    "素材截圖未顯示 repo 網址，本筆以截圖中的指令輸出與 aiposthub 文章標題對照 GitHub 上的 itsthecsguy/ratchet 判定同一專案；未取得該文章全文。",
+    "未安裝或執行；程式碼未讀。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "url"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/itsthecsguy/ratchet",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "screenshot:3ad85227378a707c"
+    },
+    "readmeUrl": "https://github.com/itsthecsguy/ratchet/blob/main/README.md",
+    "licenseUrl": "https://github.com/itsthecsguy/ratchet/blob/main/LICENSE",
+    "upstreamCommit": "36c930593500e9945fc928a480223bae927331d5",
+    "latestRelease": "v0.3.0"
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "rules-to-hooks",
+        "title": "把文字規則變成強制檢查",
+        "detail": "用 try 乾跑確認規則會攔截哪些命令，再決定強制等級。",
+        "evidenceRefs": [
+          "ratchet-readme"
+        ]
+      },
+      {
+        "id": "lint-agent-docs",
+        "title": "檢查規則文件本身的品質",
+        "detail": "用 lint 找出壞連結、過時路徑與矛盾規則。",
+        "evidenceRefs": [
+          "ratchet-readme"
+        ]
+      }
+    ],
+    "start": [
+      "先用 shadow 或 warn 等級觀察，再逐步改成 ask 或 enforce。",
+      "不要把它當成完整安全邊界。"
+    ],
+    "limits": [
+      "未安裝或執行；程式碼未讀。",
+      "repo 身分由功能比對推定。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "ratchet-readme",
+      "detail": "網頁擷取的 README 說明指令、強制等級、支援 harness 與限制。",
+      "locator": "README 主要段落（lint、try、setup、Enforcement levels、Limitations）",
+      "evidenceFields": [
+        "features",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "以網頁擷取摘要核對，未直接讀 README 原文；功能為上游自述。",
+      "evidenceStatus": "partial",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "url"
+      ],
+      "reason": "以 id、repo、url、Ratchet、itsthecsguy 搜尋六類目錄，無相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主題是把 Agent 規則文件轉成可強制執行的 hook，歸 ai-agent；來源為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README、授權與 GitHub 中繼資料，未讀程式碼，無法建立 Repo 深度拆解。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱公開文件或素材，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 deterministic-execution-boundary、quality-gates-verification、security-as-workflow-gate 相近，尚未逐項比對，不建立正式引用。"
+    },
+    "riskNotes": "hook 會攔截或放行 Agent 的命令與寫檔，規則寫錯可能誤擋或漏擋；setup 會改 harness 設定；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只閱讀 GitHub API、README（經網頁擷取）與搜尋結果，未安裝或執行。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 agentEvidence 的來源證據。",
+      "gap": "只讀 README，程式碼未讀。",
+      "nextAction": "固定 commit，讀入口程式與設定處理後補 Repo 深度拆解。"
+    }
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-code-doctor-checkup",
+  "entityType": "resource",
+  "title": "Claude Code /doctor（別名 /checkup）：設定健檢",
+  "canonicalName": "Claude Code /doctor",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://code.claude.com/docs/en/commands",
+  "purpose": "在 Claude Code 內執行 /doctor（別名 /checkup），檢查安裝、設定、擴充與 CLAUDE.md 的問題，先回報再於你確認後才修改。",
+  "recommendation": "設定檔、skills、MCP、hooks 越積越多時，用它一次盤點並精簡；它是官方內建 skill，變更前會先問你。社群貼文列的七項細節要以官方文件為準。",
+  "features": [
+    "官方指令表標示 /doctor 為內建 skill，別名 /checkup；Claude 先報告發現，確認後才套用修改。",
+    "涵蓋安裝健康（重複安裝、PATH、設定檔無法解析、是否有新版）、擴充（相對 context 成本偏低的 skills／MCP／plugins、過慢的 hooks）、CLAUDE.md（與已提交檔重複、可由程式碼推得的內容、可移到 skills 或巢狀 CLAUDE.md 的常駐指引）。",
+    "權限面可提議把 auto mode 設為預設，並預先核准一再被拒絕的唯讀指令。",
+    "訂閱方案（Pro、Max、Ultra、Team、Enterprise）會依過去 7 天用量建議降低用量的變更，需 v2.1.305 以上。",
+    "/doctor prompt-audit 改為稽核指令文件（CLAUDE.md、skills 等）有無過時或衝突的指引，需 v2.1.283 以上。",
+    "終端機的 claude doctor 只做唯讀安裝診斷，不開啟 session。"
+  ],
+  "requirements": [
+    "Claude Code；部分子功能有最低版本（prompt-audit v2.1.283、用量建議 v2.1.305）。"
+  ],
+  "limitations": [
+    "官方頁面未讀完（skills 頁尾約 11,500 字元未讀），未涵蓋可能的額外限制。",
+    "可用環境變數 DISABLE_DOCTOR_COMMAND 或 skillOverrides 隱藏。",
+    "社群貼文的七項清單與官方描述不完全相同（例如拆分 CLAUDE.md、關閉 hooks），本筆只保存官方文件可核對的部分。",
+    "未實際執行。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "documentation",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "url"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://code.claude.com/docs/en/commands",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Claude Code checkup：doctor 的 setup checkup alias.md"
+    },
+    "documentation": [
+      "https://code.claude.com/docs/en/commands",
+      "https://code.claude.com/docs/en/skills"
+    ]
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "setup-checkup",
+        "title": "定期盤點 Claude Code 設定",
+        "detail": "跑 /doctor，看它列出的重複安裝、未用擴充、過慢 hooks 與可瘦身的 CLAUDE.md，逐項確認後才套用。",
+        "evidenceRefs": [
+          "doctor-official-scope"
+        ]
+      },
+      {
+        "id": "instruction-audit",
+        "title": "稽核指令文件是否過時或衝突",
+        "detail": "用 /doctor prompt-audit 檢查 CLAUDE.md、skills 等指引。",
+        "evidenceRefs": [
+          "doctor-official-scope"
+        ]
+      }
+    ],
+    "start": [
+      "先在乾淨的工作樹執行，逐項閱讀建議再確認，不要一次全部接受。",
+      "社群上的功能清單當作線索，實際行為以官方文件與你看到的輸出為準。"
+    ],
+    "limits": [
+      "尚未實際執行此指令，輸出與建議內容未驗證。",
+      "官方頁面尾端未讀；社群描述與官方不完全一致。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "doctor-official-scope",
+      "detail": "官方指令表說明 /doctor 為內建 skill、別名 /checkup；skills 文件「Check your setup with /doctor」段說明涵蓋範圍、確認機制、prompt-audit 與版本需求。",
+      "locator": "commands 頁指令表 /doctor 列；skills 頁「Check your setup with /doctor」段",
+      "evidenceFields": [
+        "features",
+        "source.documentation"
+      ],
+      "limitations": "skills 頁尾約 11,500 字元未讀；changelog 頁未找到條目。",
+      "evidenceStatus": "partial",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "url",
+      "source.url",
+      "source.documentation"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "url"
+      ],
+      "reason": "以 id、url、/checkup、/doctor、checkup 搜尋六類目錄，僅有無關資源內文提到 doctor 字樣，沒有相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主題是 Claude Code 的設定健檢指令，歸 ai-agent；來源為官方文件。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "來源為文件、文章或單篇素材，使用一般 Resource 版型。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱公開文件或素材，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 context-governance（控制常駐 context 成本）、agent-runtime-harness 相近，尚未逐項比對內容，不建立正式引用。"
+    },
+    "riskNotes": "指令會建議刪除或改寫設定、CLAUDE.md、hooks 與權限；官方說明變更前會確認，但仍應審視每項建議，尤其預先核准指令與預設 auto mode。未實際執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只閱讀官方指令表與 skills 文件段落，未執行。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 agentEvidence 的來源證據。",
+      "gap": "changelog 條目未找到、skills 頁尾約 11,500 字元未讀。",
+      "nextAction": "改讀完整 skills 頁與 changelog 搜尋 checkup 後補入限制與版本需求。"
+    },
+    "sourceGap": "素材指向 changelog，該頁全文過長（約 160 萬字元）只讀到前段，未能在其中找到 /checkup 條目；改以官方指令表與 skills 文件核對別名與涵蓋範圍，skills 頁尾約 11,500 字元未讀。"
+  }
+}
