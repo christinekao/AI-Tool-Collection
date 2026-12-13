@@ -6,8 +6,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const dir='data/concepts';
-const ids=fs.readdirSync(dir).filter(x=>x.endsWith('.json')).sort().map(x=>x.slice(0,-5));
 const read=id=>JSON.parse(fs.readFileSync(path.join(dir,id+'.json'),'utf8'));
+// 這份回歸只固定 2026-12 之前審過的 68 筆原始 Concept；之後新增的 Concept 走 Unified Intake Gate。
+const ids=fs.readdirSync(dir).filter(x=>x.endsWith('.json')).sort().map(x=>x.slice(0,-5)).filter(id=>read(id).addedAt<'2026-12-01');
 const reviewed=ids.slice(0,68).map(read);
 const batch02=ids.slice(20,40).map(read);
 const batch03=ids.slice(40,60).map(read);

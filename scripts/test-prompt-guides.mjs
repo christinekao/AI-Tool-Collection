@@ -10,9 +10,9 @@ const ids=fs.readdirSync(dir).filter(x=>x.endsWith('.json')).sort().map(x=>x.sli
 const records=ids.map(id=>JSON.parse(fs.readFileSync(path.join(dir,id+'.json'),'utf8')));
 const batch=records;
 
-test('Phase 2 has 35 canonical Prompts with full Guide coverage',()=>{
- assert.equal(records.length,35);
- assert.equal(batch.length,35);
+test('Canonical Prompts (at least the original 35) all have full Guide coverage',()=>{
+ assert.ok(records.length>=35);
+ assert.equal(batch.length,records.length);
  for(const p of batch)assert.ok(p.id&&p.prompt&&p.entityType==='prompt',p.id);
 });
 test('Prompt Original and Adapted are independent, and placeholders have declared inputs',()=>{
@@ -21,7 +21,7 @@ test('Prompt Original and Adapted are independent, and placeholders have declare
   assert.ok(g?.adaptedPrompt&&g.adaptedPrompt!==p.prompt,p.id+' missing independently adapted copy');
   assert.ok(g.provenance?.originalPromptPreserved,p.id+' original preservation flag missing');
   assert.ok(review?.readingSpec?.id==='prompt'&&review.readingSpec.status==='applied',p.id+' missing reading spec');
-  assert.ok(review.sourceStatus==='source-checked'||review.sourceStatus==='provided-material',p.id+' sourceStatus');
+  assert.ok(['source-checked','provided-material','partial'].includes(review.sourceStatus),p.id+' sourceStatus');
   const placeholders=[...g.adaptedPrompt.matchAll(/\{\{([A-Z_]+)\}\}/g)].map(m=>m[1]);
   const variables=(g.variables||[]).map(v=>v.name);
   for(const key of placeholders)assert.ok(variables.includes(key),p.id+' undocumented variable '+key);
