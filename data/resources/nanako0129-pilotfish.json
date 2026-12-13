@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "id": "nanako0129-pilotfish",
+  "entityType": "resource",
+  "title": "Pilotfish",
+  "canonicalName": "Pilotfish",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/Nanako0129/pilotfish",
+  "repo": "Nanako0129/pilotfish",
+  "license": "MIT",
+  "purpose": "給 Claude Code 的多模型分工策略：主 session 負責規劃與判斷，較便宜的角色做探索與執行，再由新鮮脈絡驗證。",
+  "recommendation": "想降低 Claude Code 額度消耗、又要保留關鍵決策品質時可試；README 明說這是成本導向的預設，不代表單一模型贏過所有任務。",
+  "features": [
+    "角色分工：scout（haiku，唯讀探索）、executor 與 mech-executor（sonnet，實作）、plan-verifier、verifier、security-reviewer、security-executor（opus）。",
+    "以 Plugin（macOS、Linux）提供 hook 式啟用；舊版全域安裝會寫入 ~/.claude 的 settings、agents 與 CLAUDE.md。",
+    "主 session 預設用 opus 別名，委派時依任務難度傳入 effort；審查角色有最低 effort 下限。",
+    "同系列專案：remora-cc、pilotfish-grok、plugin-agy、pilotfish-codex（Codex CLI 版，他人維護）。"
+  ],
+  "limitations": [
+    "「前沿模型做判斷、便宜模型做執行」的省額度體感來自使用者經驗，README 的研究與量測另附文件，本批未驗證。",
+    "依賴 Claude Code 2.1.292 以上才能傳入 effort；舊版全域安裝會修改使用者全域設定。",
+    "模型別名與可用性隨服務商調整，需對照當時文件。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/Nanako0129/pilotfish",
+    "readmeUrl": "https://github.com/Nanako0129/pilotfish/blob/main/README.md",
+    "licenseUrl": "https://github.com/Nanako0129/pilotfish/blob/main/LICENSE",
+    "readmeBlobSha": "78df42ca103d0079eda9f929482d86d6a6d9aaae",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Pilotfish.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "cost-aware-delegation",
+        "title": "長時間編碼 session 的成本分流",
+        "detail": "把搜尋、重複修改與測試交給 haiku／sonnet 角色，主 session 只做規劃、核准與整合，降低額度焦慮；重要里程碑由新鮮脈絡的 verifier 反證結果。",
+        "evidenceRefs": [
+          "role-table"
+        ]
+      },
+      {
+        "id": "security-split",
+        "title": "安全敏感變更拆成證據與實作兩步",
+        "detail": "先用唯讀 security-reviewer 蒐集證據並經核准，再由 security-executor 實作，最後 verifier 檢查。",
+        "evidenceRefs": [
+          "role-table"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README 的角色表與 PLUGIN-INSTALL 文件，確認 Claude Code 版本。",
+      "在測試專案以 Plugin 方式啟用，觀察委派與驗證行為，再評估是否常用。"
+    ],
+    "limits": [
+      "未安裝或執行；成本節省與品質未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "role-table",
+      "detail": "README 表格列出各角色的模型、預設 effort 與職責，並以流程圖說明委派與驗證路徑。",
+      "locator": "README「How it works」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "角色檔內容、hook 行為與實際節省量未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo／url、名稱比對 data/resources 及其他五類目錄，未找到相同項目。與 miyago9267/pilotfish-codex 為不同 Repo，另行收錄。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是 Claude Code 的多模型 Agent 編排與角色路由，歸入 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未讀角色檔、hook 腳本與研究文件；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 capability-cost-routing、heterogeneous-model-review 可能相近，尚未比對內容，不建立正式引用。"
+    },
+    "riskNotes": "舊版全域安裝會修改 ~/.claude 設定；Plugin 以 hook 影響每次 session；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，角色檔、hook 與 docs/research 的量測未核對。",
+      "nextAction": "固定 commit，讀角色定義、PLUGIN-INSTALL 與 research.md，驗證節省主張。"
+    }
+  }
+}

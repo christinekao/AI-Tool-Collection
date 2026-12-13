@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 2,
+  "id": "withastro-flue",
+  "entityType": "resource",
+  "title": "Flue",
+  "canonicalName": "Flue",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/withastro/flue",
+  "repo": "withastro/flue",
+  "license": "Apache-2.0",
+  "purpose": "用 TypeScript 寫「像 Claude Code 那樣自主做事」的 Agent，並附沙盒、技能、工具與可部署到多種環境。",
+  "recommendation": "想做多通道（LINE、Slack 等事件進來）、有流程與工具的 Agent POC 時可評估；要先確認通道支援與沙盒需求，再決定是否採用。",
+  "features": [
+    "Agent 以函式組成：用 useModel、useSandbox、useSkill、useTool 組出完整 harness，提示即任務描述。",
+    "內建沙盒、持久化恢復、子 Agent、技能、MCP 伺服器連接與可觀測性（日誌、token 與成本）。",
+    "Channels 可接收來自 Slack、Teams、Discord、GitHub 等的已驗證事件。",
+    "可部署到 Node.js、Cloudflare Workers、GitHub Actions、GitLab CI/CD、Daytona、Render。"
+  ],
+  "limitations": [
+    "素材標題的「LINE 智慧客服＋預約系統」是貼文作者的 POC 設計構想，README 未列 LINE 為官方通道，是否可行需自行驗證。",
+    "框架較新，API 與通道支援可能變動；採用前需對照當時文件。",
+    "貼文主張 Agent 不應自行決定名額、價格、退款，應由工具與規則系統處理，這是設計建議不是框架保證。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/withastro/flue",
+    "readmeUrl": "https://github.com/withastro/flue/blob/main/README.md",
+    "licenseUrl": "https://github.com/withastro/flue/blob/main/LICENSE",
+    "readmeBlobSha": "adccc3f45abcaebf212ec49b1a27731dc61bc7e2",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/LINE 智慧客服 + 預約系統.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "booking-agent-poc",
+        "title": "為小型預約服務做對話式 Agent POC",
+        "detail": "以一個主 Agent 理解自然語言、詢問缺漏資訊，再呼叫查課表、預約、取消等工具；名額與價格等規則留在資料庫與預約引擎，例外轉人工。這是貼文提出的設計，不是已驗證成果。",
+        "evidenceRefs": [
+          "agent-harness",
+          "channels-deploy"
+        ]
+      },
+      {
+        "id": "evaluate-harness",
+        "title": "評估用程式碼定義 Agent harness 的做法",
+        "detail": "想比較「原始 LLM API 呼叫」與「附沙盒、技能、工具的自主 Agent 框架」時，可看 README 的範例與功能清單決定是否值得試。",
+        "evidenceRefs": [
+          "agent-harness"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README 的範例 agents/triage.ts 與 Features 文件，選一個無外部副作用的任務。",
+      "在本機以 CLI 跑最小 Agent，再決定是否接通道與部署目標。"
+    ],
+    "limits": [
+      "沙盒與部署行為只讀文件，未實際執行。",
+      "LINE 通道支援未查到官方說明。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "agent-harness",
+      "detail": "README 範例以 useModel、useSandbox、useSkill、useTool 組成 Agent，並列出 Agents、Sandboxes、Durability、Subagents、Tools、Skills、MCP、Observability 功能。",
+      "locator": "README 開頭範例與「Features」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "API 簽名與執行行為未核對固定版本。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "channels-deploy",
+      "detail": "README 列出 Channels（Slack、Teams、Discord、GitHub 等）與可部署環境清單。",
+      "locator": "README 的「Features」Channels 與「Deploy Anywhere」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "未見 LINE 通道說明；各部署目標的限制未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo／url、名稱比對 data/resources 及其他五類目錄，未找到相同項目。data/resources 內 cloudflare-cloudflare-os、microsoft-tokeneconomizer 僅在內文提到 flue 字樣，不是同一專案。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "依 README 主要用途（建構自主 Agent 的框架）歸入 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未核對固定版本 API；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 agent-runtime-harness 可能同一原理，尚未讀其內容逐項比對，不建立正式引用。"
+    },
+    "riskNotes": "框架可讓 Agent 在沙盒內執行工具與改檔；未安裝或執行第三方程式；串接真實通道與資料庫前需審查權限。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本，也未讀 runtime 套件的 API 與沙盒實作。",
+      "nextAction": "固定 commit，核對 @flue/runtime hooks、沙盒型別與通道驗證流程。"
+    }
+  }
+}

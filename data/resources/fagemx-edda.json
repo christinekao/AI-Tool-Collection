@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 2,
+  "id": "fagemx-edda",
+  "entityType": "resource",
+  "title": "Edda",
+  "canonicalName": "Edda",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/fagemx/edda",
+  "repo": "fagemx/edda",
+  "license": "MIT 或 Apache-2.0（雙授權，README 與 LICENSE-MIT／LICENSE-APACHE）",
+  "purpose": "在本機用不可竄改的帳本保存 Coding Agent 的決策與工作狀態，讓換 session、換 Agent 時不必重新討論。",
+  "recommendation": "常在 Claude 與 Codex 之間切換、又不想每次重講決策時可試；全程本機、不需嵌入向量或雲服務。",
+  "features": [
+    "第一層記憶：以 hooks 擷取決策與理由寫入 .edda/ 帳本，下一個 session 開始前自動注入。",
+    "第二層協調：多個 Agent 的 claim、task 與回執、plan、gate、verdict；`edda peers` 可看停滯的 session。",
+    "`edda review` 可請另一家模型審查已提交的分支並記錄審查 SHA、模型與成本；第三層控制仍在規劃中。",
+    "決策等事件存於雜湊串鏈的 SQLite 帳本（可驗證竄改）；即時協調狀態另存於使用者層級存放區。"
+  ],
+  "requirements": [
+    "Linux／macOS 可用安裝腳本、brew 或 cargo 安裝；`edda init` 會自動偵測 Claude Code 並安裝 hooks。"
+  ],
+  "limitations": [
+    "`edda init` 會建立 .edda/、寫入 .claude/settings.local.json 的 hooks，並在 .claude/CLAUDE.md 加入追蹤指示，屬設定變更。",
+    "官方安裝腳本為 `curl | sh` 形式，需先審閱。",
+    "雜湊串鏈只涵蓋帳本，即時協調狀態不在鏈上。",
+    "貼文的 GitHub 預覽快照（星標、issue 數）為時間快照；Repo 最後推送約在 2026-09，近期活動較少。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/fagemx/edda",
+    "readmeUrl": "https://github.com/fagemx/edda/blob/main/README.md",
+    "licenseUrl": "https://github.com/fagemx/edda/blob/main/LICENSE-MIT",
+    "readmeBlobSha": "68ffd3fa30c7827d434b700efaaf8fd2862ad0e5",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/edda.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "cross-session-decisions",
+        "title": "跨 session 保留已定案的技術決策",
+        "detail": "在 Claude Code 定下「用 SQLite」之後，隔天或換到 Codex 開新 session，會先收到先前的決策與理由，避免重新提出 Postgres 之類的老問題。",
+        "evidenceRefs": [
+          "memory-layer"
+        ]
+      },
+      {
+        "id": "multi-agent-state",
+        "title": "平行跑多個 Agent 時追蹤誰做了什麼",
+        "detail": "用 claims 與 task 回執記錄各 Agent 進度，某個 session 中途死掉時可查殘留狀態而不必重做。",
+        "evidenceRefs": [
+          "fleet-layer"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README 的 Install 與 Quick Start，確認 edda init 會修改哪些檔案。",
+      "在拋棄式專案執行 edda init，檢查產生的 .edda/ 與 hooks，再決定是否常用。"
+    ],
+    "limits": [
+      "未安裝或執行；決策擷取品質與跨 Agent 注入效果未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "memory-layer",
+      "detail": "README 說明以 hooks 擷取決策、寫入帳本並在下個 session 注入，並對比有無 edda 的差異。",
+      "locator": "README「Layer 1 — Memory that survives sessions」段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "source.readmeUrl"
+      ],
+      "limitations": "hooks 觸發時機與擷取準確度未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "fleet-layer",
+      "detail": "README 說明 claims、tasks 與回執、plans、gates、verdicts 及 peers 命令。",
+      "locator": "README「Layer 2 — Coordination that survives agents」段與 Why Edda 表格",
+      "evidenceFields": [
+        "features",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "協調協定與失效處理未核對程式碼。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo／url、名稱比對 data/resources 及其他五類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是 Coding Agent 的記憶與協調帳本，歸入 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，Rust 程式與帳本格式未讀；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 cross-agent-shared-memory、persistent-agent-memory 可能相近，尚未比對內容，不建立正式引用。"
+    },
+    "riskNotes": "會寫入 Claude Code hooks 與 CLAUDE.md，並保存 session 摘要；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，帳本結構、hooks 與雜湊鏈實作未核對。",
+      "nextAction": "固定 commit，讀 edda-ledger 與 hooks 相關 crate，並以拋棄式專案驗證初始化行為。"
+    }
+  }
+}

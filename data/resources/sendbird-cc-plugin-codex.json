@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "id": "sendbird-cc-plugin-codex",
+  "entityType": "resource",
+  "title": "cc-plugin-codex",
+  "canonicalName": "cc-plugin-codex",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/sendbird/cc-plugin-codex",
+  "repo": "sendbird/cc-plugin-codex",
+  "license": "Apache-2.0",
+  "purpose": "在 Codex 裡呼叫 Claude Code 做審查或接手任務，並追蹤背景工作；是 openai/codex-plugin-cc 的反向版本。",
+  "recommendation": "主要在 Codex 工作、又想讓 Claude 複審或處理卡關任務時可用；與 OpenAI 的外掛方向相反，不是同一個專案。",
+  "features": [
+    "八個指令：$cc:review、$cc:adversarial-review、$cc:rescue、$cc:transfer、$cc:status、$cc:result、$cc:cancel、$cc:setup。",
+    "Codex 保持主導，Claude Code 做審查與救援；背景工作在 Codex 子 Agent 中追蹤，可檢視、開啟與取消。",
+    "$cc:transfer 可把目前 Codex thread 存成可續作的 Claude Code session；另有選用的回合結束審查關卡（review gate）。"
+  ],
+  "requirements": [
+    "Node.js 18 以上、支援 plugin hooks 的 Codex，以及已登入的 claude CLI；部分功能需 Claude Code 2.1.281 以上。"
+  ],
+  "limitations": [
+    "安裝輔助會啟用 Codex hook 功能開關、信任外掛 hooks，並可能加入沙盒可寫目錄，屬系統設定變更，需自行審查。",
+    "Windows 原生被 Codex 視為實驗性，建議用 WSL。",
+    "審查資料會送到 Claude 服務。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/sendbird/cc-plugin-codex",
+    "readmeUrl": "https://github.com/sendbird/cc-plugin-codex/blob/main/README.md",
+    "licenseUrl": "https://github.com/sendbird/cc-plugin-codex/blob/main/LICENSE",
+    "readmeBlobSha": "175d44d996e6d317891013527b391860a86c558f",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/cc-plugin-codex.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "claude-reviews-codex",
+        "title": "讓 Claude 複審 Codex 剛完成的變更",
+        "detail": "在 Codex 內執行 $cc:review --background，再用 $cc:status 與 $cc:result 取回審查結果；高風險設定或遷移可改用 adversarial-review 並指定質疑重點。",
+        "evidenceRefs": [
+          "command-set"
+        ]
+      },
+      {
+        "id": "hand-off-to-claude",
+        "title": "把 Codex 對話交接給 Claude Code 續做",
+        "detail": "用 $cc:transfer 建立可續作的 Claude Code session，接著在 Claude Code 中繼續。",
+        "evidenceRefs": [
+          "command-set",
+          "setup-hooks"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README Quick Start 與 vs Upstream 段，確認 Codex 與 Claude Code 版本需求。",
+      "在測試專案安裝並執行 $cc:setup，確認會修改哪些設定後再試 $cc:review。"
+    ],
+    "limits": [
+      "未安裝或執行，指令行為與審查品質均未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "command-set",
+      "detail": "README 以表格列出八個指令的作用與旗標，並說明背景工作追蹤。",
+      "locator": "README「What Is This?」與「Commands」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "指令實際行為與輸出格式未測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "setup-hooks",
+      "detail": "README 說明 $cc:setup 會檢查 Claude Code、啟用 hooks 功能、信任外掛 hooks 並調整沙盒可寫目錄。",
+      "locator": "README「Quick Start」段",
+      "evidenceFields": [
+        "requirements",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "寫入的設定檔與復原方式未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo／url、名稱比對 data/resources 及其他五類目錄，未找到相同項目。與 openai/codex-plugin-cc 方向相反、維護者不同，分開收錄。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是讓兩個 Coding Agent 互相審查與委派，歸入 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未讀 plugin 的 hooks 與命令實作；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 heterogeneous-model-review 相近，尚未比對內容，不建立正式引用。"
+    },
+    "riskNotes": "修改 Codex hooks 與沙盒設定、把內容送到 Claude 服務；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，hooks 與審查關卡實作未核對。",
+      "nextAction": "固定 commit，讀 hooks、review gate 與 setup 對設定檔的修改。"
+    }
+  }
+}

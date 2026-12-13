@@ -1,0 +1,159 @@
+{
+  "schemaVersion": 2,
+  "id": "waishnav-devspace",
+  "entityType": "resource",
+  "title": "DevSpace",
+  "canonicalName": "DevSpace",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/Waishnav/devspace",
+  "repo": "Waishnav/devspace",
+  "license": "MIT",
+  "purpose": "讓網頁版 ChatGPT、Claude 等 MCP 主機經你自建的通道，安全地讀寫並執行你核准的本機專案資料夾，並讓 Coding Agent 彼此委派工作。",
+  "recommendation": "想在 ChatGPT 對話裡直接調度本機專案，或想從一個主 Agent 指派 Codex、Claude Code、OpenCode 等做審查與平行修改時可試；需對外開通道，先用不含機密的測試專案評估。",
+  "features": [
+    "以 MCP 連接 ChatGPT、Claude、Grok Bot、OpenClaw、Hermes 等主機到本機：在你核准的專案根目錄內讀寫編輯檔案、搜尋程式、執行測試與 Git 指令，並於回合結束顯示變更審查卡。",
+    "`devspace agents run <agent> \"<任務>\"` 讓主 Agent 把工作委派給 Codex、Claude Code、OpenCode、Pi、Cursor、Copilot、Grok Build；可用 Profile 命名角色，並用 `--worktree` 讓平行寫入各自使用 Git worktree。",
+    "沒有 DevSpace 雲端服務，全部在本機以你自己的憑證與訂閱執行；Agent 仍是調度者，DevSpace 不自帶隱藏的 Agent 迴圈。",
+    "實驗功能：動態工作流程可由調度者寫出小型可續跑腳本（agent()、parallel()、pipeline()、phase()），需設定環境變數啟用。"
+  ],
+  "requirements": [
+    "Node >=22.19 <27（安裝程式可自行下載 Node 24 LTS）；Windows 另需 Git Bash。",
+    "作為 MCP 連接器時需一條你自管的 HTTPS 通道（Cloudflare Tunnel、ngrok、Tailscale Funnel 等）指向本機 7676 埠。"
+  ],
+  "limitations": [
+    "把本機伺服器經公開通道暴露是主要風險面：連線以 Owner 密碼核准，密碼存於本機 ~/.devspace/auth.json，需自行保護並限制可開啟的根目錄。",
+    "官方安裝為 `curl ... | sh` 形式的腳本，並會寫入本機設定；執行前應先審閱腳本。",
+    "README 提醒使用方式仍受各服務商（如 OpenAI）條款約束，帳號責任在使用者。",
+    "素材原貼文只是系列貼文的第 1/4 篇，其餘內容未取得。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/Waishnav/devspace",
+    "readmeUrl": "https://github.com/Waishnav/devspace/blob/main/README.md",
+    "licenseUrl": "https://github.com/Waishnav/devspace/blob/main/LICENSE",
+    "readmeBlobSha": "5e33788fbf8b7ac58f101b615b4881914b5b3138",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/DevSpace.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "chatgpt-local-project",
+        "title": "在網頁版 ChatGPT 裡調度本機專案",
+        "detail": "啟動 DevSpace 並經自有通道加入 ChatGPT 連接器後，對話即可開啟允許的專案資料夾、修改程式、跑測試並查看差異審查卡，不必另開編輯器。",
+        "evidenceRefs": [
+          "mcp-host-bridge"
+        ]
+      },
+      {
+        "id": "delegate-subagents",
+        "title": "由主 Agent 把審查或修改委派給其他 Agent",
+        "detail": "主 Agent 以 devspace agents run 把 staged diff 交給 Codex 或 Pi 審查，或用 --worktree 讓多個 Agent 在不同工作樹平行修改，再 wait 收回結果。",
+        "evidenceRefs": [
+          "agent-delegation"
+        ]
+      }
+    ],
+    "start": [
+      "先在拋棄式測試專案安裝（先閱讀安裝腳本），執行 devspace init 只選「作為子 Agent 使用」，用 devspace agents run 試一次唯讀審查。",
+      "需要 ChatGPT 連接器時，再設定自管 HTTPS 通道、只開放單一測試根目錄並確認 Owner 密碼核准流程。"
+    ],
+    "limits": [
+      "需公開 HTTPS 通道與 Owner 密碼，安全邊界由使用者自行負責。",
+      "本批僅閱讀 README，未安裝、未連線、未驗證任何指令行為。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "mcp-host-bridge",
+      "detail": "README 說明 devspace serve 搭配通道，讓 MCP 主機以連接器開啟允許的專案資料夾，進行讀寫、搜尋、執行指令與審查卡。",
+      "locator": "README 的「Use It from ChatGPT, Claude, and Other MCP Hosts」與 Mental Model 段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "source.readmeUrl"
+      ],
+      "limitations": "通道安全、授權流程與實際可用的 MCP 工具清單未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "agent-delegation",
+      "detail": "README 說明 devspace agents run／wait、Profile 與 --worktree，把任務委派給多種 Coding Agent CLI。",
+      "locator": "README 的「Use It from Your Coding Agents」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "各 Agent CLI 的實際相容度、Profile 格式與 worktree 清理行為未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo／url、名稱比對 data/resources 及其他五類目錄，未找到相同項目。素材為 Threads 上的 DevSpace 推薦，對應官方 Waishnav/devspace。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "依 README 主要情境（讓 AI 主機與 Coding Agent 操作本機專案、彼此委派）歸入 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與委派契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已看過既有 Concept 清單：outbound-private-tool-bridge 與 cross-agent-harness-portability 可能相近，尚未讀其內容比對，故不建立正式引用。"
+    },
+    "riskNotes": "會把本機專案暴露給外部 MCP 主機，並執行 Shell 指令；未安裝或執行第三方程式；實際使用前須審查安裝腳本、通道與根目錄範圍。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本、未讀 MCP 工具定義與授權實作。",
+      "nextAction": "固定上游 commit，核對 MCP 工具註冊、Owner 密碼核准流程與 worktree 委派程式碼。"
+    }
+  }
+}

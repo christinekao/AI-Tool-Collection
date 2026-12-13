@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "id": "openai-codex-plugin-cc",
+  "entityType": "resource",
+  "title": "OpenAI Codex Plugin for Claude Code",
+  "canonicalName": "codex-plugin-cc",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/openai/codex-plugin-cc",
+  "repo": "openai/codex-plugin-cc",
+  "license": "Apache-2.0",
+  "purpose": "在 Claude Code 裡直接呼叫 Codex 做程式審查，或把任務交給 Codex 並管理背景工作。",
+  "recommendation": "習慣用 Claude Code、又想讓另一個模型複審或接手卡住的任務時很實用；注意會消耗 Codex 額度。",
+  "features": [
+    "`/codex:review` 唯讀審查目前變更或與基準分支的差異；`/codex:adversarial-review` 可帶重點文字，挑戰設計取捨。",
+    "`/codex:rescue` 透過 codex-rescue 子 Agent 把調查或修復任務交給 Codex，支援 --background、--wait、--resume、--fresh。",
+    "`/codex:transfer`、`/codex:status`、`/codex:result`、`/codex:cancel` 用於交接 session 與管理背景工作。"
+  ],
+  "requirements": [
+    "ChatGPT 訂閱（含 Free）或 OpenAI API Key，使用量計入 Codex 額度。",
+    "Node.js 18.18 以上；安裝後以 /codex:setup 檢查。"
+  ],
+  "limitations": [
+    "多檔案審查可能耗時，官方建議放背景執行。",
+    "資料會送到 Codex／OpenAI 服務，涉及私有程式碼時需先評估。",
+    "素材另提到與反向外掛 sendbird/cc-plugin-codex 搭配使用，兩者為不同專案，另行收錄。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/openai/codex-plugin-cc",
+    "readmeUrl": "https://github.com/openai/codex-plugin-cc/blob/main/README.md",
+    "licenseUrl": "https://github.com/openai/codex-plugin-cc/blob/main/LICENSE",
+    "readmeBlobSha": "937a3037b3fe6716f01b755d798255361af7287e",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/OpenAI Codex Plugin for Claude Code.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "second-model-review",
+        "title": "用 Codex 複審 Claude Code 剛寫的變更",
+        "detail": "改完功能後執行 /codex:review --background，再用 /codex:status 與 /codex:result 取回結果；需要挑戰設計時改用 adversarial-review 並指定風險焦點。",
+        "evidenceRefs": [
+          "review-commands"
+        ]
+      },
+      {
+        "id": "delegate-rescue",
+        "title": "把卡住的調查交給 Codex",
+        "detail": "以 /codex:rescue 描述失敗的測試或 bug，讓 Codex 在背景調查，之後用 --resume 續作。",
+        "evidenceRefs": [
+          "rescue-jobs"
+        ]
+      }
+    ],
+    "start": [
+      "依 README 加入 marketplace 後安裝，執行 /codex:setup 確認 Codex 已登入。",
+      "先在測試專案跑 /codex:review --background，確認狀態與結果指令可用。"
+    ],
+    "limits": [
+      "未安裝或執行；額度消耗與審查品質未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "review-commands",
+      "detail": "README 描述 review 與 adversarial-review 的用途、旗標（--base、--wait、--background）與唯讀特性。",
+      "locator": "README「Usage」的 /codex:review 與 /codex:adversarial-review 段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "審查輸出格式與實際行為未測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "rescue-jobs",
+      "detail": "README 描述 rescue 委派、背景工作、status／result／cancel 與 transfer。",
+      "locator": "README「What You Get」與「Usage」的 rescue 段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "source.readmeUrl"
+      ],
+      "limitations": "背景工作狀態儲存位置與權限模型未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo／url、名稱比對 data/resources 及其他五類目錄，未找到相同項目。data/prompts 內另有一筆提到 codex-plugin-cc 的 Prompt，屬不同實體。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是讓兩個 Coding Agent 協作審查與委派，歸入 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未讀 plugin 的命令與子 Agent 定義；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 heterogeneous-model-review 相近，尚未比對內容，不建立正式引用。"
+    },
+    "riskNotes": "會把程式碼送到 OpenAI 服務並可能由 Codex 修改檔案（rescue）；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，未讀命令與子 Agent 定義檔。",
+      "nextAction": "固定 commit，讀 plugin 的命令與 agent 檔，核對權限與背景工作儲存方式。"
+    }
+  }
+}
