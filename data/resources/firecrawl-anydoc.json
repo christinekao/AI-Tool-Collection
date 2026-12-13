@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "id": "firecrawl-anydoc",
+  "entityType": "resource",
+  "title": "anydoc：把 Word、PPT、Excel、PDF 等文件轉成乾淨 Markdown 的 Rust 函式庫",
+  "canonicalName": "anydoc",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/firecrawl/anydoc",
+  "repo": "firecrawl/anydoc",
+  "license": "MIT",
+  "purpose": "Rust 寫的文件轉 Markdown 函式庫，把 Word、PowerPoint、Excel、OpenDocument、RTF、EPUB、CSV 與 PDF 轉成一致的 GitHub 風格 Markdown，並提供 CLI、Node.js、Python 與瀏覽器（WASM）綁定及 Agent Skill。",
+  "recommendation": "想讓 LLM 或 RAG 流程讀辦公室文件、又要本機快速轉檔時可用；掃描版 PDF 需 OCR，OCR 選項會把文件送往 Firecrawl 託管服務。",
+  "features": [
+    "README：以單一輸出格式處理多種輸入，可從路徑或位元組轉換，並可取得含內嵌資產的文件模型。",
+    "提供 `npx @firecrawl/anydoc` CLI、npm／PyPI／crates.io 套件與瀏覽器 WASM 版（轉換在本機進行）。",
+    "文字型 PDF 於本機讀取，掃描頁需 `--ocr hosted`，才送往 Firecrawl Parse。",
+    "附可用 `npx skills add firecrawl/anydoc` 安裝的 Agent Skill。"
+  ],
+  "requirements": [
+    "Node.js、Python 或 Rust 其一；OCR 選項需網路與（可選）FIRECRAWL_API_KEY。"
+  ],
+  "limitations": [
+    "不做本機 OCR；掃描頁會以 NeedsOcr 失敗，除非啟用託管 OCR。",
+    "素材所稱「14 種格式」與 README 列表的計法不一定一致，以 README 為準。",
+    "本批僅讀 README 與中繼資料，未安裝或轉檔；Star 與 Fork 數為快照。"
+  ],
+  "classification": {
+    "primaryDomain": "data",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "library",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "readmeUrl": "https://github.com/firecrawl/anydoc/blob/main/README.md",
+    "licenseUrl": "https://github.com/firecrawl/anydoc/blob/main/LICENSE",
+    "homepageUrl": "https://firecrawl.github.io/anydoc/",
+    "upstreamCommit": "6feb6c2aedd69b97fa8af112ffeb187dcf79986e",
+    "url": "https://github.com/firecrawl/anydoc",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:知識與效率/AnyDoc.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "office-to-markdown-for-llm",
+        "title": "把一批辦公文件轉成 Markdown 供 LLM 或 RAG 使用",
+        "detail": "對資料夾內的 docx、pptx、xlsx 與文字型 PDF 轉出 Markdown，再切塊嵌入。",
+        "evidenceRefs": [
+          "readme-quickstart"
+        ]
+      }
+    ],
+    "start": [
+      "先用不含機密的樣本檔以 CLI 轉換，檢查表格與標題保真度。",
+      "含掃描頁時決定是否接受託管 OCR 的資料外送。"
+    ],
+    "limits": [
+      "未轉換任何檔案，輸出品質未驗證。",
+      "託管 OCR 的資料處理條款未核對。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "readme-quickstart",
+      "detail": "README 的 Quick start 與 OCR 段說明 CLI、各語言 API、Agent Skill 與託管 OCR 邊界。",
+      "locator": "README 的「Quick start」與「OCR」段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "支援格式清單、輸出保真度與 API 穩定性未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、anydoc 關鍵字比對六類目錄，未找到相同項目；素材為 firecrawl/anydoc 書籤（依 D-011 收入工程類）。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主題是文件擷取與正規化，歸 data；來源為函式庫儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權資訊，尚未固定版本逐一核對程式碼入口、相依與錯誤行為，Repo 深度拆解待補。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 data-ingestion-normalization 與 retrieval-grounded-knowledge-layer：anydoc 是把多種文件正規化為 Markdown 的工具，與前者主題相近；未讀程式碼，僅作候選比較，不建立正式引用。"
+    },
+    "riskNotes": "託管 OCR 會把文件送往第三方；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀 README 與 GitHub 中繼資料，未安裝或轉檔。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回來源證據，但深度拆解尚未完成。",
+      "gap": "尚未核對各格式解析程式碼、輸出模型與綁定層。",
+      "nextAction": "固定上游 commit，抽樣測試各格式並讀文件模型定義，補能力映射。"
+    }
+  }
+}
