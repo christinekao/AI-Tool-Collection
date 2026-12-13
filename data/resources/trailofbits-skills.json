@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 2,
+  "id": "trailofbits-skills",
+  "entityType": "resource",
+  "title": "Trail of Bits Skills Marketplace",
+  "canonicalName": "trailofbits/skills",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/trailofbits/skills",
+  "repo": "trailofbits/skills",
+  "license": "CC-BY-SA-4.0（依 GitHub 中繼資料，未逐一核對各外掛授權）",
+  "purpose": "Trail of Bits 的安全研究與審計導向 Skill／外掛市集，可在 Claude Code、Codex 安裝，涵蓋智慧合約、程式碼審計、靜態分析與供應鏈風險等。",
+  "recommendation": "要讓 Agent 做資安審計（差異審查、Semgrep 規則、CodeQL、供應鏈檢查等）時可挑用；安裝前先讀個別外掛內容，因為這些 Skill 會左右 Agent 的審查行為。",
+  "features": [
+    "以 Claude 外掛市集形式安裝（`/plugin marketplace add trailofbits/skills`），Codex 可用 `codex plugin marketplace add`，也可匯入 ChatGPT 工作區市集。",
+    "README 列出的外掛分組有智慧合約安全與程式碼審計，例如 differential-review、static-analysis（CodeQL、Semgrep、SARIF）、supply-chain-risk-auditor、fp-check、c-review、rust-review 等。",
+    "README 另連到同組織的 claude-code-config、codex-config、skills-curated 等相關 repo。"
+  ],
+  "requirements": [
+    "Claude Code 或 Codex（支援外掛市集）。"
+  ],
+  "limitations": [
+    "部分外掛需要外部工具（如 CodeQL、Semgrep、Burp Suite）才有意義；各外掛的實際效果與授權未逐一核對。",
+    "README 分類與外掛清單會變動，本筆只描述閱讀當時內容。",
+    "AI 審計結果仍需人工複核，不能當作完整安全保證。"
+  ],
+  "classification": {
+    "primaryDomain": "security",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/trailofbits/skills",
+    "readmeUrl": "https://github.com/trailofbits/skills/blob/main/README.md",
+    "readmeBlobSha": "605ca7e5230d8a22a54c8b94f82cbd80f2d73251",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Trail of Bits Skills.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "security-audit-skills",
+        "title": "為 Agent 加上資安審計技能",
+        "detail": "從目錄挑出與自己語言／風險相符的外掛，例如差異審查或供應鏈審計，在測試專案試用。",
+        "evidenceRefs": [
+          "marketplace-install",
+          "plugin-catalog"
+        ]
+      },
+      {
+        "id": "skill-design-reference",
+        "title": "參考專業團隊如何寫審計 Skill",
+        "detail": "閱讀外掛結構與 gate 設計，作為自寫 Skill 的範本。",
+        "evidenceRefs": [
+          "plugin-catalog"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README 與想用的單一外掛目錄，不要一次安裝全部。",
+      "在拋棄式專案以單一外掛試跑一次審計。"
+    ],
+    "limits": [
+      "未安裝、未執行任何外掛；僅閱讀 README。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "marketplace-install",
+      "detail": "README 說明在 Claude Code、Codex 與 ChatGPT 工作區安裝市集的方式。",
+      "locator": "README 的 Installation 段",
+      "evidenceFields": [
+        "features",
+        "limitations"
+      ],
+      "limitations": "安裝後實際行為與權限未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "plugin-catalog",
+      "detail": "README 列出多類安全審計外掛與用途描述。",
+      "locator": "README 的 Available Plugins 段",
+      "evidenceFields": [
+        "features",
+        "limitations"
+      ],
+      "limitations": "各外掛 SKILL 內容與品質未讀。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、名稱 trailofbits 比對六類目錄：僅在 data/resources/github-popular-ai-agent-skills-map.json 的清單文字中被提及，沒有獨立紀錄，故新增。素材為 Threads 推薦。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要成果是資安審計 Skill 集，歸入 security，ai-agent 為次要；格式為原始碼儲存庫（市集型）。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權／中繼資料，尚未固定版本核對程式入口、介面契約與錯誤行為。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "僅有說明文件或素材層級證據，沒有可追溯的版本化 I/O 契約，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已看過 security-as-workflow-gate；Skill 市集不與之等價，不建立正式引用。"
+    },
+    "riskNotes": "外掛會改變 Agent 審查行為並可能呼叫外部工具；僅閱讀 README，未安裝，逐一審閱後再裝。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與中繼資料；未安裝或執行任何第三方程式、未登入或連線任何服務。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定上游 commit，未讀程式碼與介面定義。",
+      "nextAction": "固定上游 commit 後核對主要入口、設定與權限邊界程式碼。"
+    }
+  }
+}

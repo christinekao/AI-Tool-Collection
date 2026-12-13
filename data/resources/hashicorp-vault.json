@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "id": "hashicorp-vault",
+  "entityType": "resource",
+  "title": "HashiCorp Vault",
+  "canonicalName": "HashiCorp Vault",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/hashicorp/vault",
+  "repo": "hashicorp/vault",
+  "license": "Business Source License（LICENSE 檔註明適用 1.15.0 以後版本；GitHub 自動偵測未判定）",
+  "purpose": "集中管理與存取密碼、API Key、憑證等機密的系統，提供統一介面、細緻存取控制與詳細稽核紀錄，也含加密即服務與特權存取管理。",
+  "recommendation": "服務與 Agent 需要動態或集中管理機密時可評估；授權是 BSL 而非傳統開源，商用前先看授權條款。",
+  "features": [
+    "README 說明安全儲存任意 key/value 機密，並以統一介面搭配存取控制與稽核紀錄。",
+    "GitHub 描述含 secrets management、encryption as a service 與 privileged access management。"
+  ],
+  "requirements": [
+    "自行部署與維運 Vault 叢集（README 指向官方文件與教學）。"
+  ],
+  "limitations": [
+    "授權為 Business Source License，限制競爭性使用，需自行核對適用範圍。",
+    "營運複雜（unseal、儲存後端、備援），本批未讀文件細節。",
+    "素材沒有原始推薦文字。"
+  ],
+  "classification": {
+    "primaryDomain": "security",
+    "secondaryDomains": [
+      "cloud"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/hashicorp/vault",
+    "readmeUrl": "https://github.com/hashicorp/vault/blob/main/README.md",
+    "readmeBlobSha": "90974651509752fbdb68b63db9d95b66fcd70eaf",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:軟體工程/HashiCorp Vault.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "central-secrets",
+        "title": "集中管理服務機密",
+        "detail": "把資料庫憑證與 API Key 放進 Vault，由服務以身分取用並留稽核。",
+        "evidenceRefs": [
+          "secret-store"
+        ]
+      },
+      {
+        "id": "license-check",
+        "title": "採用前確認授權",
+        "detail": "依 BSL 條款判斷是否可在自家產品中使用。",
+        "evidenceRefs": [
+          "license-status"
+        ]
+      }
+    ],
+    "start": [
+      "先讀官方文件與教學，在本機 dev 模式（僅供試用）理解概念。",
+      "正式採用前評估營運成本與授權。"
+    ],
+    "limits": [
+      "未安裝、未執行任何程式；僅閱讀 README 與 LICENSE 檔頭。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "secret-store",
+      "detail": "README 說明機密儲存、存取控制與稽核。",
+      "locator": "README 簡介與 key features 段",
+      "evidenceFields": [
+        "features",
+        "limitations"
+      ],
+      "limitations": "功能細節以官方文件為準，本批未讀。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "license-status",
+      "detail": "LICENSE 檔註明 Business Source License 並適用 1.15.0 以後版本。",
+      "locator": "LICENSE 檔頭的參數區段",
+      "evidenceFields": [
+        "features",
+        "limitations"
+      ],
+      "limitations": "授權參數與轉換日期未逐項讀。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、名稱 vault 比對六類目錄，未找到相同項目（既有 kepano-obsidian-vault-template 為 Obsidian 範本，不同）。素材為書籤，無推薦文字，D-011 工程類收錄。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "機密與身分管理屬安全；多用於雲端基礎設施故 cloud 為次要；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權／中繼資料，尚未固定版本核對程式入口、介面契約與錯誤行為。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "僅有說明文件或素材層級證據，沒有可追溯的版本化 I/O 契約，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已看過既有 Concept 清單，沒有明確對應的相同可重用原理，不建立正式引用。"
+    },
+    "riskNotes": "機密管理系統配置錯誤會造成外洩；僅閱讀文件，未部署。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與中繼資料；未安裝或執行任何第三方程式、未登入或連線任何服務。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定上游 commit，未讀程式碼與介面定義。",
+      "nextAction": "固定上游 commit 後核對主要入口、設定與權限邊界程式碼。"
+    }
+  }
+}

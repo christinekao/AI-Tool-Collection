@@ -42,7 +42,8 @@
     "Cloud／Plugin／CLI／SDK 不同工作模式",
     "依專案 Threat Model、信任邊界和攻擊面分析 GitHub Repository 或特定 Commit 的可能漏洞。",
     "調查與驗證疑似漏洞，並提供具證據的修補建議交由開發者審查。",
-    "可依方案透過 Daybreak Defense Factory、Codex Plugin、CLI 或 SDK 參與掃描流程。"
+    "可依方案透過 Daybreak Defense Factory、Codex Plugin、CLI 或 SDK 參與掃描流程。",
+    "官方 GitHub repo openai/codex-security 提供 `@openai/codex-security` CLI（`cs login`、`cs scan .`，可指定路徑或 `--diff` 掃描變更、`--mode deep`）、TypeScript SDK 與 GitHub Action；可驗證候選發現、產生並驗證修補、起草 SECURITY.md、匯出 SARIF／JSON／CSV 或同步到 Linear、Jira、GitHub。"
   ],
   "tags": [
     "codex-security",
@@ -62,19 +63,27 @@
       "https://learn.chatgpt.com/docs/security",
       "https://openai.com/business/plugins/codex-security/"
     ],
-    "reviewedAt": "2026-11-25",
+    "reviewedAt": "2026-12-14",
     "type": "Official product / documentation",
     "readmeUrl": "https://help.openai.com/en/articles/20001107-codex-security",
     "reviewScope": "本輪查核官方公開文件或產品目錄；未登入、安裝、生成、上傳、使用付費服務或驗證完整授權及整合。",
     "referenceUrls": [
-      "https://help.openai.com/en/articles/20001107-codex-security"
+      "https://help.openai.com/en/articles/20001107-codex-security",
+      "https://github.com/openai/codex-security/blob/main/README.md"
+    ],
+    "repoUrl": "https://github.com/openai/codex-security",
+    "readmeBlobSha": "b358e57ee7964bdcb03326e8c1101cfd47ff8b16",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:AI Coding/Codex Security.md"
+      }
     ]
   },
   "schemaVersion": 2,
   "entityType": "resource",
   "status": "active",
   "addedAt": "2026-11-05",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-14",
   "researchStatus": "official-source-verified",
   "displayStatus": "listed",
   "classification": {
@@ -97,11 +106,13 @@
   },
   "requirements": [
     "使用前確認適用的 ChatGPT 方案、研究預覽資格及已授權的 Repository／目錄存取。",
-    "開始掃描前核對保密政策、工作區授權、Token 計費與掃描邊界；修補需另跑測試及人工 Review。"
+    "開始掃描前核對保密政策、工作區授權、Token 計費與掃描邊界；修補需另跑測試及人工 Review。",
+    "使用 CLI／SDK 需 Node.js（README：22.13.0 以上的 22.x，或 24.x、26.x）與 Python 3.10 以上；CI 以 OPENAI_API_KEY 或 CODEX_API_KEY 驗證；部分網安請求需 Trusted Access for Cyber。"
   ],
   "limitations": [
     "掃描可能有誤判或漏報，結果不可取代人工安全審核、依賴掃描與滲透測試。",
-    "不同 Cloud／Plugin／CLI 模式的權限與價格不一定相同；Cloud 有啟用計費條件且不能推定免費或永久可用。"
+    "不同 Cloud／Plugin／CLI 模式的權限與價格不一定相同；Cloud 有啟用計費條件且不能推定免費或永久可用。",
+    "GitHub repo 為 Apache-2.0，但 README 表明掃描仍需 Codex Security 的存取權與登入；repo 授權不等於服務可自由使用。"
   ],
   "intakeReview": {
     "policyVersion": "1.0",
@@ -109,16 +120,18 @@
     "sourceEvidenceFields": [
       "url",
       "source.url",
-      "source.referenceUrls"
+      "source.referenceUrls",
+      "repo"
     ],
-    "sourceCheckedAt": "2026-11-25",
+    "sourceCheckedAt": "2026-12-14",
     "dedupeReview": {
       "decision": "update",
       "checkedFields": [
         "id",
-        "url"
+        "url",
+        "repo"
       ],
-      "reason": "沿用既有 Canonical ID 與官方來源，補足人類用途、設計案例及局部文件證據。"
+      "reason": "沿用既有 Canonical ID 與官方來源，補足人類用途、設計案例及局部文件證據。 2026-12-14 補：書籤「Codex Security」指向 github.com/openai/codex-security（官方 CLI／SDK repo），與本紀錄為同一產品，改為更新而非新增。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -198,6 +211,18 @@
       "limitations": "未確認使用者方案、Repo 授權、費用、插件或執行權限。",
       "evidenceStatus": "source-reviewed",
       "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "cli-sdk",
+      "detail": "官方 repo README 說明 `@openai/codex-security` CLI、TypeScript SDK 與 GitHub Action，以及掃描範圍、修補驗證、SECURITY.md 與匯出整合。",
+      "locator": "github.com/openai/codex-security README 的 Features、Quick start、TypeScript SDK 段",
+      "evidenceFields": [
+        "features",
+        "requirements"
+      ],
+      "limitations": "僅閱讀 README；未安裝、未登入、未掃描，命令與整合行為未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
     }
   ],
   "readerGuide": {
@@ -228,6 +253,15 @@
         "detail": "確認存取與費用後，將有證據的建議交給開發者驗收，而非自動套用。",
         "evidenceRefs": [
           "scan-validation",
+          "access-billing"
+        ]
+      },
+      {
+        "id": "ci-automation",
+        "title": "把安全掃描接進命令列或 CI",
+        "detail": "以 CLI 或 SDK 在本機、容器與 CI 掃描 repo 或 diff，並匯出 SARIF／JSON 給既有追蹤流程。",
+        "evidenceRefs": [
+          "cli-sdk",
           "access-billing"
         ]
       }
@@ -287,5 +321,6 @@
       "未開啟任何 Codex Security 掃描、插件、計費或權限設定。",
       "Cloud 研究預覽資格及費用依官方文件而非使用者實際帳號。"
     ]
-  }
+  },
+  "repo": "openai/codex-security"
 }
