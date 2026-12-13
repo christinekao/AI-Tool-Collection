@@ -9,7 +9,8 @@
     "辨識任務類型、目標物及產物契約，比對候選能力、風險及授權，排除不適用者。",
     "多候選依明確優先規則選主要 Skill，必要才載入輔助；歧義、未知任務或能力不足時澄清、停止或採核准 fallback。",
     "執行前核對 Host 實際可用工具、版本、相依、輸入及權限；安裝、外送與寫入另經授權及安全驗收。",
-    "記錄候選、選擇理由、規則版本、實際載入、執行結果及錯誤。"
+    "記錄候選、選擇理由、規則版本、實際載入、執行結果及錯誤。",
+    "Skill 的描述寫成『什麼時候該觸發』而不是 Skill 內容摘要，並放入觸發用詞：Host 啟動時通常只載入每個 Skill 的名稱與描述清單，Agent 靠這份清單判斷有沒有 Skill 能做眼前的事，確定要用才讀完整指令。"
   ],
   "tradeoffs": [
     "集中路由減少工具誤選與重複 Context，但規則過時會導致整批任務錯誤分流。",
@@ -29,11 +30,12 @@
     "部分支持：Claude SEO 的專業檢查文件、Marketing Skills 的任務選型指引、UI Design Codex Bundle 的需求與資料規則。均未證完整執行時路由。",
     "部分支持：Reverse Skill 2 的文件分流與 scope；本輪已保存證據僅覆蓋唯讀 case-review。Skills.sh 為人工選型及分類入口，非自動路由證據。",
     "示意：同一句履歷需求若目的是新增素材而非投遞客製，應選不同 Skill；缺少原始履歷或 JD 時依契約要求補資料。",
-    "本庫現有五條出向關聯均為部分支持，尚無 S；本輪規格不宣稱任何工具已通過完整路由回歸。"
+    "本庫現有五條出向關聯均為部分支持，尚無 S；本輪規格不宣稱任何工具已通過完整路由回歸。",
+    "作者自測（串文，未驗證）：某個 Atomic Commit Skill 載入 9 次只有 5 次真的被叫用，作者結論是觸發說明還值得再測；單一樣本，不代表一般觸發率。"
   ],
   "status": "active",
   "addedAt": "2026-09-30",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "skill-routing",
     "tool-routing",
@@ -62,11 +64,17 @@
     "正常、否定、歧義及多候選衝突任務是否依規則選擇、澄清或拒絕？",
     "路由前後是否核對 Host、版本、相依、必要資料、工具缺少及權限拒絕？",
     "是否記錄候選、理由、規則版本、實際載入及執行結果，區分路由和成果？",
-    "更新規則或技能後是否重跑回歸，比較正確選擇率、錯載、漏載、衝突、fallback 及下游結果？"
+    "更新規則或技能後是否重跑回歸，比較正確選擇率、錯載、漏載、衝突、fallback 及下游結果？",
+    "每個 Skill 的載入次數與實際被叫用次數是否有記錄，觸發說明改寫前後是否比較？"
   ],
   "source": {
     "type": "previously-collected-material",
-    "description": "本批依先前保存的 Canonical Concept 內容整理；上游作者、原始來源與商用授權尚未獨立查核。"
+    "description": "本批依先前保存的 Canonical Concept 內容整理；上游作者、原始來源與商用授權尚未獨立查核。",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "screenshot:7f1346709da0b558"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -84,7 +92,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。"
+      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。 2026-12-14：另比對 Skill 九分類串文第 5 則；與 reusable-agent-skills 比較後，只補『description 寫成何時觸發』與一則觸發率自測，Skill 封裝本身留在 reusable-agent-skills。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -104,7 +112,7 @@
       "decision": "reused",
       "reason": "僅補強原有 Concept，所有正式 Typed References 和既有 Graph 關聯均不修改。"
     },
-    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。 2026-12-14 補入內容為串文作者說法與單人自測，未驗證。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"

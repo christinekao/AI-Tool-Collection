@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "id": "llm-maintained-knowledge-wiki",
+  "entityType": "concept",
+  "title": "LLM-Maintained Knowledge Wiki（LLM 維護的累積式知識 Wiki）",
+  "coreProblem": "以 RAG 或檔案上傳問答時，模型每次提問都得從原始文件重新找出並拼湊片段，需要整合多份文件的問題沒有任何累積；人工維護的知識庫則因交叉引用、摘要更新與矛盾標註的雜務增長快於價值而被放棄。",
+  "solutionMethods": [
+    "分三層：不可變的原始來源（唯一事實來源，LLM 只讀不改）、由 LLM 全權撰寫與維護的 Wiki（摘要、實體頁、概念頁、比較與總覽的 Markdown 檔）、以及說明結構、慣例與各項操作流程的 Schema 文件（例如 CLAUDE.md 或 AGENTS.md），人與 LLM 隨使用共同修訂。",
+    "Ingest：新來源放入後，LLM 讀取、與使用者討論重點、寫摘要頁，更新索引與相關實體及概念頁（單一來源可能牽動十餘頁）並在日誌追加一筆；知識編譯一次後持續更新，而非每次查詢重新推導。",
+    "Query：LLM 先讀索引找相關頁再細讀並附引用回答；有價值的答案（比較、分析、新發現的關聯）可存回 Wiki 成為新頁，使探索也能累積。",
+    "Lint：定期請 LLM 健檢，找出頁面矛盾、被新來源取代的過期主張、無入鏈的孤頁、被提到卻無獨立頁的概念、缺漏的交叉引用與可補的資料缺口。",
+    "以兩份特殊檔導航：內容導向的 index（每頁一行摘要與連結，每次 Ingest 更新，中等規模下可不靠向量檢索）與只增不改、條目前綴一致的 log（可用簡單指令列出近期紀錄）；規模變大再加本地搜尋工具（作者提到混合 BM25／向量的 qmd，未驗證）。",
+    "整個 Wiki 就是 Markdown 檔的 Git Repo，取得版本歷史與分支；作者以 Obsidian 當閱讀介面、LLM 當維護者。"
+  ],
+  "tradeoffs": [
+    "維護成本近乎零使知識庫得以持續更新，但摘要與整合由 LLM 產生，可能引入錯誤或把矛盾抹平；來源不可變與 Lint 是主要制衡。",
+    "中等規模下索引檔即可導航，規模擴大後仍需正式搜尋；作者的『數百頁』規模說法為經驗之談，未量測。"
+  ],
+  "signals": [
+    "需長期累積並整合多份資料的個人研究、讀書筆記、團隊內部知識（會議、客戶通話、Slack）、競品分析與課程筆記。",
+    "同一類綜合性問題反覆被問，每次都要重新整合同一批文件。"
+  ],
+  "antiPatterns": [
+    "讓 LLM 修改原始來源，使 Wiki 與事實來源無法區分。",
+    "只 Ingest 不 Lint，使過期主張與矛盾累積；或把 LLM 生成的 Wiki 摘要當成不可質疑的最終事實。",
+    "把此模式當成現成產品或固定目錄規格：原文自稱為刻意抽象的想法檔，具體結構需與自己的 Agent 共同決定。"
+  ],
+  "examples": [
+    "來源說法（Karpathy 的 LLM Wiki 想法檔，2026-12-14 讀取公開 Gist 原文；未讀留言、未實作、未驗證成效）：以 Obsidian 搭配 LLM Agent，Obsidian 為 IDE、LLM 為程式設計師、Wiki 為程式庫；適用個人、研究、讀書、團隊與競品分析等情境。",
+    "收藏者說法（未驗證）：可把此概念延伸成開發鏈——AI 讀 spec 寫 design、據 design 寫 code、據 code 寫測試腳本、據測試產生 log、由 log 找 issue 並整理成 SOP，再依 SOP 除錯並回修 design，循環重複；這是收藏者的延伸應用，不在原文中。",
+    "鄰近既有紀錄（未比對其與本模式的相容性）：hermes-memory-wiki、langchain-ai-openwiki、google-code-wiki 等 Resource 是各自產品，不證明本模式。"
+  ],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "memory",
+    "markdown"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "title",
+      "coreProblem"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "definition": "由 LLM 在原始來源之上增量建立並持續維護一組互相連結的 Markdown Wiki，使綜合、交叉引用與矛盾標註在 Ingest 時一次完成並累積，而非在每次查詢時從原始文件重新推導。",
+  "applicationScenarios": [
+    "示意：研究者持續讀論文與報告，每份新來源 Ingest 時更新相關主題頁與總結論，並由 Lint 找出彼此矛盾的主張。",
+    "示意：團隊把會議逐字稿與客戶通話整理進內部 Wiki，由人審閱 LLM 的更新後才合併。"
+  ],
+  "validationQuestions": [
+    "原始來源是否保持不可變，Wiki 的每個主張能否回溯到來源頁？",
+    "Ingest 後被更新的頁面是否可審閱（Git Diff），矛盾與覆蓋是否被標註而非靜默改寫？",
+    "Lint 是否實際找出過期、矛盾與孤頁，頻率與成本是多少？",
+    "同一批綜合性問題上，Wiki 查詢與每次從原文檢索的正確率、成本及延遲是否在相同案例比較？"
+  ],
+  "source": {
+    "type": "source-checked",
+    "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+    "reviewedAt": "2026-12-14",
+    "upstream": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+    "license": "未查到（Gist 頁面未見授權聲明）",
+    "scope": "讀取 Gist 原文（核心概念、三層架構、Ingest／Query／Lint、索引與日誌、選用工具、技巧、成因）；GitHub API 當時回 5xx，未取得修訂版本號與留言串，也未實作。",
+    "providedMaterial": {
+      "inboxId": "bookmark:知識與效率/llm-wiki.md"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url",
+      "source"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "比對全庫六類目錄（含 karpathy、llm wiki、llm-wiki 關鍵詞，僅 graphify 資料集字樣與無關）。最接近的 Concept：file-first-memory-source-of-truth（檔案為唯一權威，摘要與索引為可重建的衍生視圖，不規範由誰、如何累積綜合）、retrieval-grounded-knowledge-layer（查詢時檢索並附證據，每次重新推導）、persistent-agent-memory（跨 Session 的事實與決策記憶層）、progressive-context-recall、context-governance；皆不涵蓋『LLM 在 Ingest 時把多來源編譯進可累積的互連 Wiki，並以 Query 回存與 Lint 健檢維護』的機制。不等價反例：單純的 RAG 或向量索引不會更新彼此矛盾的頁面，也不累積綜合；檔案優先記憶保存事實但不要求 LLM 主動重整與交叉引用。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只使用受控詞彙內已有的 Tag。"
+    },
+    "classificationReason": "原理適用多種 Agent 與知識庫情境，與單一產品無關，歸 ai-agent。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "依 Knowledge Layers Policy 的標準版型撰寫。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "屬抽象原理，沒有可追溯的輸入輸出契約，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "已比對 file-first-memory-source-of-truth、retrieval-grounded-knowledge-layer、persistent-agent-memory、progressive-context-recall、context-governance，皆不涵蓋累積式 LLM 維護 Wiki；不建立正式 Typed Reference，也未另建 Resource（Gist 為想法檔，非工具）。"
+    },
+    "riskNotes": "Gist 為作者自述的想法檔，成效與規模說法皆未驗證；收藏者的開發鏈延伸為其個人看法。未執行任何第三方程式碼，不含個資。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只讀取 Gist 原文，未實作、未讀留言串，未量測任何成效；GitHub API 502，未取得版本資訊。"
+    }
+  }
+}

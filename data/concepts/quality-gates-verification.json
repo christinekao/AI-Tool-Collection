@@ -11,7 +11,8 @@
     "依風險分層設定 Schema、來源支持性、功能、安全、權限、部署及真實外部效果 Gate，記錄各測試範圍與限制。",
     "具副作用操作須採 structured safe outputs、核准、回讀及回復條件；請求受理不等於業務成功。",
     "保留版本、Diff、測試、畫面與必要輸出；判定 PASS／FAIL／UNPROVEN／NOT_TESTED，失敗回修重驗，必要 Gate 缺證不得放行。",
-    "Skill 路由、創意重生、文字最小修改、圖表引用及影片連續性同樣適用；依任務設可檢查條件、重試上限及人工覆核。"
+    "Skill 路由、創意重生、文字最小修改、圖表引用及影片連續性同樣適用；依任務設可檢查條件、重試上限及人工覆核。",
+    "行動前以指令、範例與範本引導，行動後以測試、Linter、型別檢查與審查驗證，檢查失敗時交回 Agent 修正；回饋越快，同樣時間內可多跑幾輪。能用程式碼檢查的項目先用程式碼（快、便宜、可重現），需要判斷的才交給模型。Linter 或結構測試的錯誤訊息要說明哪裡錯與怎麼修（例如限制層與層之間的呼叫方向）。同一審查意見被指出兩次，就把它寫成測試或 Lint 規則；除單元測試外，讓 Agent 實際操作應用跑完整使用流程，驗證後才標為完成。"
   ],
   "tradeoffs": [
     "自動化增加一致性但無法覆蓋所有主觀品質。",
@@ -31,11 +32,12 @@
     "局部機制支持：Playwright 的操作及狀態斷言；GitHub Agentic Workflows 的編譯與 safe-output 驗證；SkillSpector 的檢查覆蓋 ledger。",
     "局部機制支持：OneTake 的畫面／音訊檢查、Whisper Guard 的規則與 benchmark 契約、Reverse Skill 2 的引用追溯與完整性檢查；未實測第三方效果。",
     "部分支持：Hermes Snyk Plugin 的掃描選型及重掃規格、Paperclip 的預算／審批治理；不等同完整交付品質。",
-    "反例：Google Flow 的預覽與版本歷史、活動看板、Claude-mem 的 Session 儲存、插件目錄，不構成獨立成果驗收。原 Whisper UI 身分未確認。"
+    "反例：Google Flow 的預覽與版本歷史、活動看板、Claude-mem 的 Session 儲存、插件目錄，不構成獨立成果驗收。原 Whisper UI 身分未確認。",
+    "作者說法（社群圖解，轉述 Anthropic 測試中瀏覽器檢查找出程式碼檢查漏掉的 Bug，以及 OpenAI 將修法寫進給 Agent 讀的 Lint 訊息；未查證原文）。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "verification",
     "acceptance",
@@ -70,7 +72,12 @@
   ],
   "source": {
     "type": "previously-collected-material",
-    "description": "依既有 Canonical 素材整理；上游原始來源與授權未獨立查核。"
+    "description": "依既有 Canonical 素材整理；上游原始來源與授權未獨立查核。",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "screenshot:54b8d70d79a61ba3"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -88,7 +95,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "比對 Evaluation & Verification 六筆的獨立責任及既有圖解，整合重述、保留證據契約與正式身分；逐項對照見第六批品質審查。"
+      "reason": "比對 Evaluation & Verification 六筆的獨立責任及既有圖解，整合重述、保留證據契約與正式身分；逐項對照見第六批品質審查。 2026-12-14：另比對 Harness Engineering 五頁圖解第 4 頁；既有『產製與驗收分離』『依產物設檢查』已涵蓋 Gate 與獨立驗收，只補『行動前引導＋行動後檢查』、『程式化檢查優先』、『錯誤訊息寫明修法』與『重複審查意見升級為規則』。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -108,7 +115,7 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
+    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。 2026-12-14 補入內容為社群圖解作者說法；其轉述的 OpenAI、Anthropic 案例未查證原文。",
     "verification": {
       "status": "not-tested",
       "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"

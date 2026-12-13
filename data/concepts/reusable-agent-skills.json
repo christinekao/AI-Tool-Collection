@@ -9,7 +9,9 @@
     "分開保存專業流程、範例、參考資料及必要腳本，先載入入口、按需讀細節，避免全量 Context。",
     "以相同工作契約重用工程、設計、學習、研究、行銷或媒體流程，例如需求釐清→操作→產物→驗收，不只保存一次性 Prompt。",
     "固定版本、相依及 Host 專屬命令、工具介面、環境、授權差異；移植先驗相容性。",
-    "依任務與風險選最小必要 Skill；安裝或執行前查來源、授權、外送、腳本及工具權限，採最小權限；失敗可停用或回復前版。"
+    "依任務與風險選最小必要 Skill；安裝或執行前查來源、授權、外送、腳本及工具權限，採最小權限；失敗可停用或回復前版。",
+    "以九類作為新增 Skill 前的檢查表而非規定：函式庫與 API 參考、產品驗證、資料取得與分析、流程與團隊自動化、程式碼樣板、程式碼品質與審查、CI／CD 與部署、Runbook（從症狀出發跨工具查證並產出結構化報告）、基礎設施維運（含刪除動作，須加護欄，例如先貼出清單、觀察期後經人確認才清理）。好的 Skill 乾淨落在其中一類；卡在兩三類之間，通常表示它想做的事太多。",
+    "不必事先逐一設計 Skill：先用 AI 完成實際工作，發現反覆出現的流程，再請 AI 把該流程整理成 Skill；以新對話測試，做對就保留，做錯就指出問題、請 AI 修改 Skill 避免再犯，再開新對話重測（結果導向，不逐份讀 Skill 檔）。"
   ],
   "tradeoffs": [
     "重用性提高但路由、依賴與版本需要維護。",
@@ -29,11 +31,15 @@
     "局部機制支持：Anthropics Skills 的結構及評估指引、Matt Pocock Skills 的需求釐清／TDD／除錯工作契約、Addy Osmani Agent Skills 的任務選取與驗收。",
     "局部機制支持：Motion Animations Skill 的範例及設定驗證、Research to Diagram 的獨立 SKILL.md、Mono Color Skill 的視覺配方。",
     "部分支持：Skill Seekers 的打包契約不證生成內容品質；VoltAgent／Composio 的技能索引是選型入口，SkillSpector 是安全審查切面。",
-    "反例：Paperclip 的組織任務、Hairline 的 UI 元件、FigCC 的 Plugin／Bridge、AutoClip 的 CLI／MCP，不能單獨證明獨立 Skill。"
+    "反例：Paperclip 的組織任務、Hairline 的 UI 元件、FigCC 的 Plugin／Bridge、AutoClip 的 CLI／MCP，不能單獨證明獨立 Skill。",
+    "作者建議（Threads 串文，未逐項由官方文件證實）：Skill 最有價值的是 Gotchas 區塊，隨踩坑逐步增加；不寫 Claude 本來就知道的事，只寫會把它推離預設做法的資訊；Skill 是資料夾而非單檔，以 references、scripts、assets 分層、需要才讀；講目標與限制，不把每一步寫死，讓 Agent 依情況調整。",
+    "留言者經驗（未驗證）：同類錯誤累積三次就升一級，升到 hook 後就不必賭 Skill 這次有沒有被觸發；可作為 Skill 只能建議、hook 才強制的取捨示例。",
+    "作者說法（Threads 串文，內含九類範例名稱如 billing-lib、signup-flow-driver、funnel-query、standup-post、new-migration、adversarial-review、babysit-pr；未查證原文）：流程類 Skill 可把前次結果存成 log，下次執行時比對變化；babysit-pr 類 Skill 持續盯 PR、重跑不穩的 CI、解合併衝突並開啟自動合併；九類自稱非完整清單。",
+    "作者說法（社群筆記，截圖 1/3，未驗證）：實例包括快速抓逐字稿與爬頻道的 YouTube 研究 Skill、Hook 大綱 Skill，皆由反覆出現的工作流轉成；原始來源連結未出現。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "skills",
     "reuse",
@@ -65,7 +71,33 @@
   ],
   "source": {
     "type": "previously-collected-material",
-    "description": "依既有 Canonical 素材整理；上游原始來源與授權未獨立查核。"
+    "description": "依既有 Canonical 素材整理；上游原始來源與授權未獨立查核。",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "screenshot:ea314ee660634c26"
+      },
+      {
+        "inboxId": "screenshot:ebac22e192b611f1"
+      },
+      {
+        "inboxId": "screenshot:b9fb0091ca3d3695"
+      },
+      {
+        "inboxId": "screenshot:7292f5424e6674dd"
+      },
+      {
+        "inboxId": "screenshot:a959330a487c0986"
+      },
+      {
+        "inboxId": "screenshot:60260351cb30b020"
+      },
+      {
+        "inboxId": "screenshot:7f1346709da0b558"
+      },
+      {
+        "inboxId": "bookmark:Skills/把重複 AI 工作流錄成 Skill.md"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -82,7 +114,7 @@
         "solutionMethods",
         "validationQuestions"
       ],
-      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。"
+      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。 2026-12-14：補 Gotchas 區塊、目標與限制優於逐步規定、錯誤累積升級為 hook 三點；分層載入與驗收契約已在 solutionMethods，不重複。串文的九分類本體（1–5 與第 9 則前的分類）未取得，只收第 6–9 則可見內容。 2026-12-14：補入 Skill 九分類串文第 1–5 則（先前只收第 6–9 則）的九類檢查表與『一類清楚』原則，以及『先做事、反覆出現再轉成 Skill、新對話測試』的結果導向做法；Gotchas、目標與限制、資料夾分層已在原條目，不重複。比對 task-aware-skill-routing（描述觸發另補在該處）、reflective-agent-learning（規則歸納）後，不另建 Concept。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -100,12 +132,13 @@
     },
     "conceptReview": {
       "decision": "reused",
-      "reason": "保留原有 Typed References，未新增 Graph Edge。"
+      "reason": "保留原有 Typed References，未新增 Graph Edge。 已比對 task-aware-skill-routing（觸發可靠度）與 cross-agent-harness-portability（Skill 目錄差異，另補一例）：本筆為主。"
     },
-    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
+    "riskNotes": "本輪依 Evidence 01–08 的局部來源證據補強原理與反例；案例為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。 2026-12-14 補入：串文作者、原文網址與九分類內容未取得；『三次升級 hook』為單一留言經驗。 2026-12-14 補入內容為串文作者說法，其轉述的原文章作者與內容、官方文件對照均未查證；『把重複工作流錄成 Skill』來源僅有 Notion 摘要與截圖文字，原始貼文連結未出現。",
     "verification": {
       "status": "not-tested",
       "evidence": "內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
-    }
+    },
+    "sourceCheckedAt": "2026-12-14"
   }
 }

@@ -9,7 +9,8 @@
     "保存可回查 checkpoint、工作區、版本、成果、未完成事項、事件及下一步；恢復時核對實際狀態，不只採信摘要。",
     "以心跳、租約或狀態檢查辨識失聯、卡住、逾時與重複工作；重新派工前確認舊執行者、所有權及在途副作用。",
     "設定每任務及總預算、重試上限、排程、警示、暫停、取消及停止政策；無人值守不得自行升權。",
-    "定義工作區隔離、遠端連線、終端、暫存及資源回收責任；復原採穩定識別、冪等及外部回讀。"
+    "定義工作區隔離、遠端連線、終端、暫存及資源回收責任；復原採穩定識別、冪等及外部回讀。",
+    "把需求拆成功能清單，初始全標為未通過，Agent 測試通過後才改為通過；一次只做一項，測試並提交後再挑下一項，每步以 Git commit 與清楚訊息留存。每個新 Session 先讀進度紀錄與 Git log，再用預備好的初始化指令碼啟動應用。規劃、實作與評估可分給不同角色（Planner、Builder、獨立 Evaluator），並定期以小型清理 PR 維護 Agent 寫出的程式品質。"
   ],
   "tradeoffs": [
     "持續執行提高吞吐，但需要監控、預算上限和無人值守的錯誤復原。",
@@ -23,17 +24,19 @@
     "用聊天中的進度聲明、活動看板或 heartbeat 取代持久任務狀態。",
     "不設預算、權限及停止條件就持續重試。",
     "恢復後直接重做已完成或未知結果的有副作用操作。",
-    "單一待核准事項阻塞所有不相依且已授權任務，或擅自越過核准。"
+    "單一待核准事項阻塞所有不相依且已授權任務，或擅自越過核准。",
+    "同時推進多項功能，留下做到一半的功能，或在尚未通過測試時就把功能標為完成。"
   ],
   "examples": [
     "局部機制支持：Herdr 的 Session resume 計畫與遠端重接；Project Hub 的任務狀態、恢復與交接准入；LoopAgentTeams 的工作區及相依紀錄。",
     "局部機制支持：AgentRelay 的 heartbeat、lease 及 handoff；Paperclip 的任務 checkout、心跳；Orca 的 worktree 主機歸屬、重播及停止／回收切面。",
     "部分支持：Cindy 的 Session 儲存、T3 Code 的遠端等待與讀回、AI Usage Bar 的額度通知；未證完整 checkpoint、冪等與恢復。",
-    "示意：持續資料同步將批次寫入及結果回讀記錄在 checkpoint，斷線後先對帳，才重跑未完成批次。"
+    "示意：持續資料同步將批次寫入及結果回讀記錄在 checkpoint，斷線後先對帳，才重跑未完成批次。",
+    "作者說法（社群圖解，轉述 Anthropic 範例以 JSON 功能清單管理、OpenAI 團隊以背景 Agent 提交清理 PR；未查證原文）。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "long-running-agent",
     "operations",
@@ -64,7 +67,12 @@
   ],
   "source": {
     "type": "previously-collected-material",
-    "description": "依據既有 Canonical Concept 的先前整理文字，上游作者、授權與完整來源未獨立核實。"
+    "description": "依據既有 Canonical Concept 的先前整理文字，上游作者、授權與完整來源未獨立核實。",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "screenshot:27ea13a1bdacbe89"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -81,7 +89,7 @@
         "solutionMethods",
         "validationQuestions"
       ],
-      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。"
+      "reason": "依租約協調、長時間恢復、三層責任、CI 編譯、Skill 封裝及路由分離獨立知識，整合重述並保留原有身分、來源與驗收契約；逐項對照見第九批品質審查。 2026-12-14：另比對 Harness Engineering 五頁圖解第 5 頁；既有 checkpoint／下一步／恢復核對已涵蓋進度保存，只補『功能清單以未通過起算、測試通過才改』、『一次一項、測完提交』、『初始化指令碼』與『定期清理』。Worklog／Session Log 與 Notes／ADR 兩則 Notion 筆記僅一句摘要，內容已在既有 Handoff 與兩份持久文件，未另補。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -101,7 +109,7 @@
       "decision": "reused",
       "reason": "維護現有 Concept，不新增正式 Typed References、Workflow 或 Graph Edge。"
     },
-    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。 2026-12-14 補入內容為社群圖解作者說法；Anthropic 範例超過 200 項功能與 JSON 清單被改寫機率較低等說法為轉述，未查證。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
