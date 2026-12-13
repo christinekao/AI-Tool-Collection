@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 2,
+  "id": "collabora-whisperlive",
+  "entityType": "resource",
+  "title": "WhisperLive",
+  "canonicalName": "WhisperLive",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/collabora/WhisperLive",
+  "repo": "collabora/WhisperLive",
+  "license": "MIT",
+  "purpose": "把 OpenAI Whisper 做成近即時的語音轉文字服務，可處理麥克風串流與已錄音檔。",
+  "recommendation": "需要自架即時字幕或會議逐字稿、想用本機模型時可評估；有多種推論後端可依硬體選擇。",
+  "features": [
+    "README 說明可轉寫麥克風與預錄音檔，伺服器支援 faster_whisper、tensorrt、openvino 三種後端。",
+    "進階功能包含字詞時間戳、自訂詞彙（hotwords）、說話者分離（faster_whisper 與 openvino 後端支援，tensorrt 不支援）、批次推論與原始 PCM 輸入。",
+    "提供 Docker 執行方式、REST 介面與 Chrome／Firefox 瀏覽器擴充。"
+  ],
+  "requirements": [
+    "Python 3.12 與 PortAudio（麥克風輸入）；TensorRT 後端建議用 Docker。"
+  ],
+  "limitations": [
+    "未安裝、未執行，轉寫品質與延遲未驗證。",
+    "說話者分離需另裝 pyannote.audio，否則伺服器只警告並略過。"
+  ],
+  "classification": {
+    "primaryDomain": "content",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/collabora/WhisperLive",
+    "readmeUrl": "https://github.com/collabora/WhisperLive/blob/main/README.md",
+    "upstreamCommit": "fd4b2ecd1369cf302d59d7a99b091f41e4bbaec5",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Whisper Live.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "self-hosted-live-captions",
+        "title": "自架即時字幕或逐字稿服務",
+        "detail": "啟動伺服器後由用戶端送入麥克風音訊，取得串流轉寫文字。",
+        "evidenceRefs": [
+          "readme-features"
+        ]
+      }
+    ],
+    "start": [
+      "在乾淨虛擬環境閱讀並安裝，先用 faster_whisper 後端與短音檔試跑，再接麥克風。"
+    ],
+    "limits": [
+      "未安裝、未測；GPU 後端需另備硬體與驅動。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "readme-features",
+      "detail": "README 的安裝、後端、進階功能與瀏覽器擴充說明。",
+      "locator": "README 的 Installation、Running the Server、Advanced Features 段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "limitations"
+      ],
+      "limitations": "未固定到特定版本逐行核對，未執行。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "repo",
+      "url",
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、名稱比對六類目錄；既有 systran-faster-whisper 是它所依賴的後端函式庫，並非同一項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "解決語音轉文字問題，以內容製作（字幕、逐字稿）為主要情境，歸 content；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與 GitHub 中繼資料，未固定版本逐檔核對程式碼；Repo 深度拆解待補。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有說明文件或使用者提供素材，沒有可追溯的版本化輸入輸出契約，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已看過既有 Concept 清單，與本資源最接近者無明確同機制；本筆為單一工具，不建立正式引用。"
+    },
+    "riskNotes": "伺服器會接收音訊並開放埠，需限制存取；未安裝或執行第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀 README 與 GitHub 中繼資料，未安裝、未測。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，Repo 深度拆解尚未完成。",
+      "gap": "未固定版本、未讀伺服器與後端程式碼。",
+      "nextAction": "固定上游 commit，核對各後端啟動參數、串流協定與 REST 介面。"
+    }
+  }
+}
