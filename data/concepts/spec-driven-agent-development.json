@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 2,
+  "id": "spec-driven-agent-development",
+  "entityType": "concept",
+  "title": "Spec-Driven Agent Development",
+  "coreProblem": "與 Coding Agent 只靠口頭描述反覆迭代（vibe coding）時，每個 Session 的風格不一致、邊界情況沒人提、Agent 宣稱完成卻無法對照驗收；需求與設計沒有先寫成可審查、可追溯的共同依據。",
+  "definition": "在實作前先把需求、設計邊界與任務拆解寫成人和 Agent 共用、可版控、可逐項驗收的規格，由規格決定「完成」的意義；規格是實作前的審查對象，不是事後文件。",
+  "solutionMethods": [
+    "需求：以使用者故事與可測試的驗收條件（例如觸發條件→系統回應句型）寫明預期，並標出不在範圍內的項目。",
+    "設計：實作前先讓 Agent 產出架構、資料流、資料模型、錯誤處理與測試策略，由人審查；這是最便宜的階段發現需求衝突或不當技術選擇。先定義系統邊界與資料邏輯（輸入→驗證→儲存→回饋畫面），再要求功能或畫面。",
+    "任務：把工作切成小而可驗證的任務，每項回指一條需求並有完成條件；既有系統的變更需明寫受影響的規格與程式，避免 Agent 動到不該動的部分。",
+    "以規格逐條核對 Agent 的成果，自動化測試與驗收條件決定通過，不接受口頭宣稱完成；行為改變時先更新規格再改程式，並將規格與程式一起版控。",
+    "依專案複雜度與壽命選擇嚴謹程度：規格只用一次（spec-first）、規格長期維護並隨變更更新（spec-anchored），或規格為唯一編輯物、程式由其產生（spec-as-source，仍屬實驗）；小型實驗與一次性工具可用較輕量做法。"
+  ],
+  "tradeoffs": [
+    "前置撰寫與審查增加成本，簡單任務可能被規格流程拖慢，產出的文件量可能遠超需要。",
+    "工作重心由寫程式轉向定義、審查與驗收，需要寫出可測試規格的技能。",
+    "即使規格固定，模型輸出仍可能因每次執行而不同，規格必須足夠精確，且仍須獨立驗收。",
+    "既有未文件化系統需先補述現況才能讓規格錨定變更，宜由新功能逐步導入。"
+  ],
+  "signals": [
+    "專案跨多個 Session 或多人／多 Agent，需要共同依據而非重述口頭需求。",
+    "Agent 常漏掉邊界情況，或宣稱完成後測試才發現與預期不符。",
+    "變更既有系統時擔心 Agent 破壞隱含依賴。"
+  ],
+  "antiPatterns": [
+    "只寫一次規格後不更新，讓規格與實際程式脫節，卻仍當作驗收依據。",
+    "把規格寫成模糊目標或超長文件，沒有可測試條件，無法判定通過。",
+    "小型改動或探索性原型也強制完整需求／設計／任務三份文件。",
+    "把工具的流程（階段名稱或產生檔案）當成已完成需求與設計，沒有人審查規格內容。",
+    "以規格取代測試：規格說明預期，仍需實際執行測試與操作才能驗收。"
+  ],
+  "examples": [
+    "文章說明（已讀作者 2026-01-12 部落格文章，非獨立實測）：高見龍以需求、設計、任務三階段說明 SDD，並以 EARS 句型寫驗收條件；與 TDD／BDD 同樣先定義預期結果，但範圍是整個功能或系統而非單一程式行為。",
+    "文章列舉的工具流程（未實測、僅作對照）：Kiro 為需求→設計→任務；GitHub Spec Kit 為 Constitution→Specify→Plan→Tasks；OpenSpec 區分現行規格與提議變更並以 proposal→apply→archive 循環；Tessl 以規格為來源為目標。工具會變，原理是先定義完成再實作。",
+    "作者說法（Threads 截圖，只見文章中段，未驗證）：別只說「做個網頁」，先定義資料邏輯與精確邊界，因為 AI 擅長生成程式碼但無法預測系統未來規模。這是設計階段先行的輕量表述。",
+    "收藏者貼文推薦（Threads，未驗證）：SDD 適合與 Agent 協作，只需檢查 Agent 有沒有違反規格，並可藉條列規格釐清自己的想法與需求。"
+  ],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "applicationScenarios": [
+    "示意：新增付款功能前，先寫可測試的驗收條件與資料流設計，審查通過後 Agent 才分任務實作，逐項以測試核對。",
+    "示意：既有系統加欄位時，先寫出受影響的規格與模組清單，再讓 Agent 動手，審查 Diff 是否超出清單。"
+  ],
+  "validationQuestions": [
+    "每項需求是否有可執行的驗收條件，且每個任務能回指到需求？",
+    "Agent 提出的設計是否在寫程式前經人審查，並能挑出需求衝突？",
+    "行為改變時，規格是否與程式同一次變更更新並版控？",
+    "成果是由測試與驗收條件判定，而非 Agent 自述完成？"
+  ],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "coreProblem"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "source": {
+    "type": "article-and-provided-material",
+    "url": "https://kaochenlong.com/sdd-spec-driven-development",
+    "title": "SDD 規格驅動開發",
+    "description": "已讀作者部落格文章（2026-01-12）作為主要依據；使用者收藏的 Threads 轉貼所附連結為 /sdd-specification-driven-development/，該網址回應 404，改用同站實際文章網址。另補入一則 Threads 截圖說法。",
+    "providedMaterial": {
+      "inboxId": "bookmark:軟體工程/SDD  Specification Driven Development.md"
+    },
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:軟體工程/Model-first  Boundary-first AI Coding.md"
+      }
+    ]
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceGap": "文章已讀，但原始收藏連結 404、以同站搜尋所得網址替代；Model-first 貼文僅見截圖中段、作者未知，工具細節為文章轉述，未核對各工具官方文件。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "definition",
+        "source.url"
+      ],
+      "reason": "全庫以 SDD、Spec-driven、規格驅動、kaochenlong、Boundary-first 搜尋：既有 ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge 只把 OpenSpec 當五種責任之一的工具層分工，未說明規格先行的機制；quality-gates-verification 負責驗收證據、evidence-before-execution 負責證據解鎖操作、context-governance 負責上下文載入，均不涵蓋『實作前將需求／設計／任務寫成可審查規格』。未找到相同紀錄。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "tags 為空，沒有新增或未匹配標籤。"
+    },
+    "classificationReason": "核心問題是軟體開發中與 Agent 的需求與設計對齊，故 Primary Domain 為 software，Secondary 為 ai-agent；不依特定工具名稱分類。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Concept 使用 standard，依 Knowledge Layers Policy 分開原理、權衡、反例與示意應用。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "抽象原理，沒有可實測的 Input／Output 契約，不指派 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "比對 ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge（工具責任分層，含 Spec 層）、quality-gates-verification（驗收）、evidence-before-execution、context-governance、constraint-bounded-editing，皆為不同機制，故獨立建立；反例見 antiPatterns。未新增 Typed Reference 或 Graph Edge，與 ai-coding-stack 概念的關聯留待獨立審查。"
+    },
+    "riskNotes": "未安裝或執行任何文章提到的工具；工具功能為文章轉述；Threads 說法為社群作者自述，未驗證成效。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅完成文章閱讀與庫內比對，未實測任何 SDD 工具、流程成效或第三方整合。"
+    }
+  }
+}
