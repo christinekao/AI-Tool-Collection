@@ -1,0 +1,24 @@
+#!/bin/sh
+# 驗收入口：建置、驗證、收錄與分類關卡。通過時只印一行；失敗時印出失敗那一步的輸出。
+# --full 另跑其餘離線測試（不含 live／browser 測試，和只對一次性遷移分支有效的 tag-cleanup）。
+cd "$(dirname "$0")/.."
+n=0
+run() {
+  out=$("$@" 2>&1) || { printf 'FAIL: %s\n%s\n' "$*" "$out" >&2; exit 1; }
+  n=$((n + 1))
+}
+
+run node scripts/build-v2.mjs
+run node scripts/validate-v2.mjs
+run node --test scripts/test-taxonomy-v1.mjs
+run node --test scripts/test-intake-gate.mjs
+run node --test scripts/test-tag-governance.mjs
+run node scripts/test-collection-preservation.mjs
+
+if [ "${1:-}" = "--full" ]; then
+  for t in scripts/test-*.mjs scripts/test-*.cjs; do
+    case "$t" in *live*|*browser*|*tag-cleanup*|*taxonomy-v1*|*intake-gate*|*tag-governance*|*preservation*) continue ;; esac
+    run node --test "$t"
+  done
+fi
+echo "scripts/check：$n 項通過"
