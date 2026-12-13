@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 2,
+  "id": "can1357-oh-my-pi",
+  "entityType": "resource",
+  "title": "oh-my-pi（omp）：把 IDE 接進來的終端機 Coding Agent",
+  "canonicalName": "oh-my-pi",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/can1357/oh-my-pi",
+  "repo": "can1357/oh-my-pi",
+  "license": "MIT",
+  "purpose": "終端機優先的 Coding Agent 與 harness（Pi 的分支，Stencil Labs 維護），內建 LSP 與除錯器操作、Hashline 內容雜湊編輯、子 Agent、瀏覽器與多供應商模型切換。",
+  "recommendation": "想要一個把 LSP、debugger、瀏覽器與子 Agent 都包好的終端機 Agent，並能在多家模型供應商間切換時可評估；採用前先讀安裝腳本與權限設定。",
+  "features": [
+    "README 自述 60 多家模型供應商、31 個內建工具、LSP 與 DAP 操作，核心以 Rust 撰寫（約八萬行）。",
+    "每次寫檔接上 LSP、可驅動真實除錯器；Hashline 以內容雜湊錨定編輯位置，降低行號漂移造成的錯誤編輯。",
+    "一級支援子 Agent、另一個模型逐輪監看、code review（含優先序與結論）、omp commit 原子拆分提交。",
+    "四種入口：互動、一次性、RPC 與 ACP（可由編輯器驅動）；支援 Memory、技能與沿用專案既有設定。",
+    "提供 curl 安裝、Homebrew、Bun、Nix 與 Windows PowerShell 多種安裝方式。"
+  ],
+  "requirements": [
+    "bun 1.4.4 以上或預編二進位；各模型供應商需自備金鑰或訂閱。"
+  ],
+  "limitations": [
+    "預設安裝指令是 curl 管線到 sh，README 稱會檢查 SHA-256，仍建議固定版本並先審閱；未安裝或執行。",
+    "功能面極廣，品質與安全邊界（工具權限、桌面操作、瀏覽器）未核對。",
+    "README 註明 PR 暫時開放給所有人，貢獻流程仍在調整。",
+    "素材中的訂閱比較與個人使用感想屬貼文者主觀，不採用；與 OpenCode Go 是不同物件。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/can1357/oh-my-pi",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/oh-my-pi.md"
+    },
+    "readmeUrl": "https://github.com/can1357/oh-my-pi/blob/HEAD/README.md",
+    "licenseUrl": "https://github.com/can1357/oh-my-pi/blob/HEAD/LICENSE",
+    "upstreamCommit": "e171794bbefafb11fc0fcdf2babd866959fadf1d"
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "terminal-coding-agent",
+        "title": "在終端機用整合 LSP／debugger 的 Agent 寫程式",
+        "detail": "需要 Agent 改完檔立刻拿到 LSP 診斷、必要時下斷點除錯時，可評估 omp 取代純文字編輯型 Agent。",
+        "evidenceRefs": [
+          "omp-readme"
+        ]
+      },
+      {
+        "id": "multi-provider-routing",
+        "title": "在多家模型供應商間切換",
+        "detail": "用 /model 在多個供應商與自訂 OpenAI 相容端點間切換，並用路由設定控制成本與品質。",
+        "evidenceRefs": [
+          "omp-readme"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README 的 Install 與 Philosophy 段，決定用二進位或 Bun 安裝並固定版本。",
+      "先在拋棄式專案試 LSP 與 Hashline 編輯，再開啟瀏覽器與桌面操作等高權限工具。"
+    ],
+    "limits": [
+      "未安裝或執行；所有功能數字為 README 自述。",
+      "與同名或相近的 Pi 生態專案關係只依 README 自述（Pi 的分支）。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "omp-readme",
+      "detail": "README 說明定位、安裝方式、二十一項特色、內建工具、供應商與四種入口。",
+      "locator": "README「Install」「The Pi you love, with batteries included」「Four entry points」段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "原始碼、工具實作與效能宣稱未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url、名稱 oh-my-pi 比對六類目錄；僅 ai-coding-stack 彙整 Concept 提到名稱，沒有獨立 Resource。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是 Coding Agent harness，歸 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權資訊，未讀原始碼與固定版本內部實作，尚無 Repo 深度拆解證據。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱公開文件或提供素材，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 agent-runtime-harness、constraint-bounded-editing、heterogeneous-model-review，omp 為單一工具，不建立 Concept 引用；僅為候選。"
+    },
+    "riskNotes": "安裝腳本取得第三方二進位並可能修改 PATH；內建瀏覽器與桌面操作屬高權限；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開 README、授權與 GitHub API 資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，原始碼與工具權限模型未讀。",
+      "nextAction": "固定 commit，讀工具定義與權限設定，並以拋棄式專案驗證 LSP 與 Hashline 編輯。"
+    }
+  }
+}

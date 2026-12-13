@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 2,
+  "id": "topoteretes-cognee",
+  "entityType": "resource",
+  "title": "Cognee：開源 Agent 記憶與知識圖譜平台",
+  "canonicalName": "Cognee",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/topoteretes/cognee",
+  "repo": "topoteretes/cognee",
+  "license": "Apache-2.0",
+  "purpose": "開源的 AI 記憶平台，把文件、程式碼與對話轉成可自架的知識圖譜與向量記憶，用 remember／recall／improve／forget 四個操作讓 Agent 跨 session 保有長期記憶。",
+  "recommendation": "想給 Agent 結構化長期記憶（含知識圖譜與程式碼關係）時可評估；有 Claude Code 與 Codex 外掛可先試整合，沒有 API 金鑰也能用小型本機模型。",
+  "features": [
+    "四個操作：remember 存入文件／對話／程式碼，recall 依問題選策略檢索，improve 把 session 學到的內容蒸餾進永久記憶，forget 刪除項目或資料集。",
+    "把文字轉成實體與關係、程式碼轉成符號依賴圖，每個資料集一份永久記憶，並有 session 層的快速記憶。",
+    "支援多家 LLM 供應商（含 Anthropic、Gemini、Ollama 等），README 稱可無金鑰以本機小模型在 CPU 跑。",
+    "提供 Claude Code 與 Codex 外掛、可部署到 Postgres 的記憶層與評測說明。"
+  ],
+  "requirements": [
+    "Python 3.10–3.14；完整體驗需 LLM API 金鑰（預設 OpenAI）。"
+  ],
+  "limitations": [
+    "外掛安裝會註冊 hook 並把每輪對話寫入記憶，需評估資料保留與隱私。",
+    "基準與研究宣稱為 README 自述，未驗證；素材本身沒有說明文字，內容全取自 README。",
+    "未安裝或執行。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/topoteretes/cognee",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Cognee.md"
+    },
+    "readmeUrl": "https://github.com/topoteretes/cognee/blob/HEAD/README.md",
+    "licenseUrl": "https://github.com/topoteretes/cognee/blob/HEAD/LICENSE",
+    "upstreamCommit": "21d8e0fc61713c499afe37b37310a8527a9de000"
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "agent-long-term-memory",
+        "title": "為 Agent 加上跨 session 的結構化記憶",
+        "detail": "用 remember 存專案決策與修正，session 結束時 improve 蒸餾教訓，下個 session 以 recall 取回相關圖與向量脈絡。",
+        "evidenceRefs": [
+          "cognee-readme"
+        ]
+      },
+      {
+        "id": "codebase-knowledge-graph-memory",
+        "title": "把程式碼與文件放進同一個知識圖譜",
+        "detail": "把程式碼轉成符號依賴圖並與文件、討論連結，讓 Agent 追溯決策背後的討論與實作。",
+        "evidenceRefs": [
+          "cognee-readme"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 README 的 When to use、Quickstart 與 Connect your agent 段。",
+      "用拋棄式專案與測試資料跑 Quickstart，確認記憶內容與刪除行為再接入真實資料。"
+    ],
+    "limits": [
+      "未安裝或執行；只讀 README。",
+      "外掛位於另一個 cognee-integrations repo，未讀。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "cognee-readme",
+      "detail": "README 說明定位、四個記憶操作、處理流程、Agent 外掛與部署選項。",
+      "locator": "README「When to use Cognee」「Quickstart」「How Cognee works」「Connect your agent」段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "原始碼與外掛行為未核對；基準未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url、名稱 cognee、owner topoteretes 比對六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是 Agent 記憶與知識圖譜，歸 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權資訊，未讀原始碼與固定版本內部實作，尚無 Repo 深度拆解證據。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱公開文件或提供素材，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 persistent-agent-memory、codebase-knowledge-graph、retrieval-grounded-knowledge-layer、memory-observability，主題相近但尚未逐項比對，不建立正式引用。"
+    },
+    "riskNotes": "記憶會保存對話與程式碼內容，並呼叫外部 LLM；外掛註冊 hook；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開 README、授權與 GitHub API 資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，原始碼、外掛與評測方法未讀。",
+      "nextAction": "固定 commit，讀 remember／recall／improve 實作與外掛 hook，並以拋棄式資料驗證。"
+    }
+  }
+}

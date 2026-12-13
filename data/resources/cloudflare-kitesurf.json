@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 2,
+  "id": "cloudflare-kitesurf",
+  "entityType": "resource",
+  "title": "Kitesurf：Cloudflare 為 Agent 設計的輕量瀏覽器",
+  "canonicalName": "Kitesurf",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://blog.cloudflare.com/kitesurf/",
+  "license": "未查到（閉源 beta 服務）",
+  "purpose": "Cloudflare 推出的 Agent 專用瀏覽器：以 Rust 編成 WebAssembly、在 Workers 的 V8 isolates 中按需啟動，透過 Browser Run 提供 CDP 與 REST 介面，目前為免費 beta。",
+  "recommendation": "大量、突發的 Agent 截圖或 HTML 擷取任務，且不需要完整 Chromium 能力時可評估；需要影片、WebGL 或長時間登入工作階段時仍應用 Chromium 版。",
+  "features": [
+    "元件分工：Engine 對外提供 CDP WebSocket 與 REST，PageScript isolate 保存 DOM 與執行腳本，PageRenderer 輸出 PNG／JPEG／PDF，SandboxOutbound 是唯一對外網路出口。",
+    "官方基準（14 個網址、五次中位數、Chromium 為暖池）：截圖與 HTML 擷取的 CPU 約為 1/3.1 與 1/3.8，記憶體約 1/4.7 與 1/7，但牆鐘時間約慢 1.7–1.8 倍。",
+    "Puppeteer、Playwright、chrome-remote-interface 與 MCP 用戶端在 CDP 端點加 browser=kitesurf 參數即可接入；Quick Actions 也接受此參數。",
+    "官方稱通過約 21.5 萬項 Web Platform Tests，並有公開 playground；稱日後會開源。"
+  ],
+  "requirements": [
+    "需 Cloudflare 帳號並使用 Browser Run（beta 免費，受帳號用量限制）。"
+  ],
+  "limitations": [
+    "官方列出尚不支援影片播放、WebGL、需真實 TLS 指紋的 bot 驗證握手、長時間且需保存狀態的登入工作階段。",
+    "效能數字為 Cloudflare 自行測試，未獨立驗證；beta 行為與限制會變動。",
+    "目前不開源，內部實作無法稽核。",
+    "素材中的作者與截圖細節不收錄；來源以官方文章為準。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "service",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "url"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://blog.cloudflare.com/kitesurf/",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Kitesurf.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "high-volume-agent-browsing",
+        "title": "大量並行的 Agent 網頁擷取",
+        "detail": "對突發的截圖與 HTML 擷取任務，用輕量瀏覽器降低 CPU 與記憶體，並沿用既有 Puppeteer／Playwright 程式碼。",
+        "evidenceRefs": [
+          "kitesurf-blog"
+        ]
+      }
+    ],
+    "start": [
+      "讀官方文章的限制段，確認任務不依賴影片、WebGL 或持久登入。",
+      "在 Browser Run 的 CDP 端點加 browser=kitesurf，對一小批網址與現有 Chromium 結果比對。"
+    ],
+    "limits": [
+      "未使用或測試服務；效能數字為官方宣稱。",
+      "文章發表日為 2026-08-06，之後功能可能已變動。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "kitesurf-blog",
+      "detail": "官方文章說明架構、基準、接入方式、可用性與目前限制。",
+      "locator": "官方文章「架構」「基準」「Connecting」「限制」段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "limitations"
+      ],
+      "limitations": "未讀 Cloudflare 官方文件頁與 playground。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "url",
+      "source.url"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "url"
+      ],
+      "reason": "以 id、url、名稱 Kitesurf 比對六類目錄，未找到相同項目；browser-use-browser-use 為不同專案。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是 Agent 瀏覽器基礎設施，歸 ai-agent；格式為服務（Cloudflare Browser Run 的 beta 模式）。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "來源為官方部落格文章，使用一般 Resource 版型。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱公開文件或提供素材，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 agent-native-tool-abstraction、deterministic-execution-boundary，Kitesurf 為單一服務功能，不建立 Concept 引用。"
+    },
+    "riskNotes": "網頁內容會經 Cloudflare 基礎設施處理；beta 服務可能變更或收費；未使用服務。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀 Cloudflare 官方文章，未使用或測試服務。"
+    },
+    "layerReview": {
+      "status": "evidence-linked",
+      "reason": "使用情境已逐項對應到來源證據；來源範圍與限制已在 limits 與 agentEvidence 標明。"
+    }
+  }
+}
