@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 2,
+  "id": "luna61ouo-landline-agent",
+  "entityType": "resource",
+  "title": "landline-agent：讓 AI 經你的市話打電話，由你按下核准才撥出",
+  "canonicalName": "luna61ouo/landline-agent",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "human-approval"
+  ],
+  "url": "https://github.com/luna61ouo/landline-agent",
+  "repo": "luna61ouo/landline-agent",
+  "license": "MIT",
+  "purpose": "讓你的 AI（或任何腳本）遞交一份簡短任務單，經你核准後用你自己的市話線路撥出，由語音模型以台灣華語通話並回傳逐字稿與錄音，適合訂位、問營業時間或庫存。",
+  "recommendation": "想讓 AI 代你打電話又要求每通都經人核准、並保留逐字稿與錄音時可研究；目前以台灣號碼與台灣華語為主，且需先架好 landline-hub 與 Gemini Live 金鑰，請先用其模擬閘道試跑。",
+  "features": [
+    "AI 只能遞交 {號碼、任務單、標籤、目的} 並取得結果；撥號只在核准或白名單後才發生，審核走獨立的 socket 與獨立權杖，AI 無法自行核准。",
+    "bind_brief 預設開啟：核准後任務單即鎖定，修改會撤回舊票並開新票；核准前端另送所見任務單的雜湊以防被換字。",
+    "通話中的語音模型只能掛斷、等候與按鍵，不能查資料，只能說任務單裡有的內容；對方說的話一律當資料而非指令。",
+    "僅接受一般台灣號碼，拒絕 110、119、國際碼與加值號碼；每通通話留下含實際指令、時間軸、錄音與逐字稿的資料夾。",
+    "靠 landline-hub 掌管電話線路，語音使用 Gemini Live；核准介面可用 Discord 按鈕或自建前端，並支援外掛。"
+  ],
+  "requirements": [
+    "需已運作的 landline-hub（或其模擬閘道）、Python 3.11 以上與具 Live 原生音訊模型存取權的 Gemini API 金鑰。",
+    "實際通話需市話線路與設備。"
+  ],
+  "limitations": [
+    "README 的「Known limitations」：目前只支援台灣（號碼規則、提示詞與接聽偵測皆為台灣設定）；大音量人聲音樂可能被誤判為有人說話；語音模型會出錯，訂位前須讀逐字稿。",
+    "可關閉白名單（同時關閉核准，所有請求自動撥出），README 建議保持開啟。",
+    "「AI 無法自行核准」的強度取決於部署：AI 與 agent 同一作業系統使用者時，只能擋一般路徑，擋不住刻意繞過；README 建議用不同作業系統使用者。",
+    "語音由 Gemini Live 依 token 計費；本批僅閱讀 README，未架設、未撥打。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "automation"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/luna61ouo/landline-agent",
+    "readmeUrl": "https://github.com/luna61ouo/landline-agent/blob/main/README.md",
+    "licenseUrl": "https://github.com/luna61ouo/landline-agent/blob/main/LICENSE",
+    "readmeBlobSha": "ba863d2058d978233716123fa21786c268bb5e6f",
+    "upstreamCommit": "b6194b29642070c21539dfd7bb454a5791dd6339",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "screenshot:dc435ea9793e9db8"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "ai-books-a-table",
+        "title": "讓 AI 代你打電話訂位或問店家資訊",
+        "detail": "AI 遞交一份寫明姓名、日期與可接受替代方案的任務單，你在核准前端看過再按下核准；通話後取回逐字稿與錄音。",
+        "evidenceRefs": [
+          "approval-gated-dialing",
+          "call-flow-and-blackbox"
+        ]
+      },
+      {
+        "id": "design-approval-for-agents",
+        "title": "參考「AI 只能提出請求、不能自己核准」的分權設計",
+        "detail": "把提出請求、核准與執行拆成不同程式與憑證，並鎖定核准時的內容，可借用到其他高風險代理動作。",
+        "evidenceRefs": [
+          "approval-gated-dialing"
+        ]
+      },
+      {
+        "id": "assess-fit",
+        "title": "評估是否符合自己的環境",
+        "detail": "先確認需要台灣號碼、市話線路、landline-hub 與 Gemini Live 計費是否可接受。",
+        "evidenceRefs": [
+          "scope-and-cost"
+        ]
+      }
+    ],
+    "start": [
+      "先閱讀 README，用 landline-hub 的模擬閘道跑一通假通話，確認核准與逐字稿流程。",
+      "維持白名單與核准開啟，不要讓 AI 與 agent 使用同一個作業系統使用者。"
+    ],
+    "limits": [
+      "僅台灣，且需自備 landline-hub 與 Gemini 金鑰。",
+      "本批僅閱讀 README，未架設、未撥打任何電話。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "approval-gated-dialing",
+      "detail": "README 的 How it works 與 Safety by design 說明請求 API、核准票、獨立核准通道、bind_brief 與撥號許可的分權設計。",
+      "locator": "README 的「How it works」「Safety by design」與「How strong is the AI cannot approve itself」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "分權的實際強度取決於部署；原始碼、權限與 socket 設定未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "call-flow-and-blackbox",
+      "detail": "README 說明語音模型受限工具、等待真人接聽、雜訊閘、靜音處理與每通通話的黑盒紀錄資料夾。",
+      "locator": "README 的「On the call」與「Safety by design」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "通話品質、誤判率與錄音合規性未實測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "scope-and-cost",
+      "detail": "README 的 What you need 與 Known limitations 列出相依（landline-hub、Gemini Live）與僅支援台灣的限制。",
+      "locator": "README 的「What you need」與「Known limitations」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "計費細節與其他地區可用性未查。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url 與 landline 關鍵字比對六類目錄，未找到相同項目。素材為 Threads 推薦截圖，對應 luna61ouo/landline-agent。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是帶人工核准的 AI 電話代理，歸 ai-agent，次要 automation；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與執行契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 agent-credential-isolation（憑證留在可信代理，Agent 只能提出請求）、confidence-gated-automation 與 deterministic-execution-boundary：與 agent-credential-isolation 看起來相近，但尚未讀其內容逐項比對，故只作為候選、不建立正式引用。"
+    },
+    "riskNotes": "會經真實電話線路撥出並錄音，涉及隱私、通話錄音合規與費用；AI 與核准分離的強度取決於部署；未架設或撥打。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本，未讀核准、DialPermit 與語音模型工具限制的程式碼。",
+      "nextAction": "固定上游 commit，核對核准通道、bind_brief 雜湊比對與號碼過濾實作。"
+    }
+  }
+}

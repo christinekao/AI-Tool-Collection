@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "id": "xavierforge-stanford-cme295-lecture-7-llm-evaluation",
+  "entityType": "resource",
+  "title": "Stanford CME 295 筆記（7）：LLM Evaluation，從 LaaJ 到 benchmark",
+  "canonicalName": "Stanford CME 295 筆記（7）：LLM Evaluation，從 LaaJ 到 benchmark",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://xavierforge.dev/posts/cme295-lecture-7-llm-evaluation/",
+  "purpose": "把 Stanford CME 295 第七堂（LLM 評估）整理成中文筆記，涵蓋傳統指標、LLM-as-a-Judge、Agent 評估與 benchmark，說明如何判斷模型與 Agent 好不好。",
+  "recommendation": "做 Agent 或 LLM 應用、想知道怎麼設計評估與避免被 benchmark 誤導時可讀；是課程筆記而非實作教學，需用自己的任務驗證，文中也提醒部分做法會變。",
+  "features": [
+    "整理評估 LLM 的挑戰與指標：人工評分與 Cohen's kappa、可驗證任務的 pass@k、BLEU、METEOR、ROUGE 及其限制。",
+    "詳述 LLM-as-a-Judge：基本做法、prompt hillclimbing、結構化輸出、位置、冗長與自我偏好等偏差，以及使用建議。",
+    "整理評估 Agent（tool use 各步驟的失敗模式、METR 的 time horizon）與 benchmark、arena（Artificial Analysis 智力指數、benchmaxxing、成本與 Pareto 前緣、Elo）。",
+    "結尾提出以評估驅動開發的 best practice：指標、資料優先順序、grader 選擇與結果應用。"
+  ],
+  "requirements": [
+    "具備基本的 LLM 與 Transformer 概念會較易閱讀；搭配 Stanford CME 295 課程投影片與影片學習效果較好。"
+  ],
+  "limitations": [
+    "文章為第三方整理的筆記，圖片取自或重繪自課程投影片，版權屬原課程，且未附練習題。",
+    "文章自己提醒此領域變化快，部分做法（如 decision model）與新模型的驗證結果可能改變，需在自己的任務上確認；章節大綱未逐段核對全文。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [
+      "learning"
+    ],
+    "contentFormat": "article",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "url"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://xavierforge.dev/posts/cme295-lecture-7-llm-evaluation/",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "screenshot:a363593f95fc2e54"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "design-llm-judge",
+        "title": "為自己的任務設計並檢查 LLM 評審",
+        "detail": "依文章流程寫 judge 提示、要求結構化輸出，並檢查位置、冗長與自我偏好偏差。",
+        "evidenceRefs": [
+          "metrics-and-laaj"
+        ]
+      },
+      {
+        "id": "read-benchmarks-carefully",
+        "title": "謹慎判讀 benchmark 與模型榜單",
+        "detail": "對照成本、Pareto 前緣與 benchmaxxing 問題，再決定是否信任榜單結果。",
+        "evidenceRefs": [
+          "agent-eval-and-benchmarks"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 LLM-as-a-Judge 與偏差章節，為自己的一個小任務寫一份 judge 提示並檢查偏差。",
+      "用文中建議的 benchmark 判讀方式，檢查你正在比較的模型榜單是否可能被刷分。"
+    ],
+    "limits": [
+      "課程筆記，不含練習與實作。",
+      "部分做法可能很快過時；章節大綱未逐段核對全文。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "metrics-and-laaj",
+      "detail": "文章整理人工評分、規則式指標、自然語言指標，以及 LLM-as-a-Judge 的做法、偏差與使用建議。",
+      "locator": "文章中評估模型的指標與 LLM-as-a-Judge 章節",
+      "evidenceFields": [
+        "features",
+        "source.url"
+      ],
+      "limitations": "章節大綱取自網頁讀取結果；decision model 等做法文章自己標明可能改變。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "agent-eval-and-benchmarks",
+      "detail": "文章整理 Agent 評估、time horizon、benchmark 與 arena 的判讀方式，以及評估驅動開發的 best practice。",
+      "locator": "文章中評估 agent、Benchmark 與 arena、best practice 章節",
+      "evidenceFields": [
+        "features",
+        "source.url"
+      ],
+      "limitations": "榜單與模型驗證結果會快速變動；未逐段核對全文。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "url",
+      "source.url"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "url"
+      ],
+      "reason": "以 id、url、標題與 CME 295、Stanford、xavierforge 關鍵字比對六類目錄，只有 stanford-cs329z-engineering-ai-agents 為不同課程，沒有相同項目。素材為 Threads 預告貼文，對應作者個人網站的文章。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是 LLM 與 Agent 的評估方法，屬 Agent 品質保證知識，歸 ai-agent；來源為部落格課程筆記，格式為文章，目的面為學習。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "來源為第三方整理的課程筆記文章，不是可重建的程式碼或本站自製教材，使用一般 Resource 版型。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 capability-regression-agent-evaluation、heterogeneous-model-review 與 quality-gates-verification：文章涵蓋範圍廣，與前者相近，但為課程整理而非單一機制，只作為學習入口，不建立正式 Concept 引用。"
+    },
+    "riskNotes": "文章為第三方整理的課程筆記，可能有轉述錯誤；圖片版權屬原課程；未下載或執行任何內容。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀網站公開文章，未執行任何內容；章節大綱取自網頁內容讀取結果，未逐段核對全文。"
+    },
+    "layerReview": {
+      "status": "evidence-linked",
+      "reason": "使用情境對應文章章節大綱；章節大綱未逐段核對全文，已在 limitations 標明。"
+    }
+  }
+}

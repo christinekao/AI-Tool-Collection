@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 2,
+  "id": "gratia2533-linkedin-mcp-server",
+  "entityType": "resource",
+  "title": "LinkedIn MCP Server（Gratia2533 fork）：讓 Agent 搜尋 LinkedIn 職缺與人才並可預覽修改自己的檔案",
+  "canonicalName": "Gratia2533/linkedin-mcp-server",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "mcp"
+  ],
+  "url": "https://github.com/Gratia2533/linkedin-mcp-server",
+  "repo": "Gratia2533/linkedin-mcp-server",
+  "license": "MIT",
+  "purpose": "讓 MCP 用戶端的 Agent 以你自己登入的 LinkedIn 瀏覽器工作階段搜尋人員、公司與職缺、讀取公開檔案資料，並可在雙步確認後修改自己的標題與自我介紹。",
+  "recommendation": "求職時想讓 Agent 幫你依條件找職缺、整理公司與職缺資料可研究；README 自己警告抓取 LinkedIn 可能違反其服務條款，請限於個人用途並自負風險。選擇時請留意這是 fork。",
+  "features": [
+    "工具包含 get_person_profile、search_people、get_company_profile、get_company_posts、get_job_details、search_jobs、update_my_profile 與 close_browser；職缺可依發布時間、工作型態、經驗層級、遠端或到職型態與排序篩選。",
+    "update_my_profile 預設停用（需設環境變數啟用），且分成預覽（confirm=false）與套用（confirm=true）兩步，可改姓名、標題與自我介紹。",
+    "以 Patchright 驅動瀏覽器，登入工作階段保存在本機；此 fork 另附本機專用的 chrome-extension，用來匯出 cookies.json 給容器化部署匯入，這部分未見於上游 README 主分支。",
+    "以 FastMCP 與六角架構實作。"
+  ],
+  "requirements": [
+    "Python 3.12 以上、uv 與 Patchright 瀏覽器；需有 LinkedIn 帳號並以 --login 登入一次。"
+  ],
+  "limitations": [
+    "素材連結的是 Gratia2533 的 fork（約 24 顆星、2026-07 後未再推送）；上游為 eliasbiondo/linkedin-mcp-server（MIT），選用前應比較兩者的更新與差異。",
+    "README 的免責聲明：僅供個人與教育用途，抓取 LinkedIn 可能違反服務條款，使用風險自負；帳號可能被限制。",
+    "匯出或匯入 cookies.json 等於搬運登入憑證，屬高敏感操作。",
+    "本批僅閱讀 README，未安裝、未登入、未驗證。"
+  ],
+  "classification": {
+    "primaryDomain": "career",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/Gratia2533/linkedin-mcp-server",
+    "readmeUrl": "https://github.com/Gratia2533/linkedin-mcp-server/blob/main/README.md",
+    "licenseUrl": "https://github.com/Gratia2533/linkedin-mcp-server/blob/main/LICENSE",
+    "readmeBlobSha": "3614d23a47ae938a29df9a7528a17d74deb98d61",
+    "upstreamCommit": "15a441d38a41e1baaa925fdf5276c6d8b0cb3d40",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:職涯與工作/LinkedIn MCP Server.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "agent-job-hunting",
+        "title": "讓 Agent 依條件搜尋職缺並整理資料",
+        "detail": "指定關鍵字、遠端與經驗層級，請 Agent 呼叫 search_jobs 與 get_job_details，整理成比較清單供你人工挑選。",
+        "evidenceRefs": [
+          "job-search-tools"
+        ]
+      },
+      {
+        "id": "preview-profile-edit",
+        "title": "在不直接寫入的前提下試改自己的 LinkedIn 標題",
+        "detail": "啟用寫入後先以 confirm=false 看變更預覽，確認再套用。",
+        "evidenceRefs": [
+          "profile-write-gate"
+        ]
+      },
+      {
+        "id": "judge-fork-vs-upstream",
+        "title": "判斷該用 fork 還是上游",
+        "detail": "此 fork 增加 cookies 匯出的 extension，但更新較少；對照上游後再決定。",
+        "evidenceRefs": [
+          "fork-and-cookies"
+        ]
+      }
+    ],
+    "start": [
+      "先閱讀上游與此 fork 的差異與免責聲明，確認可接受帳號風險。",
+      "用個人次要帳號登入，只試唯讀的 search_jobs，不啟用 update_my_profile。"
+    ],
+    "limits": [
+      "可能違反 LinkedIn 服務條款，帳號可能受限。",
+      "本批僅閱讀 README，未安裝、未登入、未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "job-search-tools",
+      "detail": "README 的 Features 表與 Job Search Filters 表列出搜尋人員、公司、職缺與檔案讀取工具及篩選條件。",
+      "locator": "README 的「Features」「Person Profile Sections」「Job Search Filters」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "工具實際輸出、LinkedIn 版面變動的容忍度與被偵測風險未實測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "profile-write-gate",
+      "detail": "README 說明 update_my_profile 預設停用並採預覽加確認兩步，遠端部署建議要求寫入權限範圍。",
+      "locator": "README 的「Profile Updates」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "兩步機制是否可被繞過未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "fork-and-cookies",
+      "detail": "此 fork 的 README 提到本機 chrome-extension 與 DEPLOYMENT.md，用於匯出與匯入 cookies.json；經 API 查詢，上游 eliasbiondo/linkedin-mcp-server 沒有 chrome-extension 目錄。",
+      "locator": "README 的「Authenticate with LinkedIn」段與 GitHub 倉庫目錄比對",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "extension 內容與部署文件未閱讀，其安全性未評估。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url 與 linkedin-mcp 關鍵字比對六類目錄，未找到相同項目；素材連結的是 fork，已另記上游身分。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是求職用的 LinkedIn 資料 MCP，歸 career，次要 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與執行契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 source-first-job-intelligence 與 agent-credential-isolation：前者關於以來源為本的職缺情報，本專案是帳號層級的抓取工具，尚未讀其內容比對，故不建立正式引用。"
+    },
+    "riskNotes": "使用你的登入工作階段抓取第三方平台，可能違反條款；cookies 匯出屬高敏感；寫入工具可改公開檔案；未安裝或登入。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本，未讀工具實作、登入保存與 chrome-extension。",
+      "nextAction": "固定上游 commit，核對 update_my_profile 的確認流程與 cookies 匯入文件。"
+    }
+  }
+}

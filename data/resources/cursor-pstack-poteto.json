@@ -13,7 +13,7 @@
   "notes": "2026-10-24 實際核對 cursor/plugins/pstack/README.md、pstack/LICENSE、兩份 Skills 官方 SKILL.md。上游 pstack 為 MIT（Copyright 2026 Lauren Tan），Cursor 插件安裝指令 /add-plugin pstack；官方 README 另提供 Claude Code 安裝途徑與 /pstack: 命令前綴，部分 Cursor 原生功能在 Claude Code 會略過，並不保證完全等效。建立 Verification Skill 會盤點 Repo、選擇現有測試工具優先，再依 App Surface 產生 .cursor/skills/verify-<app>/SKILL.md，包含 Launch/Doctor/Drive/Evidence/Cleanup/Helpers，並建立 features/README.md 與每個功能的 Feature Map。要求至少實際端到端執行一條功能路徑，驗證 Evidence 在 Cleanup 後仍存在；未執行的生成結果是 Draft。Maintain 流程必須覆蓋所有 Feature 的 Source 和 Live 驗證；輸出 clean/changed/blocked，僅改驗證技能目錄，確認有差異時最多開一筆 PR，不改產品程式碼。運行可能打開 Browser/CDP、啟動服務、寫入隔離測試資料或登入測試帳號，應避免連正式環境或泄漏憑證。CLI 的 todo-tool 命令在用戶提供的文章中只是示例，**不是 pstack 內建 CLI**。此輪只做索引收錄，沒有安裝、執行或建立任何專案驗證 Skill。",
   "status": "active",
   "addedAt": "2026-10-24",
-  "updatedAt": "2026-11-25",
+  "updatedAt": "2026-12-14",
   "tags": [
     "pstack",
     "poteto",
@@ -80,15 +80,19 @@
     "type": "Original official cursor/plugins pstack README, MIT license and SKILL.md plus user-provided long-form explanation",
     "summary": "Read original upstream sources 2026-10-24; no installation or execution.",
     "readmeUrl": "https://github.com/cursor/plugins/blob/main/pstack/README.md",
-    "reviewedAt": "2026-11-25",
-    "reviewScope": "固定版本 harness/pstack/README.md、harness/pstack/claude-code/LICENSE、harness/pstack/claude-code/skills/poteto-mode/SKILL.md、harness/pstack/claude-code/skills/architect/SKILL.md、harness/pstack/claude-code/skills/create-verification-skill/SKILL.md 局部查核；未執行第三方程式或測試。",
+    "reviewedAt": "2026-12-14",
+    "reviewScope": "固定版本 harness/pstack/README.md、harness/pstack/claude-code/LICENSE、harness/pstack/claude-code/skills/poteto-mode/SKILL.md、harness/pstack/claude-code/skills/architect/SKILL.md、harness/pstack/claude-code/skills/create-verification-skill/SKILL.md 局部查核；未執行第三方程式或測試。；2026-12-14 另查 cursor/plugins main（commit 67f6abcbeaa4b549c30f7fd7074424b3f747dcab）的 pstack/README.md 與 pstack/skills/{swarm,arena,interrogate}/SKILL.md，補平行派發、競速與對抗審查的說明；未執行任何程式。",
     "upstreamCommit": "41e400932eca14f289e7db717a70455256b6d388",
     "referenceUrls": [
       "https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/harness/pstack/README.md",
       "https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/harness/pstack/claude-code/LICENSE",
       "https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/harness/pstack/claude-code/skills/poteto-mode/SKILL.md",
       "https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/harness/pstack/claude-code/skills/architect/SKILL.md",
-      "https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/harness/pstack/claude-code/skills/create-verification-skill/SKILL.md"
+      "https://github.com/cursor/plugins/blob/41e400932eca14f289e7db717a70455256b6d388/harness/pstack/claude-code/skills/create-verification-skill/SKILL.md",
+      "https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/README.md",
+      "https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/swarm/SKILL.md",
+      "https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/arena/SKILL.md",
+      "https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/interrogate/SKILL.md"
     ]
   },
   "researchStatus": "official-source-verified",
@@ -116,7 +120,10 @@
   "features": [
     "提供 /architect、/interrogate、/poteto-mode 等角色化 Coding Skills。",
     "依使用情境分配多模型審查、Architecture 及 Verification 任務。",
-    "README 包含 setup-pstack、模型選擇與不同 Host 適配說明。"
+    "README 包含 setup-pstack、模型選擇與不同 Host 適配說明。",
+    "/swarm：把任務切成多片平行派發給 N 個 worker，或讓多個 worker 拿同一份 brief 競速（先宣告 first pass、rank all 或 best-of 的選擇規則），最後彙整成一份含結果表、問題與缺口的報告。",
+    "/arena：同一任務產生 N 份候選方案，由跨廠牌的唯讀評審依準則評分、先定基礎版，再把落敗方案的強項逐一人工移植，最後驗證。",
+    "/interrogate：派多個不同模型對一份變更或設計做對抗審查，每項指控須附實際跑出的指令與輸出，無法重現的一律剔除；只回報、不自動修改。"
   ],
   "requirements": [
     "先閱讀 pstack/README.md，依所用 Host 安裝 Plugin 並執行 setup-pstack。",
@@ -124,7 +131,9 @@
   ],
   "limitations": [
     "多模型流程可能增加成本與延遲，不能以角色或模型數量代替驗收。",
-    "Claude Code 等 Host 的指令命名與自動更新方式不同，需檢查適配文件。"
+    "Claude Code 等 Host 的指令命名與自動更新方式不同，需檢查適配文件。",
+    "/swarm、/arena、/interrogate 的 SKILL.md 標示為需手動以斜線指令觸發（disable-model-invocation），其 worker 與模型選擇依賴 Cursor 的 Task 工具與 ~/.cursor/rules/pstack-models.mdc；Claude Code 等 Host 需另對照 adapter。",
+    "貼文所稱「23 條 playbook」與「一週被調用一萬次」未在上游核對；2026-12-14 查閱的 pstack README 寫的是二十二個 playbook，數字以 README 為準。"
   ],
   "intakeReview": {
     "policyVersion": "1.0",
@@ -136,14 +145,14 @@
       "repo",
       "source.upstreamCommit"
     ],
-    "sourceCheckedAt": "2026-11-25",
+    "sourceCheckedAt": "2026-12-14",
     "dedupeReview": {
       "decision": "update",
       "checkedFields": [
         "id",
         "url"
       ],
-      "reason": "以既有 Canonical ID 與上游 GitHub Repository 核對，僅改善原紀錄，沒有新增重複資料。"
+      "reason": "以既有 Canonical ID 與上游 GitHub Repository 核對，僅改善原紀錄，沒有新增重複資料。 2026-12-14 再以 Threads 截圖（Cursor 工程師的 skill 與 playbook 開源推薦，提及 /swarm、/arena、/interrogate）比對，確認為同一個 pstack，僅補上游已有而本紀錄缺的事實，不新增重複 Resource。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -166,7 +175,7 @@
     "riskNotes": "多模型流程可能增加成本與延遲，不能以角色或模型數量代替驗收。；Claude Code 等 Host 的指令命名與自動更新方式不同，需檢查適配文件。；Claude Code 生成樹需要對應 adapter，不能假設 Cursor 工具直接可用；任務路由不代表已執行。；每個 state 應有清楚 owner；大型爭議設計需另做比較，不以草圖取代可執行測試。；優先使用既有測試工具，不能雙重驅動共享實例；缺環境時如實報告，不製造成功證據。；未實測相依、權限、整合與實際成果。",
     "verification": {
       "status": "not-tested",
-      "evidence": "固定版本 harness/pstack/README.md、harness/pstack/claude-code/LICENSE、harness/pstack/claude-code/skills/poteto-mode/SKILL.md、harness/pstack/claude-code/skills/architect/SKILL.md、harness/pstack/claude-code/skills/create-verification-skill/SKILL.md 局部查核；未執行第三方程式或測試。"
+      "evidence": "固定版本 harness/pstack/README.md、harness/pstack/claude-code/LICENSE、harness/pstack/claude-code/skills/poteto-mode/SKILL.md、harness/pstack/claude-code/skills/architect/SKILL.md、harness/pstack/claude-code/skills/create-verification-skill/SKILL.md 局部查核；未執行第三方程式或測試。 2026-12-14 補查的 README 與三份 SKILL.md 同樣只閱讀、未執行。"
     },
     "layerReview": {
       "status": "evidence-linked",
@@ -237,6 +246,14 @@
         "evidenceRefs": [
           "verify"
         ]
+      },
+      {
+        "id": "use-parallel-review",
+        "title": "同一任務多路平行嘗試或多模型對抗審查",
+        "detail": "用 /swarm 把大任務切片或讓多個 worker 競速，用 /arena 比較多份候選再移植各自強項，用 /interrogate 讓不同模型各自嘗試弄壞一份變更，只保留實際跑出輸出的發現。",
+        "evidenceRefs": [
+          "parallel-skills"
+        ]
       }
     ],
     "example": {
@@ -294,7 +311,8 @@
       "Claude Code 生成樹需要對應 adapter，不能假設 Cursor 工具直接可用；任務路由不代表已執行。",
       "每個 state 應有清楚 owner；大型爭議設計需另做比較，不以草圖取代可執行測試。",
       "優先使用既有測試工具，不能雙重驅動共享實例；缺環境時如實報告，不製造成功證據。",
-      "未實測相依、權限、整合與實際成果。"
+      "未實測相依、權限、整合與實際成果。",
+      "平行與多模型流程成本與延遲較高，worker 數量與模型選擇需自行設定；三個指令需手動觸發。"
     ]
   },
   "agentEvidence": [
@@ -331,6 +349,18 @@
         "source.referenceUrls"
       ],
       "limitations": "優先使用既有測試工具，不能雙重驅動共享實例；缺環境時如實報告，不製造成功證據。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "parallel-skills",
+      "detail": "/swarm 切片或競速並彙整報告；/arena 產生多份候選、跨廠牌評審後挑基底並移植強項；/interrogate 以多個不同模型對抗審查，發現須以實際指令輸出證明且只回報不修改。README 目前列二十二個 playbook。",
+      "locator": "https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/swarm/SKILL.md；https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/arena/SKILL.md；https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/skills/interrogate/SKILL.md；https://github.com/cursor/plugins/blob/67f6abcbeaa4b549c30f7fd7074424b3f747dcab/pstack/README.md",
+      "evidenceFields": [
+        "features",
+        "source.referenceUrls"
+      ],
+      "limitations": "引用的是 2026-12-14 時 cursor/plugins main 的內容，與本紀錄先前固定的 harness/pstack 版本路徑不同；模型清單與 Task 工具為 Cursor 專屬，Claude Code 版是否等效未核對，未實測。",
       "evidenceStatus": "source-reviewed",
       "runtimeStatus": "not-tested"
     }

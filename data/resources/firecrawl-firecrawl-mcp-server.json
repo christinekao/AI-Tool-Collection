@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "id": "firecrawl-firecrawl-mcp-server",
+  "entityType": "resource",
+  "title": "Firecrawl MCP Server：讓 Agent 搜尋、抓取、爬取與互動操作網頁",
+  "canonicalName": "Firecrawl MCP Server",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "mcp"
+  ],
+  "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+  "repo": "firecrawl/firecrawl-mcp-server",
+  "license": "MIT",
+  "purpose": "把 Firecrawl 的網頁搜尋、單頁抓取成 Markdown、整站爬取與地圖、PDF 解析、瀏覽器互動與多來源研究，以 MCP 工具提供給任何 MCP 用戶端的 Agent。",
+  "recommendation": "要讓 Agent 讀取最新網頁、整站內容或做多頁資料彙整時可用；已知單一網址用 scrape、要找網址用 map、從問題出發用 search。需持續登入的瀏覽器工作階段則 README 建議改用其他工具。",
+  "features": [
+    "工具涵蓋 scrape、map、search、crawl 與狀態查詢、parse（PDF 與文件）、agent（多來源研究回傳結構化資料）、interact（點擊、輸入、導航動態頁面）與 monitor（頁面變化監控與通知）。",
+    "另有開發者來源、美國政府來源、學術論文與 Alexandria 資料供應商查詢等搜尋入口，以及點數用量查詢工具。",
+    "可連官方託管端點（免金鑰層只開放 scrape、search、parse 且有速率限制，其餘工具需 API 金鑰或 OAuth），也可用 npx、Docker 在本機執行，並支援串流 HTTP；可指向自行架設的 Firecrawl。",
+    "內建自動重試與速率限制處理，README 提供 Claude Code、Cursor、Windsurf、VS Code 等用戶端的設定範例。"
+  ],
+  "requirements": [
+    "完整功能需 Firecrawl 帳號與 API 金鑰（或 OAuth）；金鑰請放在用戶端的秘密設定，勿寫進網址或對話。",
+    "本機執行需 Node（npx）或 Docker。"
+  ],
+  "limitations": [
+    "多數工具消耗 Firecrawl 點數，search 搭配 scrapeOptions 會對每筆結果另計抓取；計費與配額細節以官方為準，本批未查。",
+    "抓取結果是外部網頁內容，可能含提示注入文字，Agent 應視為資料而非指令。",
+    "素材只有一行用途描述；其餘功能與限制以本批閱讀的 README 為準，未安裝或呼叫。"
+  ],
+  "classification": {
+    "primaryDomain": "automation",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/firecrawl/firecrawl-mcp-server",
+    "readmeUrl": "https://github.com/firecrawl/firecrawl-mcp-server/blob/main/README.md",
+    "licenseUrl": "https://github.com/firecrawl/firecrawl-mcp-server/blob/main/LICENSE",
+    "readmeBlobSha": "94362c563ad84125902f0c27f08817263049a61f",
+    "upstreamCommit": "f3442096ab770153fec865faec1034dfd6f413bc",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Firecrawl MCP Server.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "agent-web-research",
+        "title": "讓 Agent 從問題出發搜尋並讀取網頁",
+        "detail": "以 search 找到候選網頁，再用 scrape 取回需要頁面的 Markdown 內容，供 Agent 彙整成研究筆記。",
+        "evidenceRefs": [
+          "web-tools"
+        ]
+      },
+      {
+        "id": "site-content-collection",
+        "title": "蒐集整個網站某一區的內容",
+        "detail": "先用 map 找出網址，再以 crawl 設定上限與路徑範圍取回多頁內容，避免無限制爬取。",
+        "evidenceRefs": [
+          "web-tools"
+        ]
+      },
+      {
+        "id": "connect-mcp-client",
+        "title": "在自己的 MCP 用戶端接上 Firecrawl",
+        "detail": "依用戶端選託管端點或本機 npx／Docker，並以安全的秘密設定放入金鑰。",
+        "evidenceRefs": [
+          "hosted-or-local"
+        ]
+      }
+    ],
+    "start": [
+      "先用官方託管端點的免金鑰層試 scrape 與 search，確認輸出符合需求，再決定是否申請金鑰。",
+      "設定爬取上限與路徑範圍，並把金鑰放進用戶端的秘密設定。"
+    ],
+    "limits": [
+      "Firecrawl 的點數與配額細節本批未查，採用前需自行確認。",
+      "本批僅閱讀 README，未安裝、未呼叫任何工具。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "web-tools",
+      "detail": "README 的 Features 與 When to Use This Server 列出 scrape、map、search、crawl、parse、agent、interact、monitor 的選用時機。",
+      "locator": "README 的「Features」「When to Use This Server」「Available Tools」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "各工具實際輸出品質、點數消耗與速率限制未實測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "hosted-or-local",
+      "detail": "README 的安裝與設定段說明託管端點、免金鑰層限制、OAuth 與 API 金鑰、npx 與 Docker 本機執行以及自架 API 網址。",
+      "locator": "README 的「Installation」與「Configuration」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "免金鑰層額度與各用戶端設定未逐一驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url 與 firecrawl 關鍵字比對六類目錄，只有 agricidaniel-claude-seo 在內文提到 Firecrawl，沒有相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是讓 Agent 取得網頁內容與操作網頁的 MCP 伺服器，歸 automation，次要 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與執行契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 agent-native-tool-abstraction 與 retrieval-grounded-knowledge-layer：本專案是網頁抓取工具集，不是權限受控的版本化索引，故不建立正式引用。"
+    },
+    "riskNotes": "抓取外部網頁可能夾帶提示注入；金鑰屬秘密；未安裝或呼叫第三方服務；採用前需審查資料出境與計費。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本，未讀 MCP 工具註冊與錯誤處理程式碼。",
+      "nextAction": "固定上游 commit，核對各工具輸入輸出 Schema 與重試與速率限制實作。"
+    }
+  }
+}

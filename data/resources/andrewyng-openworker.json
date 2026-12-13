@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 2,
+  "id": "andrewyng-openworker",
+  "entityType": "resource",
+  "title": "OpenWorker：本機優先、需你核准的 AI 桌面工作助理與 Harness SDK",
+  "canonicalName": "OpenWorker",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "human-in-the-loop",
+    "local-first",
+    "mcp"
+  ],
+  "url": "https://github.com/andrewyng/openworker",
+  "repo": "andrewyng/openworker",
+  "license": "MIT",
+  "purpose": "在你自己的電腦上，用自選的雲端或本機模型，把研究、寫文件、審查程式與跨工具的日常工作交給 AI 代辦，危險動作先經你核准；同一專案也提供 SDK 讓你做自己的 Agent 應用。",
+  "recommendation": "想要「給一句話就出成品」、又要求資料留在本機並保留核准與稽核紀錄的辦公自動化可試；它仍在公開 Beta，請先用不含機密的資料夾體驗。要自己做 Agent 應用則看其 Harness SDK。",
+  "features": [
+    "桌面 App（macOS Apple Silicon、Windows）：選工作資料夾與模型，交辦研究、文件、試算表、報告、程式與資安審查等任務，並可排程晨報、週報等重複工作。",
+    "README 架構圖標示 25 種以上連接器，可接 GitHub、Slack、信箱、行事曆等，並可經 MCP 加入其他工具；可在 Slack 提及 @OpenWorker 把任務派給桌面端。",
+    "分層治理：危險且不可逆的操作永遠需人工核准；核准可逐步升級成常設規則；每次工具呼叫連同核准來源都被記錄；指令可在 NVIDIA OpenShell、macOS 內建沙箱或 Windows 隔離帳號中執行。",
+    "自備模型：支援 OpenAI、Anthropic、Gemini、OpenRouter 與經 Ollama、LM Studio、llama.cpp、vLLM 的本機模型。",
+    "Harness SDK（npm 的 @openworkerai/harness-sdk，或嵌入 Rust 引擎）提供 Agent 迴圈、工具呼叫、核准、串流與可續跑 Session；另有 workerbots 終端機入口。"
+  ],
+  "requirements": [
+    "需自備模型金鑰，或在本機以 Ollama 等伺服器執行模型。",
+    "使用沙箱需另行設定 NVIDIA OpenShell（macOS／Windows 另有內建替代）。"
+  ],
+  "limitations": [
+    "桌面 App 為公開 Beta；README 註明 Windows 安裝檔尚未程式碼簽署，SmartScreen 會警告。",
+    "README 自承自動核准模式下的審查模型判斷「不是保證」，真正的後盾是不可降低的硬性底線與稽核紀錄。",
+    "連接器數量、各連接器的權限範圍與 OAuth 轉接服務的資料處理方式未逐一核對；素材貼文的「超過 25 種」只對應 README 的架構圖。",
+    "本批僅閱讀 README，未安裝、未連線、未驗證。"
+  ],
+  "classification": {
+    "primaryDomain": "automation",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/andrewyng/openworker",
+    "readmeUrl": "https://github.com/andrewyng/openworker/blob/main/README.md",
+    "licenseUrl": "https://github.com/andrewyng/openworker/blob/main/LICENSE",
+    "readmeBlobSha": "a6b8e83b99e835ed4b4b64d95a30cc86580459c2",
+    "upstreamCommit": "fd7af291a208be889e7bfa2d3d79685862dab840",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/OpenWorker.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "delegate-office-work",
+        "title": "用一句話把辦公雜務交給本機 AI",
+        "detail": "指定一個會議紀錄資料夾，請它整理成一頁簡報並在寫入前徵求你的核准；之後可再排程成每週自動產出。",
+        "evidenceRefs": [
+          "desktop-coworker"
+        ]
+      },
+      {
+        "id": "approval-and-audit",
+        "title": "需要核准與稽核的 Agent 作業",
+        "detail": "在讓 Agent 發信、改程式或碰雲端設定前，要求危險操作一律人工確認，並保留每次工具呼叫的核准來源。",
+        "evidenceRefs": [
+          "governed-approvals"
+        ]
+      },
+      {
+        "id": "embed-agent-in-app",
+        "title": "在自己的應用裡嵌入 Agent 迴圈",
+        "detail": "用 Harness SDK 取得核准、串流與可續跑 Session，不必自己從頭寫 Agent 迴圈。",
+        "evidenceRefs": [
+          "harness-sdk"
+        ]
+      }
+    ],
+    "start": [
+      "先用 README 的第一個任務範例：只給一個含數份筆記的資料夾，要求產出摘要並在寫入前詢問。",
+      "確認核准設定與沙箱是否啟用後，再逐一加入連接器。"
+    ],
+    "limits": [
+      "公開 Beta 與 Windows 未簽署安裝檔，採用前需評估。",
+      "本批僅閱讀 README，未安裝、未連線、未驗證任何指令行為。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "desktop-coworker",
+      "detail": "README 的桌面 App 段與使用情境表：選模型、選資料夾、請 AI 產生簡報並在寫入前徵求核准，涵蓋研究、資安審查、跨工具作業與排程。",
+      "locator": "README 的「Use the OpenWorker Desktop App」「What you can do」「Try your first task」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "實際成品品質、連接器相容度與排程行為未實測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "governed-approvals",
+      "detail": "README 的 Governed by design 段描述硬性底線、逐步升級的核准、含來源的稽核紀錄與沙箱四層設計。",
+      "locator": "README 的「Governed by design」折疊段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "核准與沙箱的實作未讀程式碼驗證；審查模型判斷不保證正確。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "harness-sdk",
+      "detail": "README 的 SDK 段說明以 TypeScript SDK 或 Rust 引擎嵌入 Agent 迴圈、子 Agent、團隊、沙箱與可觀測性。",
+      "locator": "README 的「Build agentic apps using OpenWorker harness SDK」段與 harness/README.md 連結",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "SDK 版本、API 穩定度與範例未查閱。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url 與 OpenWorker 關鍵字比對六類目錄，只有 different-ai-openwork 名稱相近但為不同專案（different-ai），無相同項目。素材另有作者推薦文，一併作為推薦理由。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是本機優先、可核准的辦公自動化 Agent，歸 automation，次要 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與執行契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 agent-runtime-harness、security-as-workflow-gate 與 confidence-gated-automation：核准分層與沙箱與前兩者相近，但尚未讀其實作比對是否等價，故不建立正式引用。"
+    },
+    "riskNotes": "會連接信箱、通訊與程式碼服務並執行指令；未安裝或執行第三方程式；採用前需審查連接器權限、OAuth 轉接與沙箱設定。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本，未讀核准閘門、沙箱與連接器的程式碼。",
+      "nextAction": "固定上游 commit，核對 harness 的核准實作、硬性底線清單與 OpenShell 整合。"
+    }
+  }
+}

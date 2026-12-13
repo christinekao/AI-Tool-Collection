@@ -1,0 +1,181 @@
+{
+  "schemaVersion": 2,
+  "id": "browser-use-browser-harness",
+  "entityType": "resource",
+  "title": "Browser Harness：讓 Coding Agent 直接操作你已登入的 Chrome",
+  "canonicalName": "browser-use/browser-harness",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/browser-use/browser-harness",
+  "repo": "browser-use/browser-harness",
+  "license": "MIT",
+  "purpose": "讓 Claude Code、Codex、Cursor 等 Coding Agent 經由 Chrome DevTools Protocol 連到你正在使用、已登入的 Chrome，開頁、點擊、輸入、讀取與下載，缺少的輔助函式由 Agent 在工作中自己補寫。",
+  "recommendation": "想讓 Agent 代你操作必須登入的網站、又不想另外維護一套自動化腳本時可試；授權範圍是整個瀏覽器，請先用測試帳號與不含機密的分頁評估。需要隔離、可重複的 CI 測試時，README 自己也建議改用 Playwright 一類工具。",
+  "features": [
+    "以 CDP 連到你本機執行中的 Chrome，Agent 用你的登入狀態開頁、點擊、輸入、讀取與下載；Chrome 144 以上需在 chrome://inspect 勾選遠端除錯並按 Allow。",
+    "安裝以「貼一段設定提示給 Agent」進行（透過 uv 安裝 browser-use CLI 並註冊 skill）；Agent 在自己的本機工作區撰寫可重用的 helper，上游 src/browser_harness 本體受保護。",
+    "倉庫同時保存 domain skills 與 interaction skills，並提供 MCP 入口（browser-harness-mcp，或 browser-use --cli-mcp），讓任何 MCP 用戶端驅動瀏覽器。",
+    "README 說明 Browser Harness 現已是 browser-use CLI 的引擎，browser-harness 指令仍可使用；並附與 Playwright MCP、Chrome DevTools MCP、agent-browser、Claude in Chrome 等工具的比較表。"
+  ],
+  "requirements": [
+    "需安裝 uv 並有 Chrome（遠端除錯需 144 以上）；Cursor 以 MCP 設定檔接入。",
+    "需有可用的 Coding Agent（Claude Code、Codex 或 Cursor 等）與其模型額度。"
+  ],
+  "limitations": [
+    "連線等於把整個 Chrome 與其登入狀態交給 Agent，不是單一分頁或單一網站的授權；誤操作可能影響真實帳號。",
+    "README 的工具比較與評測由 Browser Use 自己執行（100 題、只用 Codex 量測、各工具分數差距的信賴區間都含 0），不是獨立評測。",
+    "素材貼文以 Playwright 描述它；以官方 README 為準，其架構是 CDP 直連加 Agent 自寫 helper。",
+    "本批只閱讀 README，未安裝、未連線、未驗證任何指令行為。"
+  ],
+  "classification": {
+    "primaryDomain": "automation",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/browser-use/browser-harness",
+    "readmeUrl": "https://github.com/browser-use/browser-harness/blob/main/README.md",
+    "licenseUrl": "https://github.com/browser-use/browser-harness/blob/main/LICENSE",
+    "readmeBlobSha": "e1b22c7a6160c6ac35ac72fd27a81ee21c320dd3",
+    "upstreamCommit": "7e378be413d4d16eefd72b7592453b8d5cafea17",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/browser-harness.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "logged-in-web-task",
+        "title": "讓 Agent 在你已登入的網站完成一次性的網頁工作",
+        "detail": "把需要登入才看得到或能操作的頁面（例如後台、訂閱內容）交給 Agent，由它在你的 Chrome 開頁、讀取與下載，省去重新處理登入。",
+        "evidenceRefs": [
+          "cdp-real-chrome"
+        ]
+      },
+      {
+        "id": "agent-grows-helpers",
+        "title": "讓 Agent 自己補齊缺少的瀏覽器操作",
+        "detail": "遇到檔案上傳這類未內建的動作時，Agent 把需要的 helper 寫進本機工作區，下次直接重用。",
+        "evidenceRefs": [
+          "self-extending-helpers"
+        ]
+      },
+      {
+        "id": "pick-browser-tool",
+        "title": "在多種 Agent 瀏覽器工具間選型",
+        "detail": "先看比較表判斷需要「你已登入的整個瀏覽器」還是「隔離、可重複的測試瀏覽器」，再決定用它或 Playwright、Chrome DevTools MCP。",
+        "evidenceRefs": [
+          "tool-comparison"
+        ]
+      }
+    ],
+    "start": [
+      "先在拋棄式測試帳號與不含機密的分頁，依 README 的設定提示安裝，只做一次唯讀的讀取任務。",
+      "確認遠端除錯授權範圍與關閉方式，再決定是否讓 Agent 接觸有登入狀態的網站。"
+    ],
+    "limits": [
+      "授權範圍是整個瀏覽器，安全邊界由使用者自行負責。",
+      "本批僅閱讀 README，未安裝、未連線、未驗證任何指令行為。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "cdp-real-chrome",
+      "detail": "README 的 Setup prompt 與 How it works 說明以 CDP 連接使用者執行中的 Chrome，並描述 Chrome 144 以上的遠端除錯授權步驟。",
+      "locator": "README 的「Setup prompt」與「How it works」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "實際連線流程、授權對話框與不同 Chrome 版本的行為未實測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "self-extending-helpers",
+      "detail": "README 描述 Agent 在本機工作區撰寫 agent_helpers.py 補足缺少的能力，上游原始碼目錄保持受保護。",
+      "locator": "README 開頭示意與「How it works」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "helper 的品質、保存位置與權限邊界未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "tool-comparison",
+      "detail": "README 列出與其他瀏覽器工具的比較表、評測方法與「何時改用別的工具」。",
+      "locator": "README 的「Compared with other browser tools」與「When to use something else」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "評測由專案方執行，只量測 Codex；數字不可當作獨立比較。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url 與關鍵字比對六類目錄：僅 browser-use-browser-use 提到 browser-harness，且其 reviewScope 明確寫未查 browser-harness；Browser Harness 為獨立 Repo，故新建。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是讓 Coding Agent 操作瀏覽器完成網頁工作，歸 automation，次要 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與執行契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 agent-credential-isolation（Agent 不直接持有秘密）與 agent-native-tool-abstraction：本專案相反，是把整個登入狀態開放給 Agent，並非同一原理，故不建立正式引用。"
+    },
+    "riskNotes": "會讓 Agent 以你的登入身份操作真實網站；未安裝或執行第三方程式；使用前需審查安裝提示、遠端除錯授權範圍與目標網站條款。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本、未讀 CDP 連線與 helper 載入的程式碼，也未核對 MCP 工具定義。",
+      "nextAction": "固定上游 commit，核對 src/browser_harness 的連線流程、helper 保護機制與 MCP 入口。"
+    }
+  }
+}

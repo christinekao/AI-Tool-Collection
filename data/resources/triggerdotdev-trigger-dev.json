@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 2,
+  "id": "triggerdotdev-trigger-dev",
+  "entityType": "resource",
+  "title": "Trigger.dev：用 TypeScript 寫可長時間執行、可重試的背景任務與 AI Agent",
+  "canonicalName": "Trigger.dev",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "self-hosted",
+    "human-in-the-loop"
+  ],
+  "url": "https://github.com/triggerdotdev/trigger.dev",
+  "repo": "triggerdotdev/trigger.dev",
+  "license": "Apache-2.0",
+  "purpose": "讓你用 TypeScript 在自己的程式碼庫裡寫背景任務與 AI Agent，由平台負責不限時執行、自動重試、佇列、執行追蹤與等待人工核准，不必被一般 Serverless 的逾時限制卡住。",
+  "recommendation": "Agent 或長流程在 Serverless 上常因逾時、失敗後重試邏輯混亂而中斷時可評估；可用託管雲端或自行架設。若任務很短、不需要重試與追蹤，不必引入整個平台。",
+  "features": [
+    "任務可長時間執行而無逾時；內建自動重試、佇列與並行限制、冪等性、檢查點續跑與原子化版本部署。",
+    "可在任務中安裝系統套件，執行瀏覽器、Python 腳本、FFmpeg 等；可設定機器 vCPU 與記憶體。",
+    "Waitpoints 讓任務暫停等待人工核准或回饋；Realtime 與 React hooks 可把執行進度與 AI 串流回傳前端。",
+    "每次執行有完整追蹤與日誌，並提供 LLM 呼叫的 token、成本與延遲可觀測性、告警、儀表板與 TRQL 查詢。",
+    "提供 chat.agent 讓每段對話對應一個持久任務、MCP 伺服器與 Agent skills，可讓 AI 編碼助理使用；可用 Trigger.dev 雲端，也可自行架設。"
+  ],
+  "requirements": [
+    "TypeScript 專案與 @trigger.dev/sdk；託管用法需在其網頁 App 建立帳號與專案。",
+    "自行架設需自備基礎設施並跟隨官方 self-hosting 文件。"
+  ],
+  "limitations": [
+    "素材貼文的措辭（例如「絕不中斷」）屬推薦者語氣；README 只描述重試、檢查點與無逾時，未保證零失敗。",
+    "託管版的計費、配額與資料處理條款，以及自行架設的維運成本，本批未查。",
+    "本批僅閱讀 README，未安裝、未部署、未驗證任何指令行為。"
+  ],
+  "classification": {
+    "primaryDomain": "automation",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/triggerdotdev/trigger.dev",
+    "readmeUrl": "https://github.com/triggerdotdev/trigger.dev/blob/main/README.md",
+    "licenseUrl": "https://github.com/triggerdotdev/trigger.dev/blob/main/LICENSE",
+    "readmeBlobSha": "8ae394c507daccc0637f43beac72686ba930bde8",
+    "upstreamCommit": "d3cf750a43fbe2e8f38a0058b91d4d6cda4a799d",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Trigger.dev.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "long-running-agent",
+        "title": "讓 AI Agent 不受 Serverless 逾時限制地跑完長任務",
+        "detail": "把需要跑數分鐘到數小時的 Agent、瀏覽器或影音處理寫成任務，失敗時自動重試並可在追蹤頁面回查每一步。",
+        "evidenceRefs": [
+          "durable-tasks"
+        ]
+      },
+      {
+        "id": "pause-for-human",
+        "title": "在關鍵節點暫停等待人工審核",
+        "detail": "讓流程跑到需要核准的步驟時暫停，人工回覆後再繼續，而不是整條流程重跑。",
+        "evidenceRefs": [
+          "agent-oversight"
+        ]
+      },
+      {
+        "id": "choose-hosting",
+        "title": "決定用託管雲端還是自行架設",
+        "detail": "比較託管的零維運與自行架設的資料控制，並對照各環境（開發、預覽、正式）的部署方式。",
+        "evidenceRefs": [
+          "deploy-options"
+        ]
+      }
+    ],
+    "start": [
+      "先在其網頁 App 建立專案，部署一個含重試的小任務，觀察追蹤頁面的每次執行。",
+      "再試加一個等待人工核准的步驟，確認暫停與恢復符合預期。"
+    ],
+    "limits": [
+      "託管計費與資料條款、自行架設成本本批未查。",
+      "本批僅閱讀 README，未安裝、未部署、未驗證任何指令行為。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "durable-tasks",
+      "detail": "README 的平台說明列出無逾時執行、重試、佇列、冪等性、檢查點與原子化部署。",
+      "locator": "README 的「About Trigger.dev」「The platform designed for building AI agents」與 Key features 段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "實際逾時上限、重試策略與檢查點行為未實測；細節在官方文件。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "agent-oversight",
+      "detail": "README 描述 Waitpoints 人工核准、chat.agent 持久對話任務、LLM 可觀測性與 MCP／skills 入口。",
+      "locator": "README 的 Key features 與「Write long-running agents in your codebase」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "chat.agent 與 MCP 伺服器的實際使用方式、版本需求未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "deploy-options",
+      "detail": "README 說明可用託管雲端，也可自行架設，並支援 Development、Staging、Preview、Production 環境。",
+      "locator": "README 的「Deployment」「Environments」與連結列的 Self-hosting",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "自行架設步驟、元件與授權範圍未查閱。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url 與 trigger.dev 關鍵字比對六類目錄，未找到相同項目。素材為 Threads 上的推薦，對應官方 triggerdotdev/trigger.dev。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是長時間執行、可重試的任務與 Agent 執行平台，歸 automation，次要 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與執行契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 long-running-agent-operations（持久任務狀態與恢復契約）與 agent-runtime-harness：與前者相近，但尚未讀其內容比對是否同一原理，故不建立正式引用。"
+    },
+    "riskNotes": "託管版會讓你的程式碼與資料在其雲端執行；任務可執行任意系統套件與瀏覽器；未安裝或部署第三方程式；採用前需審查資料處理條款與權限。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本，未讀 SDK、檢查點機制與 Waitpoint 的程式碼。",
+      "nextAction": "固定上游 commit，核對任務執行模型、Waitpoint 實作與自行架設文件。"
+    }
+  }
+}

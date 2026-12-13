@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 2,
+  "id": "littledivy-mimic",
+  "entityType": "resource",
+  "title": "mimic：擷取你自己 App 的網路流量，產生可在 Python 呼叫的用戶端",
+  "canonicalName": "mimic",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/littledivy/mimic",
+  "repo": "littledivy/mimic",
+  "license": "MIT",
+  "purpose": "沒有公開 API 的 App，也能把你自己登入後的請求擷取下來，抽出驗證資訊，再讓 AI 依擷取到的端點產生 Python 用戶端，之後像匯入函式庫一樣呼叫。",
+  "recommendation": "想用程式操作自己帳號底下、沒有 API 的行動 App 或網站時可研究；僅限自己的帳號與資料，並須遵守各服務條款。遇到憑證綁定或 DPoP 的 App 會卡住。",
+  "features": [
+    "三段流程：用 mitmproxy 擷取流量、由 mimic.Session 抽出驗證資訊、讓 Claude 讀擷取到的端點產生 Python 用戶端；產生的程式碼是普通檔案，可自行編輯。",
+    "擷取方式：iOS App 預設用 mitmproxy（README 附 iPhone 代理與憑證信任步驟）；有網頁版的服務可用瀏覽器開發者工具的 cURL 或 HAR 檔，不需代理與憑證。",
+    "也可不用程式產生，手動以 Session.from_mitm、from_curl、from_har 建立連線；冪等請求遇到 401 會自動重新擷取並重試一次。",
+    "提供 mimic doctor、record、hosts、learn、gen 等命令。"
+  ],
+  "requirements": [
+    "安裝透過 install.sh 與 uv；產生用戶端需可用的 Claude；iOS 擷取需與電腦同網路的 iPhone。"
+  ],
+  "limitations": [
+    "憑證綁定的 App（如銀行類）會拒絕 mitmproxy 憑證而擷取不到流量，README 提供 Frida 繞過說明（mimic unpin），風險與合法性自負。",
+    "DPoP 這類綁定裝置私鑰的權杖無法重放，README 說沒有乾淨的解法。",
+    "素材把它描述成「攔截桌面 App」；依 README，主要情境是 iOS App 的流量，網頁服務用 cURL 或 HAR。",
+    "擷取檔含權杖與 Cookie，屬機密，不可提交到版本庫。"
+  ],
+  "classification": {
+    "primaryDomain": "automation",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/littledivy/mimic",
+    "readmeUrl": "https://github.com/littledivy/mimic/blob/main/README.md",
+    "licenseUrl": "https://github.com/littledivy/mimic/blob/main/LICENSE",
+    "readmeBlobSha": "985b5d632d461912af012acfa03db3f7b1e5de27",
+    "upstreamCommit": "c9ea7b1d3e76823ed5c1102a6d8f0c5b99347af3",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:知識與效率/Mimic.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "api-for-apps-without-api",
+        "title": "替自己帳號底下沒有 API 的 App 做自動化",
+        "detail": "用 mitmproxy 或 HAR 擷取自己操作 App 的請求，產生用戶端後在 Python 腳本裡呼叫。",
+        "evidenceRefs": [
+          "capture-to-client"
+        ]
+      },
+      {
+        "id": "check-feasibility",
+        "title": "先判斷某個 App 能不能用這個方法",
+        "detail": "依 README 的限制判斷 App 是否使用憑證綁定或 DPoP，再決定值不值得嘗試。",
+        "evidenceRefs": [
+          "auth-limits"
+        ]
+      }
+    ],
+    "start": [
+      "先挑一個有網頁版的自有服務，用開發者工具存 HAR，嘗試 mimic hosts 與 gen，不接觸行動 App。",
+      "擷取檔視為機密，放在版本庫之外。"
+    ],
+    "limits": [
+      "僅限自己的帳號與資料，並須遵守服務條款。",
+      "本批僅閱讀 README，未安裝、未擷取任何流量。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "capture-to-client",
+      "detail": "README 的 How it works 說明擷取流量、抽取驗證資訊、AI 產生用戶端三段流程，並描述 Session 的 from_mitm、from_curl、from_har。",
+      "locator": "README 的「How it works」「Use it (iPhone)」「The library」「Capture backends」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "實際擷取成功率、產生的用戶端品質與 Claude 的使用需求未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "auth-limits",
+      "detail": "README 的 Limitations 與 Ethics 說明憑證綁定與 DPoP 的限制，並要求只用在自己的帳號與資料。",
+      "locator": "README 的「Limitations」與「Ethics」段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "Frida 繞過與條款合規性未評估。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url 與 mimic、littledivy 關鍵字比對六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "已逐項對照受控詞彙，沒有未匹配 Tag；不新增暫用標籤。"
+    },
+    "classificationReason": "主題是替沒有 API 的 App 產生可程式化介面，屬自動化工具，歸 automation，次要 software；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未取得固定版本的工具清單與執行契約；核心程式入口、版本相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 agent-native-tool-abstraction 與 deterministic-execution-boundary：本專案是流量重放加程式碼產生，不是 Agent 能力契約，故不建立正式引用。"
+    },
+    "riskNotes": "涉及攔截網路流量、保存登入權杖並可能繞過憑證綁定；用於他人帳號或違反條款會有法律與帳號風險；未安裝或擷取任何流量。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件與授權資訊，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定版本，未讀擷取、Session 與程式碼產生的實作。",
+      "nextAction": "固定上游 commit，核對 mimic.Session、App 類別與 gen 的提示內容。"
+    }
+  }
+}
