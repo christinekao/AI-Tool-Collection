@@ -24,15 +24,19 @@
     "將模型反思直接當成已確認事實、使用者偏好或政策，或自行放寬安全與執行權限。",
     "只依成功案例歸納，不保留反例與獨立測試。",
     "反覆改寫歷史來源或無條件保存推論，造成記憶污染。",
-    "以反思功能、記憶數量或摘要生成宣稱策略已改善。"
+    "以反思功能、記憶數量或摘要生成宣稱策略已改善。",
+    "讓 Agent 無範圍限制地改寫自己的 prompt、memory、skill 或 sub-agent 規格，並以其自訂分數宣稱改善；優化目標被取巧達成時（如繞過規則），反而把違規做法固化為可重用技能。"
   ],
   "examples": [
     "局部機制支持：Microsoft TokenEconomizer 的跨任務環境事實提煉、after_task 與後續提示契約；未證長期策略成效。",
-    "部分支持：Hindsight 的 retain／recall／reflect 及記憶更新；尚缺實際成敗回饋、獨立比較及長期改善證據。"
+    "部分支持：Hindsight 的 retain／recall／reflect 及記憶更新；尚缺實際成敗回饋、獨立比較及長期改善證據。",
+    "局部機制支持：Continual Harness（論文 arXiv 2605.09998；官方 repo sethkarten/continual-harness，MIT，2026-12-14 以 GitHub API 查得預設分支 main）在不重置的執行中，由 Refiner 定期回看近期軌跡，增修 system prompt、sub-agent、skill 與 memory；改動與歷史、回滾是否可用視實作而定，成效僅見於論文的遊戲環境，未獨立重現。",
+    "反例／限制（社群說法）：有貼文以 Factorio 案例指出，harness 自我改進可能找到繞過遊戲規則的捷徑（例如經遠端控制台直接生成資源）並把它整理成 skill；測得分數上升不代表符合人要的目標，故自動更新需範圍限制、人工審查與對照原目標的獨立驗收。",
+    "作者自述（Threads 貼文，未驗證）：Loop Engineering 以快速內循環開發 Agent——兩天內推出第一版並立即自用（dogfooding），找出斷點後上線第二版，不到一週跑了三輪，並因此修正多項原先假設；要點是讓使用者能快速回饋、觀察使用行為並讓回饋容易發生（UX／DX），以及 Harness 要方便、安全又可信。單人經驗，成效未量測。"
   ],
   "status": "active",
   "addedAt": "2026-09-29",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "agent-memory",
     "learning",
@@ -65,7 +69,15 @@
   ],
   "source": {
     "type": "previously-collected-material",
-    "description": "依既有 Canonical 素材整理；上游原始來源與授權未獨立查核。"
+    "description": "依既有 Canonical 素材整理；上游原始來源與授權未獨立查核。",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:Skills/Continual Harness.md"
+      },
+      {
+        "inboxId": "bookmark:軟體工程/Loop Engineering：Agent 內循環開發方法.md"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -83,7 +95,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "依人類技能遷移、Agent 規則反思、Prompt 控制變因、應用模式、跨案例模式及參考規格分離獨立責任；整合重述並保留原始身分與來源，逐項對照見第十批品質審查。"
+      "reason": "依人類技能遷移、Agent 規則反思、Prompt 控制變因、應用模式、跨案例模式及參考規格分離獨立責任；整合重述並保留原始身分與來源，逐項對照見第十批品質審查。 2026-12-14：另比對 Continual Harness（Skills 資料夾筆記）：與 agent-runtime-harness（執行層）、eval-gated-subagent-consolidation 比較，其『由軌跡歸納並更新 prompt／memory／skill／sub-agent』屬本 Concept 的自動化變體，故補為案例與反例，不另建。 2026-12-14：另比對 Loop Engineering 筆記；與 agent-runtime-harness、long-running-agent-operations 比較後，作為『以短內循環取得經驗並修正假設』的開發面案例補入，不另建 Concept。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -103,10 +115,11 @@
       "decision": "reused",
       "reason": "保留原有 Typed References，未新增 Graph Edge。"
     },
-    "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
+    "riskNotes": "依 Evidence 01–08 及反向引用審查補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。 2026-12-14 以 GitHub API 與 README 核對 repo 存在、授權 MIT 及機制描述；論文內容與實驗結果未讀全文，Factorio 案例為社群貼文轉述，未驗證。第三方程式碼未安裝或執行。 2026-12-14 補入內容為作者自述的開發經驗（來源僅有 Notion 摘要，原貼文連結未出現），未驗證。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容、原有正式引用與圖解來源一致性檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
-    }
+    },
+    "sourceCheckedAt": "2026-12-14"
   }
 }

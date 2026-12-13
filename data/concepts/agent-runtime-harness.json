@@ -12,7 +12,13 @@
     "按需載入 MCP、Skill、Hook 或索引，區分擴充責任並檢查 Host 能力與版本相容性。",
     "為中斷、逾時、取消、未知結果及重複請求定義恢復與清理；具副作用的未知結果先回讀再決定是否重試。",
     "流程路徑固定時以規則、排程或明確的工作流執行；需要根據中間結果動態選擇下一步時，再把該決策交給 Agent。比較不同模型或單／多 Agent 編排時，使用相同輸入、驗收規則與測例，記錄品質、延遲與成本。",
-    "把一般且可逆的實作細節委由 Agent 依專案既有慣例決定；只有缺少會改變結果的需求資訊，或需要超出既授權範圍的權限、外部副作用或不可逆操作時，才停下詢問或依政策取得核准；完成後回報假設、實際驗證與未解差距。"
+    "把一般且可逆的實作細節委由 Agent 依專案既有慣例決定；只有缺少會改變結果的需求資訊，或需要超出既授權範圍的權限、外部副作用或不可逆操作時，才停下詢問或依政策取得核准；完成後回報假設、實際驗證與未解差距。",
+    "從單一窄任務起步：只給最小必要工具、先定義可驗證的完成依據，先做出能擋錯、不空轉的 MVP，再逐步擴大自動化範圍；Agent 會改變外部狀態，出錯代價從『答錯』變成『做錯事』，因此限制與驗證先於能力。",
+    "區分三個層次：Prompt 是一條有效指令，Context 是模型每一步看到的資訊，Harness 是工具、執行迴圈、權限與檢查機制構成的整套環境；同一模型搭配不同 Harness，表現可能差很多。Agent 出錯時不只修正當下結果，而是調整 Harness 避免再犯：小修正在指令檔補一行規則，較大者新增工具或檢查機制，並追查缺的是哪個工具、規則或文件。",
+    "工具設計：名稱與描述和背後程式同樣重要；功能重疊的工具會讓模型難以選擇，應精簡分工；只回傳 Agent 需要的內容，結果簡短、錯誤訊息清楚。工具失敗要說明錯誤類別與重試是否有用（逾時可重試、無權限不必重試而應上報）；『查不到資料』屬正常結果，不當錯誤回傳，否則 Agent 會反覆重查。",
+    "在容器或 VM 等沙箱執行 Agent 寫的程式，每個任務各用獨立副本（例如各自的 Git worktree 與運行中的應用），完成後清除。權限分三級：一律允許（讀取搜尋、跑測試與 Linter）、先取人工同意（安裝、Push、部署、傳訊、花錢）、一律禁止（正式環境資料、機密）；只授予任務所需權限並記錄每項操作。必須強制遵守的規則交給 Hooks 而非只寫在指令裡。",
+    "讓 Agent 看得見執行結果：開放瀏覽器操作、畫面擷取、日誌與指標查詢，避免只能靠猜測；每個任務可提供獨立的應用實例與可查詢的日誌／指標。",
+    "迴圈是否繼續依 API 回傳的停止原因判斷（仍要呼叫工具就繼續、模型表示結束才收），不以回答文字中有沒有『已完成』字樣為準；輪數上限只是最後關卡。"
   ],
   "tradeoffs": [
     "通用 Harness 易擴充，但擴大工具與權限暴露面。",
@@ -20,23 +26,33 @@
   ],
   "signals": [
     "需讀寫 Repo、執行測試並交付實際證據。",
-    "多模型共享流程但各自工具權限不同。"
+    "多模型共享流程但各自工具權限不同。",
+    "Agent 已能寫入外部系統（信件、金流、工單），失誤會造成實際副作用而非只是錯誤回答。"
   ],
   "antiPatterns": [
     "把模型、Prompt、工具目錄、單一 Hook 或模型輸出的操作意圖當成完整 Harness 或已執行成果。",
     "讓模型自行變更權限、工作目錄、網路及憑證政策。",
     "只載入 Skill／工具，卻未管理事件、停止、錯誤及恢復。",
-    "逾時即重試具副作用的動作，未核對實際結果。"
+    "逾時即重試具副作用的動作，未核對實際結果。",
+    "把輪數、權限、停止條件寫成 Prompt 叮嚀而非由外部程式強制（例如以固定迴圈上限取代『不要跑太久』）；迴圈本身很小，價值在模型之外的控制流程。",
+    "以模型回答裡的完成宣告決定迴圈是否結束。",
+    "提供多個功能重疊的工具，或工具失敗只回一句沒有類別的錯誤訊息，讓 Agent 無從判斷該重試、換法還是上報。"
   ],
   "examples": [
     "局部機制支持：Codex 的操作核准、命令參數及事件生命週期；DeepSeek Superagent Prototype 的准入、持久回覆、重試與預算狀態。",
     "局部機制支持：Cindy 的能力登錄與 Session 儲存、OpenHands Agent Canvas 的命令與擴充載入、OpenChatX 的載入去重與子程序環境控制。",
     "部分支持：RTK 的輸出過濾、ToolAnything 的工具註冊、ECC 的 Host Hooks 與 Sandbox Runtime 的命令隔離各是單一切面，非完整 Harness。",
-    "反例：MiniMax 單一模型、BotSkills 的描述解析及 Blave Agent 局部財務計算，不能單獨證明模型與工具執行生命週期。"
+    "反例：MiniMax 單一模型、BotSkills 的描述解析及 Blave Agent 局部財務計算，不能單獨證明模型與工具執行生命週期。",
+    "作者說法（社群筆記，截圖不完整、未獨立驗證）：Harness 可概括為 context、tools、state、permission、trace、eval 六項；另一種入職式框架把 Agent 拆成 Context（以 Markdown 檔寫好個人、業務、品牌語氣等背景）、Tools（連接 Gmail、Slack 等第三方應用，讓 Agent 成為軟體之上的操作層）與 SOP（可重複執行的步驟，截圖未見此段內文）。兩者都支持『模型之外的工程環境決定可用性』，但皆不證實任何產品或成效。",
+    "作者說法：核心迴圈為模型提出工具呼叫、Harness 執行並把結果放回訊息、再問模型直到結束；最大回合數以程式迴圈上限強制，而非靠 Prompt 要求。",
+    "作者說法（面試經驗貼文，未驗證）：實作簡易 CLI Coding Agent 的面試作業，可拆成 prompt loop、model loop、tool loop、shell 指令、檔案處理、trace 與 session 處理等部件；貼文自述面試當場並未要求逐一講解這些實作，而是直接追問記憶設計。",
+    "作者主張（社群貼文，未驗證）：資料工程團隊導入 AI 的六層框架——MCP（連資料倉儲、dbt、排程、Git、儀表板、Slack）、存取與觸發（完整權限控管，危險操作前以 Trigger 警告）、介面（各 Agent 介面套用同一套規則）、Skills、共享 Memory 檔（團隊 md、開發指引、資料模型）、語意層與測試（讓 AI 能引用明確指標定義）；結論是關鍵在生態系、工具、治理與迭代，而非只讓 AI 更會寫 code。單一作者框架，成效未驗證。",
+    "作者說法（社群五頁圖解 1／3 頁，內含 OpenAI 與 Anthropic 團隊案例的轉述，未查證原文）：Agent 等於模型加 Harness；Claude Code 與 Codex 被描述為建構在模型外層的 Harness；權限分級、獨立沙箱與 Hooks 強制規則為其建議做法。",
+    "作者自述（求職貼文，未驗證）：面試者以停止原因判斷迴圈、把工具錯誤分類並將『查無資料』視為正常結果；單人軼事，不構成實測證據。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-14",
   "tags": [
     "agent-runtime",
     "harness",
@@ -67,7 +83,8 @@
     "是否測過合法及非法參數、權限拒絕、工具錯誤、預算超限與停止？",
     "禁用能力後，子程序、MCP 或其他入口是否仍無法繞過政策？",
     "中斷、重啟、逾時及取消時是否保留正確狀態、避免重複副作用並清理資源？",
-    "更換模型或增加 Agent 角色後，能否用同一組測例分別比較交付品質、延遲與成本？"
+    "更換模型或增加 Agent 角色後，能否用同一組測例分別比較交付品質、延遲與成本？",
+    "工具失敗時是否回傳可區分逾時、無權限、查無資料的結果，Agent 是否因此採取不同處置？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -76,7 +93,39 @@
       "path": "docs/SCREENSHOT_KNOWLEDGE_NOTES_20261130.md",
       "section": "Agent 工作環境與 Harness",
       "scope": "使用者提供的截圖摘要，作為工程原則與示例；工具版本、功能主張與應用成效未獨立驗證。 本輪增補知識整理原圖 IMG_1273.PNG 所示的一般決策授權與停止條件；該社群貼文無可回查 permalink，圖中 GPT-6 Astra 官方行為說法未確認，不作產品主張。"
-    }
+    },
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:AI 與自動化/AI Agent = Context + Tools + SOP.md"
+      },
+      {
+        "inboxId": "bookmark:AI 與自動化/Agent Harness.md"
+      },
+      {
+        "inboxId": "bookmark:AI 與自動化/Agent Loop：重要的是控制流程，不只是 while 迴圈.md"
+      },
+      {
+        "inboxId": "bookmark:AI 與自動化/Remy AI Agent Onboarding.md"
+      },
+      {
+        "inboxId": "screenshot:d491e9b215eeb0de"
+      },
+      {
+        "inboxId": "bookmark:資料與分析/DE 團隊導入 AI 的六層工作流框架.md"
+      },
+      {
+        "inboxId": "screenshot:3860e1511a7413ff"
+      },
+      {
+        "inboxId": "screenshot:19c199342e8d00d4"
+      },
+      {
+        "inboxId": "screenshot:971e54b367b3ce25"
+      },
+      {
+        "inboxId": "screenshot:5851d73a8fb6dab0"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -95,7 +144,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "比對 Agent Architecture 六個 Concept 的獨立責任及既有圖解，整合重述並保留技術契約、正式身分與來源；逐項對照見第五批品質審查。 另比對本批截圖摘要，僅整合原條目尚未說明的責任區分、具體情境或驗收條件。 新增 IMG_1273.PNG 的可逆細節委派與明確停止邊界，併入既有 Harness Concept；未另建重複 Concept，亦不採用未核實的模型行為主張。"
+      "reason": "比對 Agent Architecture 六個 Concept 的獨立責任及既有圖解，整合重述並保留技術契約、正式身分與來源；逐項對照見第五批品質審查。 另比對本批截圖摘要，僅整合原條目尚未說明的責任區分、具體情境或驗收條件。 新增 IMG_1273.PNG 的可逆細節委派與明確停止邊界，併入既有 Harness Concept；未另建重複 Concept，亦不採用未核實的模型行為主張。 2026-12-14：另比對四份 Threads／Notion 筆記（Context+Tools+SOP 入職框架、Harness 六要素課程心得、Agent Loop 控制流程、Remy 入職式框架），原文已涵蓋迴圈、停止、追蹤與工具契約，僅補入『窄任務 MVP』、『答錯升級為做錯事』及回合上限須由程式強制的例子；SOP 段落原截圖未見，不推測。比對 context-governance、reusable-agent-skills 後判定責任不同，不另建 Concept。 2026-12-14：比對 Agent Harness 面試部件清單與 DE 團隊六層框架：前者是 Harness 部件的具體示例、後者是團隊層級的 Host／權限／介面／記憶／語意層分層，與既有 solutionMethods（迴圈、工具契約、執行層強制、MCP／Skill 按需載入）一致，只補示例不增方法。 2026-12-14：另比對 Harness Engineering 五頁圖解的第 1、3 頁與 FDE 面試貼文兩頁；比對 context-governance、quality-gates-verification、deterministic-execution-boundary、confidence-gated-automation 後，只補原條目尚未說明的『Prompt／Context／Harness 三層區分與把失誤變成長期修正』、工具與權限的具體設計（工具精簡、沙箱隔離、三級權限、讓 Agent 看見執行結果）、以 API 停止原因判斷迴圈終止、以及工具錯誤須分類。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -113,12 +162,13 @@
     },
     "conceptReview": {
       "decision": "reused",
-      "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。"
+      "reason": "重用既有 Concept；未新增 Typed Reference 或 Graph Edge。 已比對 context-governance、persistent-agent-memory、semantic-layer-for-ai、reusable-agent-skills：六層框架各層分屬這些 Concept，本身是組合清單而非新機制，故併入 agent-runtime-harness 示例。"
     },
-    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。 IMG_1273.PNG 的社群作者、原貼文及再散布授權未確認；只收錄自撰的一般決策邊界，不引用產品行為或效能聲稱。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。 IMG_1273.PNG 的社群作者、原貼文及再散布授權未確認；只收錄自撰的一般決策邊界，不引用產品行為或效能聲稱。 2026-12-14 補入內容皆為社群作者說法與課程心得，截圖僅部分可見（Remy 筆記 1/3、Harness 筆記截圖底部被遮），作者背景與成效聲稱未採用、未驗證。 2026-12-14 補入：面試貼文與六層框架皆為單一作者自述，作者身分與原貼文網址未取得，未驗證成效。 2026-12-14 補入內容來自社群圖解與面試貼文的作者說法，圖中對 OpenAI、Anthropic 的案例為轉述，未查證原文；面試貼文為單人軼事。圖解作者與面試雙方身分一律略去。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。；新增內容僅為流程原則，未測試模型遵循性或第三方 Host 行為。"
-    }
+    },
+    "sourceCheckedAt": "2026-12-14"
   }
 }
