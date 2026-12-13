@@ -1,0 +1,133 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-code-attribution-session-url-setting",
+  "entityType": "resource",
+  "title": "Claude Code：用 attribution.sessionUrl 關閉 commit 中的 session 連結",
+  "canonicalName": "Claude Code attribution.sessionUrl 設定",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "claude-code",
+    "git"
+  ],
+  "url": "https://code.claude.com/docs/en/settings-reference",
+  "license": "未查到",
+  "purpose": "使用 Claude Code 的遠端控制或雲端 session 時，commit 訊息可能帶有 claude.ai session 連結；在 settings.json 把 attribution.sessionUrl 設為 false 可以不附上。",
+  "recommendation": "不想讓 commit 紀錄暴露 session 連結（例如公開 repo）時，照這條設定處理；它只影響連結，其他 commit 署名另有 attribution.commit 與 attribution.pr 兩個設定。",
+  "features": [
+    "社群貼文作者表示使用 /remote-control 後發現 commit 訊息帶有 session 網址，並以 settings.json 的 attribution 物件加上 sessionUrl: false 關閉。",
+    "官方設定參考的索引列出 attribution.commit、attribution.pr、attribution.sessionUrl 三個鍵，sessionUrl 的說明為省略雲端與 Remote Control commit 中的 claude.ai session 連結。"
+  ],
+  "limitations": [
+    "本次只讀到官方設定參考的索引列，sessionUrl 條目的型別、預設值與生效版本因頁面過長未讀到。",
+    "未實際執行 Claude Code，未驗證關閉前後 commit 訊息的差異。",
+    "貼文作者的說明僅描述自己的經驗，並未說明各版本差異。"
+  ],
+  "notes": "來源為使用者提供的社群貼文摘要（作者名省略）加官方設定參考頁面核對。",
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "article",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://code.claude.com/docs/en/settings-reference",
+    "reviewedAt": "2026-12-14",
+    "scope": "官方設定參考索引列的 attribution 三鍵；詳細條目未讀到。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Claude Code remote-control：關閉 commit session URL.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "hide-session-link",
+        "title": "不讓 commit 訊息帶出 session 連結",
+        "detail": "用 Remote Control 或雲端 session 工作後，commit 訊息出現 claude.ai 連結，而你不想把它留在歷史裡時，加上這個設定。",
+        "evidenceRefs": [
+          "session-url-key"
+        ]
+      }
+    ],
+    "start": [
+      "在 ~/.claude/settings.json（個人）或專案 .claude/settings.json 的 attribution 物件加入 \"sessionUrl\": false。",
+      "新開一個 session 做一次測試 commit，確認訊息不再帶連結；已提交的舊 commit 不會因此改變。"
+    ],
+    "limits": [
+      "只影響 session 連結，不改變 commit 署名或 PR 說明。",
+      "型別、預設值與最低版本未查到，行為以你的 Claude Code 版本實測為準。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "session-url-key",
+      "detail": "官方設定參考索引列出 attribution.sessionUrl，說明為省略雲端與 Remote Control commit 中的 claude.ai session 連結；貼文給出同名鍵設為 false 的做法。",
+      "locator": "官方設定參考索引表（attribution.*）；提供素材『推薦原因』段",
+      "evidenceFields": [
+        "features",
+        "source.url"
+      ],
+      "limitations": "只讀到索引列的一句說明，條目全文與版本需求未讀到；未實測。",
+      "evidenceStatus": "partial",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "url",
+      "source.url",
+      "source.providedMaterial"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "sourceGap": "官方設定參考頁約 48 萬字元，只讀到索引表的 attribution 三鍵說明，sessionUrl 的詳細條目（型別、預設、版本）未讀到。補查方式：讀該頁 attribution.sessionUrl 條目。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、標題、sessionUrl、attribution 關鍵詞搜尋六類目錄，沒有相同項目；素材沒有獨立 URL，以官方設定參考頁為核對來源。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只使用受控詞彙內已有的 Tag。"
+    },
+    "classificationReason": "主題是 Claude Code 設定，歸 ai-agent；來源為單篇貼文加官方文件核對，格式選 article。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "單一設定技巧，無程式碼拆解需求，使用一般 Resource 版型。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只核對文件索引列，無輸入輸出契約與實測，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "單一工具設定，不構成跨工具原理；已比對 agent-runtime-harness 與 context-governance，皆不適用。"
+    },
+    "riskNotes": "設定寫入 settings.json 會影響之後的 commit 署名；專案共用檔案會影響所有協作者，建議先寫個人設定。未執行任何指令。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只閱讀官方索引列與提供素材，未實際執行 Claude Code 或產生 commit。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "來源只部分核對：官方索引列已讀，詳細條目未讀。",
+      "gap": "sessionUrl 條目的型別、預設值與最低版本未查到。",
+      "nextAction": "讀官方設定參考頁 attribution.sessionUrl 條目全文，並在測試 repo 實際產生一次 commit 比對。"
+    }
+  }
+}

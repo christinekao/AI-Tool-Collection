@@ -1,0 +1,108 @@
+{
+  "schemaVersion": 2,
+  "id": "capability-regression-agent-evaluation",
+  "entityType": "concept",
+  "title": "Capability & Regression Agent Evaluation",
+  "coreProblem": "Agent 的流程帶有不確定性，狀態與 Context 會隨時間累積，出錯時很難追回根因；若只靠臨場試用，無法判斷一次版本更新是讓能力變強、還是讓原本答得對的題目退步。",
+  "solutionMethods": [
+    "先依 Agent 類型定義評估指標：Coding Agent 看程式正確性、安全性與可執行性；對話型 Agent 看可靠性與流暢度，可用模型模擬使用者對話；研究型 Agent 看來源可靠性與查詢準確度。",
+    "建立版本化評估資料集，每筆為一個輸入 Prompt 搭配預期輸出，執行時比較實際輸出；資料集分兩類：Regression 收原本能答對的題目，確認更新後仍穩定；Capability 收原本準確率低的題目，檢查能力是否真的提升。",
+    "每次改動模型、Prompt、工具或 Context 後，用同一資料集重跑，分開看兩類結果：Regression 不得退步，Capability 才算進步證據；失敗案例回補進資料集。"
+  ],
+  "tradeoffs": [
+    "資料集需要持續維護與預期輸出的標註成本，過小或過時的資料集會給出虛假的安心感。",
+    "預期輸出比對對開放式任務不易定義，常需評分標準或人工／模型評審，評審本身也有偏誤。"
+  ],
+  "signals": [
+    "每次換模型或調 Prompt 都只能憑感覺判斷好壞。",
+    "改善一類任務後，才發現舊任務默默退步。"
+  ],
+  "antiPatterns": [
+    "只收容易題，讓 Capability 與 Regression 的通過率都接近滿分，失去區分力。",
+    "把 Capability 題目的偶然答對當成穩定能力，或把 Regression 失敗直接歸咎模型而不檢查資料集本身。",
+    "用單次示範成功取代版本化資料集上的重複比較。"
+  ],
+  "examples": [
+    "作者說法（社群貼文，未驗證）：依 Agent 類型先定義指標，再建立 Capability 與 Regression 兩類資料集，持續比較版本能力與穩定性。",
+    "示意：Coding Agent 的 Regression 集收已通過的修補任務，升級模型後重跑；Capability 集收目前仍失敗的重構任務，追蹤通過率變化。"
+  ],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "quality-gates"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "title",
+      "coreProblem"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "definition": "以版本化的輸入／預期輸出資料集持續評估 Agent，並把題目分成『守住既有能力』與『檢驗能力提升』兩類，分別判定更新是否安全、是否有進步。",
+  "applicationScenarios": [
+    "示意：升級底層模型前，先在 Regression 集確認既有行為沒退步，再用 Capability 集判斷升級是否值得。",
+    "示意：研究型 Agent 以來源可靠性與查詢準確度為指標，追蹤 Prompt 調整的影響。"
+  ],
+  "validationQuestions": [
+    "資料集是否版本化，且每次評估能指出模型、Prompt、工具與資料集各自的版本？",
+    "Regression 與 Capability 的分類標準是否依實際通過率而非主觀印象，並定期重新分類？",
+    "預期輸出或評分標準是否獨立於被評的 Agent，評審偏誤是否有抽樣人工覆核？",
+    "失敗案例是否回補資料集，使同類退步不再重複發生？"
+  ],
+  "source": {
+    "type": "provided-material",
+    "description": "社群串文（Threads）整理的 Agent 評估框架，作者說法，未獨立查核；串文 1/3 至 3/3 已拼接。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Agent Evaluation：Capability vs Regression.md"
+    },
+    "reviewedAt": "2026-12-14"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source",
+      "source.providedMaterial"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "比對全庫 data/concepts。最接近 quality-gates-verification（單次交付的驗收門檻，重在 DoD 與證據，不維護跨版本資料集）、eval-gated-subagent-consolidation（以 Eval 裁決架構精簡，是本原理的應用而非資料集設計）、robust-backtest-validation（交易回測，領域不同）；三者都沒有『依通過率區分 Capability 與 Regression 資料集並跨版本比較』這個獨立機制，故新建。不等價反例：Evidence-Gated Verification 在一次交付後驗收，不比較版本間退步。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只使用受控詞彙內已有的 Tag。"
+    },
+    "classificationReason": "原理適用各類 Agent，與工具無關，歸 ai-agent；次要領域 software 因評估常針對程式碼 Agent。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "依 Knowledge Layers Policy 的標準版型撰寫。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "屬抽象原理或參考資料，沒有可追溯的輸入輸出契約，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "已比對 quality-gates-verification、eval-gated-subagent-consolidation、robust-backtest-validation、context-governance，皆不能涵蓋資料集分類機制，不建立正式 Typed Reference。"
+    },
+    "riskNotes": "來源僅為社群作者說法，指標與分類定義未對照一手評測文獻；不含個資。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只閱讀提供素材文字，未建立或執行任何評估資料集。"
+    }
+  }
+}

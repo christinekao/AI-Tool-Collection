@@ -9,15 +9,19 @@
     "分開保存穩定知識、Spec、Tickets、決策、原始證據與工作摘要；透過索引、符號或來源連結按需選取，不重送整份資料。 明確區分三種載入項目：當前任務素材隨回合選取；可重複的操作步驟與驗收保存在 Skill；跨回合仍有效的偏好、事實和決策放在各自可更新的記憶來源。",
     "對程式碼、CLI 輸出與工具 Schema 設最小必要讀取及壓縮規格；保留錯誤、例外、退出狀態與回查位置。",
     "依索引新鮮度、資料範圍、來源衝突與信任邊界判定能否使用；不確定時回查原始資料，摘要不作唯一權威。",
-    "到達預算或階段邊界時建立版本化 Handoff，保存已做、未做、決策、失敗、驗收及下一步；新 Session 先讀規則與相關證據。"
+    "到達預算或階段邊界時建立版本化 Handoff，保存已做、未做、決策、失敗、驗收及下一步；新 Session 先讀規則與相關證據。",
+    "以任務邊界決定清除或壓縮：換任務就開新對話或清除，同一任務要續做才壓縮；離開前先壓縮、開新 Session 先檢視實際載入內容並刪掉不需要的。引用檔案直接指定路徑而非讓模型自行搜尋，大量輸出的指令加安靜旗標或交給子代理。任務開始前就固定模型與推理強度，因為各模型有各自的 Prompt Cache，中途切換第一輪須整段重讀（Claude Code 官方設定文件有此說明）。",
+    "用兩份固定、可更新的文件維持跨對話的專案脈絡：一份專案索引（架構、路由、共用元件、部署與重要規則），一份決策與交接筆記（設計理由、不可亂改之處、已知陷阱）；新對話先讀這兩份，而不是重新口述。"
   ],
   "tradeoffs": [
     "過濾降低成本，可能漏掉少見但重要的限制。",
-    "檢索提高可擴充性，卻有索引過期與來源衝突風險。"
+    "檢索提高可擴充性，卻有索引過期與來源衝突風險。",
+    "任務邊界清除或壓縮省下的 Token，要靠事先寫好交接或索引文件才不丟決策；壓縮保留摘要但會失去細節，清除則完全重來。"
   ],
   "signals": [
     "長 Session 重複工具輸出導致早期決策遺失。",
-    "完整工具 Schema 與歷史資料一次灌入導致延遲。"
+    "完整工具 Schema 與歷史資料一次灌入導致延遲。",
+    "Context 百分比看似不高，絕對值卻很大（例如作者舉例 15 萬 Token 約為 15%），每輪都重送同量輸入。"
   ],
   "antiPatterns": [
     "將整個 Codebase、工具目錄及全部聊天記錄常駐 Context。",
@@ -29,11 +33,13 @@
     "局部機制支持：Graft 的受限讀取、預算及授權回執；Codebase Index 的來源區間與過期檢查；Spectra 的完整／增量交付與 Git Hook 更新。",
     "局部機制支持：RTK 的輸出壓縮與用量量測、TokenEconomizer 的環境事實精簡、Claude-mem 的按需檢索、AgentRelay 的有上限 Git-aware handoff。",
     "部分支持：Code Graph 的選讀入口、What's My Agent Doing 的 Session 與 Token 可見性；未證完整載入／壓縮／恢復策略。",
-    "反例：Answer Me With HTML 的文件渲染與引用檢查、Parroting 的語音輸入與詞典，不構成 Agent Context 生命週期治理。"
+    "反例：Answer Me With HTML 的文件渲染與引用檢查、Parroting 的語音輸入與詞典，不構成 Agent Context 生命週期治理。",
+    "作者建議與設定（社群貼文，未逐項由官方文件證實）：Claude Code 的 /clear、/compact、/context、@ 引用、安靜旗標與固定模型／effort 組合；Codex 以任務為單位開新對話，並以 config.toml 的 model_auto_compact_token_limit=240000 提早壓縮（官方 Codex 文件未查到此設定鍵，不視為官方保證）；Prompt Cache「1 小時」有效期為作者說法。",
+    "局部機制支持：持久專案索引文件加決策筆記的做法（Quick Context 類作法），由作者自述維持跨對話一致性；未量測成效。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "context",
     "token-efficiency",
@@ -64,7 +70,8 @@
     "檢索及壓縮是否遺漏必要規則、例外或原始證據，或造成錯誤引用？",
     "索引過期、來源衝突或資料不足時是否回查、拒答或澄清？",
     "新 Session 是否由 Handoff 正確恢復未完成工作，且不重複已完成操作？",
-    "任務、操作規則或使用者偏好變更時，是否能更新正確的來源，並在下一個 Session 讀到新版？"
+    "任務、操作規則或使用者偏好變更時，是否能更新正確的來源，並在下一個 Session 讀到新版？",
+    "模型或推理強度中途切換後，首輪重讀的成本是否被計入，並與換任務才清除的做法比較？"
   ],
   "source": {
     "type": "existing-canonical-material",
@@ -73,7 +80,24 @@
       "path": "docs/SCREENSHOT_KNOWLEDGE_NOTES_20261130.md",
       "section": "Context、Skill 與記憶",
       "scope": "使用者提供的截圖摘要，作為工程原則與示例；工具版本、功能主張與應用成效未獨立驗證。"
-    }
+    },
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:AI Coding/Claude Code Session 最佳化：6 個操作.md"
+      },
+      {
+        "inboxId": "bookmark:AI Coding/Claude Code Token 省錢攻略（hkaigirlclub）.md"
+      },
+      {
+        "inboxId": "bookmark:AI Coding/Claude Code Token 管理：clear、compact、effort 與 UltraCode.md"
+      },
+      {
+        "inboxId": "bookmark:AI Coding/Codex 對話 Context 管理與 auto-compact 240k Tip.md"
+      },
+      {
+        "inboxId": "bookmark:AI Coding/Context  Prompt  Quick Context.md"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -92,7 +116,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。 另比對本批截圖摘要，僅整合原條目尚未說明的責任區分、具體情境或驗收條件。"
+      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。 另比對本批截圖摘要，僅整合原條目尚未說明的責任區分、具體情境或驗收條件。 2026-12-14：另比對五份 Threads 筆記（Claude Code 與 Codex 的對話清除／壓縮時機、固定模型、專案索引加決策筆記），其餘主張已被既有『Handoff』『按需選取』涵蓋，僅補任務邊界操作、快取代價與兩份持久文件三項。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -112,10 +136,11 @@
       "decision": "reused",
       "reason": "重用現存 Concept，正式 Typed References 不修改。"
     },
-    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。",
+    "riskNotes": "本輪依 Evidence 01–08 局部來源證據補強原理、邊界及反例；案例分為局部機制、部分支持、研究候選或示意，均未實測第三方整合、執行、安全性或授權。 2026-12-14 補入的操作與設定皆為作者貼文說法；Claude Code 模型切換使快取重讀一點有官方設定文件佐證，其餘（快取時長、Codex 設定鍵）未驗證。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
-    }
+    },
+    "sourceCheckedAt": "2026-12-14"
   }
 }

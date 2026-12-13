@@ -9,7 +9,8 @@
     "建立能力、價格、額度、延遲及可用性表，保留時間與版本；排除不符權限、資料政策或必要工具契約的候選。",
     "以明確規則或型別化決策分流，低風險且可驗收者採低成本方案；高歧義、缺資料或高風險者轉合適模型或人工。",
     "限流、失敗及不可用時採核准 fallback、重試上限、總預算與停止條件；切換後重驗，不預設等效。",
-    "記錄選擇理由、實際成本及失敗結果，依保留案例回歸調整路由。"
+    "記錄選擇理由、實際成本及失敗結果，依保留案例回歸調整路由。",
+    "把只需要深度推理的單題委派給獨立子代理並指定較強模型、工具限唯讀，只回傳結論、理由與下一步；主 Session 維持日常模型，貴的模型只負責想，不負責大量讀檔與改字。"
   ],
   "tradeoffs": [
     "錯誤路由高風險任務會抵銷模型費用節省。",
@@ -17,23 +18,27 @@
   ],
   "signals": [
     "混合大量格式整理與少量複雜決策。",
-    "需控制多模型的延遲、用量及失敗率。"
+    "需控制多模型的延遲、用量及失敗率。",
+    "子代理或背景流量實際使用的模型，與使用者選定的模型不一致。"
   ],
   "antiPatterns": [
     "只比較 Token 單價、額度或供應商備援支援，不計重試、返工、延遲及人工成本。",
     "把額度顯示、模型目錄或角色分派當作已驗證路由。",
     "將敏感資料送未核准的低價或備援供應商。",
-    "未驗相容性、品質與停止條件即反覆 fallback。"
+    "未驗相容性、品質與停止條件即反覆 fallback。",
+    "日常小任務也常駐開啟會自動展開大量平行子代理的模式，或把最高階模型留作預設；作者稱這是 Token 暴增主因，改以降低 effort 並只在真正大型任務啟用（作者說法，未獨立驗證）。"
   ],
   "examples": [
     "局部機制支持：AWS Sample Agent Cost Bench 的同任務成本、品質、時間比較；Jev Router 的模型、推理強度及快取判斷。前者非即時路由證據。",
     "局部機制支持：OpenRouter、Vercel AI Gateway 的供應商篩選、排序及備援契約；AI Usage Bar 的額度正規化及切換建議。建議不等於自動切換。",
     "部分支持：OmniRoute 的目錄新鮮度及篩選、Laya 的受限判斷及預算、Ollama 的模型選擇與排程；尚缺完整成本品質及 fallback 評估。",
-    "反例：專業角色分工本身不證成本路由；Codex Router 原始身分未確認，不以相似候選補證。"
+    "反例：專業角色分工本身不證成本路由；Codex Router 原始身分未確認，不以相似候選補證。",
+    "作者說法（社群貼文，未驗證）：Claude Code 以 .claude/agents/ 建立唯讀的 deep-reasoner 子代理並指定較強模型，主線留在較便宜模型，只把已說清楚的難題 dispatch 給它。",
+    "作者說法（社群貼文，未驗證）：Codex 的 Ultra 模式會拆任務並平行叫出約 4 個子代理；可調整 ~/.codex/config.toml 的 multi_agent_v2 相關設定，讓 spawn_agent 重新露出 model 欄位，改派較便宜的子代理模型。是否仍適用於目前版本未查證。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "routing",
     "cost",
@@ -61,11 +66,26 @@
     "能否以同一獨立代表性案例按任務分層比較各模型／工具的正確率、驗收率、延遲、總成本、重試及人工返工？",
     "選擇前是否排除不符必要能力、權限與資料政策的候選？",
     "低品質、限流、額度耗盡或未知結果時是否有核准的升級、停止、總預算及重試上限？",
-    "模型、價格、額度或任務分佈變動時是否以保留案例重驗，確認節省未被返工、延遲或風險抵銷？"
+    "模型、價格、額度或任務分佈變動時是否以保留案例重驗，確認節省未被返工、延遲或風險抵銷？",
+    "子代理與背景流量實際使用的模型、數量與費用能否從用量紀錄核對，而不只依選單或設定檔的宣告？"
   ],
   "source": {
     "type": "existing-canonical-material",
-    "description": "既有 Concept 文字資料，原始作者、上游來源及授權未獨立查核。"
+    "description": "既有 Concept 文字資料，原始作者、上游來源及授權未獨立查核。",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:AI Coding/Deep Reasoner Subagent.md"
+      },
+      {
+        "inboxId": "bookmark:AI Coding/GPT-5.6 Sol Ultra Multi-Agent Model Override.md"
+      },
+      {
+        "inboxId": "bookmark:AI Coding/UltraCode 模式.md"
+      },
+      {
+        "inboxId": "bookmark:AI Coding/Claude Code Token 管理：clear、compact、effort 與 UltraCode.md"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -83,7 +103,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "依執行語意移植、生成介面、局部編輯、快速決策、資源路由及信心校準區分責任；整合重述並保留正式身分與各自驗收契約，逐項對照見第八批品質審查。"
+      "reason": "依執行語意移植、生成介面、局部編輯、快速決策、資源路由及信心校準區分責任；整合重述並保留正式身分與各自驗收契約，逐項對照見第八批品質審查。 2026-12-14：另比對三份 Threads 筆記（子代理指定較強模型、Codex 子代理模型覆寫、UltraCode 常駐 fan-out 的成本放大），原文未涵蓋『唯讀子代理委派』與『fan-out 成本放大』兩點，故補入；UltraCode 身分未能查證為獨立產品，不另建紀錄。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -103,10 +123,11 @@
       "decision": "reused",
       "reason": "重用現有 Concept，不推測新增正式 Typed References。"
     },
-    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或投資績效。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或投資績效。 2026-12-14 補入的子代理與設定做法皆為作者貼文說法，模型名稱、設定鍵與『上百個 agent』『背景流量不跟選定模型』均未獨立驗證。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
-    }
+    },
+    "sourceCheckedAt": "2026-12-14"
   }
 }

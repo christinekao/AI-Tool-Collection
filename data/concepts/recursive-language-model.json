@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 2,
+  "id": "recursive-language-model",
+  "entityType": "concept",
+  "title": "Recursive Language Model（遞迴語言模型）",
+  "coreProblem": "輸入極長時，把全部內容塞進單一 Context 會讓模型的理解與利用能力下降（context rot）且成本上升；常見補救如檔案系統、定期摘要或子代理，各有資訊遺失或交接成本。",
+  "solutionMethods": [
+    "不重新訓練權重，改在推論階段安排：把長輸入當成外部環境裡可由程式操作的變數，而不是一次餵給模型的文字。",
+    "給模型一個持久的 REPL（如 Python），讓它自行搜尋、篩選、分段資料，需要時以函式呼叫（例如遞迴的 sub-model 查詢）把指定片段交給自己或子模型處理，再把結果帶回目前任務。",
+    "以取代 llm.completion 的介面包裝成『語言模型』使用，並依風險選執行環境：預設的本機 REPL 與主程序同一環境，隔離需求高時改用 Docker 或雲端沙箱。"
+  ],
+  "tradeoffs": [
+    "資料不必一次進入主 Context，也不必依賴單一摘要保存所有細節，但每次遞迴子呼叫會增加呼叫次數與延遲；實際成本變化需自行量測（上游 README 未提供通用數字）。",
+    "模型須能寫對程式與切分策略；REPL 執行模型產生的程式碼，帶來執行安全問題。"
+  ],
+  "signals": [
+    "輸入遠大於模型有效 Context，如大型程式碼庫、長研究資料、持續數小時的任務。",
+    "單一摘要或檢索會漏掉需要整體對照的細節。"
+  ],
+  "antiPatterns": [
+    "在處理不可信輸入或正式環境時使用與主程序同環境的本機 REPL（上游 README 明言僅適合低風險本機任務）。",
+    "未量測遞迴呼叫的次數與成本，就假設一定比摘要或檢索便宜。",
+    "把它當作 Context Governance 的替代：它回答『模型如何主動決定看什麼與委派什麼』，仍需預算與停止條件。"
+  ],
+  "examples": [
+    "局部機制支持（來源已讀 README，未執行）：alexzhang13/rlm 以 RLM(backend, backend_kwargs).completion() 取代一般呼叫；REPL 內提供 llm_query、rlm_query 及批次版本，並支援 persistent 多輪 session 與 compaction 選項。",
+    "作者說法（社群貼文）：Prime Agent 把 RLM 用作長任務的 context folding；Prime Intellect 另有自己的實作，本次未查證。"
+  ],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "context-engineering"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "title",
+      "coreProblem"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "definition": "一種推論階段的做法：讓模型透過持久的程式環境把長輸入當成可操作的資料，並以程式遞迴呼叫自己或子模型處理被選中的片段，而非把全部輸入載入單一 Context。",
+  "applicationScenarios": [
+    "示意：對數十萬行程式碼庫提問，模型先在 REPL 中列出與篩選檔案，再對相關片段各自發出子查詢，最後彙整。",
+    "示意：長篇研究資料的跨章節比對，不依賴單一摘要。"
+  ],
+  "validationQuestions": [
+    "同一批長輸入，RLM 與摘要、檢索、子代理的正確率、呼叫次數、延遲與總成本是否在同一案例上比較？",
+    "REPL 的執行環境是否與輸入信任度相符，是否有逾時、權限與網路限制？",
+    "遞迴深度、子呼叫數與預算是否有上限與停止條件？",
+    "結果能否回溯到被選取的資料片段，而非只有最終摘要？"
+  ],
+  "source": {
+    "type": "source-checked",
+    "url": "https://github.com/alexzhang13/rlm",
+    "reviewedAt": "2026-12-14",
+    "upstream": "https://github.com/alexzhang13/rlm",
+    "upstreamCommit": "11bca9a755ab7ec62fde89481ca118d3046cea56",
+    "license": "MIT",
+    "relatedLinks": [
+      "https://alexzhang13.github.io/rlm/",
+      "https://arxiv.org/abs/2512.24601"
+    ],
+    "scope": "上游 README（Overview、Quick Setup、REPL Environments）；未安裝、未執行程式碼，也未讀論文全文。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Recursive Language Model (RLM).md"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url",
+      "source"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "比對全庫六類目錄（含 alexzhang13、Recursive Language Model、rlm 關鍵詞）無相同項目。最接近的 Concept：context-governance（決定載入範圍、預算與交接，不含『模型以程式遞迴操作資料』）、progressive-context-recall（按需召回記憶）、agent-native-tool-abstraction、codebase-knowledge-graph（預先建索引）；皆不能涵蓋此推論時由模型主導的遞迴分解機制。不等價反例：以摘要壓縮 Context 或預建索引都不讓模型在執行中以程式主動分段並遞迴委派。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只使用受控詞彙內已有的 Tag。"
+    },
+    "classificationReason": "原理處理長輸入的模型推論策略，歸 ai-agent；不依賴單一產品。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "依 Knowledge Layers Policy 的標準版型撰寫。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "屬抽象原理或參考資料，沒有可追溯的輸入輸出契約，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "已比對 context-governance、progressive-context-recall、agent-native-tool-abstraction、codebase-knowledge-graph，皆不涵蓋遞迴程式化分解；作為獨立新 Concept 保留，不建立正式 Typed Reference。官方 Repo 尚未另收為 Resource。"
+    },
+    "riskNotes": "README 明言預設本機 REPL 在主程序以 exec 執行模型產生的程式碼，不適合正式環境或不可信輸入；未安裝或執行任何第三方程式碼。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只讀取上游 README 與 GitHub 中繼資料（授權 MIT、預設分支 main、最新 commit 11bca9a），未執行、未讀論文，成效主張未驗證。"
+    }
+  }
+}
