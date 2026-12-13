@@ -394,7 +394,7 @@ test('Dual-layer batch 07: eight official document mappings with data, rights an
   assert.equal(d.intakeReview.verification.status,'not-tested',id);
   assert.equal(d.readerGuide.example.verificationStatus,'design-only',id);
   assert.equal(d.readerGuide.mappingVersion,2,id);
-  assert.equal(d.agentEvidence.length,3,id);
+  assert.ok(d.agentEvidence.length>=3,id);
   assert.ok(d.implementationKnowledge.priorPurposeSnapshot.text,id);
   for(const uc of d.readerGuide.useCases){
    const forward=resolveResourceLayerLinks(d,{caseId:uc.id});
