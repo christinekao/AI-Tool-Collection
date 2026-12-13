@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 2,
+  "id": "journey-to-component-agent-decomposition",
+  "entityType": "concept",
+  "title": "Journey-to-Component Agent Decomposition",
+  "coreProblem": "設計 Agent 產品時，常跳過前期分析，直接寫一個什麼工具都接上去的超級大 Agent，或憑直覺依業務名詞切出 XxxManager；不同語意、容錯率與安全等級的責任被塞在同一份 prompt 或同一個元件，難以驗收也難以隔離風險。",
+  "solutionMethods": [
+    "第一步畫故事地圖（Story Map）：橫軸由左到右排使用者依序做的步驟（卡片間讀得通『然後他會…』），縱軸往下長出做法與替代方案，再決定第一版做到哪一段；每一格補上『完成的證據』與通過門檻，因為 Agent 的成功條件是機率性的。",
+    "第二步沿同一條時間軸找斷層、畫限界上下文（Bounded Context）：哪裡同一個詞的意思變了、哪裡出錯代價與權責不同，就在那裡切邊界；邊界內程式與資料可緊密協作，邊界外不互看內部，跨界只交換約定好的資料。複雜邊界可改用事件風暴（排系統內依序發生的事件）補強。",
+    "第三步在每個邊界內切邏輯元件（Logical Component）：以動詞或具體職責命名，單一職責、高內聚；找第一版元件可用 Workflow 做法（照主流程配出空桶子）或 Actor／Action 做法（依角色能做的動作），再把故事卡片填入桶子；先只管邏輯行為，不預設單體或微服務。",
+    "跨多步驟共用的行為抽成單一元件（例如各階段通知共用同一個通知元件），避免重寫。",
+    "最後以架構特性（可用性、確定性、容錯等 -ilities）回頭檢查：若兩件事需要互相衝突的系統能力，即使業務流程相連也應拆開；例如交給 LLM 的判斷元件本質非確定，容錯近零的金流步驟應與之隔離。"
+  ],
+  "tradeoffs": [
+    "前期分析增加投入；來源作者的看法是在有 Agent 協助拆解、設計與實作的時代，只要流程與邊界講清楚、人有足夠判斷力檢查，成本已降低，但仍須人工審視結果。",
+    "邊界切太細會增加跨界資料交換與維運成本；FSA 也指出為降低耦合可接受適度重複，不必強求共用。",
+    "此線只是切分的起點，不取代後續的架構風格選擇與決策紀錄；來源作者自述僅在讀書會的虛構範例走過一次，尚未在正式專案驗證。"
+  ],
+  "signals": [
+    "同一個名詞（Order、Customer、退貨完成）在不同部門或步驟有不同定義；改一處牽連他處。",
+    "單一 Agent 同時負責查詢、規則判斷、改資料與付款類動作。",
+    "元件名稱以 Manager、Controller、Handler、Processor 結尾，或只以業務名詞命名。",
+    "同一流程中有的步驟要處理模糊自然語言，有的要求帳務必須對平。"
+  ],
+  "antiPatterns": [
+    "超級大 Agent：把查訂單、判規定、改地址、開退貨單、退款全交給同一份 prompt 決定，等於 AI 時代的 OrderManager（實體陷阱，Entity Trap）。",
+    "看到業務名詞就切出 XxxManager，最後驗證、下單、出貨、追蹤全往裡丟。",
+    "全公司共用單一 Customer／Order 類別或同一張資料表，使客服改欄位連帶影響財務。",
+    "只用待辦清單（backlog）管需求，只剩優先順序而失去先後順序、層級與全貌。",
+    "因為前期分析麻煩而跳過，直接開資料表、寫服務。"
+  ],
+  "examples": [
+    "作者自述的讀書會虛構範例（台灣電商售後客服 Agent，未在正式專案驗證）：退貨流程拉成七步（提出退貨、查訂單、判斷符不符規定、開退貨單、約取件、收到貨、退款）。",
+    "同範例切三個限界上下文：售後客服區（自然語言、Agent 發揮處）、逆向物流區（物流商 API、單號、倉庫驗收，流程明確）、財務金流區（容錯近零，完成即帳要平）。",
+    "同範例的第一版邏輯元件：Order Lookup、Policy Evaluator（交給 LLM，具非確定性）、Return Ticket、Pickup Scheduler、Issue Refund，以及跨步驟共用的 Customer Notification。",
+    "反例：只把使用者旅程列成功能清單而不分語意與容錯，或只切出業務名詞 Manager，皆不是此概念所指的分解。"
+  ],
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "rule-proposed",
+    "evidenceFields": [
+      "title",
+      "coreProblem"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "definition": "從使用者旅程出發，先攤平全貌（故事地圖），再依語意與出錯代價的斷層劃出限界上下文，最後在邊界內切成單一職責的邏輯元件並以架構特性回頭檢驗，使 Agent 與確定性程式各自落在合適的區域。",
+  "applicationScenarios": [
+    "示意：規劃多步驟客服、訂單或財務類 Agent 流程時，先用此三站決定哪些步驟交給 LLM、哪些由確定性元件負責。",
+    "示意：閱讀既有大型 DDD 或架構書前，用旅程與邊界找出該從哪一章看起。"
+  ],
+  "validationQuestions": [
+    "每個旅程步驟是否有『完成的證據』與通過門檻？",
+    "同一個詞在不同邊界內的定義是否已寫明，跨界交換的資料是否有約定？",
+    "是否有任何元件或 Agent 同時承擔不同容錯率或安全等級的責任？",
+    "元件名稱是否為具體動詞職責，而非 Manager 類名詞？"
+  ],
+  "source": {
+    "type": "provided-material",
+    "description": "社群平台長串文的 19 頁截圖中的 18 頁（缺第 18 頁），內容為作者讀《Fundamentals of Software Architecture》第二版、《User Story Mapping》與 DDD 的讀書會整理；僅讀到截圖文字，未取得原文連結、作者查核或書籍原文，書中章節與年份依作者轉述。",
+    "providedMaterial": {
+      "inboxId": "screenshot:1626e96225f07c63"
+    },
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "screenshot:1fe57cbfe117ca07"
+      },
+      {
+        "inboxId": "screenshot:20e9ff7e0cab43fc"
+      },
+      {
+        "inboxId": "screenshot:7dfcae0e2d02b238"
+      },
+      {
+        "inboxId": "screenshot:7f4f08a9ea7e3274"
+      },
+      {
+        "inboxId": "screenshot:87701439d989ba6d"
+      },
+      {
+        "inboxId": "screenshot:882e06f7c838cfd2"
+      },
+      {
+        "inboxId": "screenshot:8e68e4fc4e311e7e"
+      },
+      {
+        "inboxId": "screenshot:904d218932785440"
+      },
+      {
+        "inboxId": "screenshot:92af8fd1d3cbfb39"
+      },
+      {
+        "inboxId": "screenshot:a160e61891c648a3"
+      },
+      {
+        "inboxId": "screenshot:a8d508eb928729f9"
+      },
+      {
+        "inboxId": "screenshot:af0f75aa4a0a14fd"
+      },
+      {
+        "inboxId": "screenshot:c3d02512f4dc1ba9"
+      },
+      {
+        "inboxId": "screenshot:ca179b9de3e73cde"
+      },
+      {
+        "inboxId": "screenshot:d3c2d66184a78339"
+      },
+      {
+        "inboxId": "screenshot:f7cdbc7efcf8def5"
+      },
+      {
+        "inboxId": "screenshot:fa3425303ecaedff"
+      }
+    ]
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "definition",
+        "solutionMethods"
+      ],
+      "reason": "比對 deterministic-execution-boundary、workflow-agent-system-agent-os-three-layer-architecture、agent-runtime-harness、ai-coding-stack-agent-ade-model-gateway-spec-architecture-knowledge、confidence-gated-automation 與 agent-organization-control-plane；前者關注高風險動作的放行，其餘關注執行層、工具層或治理層，皆未涵蓋『由使用者旅程切限界上下文再切元件』的產品分解機制，也無 Concept 提及 DDD 或故事地圖。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "沒有把握對應受控詞彙，Tags 留空。"
+    },
+    "classificationReason": "主題為軟體架構分解方法，歸 software，次要 ai-agent；不推導 Capability。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "依 Knowledge Layers Policy 補原理、取捨、反例與驗證問題。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "概念為設計方法，沒有可實測的操作輸入輸出，不指派 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "新建候選：獨立機制為旅程→邊界→元件→特性檢驗，輸入是使用者旅程，輸出是分區與元件；不等價反例是 deterministic-execution-boundary（只決定動作是否放行，不決定怎麼切分）。已比對上述最近 Concept，未建立 Typed Reference。"
+    },
+    "riskNotes": "素材為截圖文字，缺第 18 頁，書籍章節、年份與事件風暴出處皆為作者轉述，未對照原書；範例為虛構產品，作者自述未在正式專案驗證；無第三方程式碼或授權風險。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅依截圖文字整理，未取得原文也未實測此方法；作者自述只在讀書會範例走過一次。"
+    }
+  }
+}
