@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "id": "cloudflare-smaller-faster-safer-models",
+  "entityType": "resource",
+  "title": "Cloudflare：Smaller, faster, safer——大規模運行 Kimi 與 GLM（工程文章）",
+  "canonicalName": "Cloudflare Workers AI 大模型服務優化文章",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://blog.cloudflare.com/smaller-faster-safer-models/",
+  "purpose": "Cloudflare 說明如何在 Workers AI 以 SGLang 服務 Kimi K2.6 與 GLM 5.2 這類大型 MoE 模型：用 FP8 KV cache、INT4 權重與 KV cache 完整性檢查，換取更多並行、更省記憶體與可偵測的資料錯亂。",
+  "recommendation": "想了解大模型服務端的記憶體與吞吐取捨、或評估托管推論平台宣稱的『又快又便宜精度不掉』背後做法時可讀；數字是 Cloudflare 自家基準，不能直接套用到別的硬體或模型。",
+  "features": [
+    "KV cache 量化：注意力快取由 BF16 改存 FP8，容量減半；文章稱 Kimi K2.6 可容納的上下文約由 686K 增至 1.37M token，好處在容納更多並行請求而非單請求更快（單請求反而略慢，如 125 對 137 tok/s），prefill 仍用 BF16。",
+    "權重壓縮：GLM 5.2 權重由 8 位元降至 INT4，檢查點約縮 40%、每 GPU 記憶體約由 88 GB 降到 52 GB，解碼速度增幅隨並行數由 +55%（1 路）降到 +16%（64 路）；prefill 因解包成本仍用 FP8，且 INT4 的 prefill 較慢。",
+    "KV cache 完整性檢查：多請求共用快取頁，為每頁加上重新配置時會變的標記，decode 讀取前驗證映射，不符就中止請求而非回傳錯誤資料；文章稱吞吐與 p95 延遲影響各在 1% 以內，按部署啟用。",
+    "準確度：文章在 GSM8K、ARC、MMLU、MMLU-Pro 與內部基準上報告 FP8 與 BF16 快取接近，最大差距為 MMLU-Pro 約 1 分；INT4 與 FP8 權重相差約 0.8 分內。內部基準未公開。"
+  ],
+  "requirements": [
+    "讀文章不需任何前置；要自行套用需 GPU 服務框架（文章用 SGLang）與對應硬體，文章數據來自 H200 的分離式部署。"
+  ],
+  "limitations": [
+    "效能與成本數字為 Cloudflare 自家基準與特定硬體，其他環境結果會不同；完整性檢查量測只用單一中型生產模型。",
+    "文章稱準確度『未變』，但 MMLU-Pro 有約 1 分差異，且內部基準未公開，不應當作無損證明。",
+    "素材貼文留言稱平台每日有免費額度，這是留言者當時體驗，文章本身未見此說法，可能受方案與時間影響，不當作現況。",
+    "本批只讀文章，未部署、未呼叫 API、未重現任何數字。"
+  ],
+  "classification": {
+    "primaryDomain": "cloud",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "article",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "url"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://blog.cloudflare.com/smaller-faster-safer-models/",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Cloudflare Kimi  GLM Scale Optimization.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "understand-serving-tradeoffs",
+        "title": "理解大模型服務端的記憶體、並行與準確度取捨",
+        "detail": "用 FP8 KV cache、INT4 權重與完整性檢查三項做法為例，了解為何托管平台能同時提高並行與降低成本，以及各項做法的代價（單請求變慢、prefill 變慢、準確度小幅差異）。",
+        "evidenceRefs": [
+          "serving-techniques"
+        ]
+      },
+      {
+        "id": "read-vendor-claims",
+        "title": "檢視廠商『精度幾乎不掉』的宣稱",
+        "detail": "對照文章的基準與限制，判斷自家工作負載是否需要自行用保留測例驗證量化後的品質。",
+        "evidenceRefs": [
+          "benchmarks-and-caveats"
+        ]
+      }
+    ],
+    "start": [
+      "先讀文章的三項技術與各自的基準表，記下硬體與並行條件。",
+      "若考慮在自家服務採用量化，先以自己的任務與保留測例比較 BF16 與量化版的品質與延遲。"
+    ],
+    "limits": [
+      "數字為廠商自家基準，未獨立重現。",
+      "本批僅閱讀文章，未實測。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "serving-techniques",
+      "detail": "文章說明 FP8 KV cache、INT4 權重壓縮與 KV cache 完整性檢查的做法、適用階段（decode 與 prefill）及報告數字。",
+      "locator": "Cloudflare 部落格文章主體的 KV cache、權重壓縮、完整性檢查三個技術小節",
+      "evidenceFields": [
+        "features",
+        "source.url"
+      ],
+      "limitations": "數字來自 Cloudflare 自家基準；實作細節與設定未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "benchmarks-and-caveats",
+      "detail": "文章的準確度比較表與作者自述限制（硬體、內部基準、未來工作含 NVFP4 驗證）。",
+      "locator": "Cloudflare 部落格文章的準確度比較表與結尾限制、未來工作小節",
+      "evidenceFields": [
+        "features",
+        "limitations",
+        "source.url"
+      ],
+      "limitations": "內部基準未公開；MMLU-Pro 約 1 分差異。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "source.url",
+      "url"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "url",
+        "title"
+      ],
+      "reason": "以 id、url、標題與 Kimi／GLM／Workers AI 關鍵詞比對六類目錄，未找到相同項目；cloudflare-workers-ai-whisper 為另一服務頁，不同。素材為書籤貼文截圖，未附文章 URL，經搜尋後以文章標題唯一對應 Cloudflare 官方部落格並已讀取全文。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主題是大模型推論服務的記憶體與效能優化，歸 cloud；格式為單篇文章。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "單篇文章／貼文，無程式碼或完整教材，使用一般 Resource 版型。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "文章說明，沒有可追溯的版本化輸入輸出契約，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 capability-cost-routing（選擇哪個模型或工具的成本路由）與 context-governance：本文談服務端量化與完整性檢查，不是路由或 Context 治理，現有 Concept 無法納入且單一廠商做法不足以立新 Concept，故不建立正式引用。"
+    },
+    "riskNotes": "未下載或執行任何程式；文章中的數字與設定為第三方宣稱。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文章，未部署或重現。"
+    },
+    "layerReview": {
+      "status": "evidence-linked",
+      "reason": "用途對應到文章或貼文的局部證據；未實測。"
+    }
+  }
+}

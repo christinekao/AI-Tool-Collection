@@ -28,11 +28,12 @@
     "局部機制支持：Onyx 的權限過濾、檢索及引用映射；Needle 的原句與來源 offset；未證完整端到端回答品質。",
     "局部機制支持：Hindsight 的 bank／tag 限定及混合查詢、RAGFlow 的資料集檢索權限測試及引用過濾；兩者仍有既有來源查核缺口。",
     "部分支持：MinerU、Crawl4AI 的檢索前資料來源；Dify、Open WebUI 的 RAG 入口與 Research to Diagram 的來源搜尋，未證完整檢索及引用支持性。",
-    "示意：HR 問答只查詢有權閱讀的當期政策，引用精確條款；無相符來源時明確說明無法確認。"
+    "示意：HR 問答只查詢有權閱讀的當期政策，引用精確條款；無相符來源時明確說明無法確認。",
+    "作者經驗法則（Threads 貼文，未驗證）：Dify 知識庫答非所問時，先調檢索再怪模型——切塊約 500–800 字並留 10–20% 重疊，避免語意在斷句處被切斷；同時開向量與全文（BM25）混合檢索，兼顧型號專名與抽象語意；再用重排序模型（如 BGE-Reranker）對初篩結果重新打分，只取前 3–5 段交給 LLM。數值是單一作者的經驗，須在自己的資料集與保留問題集上驗證，非通用最佳值。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "rag",
     "retrieval",
@@ -69,7 +70,12 @@
     "providedMaterial": {
       "path": "docs/SCREENSHOT_KNOWLEDGE_NOTES_20261130.md",
       "section": "個人知識庫與檢索"
-    }
+    },
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:AI 與自動化/Dify RAG：切塊與召回率 3 招優化指南.md"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -88,7 +94,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。"
+      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。 2026-12-14：比對 Dify RAG 切塊／混合檢索／重排序的社群貼文：原文只有『依問題選字詞、語意或混合查詢』，未涵蓋切塊重疊與重排序，補為作者經驗法則範例；同批 Domain-specific RAG 書籤無內文，無新事實，另行 skip。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -106,12 +112,13 @@
     },
     "conceptReview": {
       "decision": "reused",
-      "reason": "保留原有 Typed References，未新增 Graph Edge。"
+      "reason": "保留原有 Typed References，未新增 Graph Edge。 最接近 Concept 為本筆；與 data-ingestion-normalization（解析與切分來源）相鄰但此貼文重點在檢索品質調校，故併入本筆。"
     },
-    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。 2026-12-14 補入：Dify 切塊與檢索設定數值為貼文作者經驗法則，作者身分與原貼文網址未取得，未實測。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
-    }
+    },
+    "sourceCheckedAt": "2026-12-14"
   }
 }

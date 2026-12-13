@@ -29,11 +29,12 @@
     "局部機制支持：MinerU 的文件解析請求與結構化輸出契約；Crawl4AI 的網頁擷取、Markdown 結果與批次生命週期；未實測解析準確率。",
     "局部機制支持：FreeHire 的公司名、職稱及查詢參數正規化；Freebie Radar 的多來源去重及分類規則；Agent Reach 的跨通道輸出 envelope。",
     "部分支持：WrenAI 的 connector registry、Onyx 的索引過濾與來源整合、Hermes BackSearch 的搜尋及取回 schema；未證完整正規化。",
-    "示意：客服文章來自網頁及 API，保留原始 article ID、語言、更新時間及正文位置，再驗重複、缺欄位與同步範圍。"
+    "示意：客服文章來自網頁及 API，保留原始 article ID、語言、更新時間及正文位置，再驗重複、缺欄位與同步範圍。",
+    "作者整理（教學貼文，未驗證）：依來源型態選採集方式——CDC 監聽資料庫 binlog，讓 MySQL／PostgreSQL 交易資料即時同步；API 輪詢與 Webhook 對接 Salesforce、Shopify 等第三方 SaaS；Log shipper（如 Fluentd、Vector）收集伺服器日誌與前端埋點；批次檔案（FTP／SFTP 定時拋轉 CSV／Parquet）。此為入門分類，未涵蓋各模式的延遲、順序、重送與 Schema 漂移處理。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-14",
   "tags": [
     "ingestion",
     "parsing",
@@ -65,7 +66,12 @@
   ],
   "source": {
     "type": "previously-collected-material",
-    "description": "以既有 Canonical Concept 文字作為整理依據；上游作者、原始來源與授權尚未獨立查核。"
+    "description": "以既有 Canonical Concept 文字作為整理依據；上游作者、原始來源與授權尚未獨立查核。",
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "bookmark:資料與分析/資料採集：多源資料如何乾淨進場？.md"
+      }
+    ]
   },
   "intakeReview": {
     "policyVersion": "1.0",
@@ -84,7 +90,7 @@
         "validationQuestions",
         "tradeoffs"
       ],
-      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。"
+      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。 2026-12-14：補四種採集模式作為『依來源型態』示例；原文偏資料工程非 AI，且正規化、去重、隔離等已在既有 solutionMethods，故只加示例。CDC、Fluentd、Vector 各別工具不另建。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -102,12 +108,13 @@
     },
     "conceptReview": {
       "decision": "reused",
-      "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。"
+      "reason": "直接改善既有 Concept 並保留所有 Typed References，沒有新增正式 Graph Edge。 已比對 retrieval-grounded-knowledge-layer（檢索端）：本貼文是進場前的採集，歸本筆。"
     },
-    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。",
+    "riskNotes": "依 Evidence 01–08 局部證據補強原理、適用邊界及反例；既有引用不代表完整支持，情境均為示意，未實測第三方整合、執行、安全性、授權或實際效果。 2026-12-14 補入：貼文為教學摘要，作者原文未讀，工具名稱與模式描述未獨立查核。",
     "verification": {
       "status": "not-tested",
       "evidence": "Concept 內容與原有正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
-    }
+    },
+    "sourceCheckedAt": "2026-12-14"
   }
 }
