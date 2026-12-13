@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "id": "dembrandt-dembrandt",
+  "entityType": "resource",
+  "title": "Dembrandt",
+  "canonicalName": "Dembrandt",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/dembrandt/dembrandt",
+  "repo": "dembrandt/dembrandt",
+  "license": "MIT",
+  "homepage": "http://dembrandt.com/",
+  "purpose": "命令列工具：用 Playwright 開啟網站並讀取實際樣式，一次擷取色彩、字體、間距、陰影、動效與元件等設計系統，輸出為設計 Token、DESIGN.md、Tailwind 或 shadcn 主題，也能在 CI 比對樣式漂移。",
+  "recommendation": "要重做既有介面、需要先抓出現有設計系統再讓 AI 依規則生成前端時可用；也可用 MCP 模式讓編輯器中的 Agent 直接呼叫。只對自己有權分析的網站使用。",
+  "features": [
+    "README：一個指令擷取 Logo、色彩（含角色與證據）、字體、間距、邊框、陰影、動效、元件、斷點與圖示。",
+    "匯出選項含 W3C DTCG Token、DESIGN.md、Tailwind v4 @theme、shadcn 主題、HTML 報告、品牌指南 PDF；另有 WCAG 對比分析。",
+    "`--compare` 與 `--tokens` 可在 CI 檢查樣式漂移或偏離 Token；並提供 MCP 伺服器。",
+    "素材貼文情境：Junior 為重做客戶介面，把公司公開網站丟進去快速抓出配色、字體、間距與陰影，再讓 AI 依此生成前端。"
+  ],
+  "requirements": [
+    "Node.js 20 以上；首次執行會下載 Chromium（Playwright 快取），MCP 模式需先執行 install-browser。"
+  ],
+  "limitations": [
+    "素材原貼文作者被截圖裁掉，貼文是個人使用經驗描述，不代表官方保證。",
+    "素材所附連結 thevangelist/dembrandt 目前由 GitHub 導向 dembrandt/dembrandt，本筆採用後者；擷取準確度與對動態網站的表現未核對。",
+    "未安裝、未執行，也未讀原始碼。"
+  ],
+  "classification": {
+    "primaryDomain": "design",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/dembrandt/dembrandt",
+    "readmeUrl": "https://github.com/dembrandt/dembrandt/blob/main/README.md",
+    "licenseUrl": "https://github.com/dembrandt/dembrandt/blob/main/LICENSE",
+    "readmeBlobSha": "94c7777c63b3cd25e70356c459af6a1470dae9ab",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Design/Dembrandt.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "rebuild-ui-with-tokens",
+        "title": "重做既有介面前先擷取設計系統",
+        "detail": "對現有公開網站跑擷取，取得 Token 或 DESIGN.md，交給 AI 依規則生成新前端，再人工對照差異。",
+        "evidenceRefs": [
+          "extract-tokens",
+          "redesign-story"
+        ]
+      },
+      {
+        "id": "guard-style-drift",
+        "title": "在 CI 監控樣式是否偏離 Token",
+        "detail": "用 --tokens 或 --compare 檢查渲染結果與既定 Token，發現偏離時中止。",
+        "evidenceRefs": [
+          "ci-drift-and-mcp"
+        ]
+      }
+    ],
+    "start": [
+      "在拋棄式環境先讀 README 與 docs/usage.md，再用 npx 對自己擁有的網站試跑一次。",
+      "把輸出的 DESIGN.md 或 Token 與實際畫面比對，再交給 Agent 使用。"
+    ],
+    "limits": [
+      "僅讀 README 與授權欄位；未安裝；會下載瀏覽器並開啟目標網站，需留意目標網站條款。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "extract-tokens",
+      "detail": "README 說明用 Playwright 讀取 DOM 計算樣式，擷取多類設計屬性並依旗標輸出多種格式。",
+      "locator": "README「What you get」「Flags」段",
+      "evidenceFields": [
+        "features",
+        "source"
+      ],
+      "limitations": "未執行；擷取準確度與輸出品質未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "ci-drift-and-mcp",
+      "detail": "README 說明 --compare、--tokens 的 CI 漂移檢查與 MCP 伺服器安裝方式。",
+      "locator": "README「Analysis」與 Install 段",
+      "evidenceFields": [
+        "features",
+        "source"
+      ],
+      "limitations": "CI 與 MCP 行為未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "redesign-story",
+      "detail": "貼文描述以公開網站擷取設計系統後交給 AI 生成前端的重做情境。",
+      "locator": "使用者提供素材的「推薦原因」",
+      "evidenceFields": [
+        "features"
+      ],
+      "limitations": "個人經驗描述，未驗證。；未另行核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "url",
+      "source.url",
+      "repo",
+      "source.readmeUrl"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo（dembrandt）、網址與名稱比對六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "用途是從網站擷取設計系統供前端實作，歸 design；來源是 GitHub 儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，尚未固定版本核對程式碼契約，Repo 深度拆解待補。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有說明文件或使用者提供素材，沒有可追溯的版本化輸入輸出契約，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 explicit-visual-system 與 design-to-code-loop，二者與『把網站視覺轉成可重用規則再交給 AI 實作』相近；尚未讀完工具輸出契約，故只列候選、不建立正式引用。"
+    },
+    "riskNotes": "工具會用瀏覽器自動開啟目標網站並下載 Chromium；擷取他人網站涉及條款與版權；未安裝或執行第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀 README 與儲存庫資訊（MIT），未安裝或測試。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "未固定上游 commit，未讀擷取與匯出實作，未實測。",
+      "nextAction": "固定上游 commit，核對擷取管線、DTCG 輸出與 MCP 工具定義。"
+    }
+  }
+}
