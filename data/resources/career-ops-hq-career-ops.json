@@ -1,0 +1,180 @@
+{
+  "schemaVersion": 2,
+  "id": "career-ops-hq-career-ops",
+  "entityType": "resource",
+  "title": "career-ops：本機執行的開源 AI 求職 Agent",
+  "canonicalName": "career-ops",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/career-ops-hq/career-ops",
+  "repo": "career-ops-hq/career-ops",
+  "license": "MIT",
+  "purpose": "在你自己的 AI CLI 裡貼上職缺，由 AI 判斷是否仍開放、與你的履歷是否相符、客製履歷與申請答案，最後由你自己按送出。",
+  "recommendation": "想用 Claude Code、Codex 等現有 AI CLI 管理整條求職流程（評分、客製 ATS 履歷、追蹤進度）時可試；它只起草、不會自動投遞，CV 內容仍要逐份人工檢查。",
+  "features": [
+    "依 README，貼入職缺後以 A–H 區塊評估：職缺摘要、履歷符合度、職級策略、薪資研究、面試準備等，並給 1–5 分，低於 4.0 會建議不要投。",
+    "以你自己的經歷產出針對職缺客製的 ATS 可讀履歷 PDF，並起草表單開放題答案；README 宣稱程式碼會擋下在履歷或文章摘要都找不到來源的數字與事實。",
+    "官網說明可掃描 150 個以上職缺來源（不耗 AI token）、以終端儀表板追蹤投遞進度，資料全存本機、無帳號與遙測。",
+    "README 明確列出不做的事：不自動送出申請、不寄信、不回傳遙測，CV 只送到你選的 AI 供應商。"
+  ],
+  "requirements": [
+    "需有支援的 AI CLI（官網列出 Claude Code、Cursor、Codex、OpenCode 等）；安裝指令為 npx @santifer/career-ops init。"
+  ],
+  "limitations": [
+    "README 自承初期結果粗糙、需要你提供履歷與偏好調教；客製履歷「不得捏造」只有部分程式檢查，仍須人工逐份檢查。",
+    "素材提到的星數與授權為貼文當時截圖，本批查到 repo 已改名為 career-ops-hq/career-ops，舊 santifer 網址會轉址；星數不當固定值。",
+    "本批僅讀 README 與官網，未安裝、未執行，評分與掃描行為未驗證。"
+  ],
+  "classification": {
+    "primaryDomain": "career",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/career-ops-hq/career-ops",
+    "readmeUrl": "https://github.com/career-ops-hq/career-ops/blob/main/README.md",
+    "licenseUrl": "https://github.com/career-ops-hq/career-ops/blob/main/LICENSE",
+    "readmeBlobSha": "b33d54125b761d65898414d56982683a6c1c983d",
+    "officialUrl": "https://career-ops.org/",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:職涯與工作/career-ops.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "score-before-applying",
+        "title": "投遞前先評估職缺值不值得",
+        "detail": "貼上一個職缺，取得是否仍開放、與履歷符合度與是否建議投遞的評估，避免在不合的職缺上耗時間。",
+        "evidenceRefs": [
+          "evaluation-and-human-submit"
+        ]
+      },
+      {
+        "id": "tailor-cv-and-track",
+        "title": "客製履歷並追蹤申請進度",
+        "detail": "依職缺產出 ATS 履歷與答案草稿，並在本機儀表板追蹤每筆投遞狀態。",
+        "evidenceRefs": [
+          "cv-and-tracker"
+        ]
+      },
+      {
+        "id": "check-guardrails-first",
+        "title": "安裝前確認它不做哪些事",
+        "detail": "先讀「不會做」清單與隱私聲明，確認不會自動送出申請且資料留在本機。",
+        "evidenceRefs": [
+          "guardrails"
+        ]
+      }
+    ],
+    "start": [
+      "先用一個虛構或脫敏的履歷與一則職缺在測試資料夾試跑 init，確認輸出再放入真實履歷。",
+      "評分或履歷輸出一律人工複核再使用。"
+    ],
+    "limits": [
+      "僅閱讀 README 與官網，未安裝與執行。",
+      "履歷內容會送到你選擇的 AI 供應商。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "evaluation-and-human-submit",
+      "detail": "README 說明貼上職缺後以多區塊評估並評分，系統只起草、由使用者自行送出。",
+      "locator": "README 的 What career-ops does for you 與 Features 段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "評分準確度、掃描來源與實際流程未實測。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "cv-and-tracker",
+      "detail": "README 與官網說明產出 ATS 履歷 PDF、起草表單答案、掃描職缺並以終端儀表板追蹤。",
+      "locator": "README 的 Features 表與 career-ops.org 功能區",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "PDF 品質、支援的表單範圍與掃描來源穩定性未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "guardrails",
+      "detail": "README 明列不自動送出、不寄信、無遙測，履歷只送你選的 AI 供應商；並提醒需自行檢查履歷。",
+      "locator": "README 的 What career-ops will not do 段",
+      "evidenceFields": [
+        "features",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "僅為作者聲明，未審查程式碼是否一致。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、santifer 與 career-ops 關鍵字比對六類目錄，未找到相同項目。素材 URL 為 santifer/career-ops，gh API 回傳已改名為 career-ops-hq/career-ops。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "依 README 主要情境（求職評估、客製履歷與追蹤）歸 career，次要 ai-agent（在 AI CLI 中執行）；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README、授權與 repo 中繼資料，尚未固定版本逐一核對程式碼入口、依賴與錯誤行為。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網或素材說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已依標題與核心問題比對 source-first-job-intelligence（職缺來源溯源，已讀）與 confidence-gated-automation：career-ops 的「AI 建議、人決定」與其有相近處，但尚未讀兩者全文逐項比對，故不建立正式引用。"
+    },
+    "riskNotes": "履歷與個資會送到外部 AI 供應商；掃描職缺與表單輔助需遵守各網站條款；未安裝、未執行任何第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開 README、官網與 repo 中繼資料，未安裝或執行。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "尚未固定上游 commit，未讀評分與掃描程式碼，也未核對履歷事實檢查的實作範圍。",
+      "nextAction": "固定上游 commit，核對 init 流程、評分模組、prepare-application 腳本與履歷事實檢查的程式碼。"
+    }
+  }
+}
