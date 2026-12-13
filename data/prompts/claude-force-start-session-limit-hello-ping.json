@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-force-start-session-limit-hello-ping",
+  "entityType": "prompt",
+  "title": "Force start session limit：用一句問候提早啟動 Claude 用量視窗",
+  "category": "09 Content & Artifact Generation",
+  "promptType": "Claude Scheduled Task Prompt",
+  "problem": "Claude 的用量上限依時間視窗計算，使用者想用一個最便宜的排程請求，讓視窗在固定時間先啟動。",
+  "goal": "用排程任務定時送出只要求回覆 hello 的極短 Prompt，作者稱可藉此「強制啟動」用量視窗。",
+  "prompt": "Reply hello to me. No other words.",
+  "inputs": [
+    "一個可排程的 Claude 任務",
+    "指定的模型與觸發頻率"
+  ],
+  "expectedOutput": "模型只回覆 hello，不輸出其他文字。",
+  "constraints": [
+    "任務名稱「Force start session limit」、模型（Haiku 5.5）與「每小時觸發」是作者在貼文留言中的設定；用量視窗是否因此提早啟動未經本批驗證。",
+    "每小時排程會持續消耗額度與執行次數，不需要時要停用；是否符合服務條款需使用者自行確認。"
+  ],
+  "source": {
+    "type": "User-provided social post screenshot (author comment), collected 2026-11",
+    "summary": "Prompt 原文與設定依截圖可見內容保存；作者帳號與留言互動略去。",
+    "providedMaterial": {
+      "inboxId": "screenshot:d0fb697ab96add9a"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "promptGuide": {
+    "version": 1,
+    "scope": "text-prompt",
+    "headline": "最短的排程 Prompt：只回 hello",
+    "overview": "排程任務送出一句只要求回覆 hello 的 Prompt，用最小成本讓 Claude 在固定時間先有一次請求。作者以此作為「提早啟動用量視窗」的做法。",
+    "originalNote": "prompt 欄位為截圖可見的 Prompt；任務名稱與模型設定放在 constraints 與整理版。",
+    "situations": [
+      {
+        "title": "想固定時間先送出一次請求",
+        "description": "例如希望用量計算從特定時間開始。"
+      },
+      {
+        "title": "不適用",
+        "description": "不想額外消耗額度、或需要實際工作成果時。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "可排程的 Claude 任務介面",
+        "detail": "依你使用的產品選擇排程方式。",
+        "required": true
+      },
+      {
+        "title": "輕量模型",
+        "detail": "作者選用 Haiku 5.5。",
+        "required": false
+      }
+    ],
+    "variables": [
+      {
+        "name": "TASK_NAME",
+        "label": "任務名稱",
+        "required": false,
+        "example": "Force start session limit"
+      },
+      {
+        "name": "SCHEDULE",
+        "label": "觸發頻率",
+        "required": true,
+        "example": "每小時"
+      },
+      {
+        "name": "MODEL",
+        "label": "模型",
+        "required": false,
+        "example": "Haiku 5.5"
+      }
+    ],
+    "adaptedPrompt": "任務名稱：{{TASK_NAME}}\n排程：{{SCHEDULE}}\n模型：{{MODEL}}\n\nPrompt：\nReply hello to me. No other words.\n\n使用前請先確認：\n- 這個排程會持續耗用額度，不需要時要停用。\n- 「提早啟動用量視窗」的效果是作者說法，請以自己的用量顯示驗證，不要假設一定成立。",
+    "adaptationNote": "整理版把排程設定列為變數並加入使用提醒，Prompt 句子本身未改。",
+    "exampleInput": {
+      "label": "示範輸入（虛構，非真實資料）",
+      "content": "任務名稱：Force start session limit\n排程：每小時\n模型：（選一個輕量模型）"
+    },
+    "exampleOutput": {
+      "label": "預期輸出示意（未執行模型）",
+      "items": [
+        {
+          "name": "01 · 每次執行",
+          "text": "只回覆 hello，沒有其他文字"
+        }
+      ],
+      "note": "僅示意輸出應有的結構，不代表模型已產生這些答案，也不是測試證據。"
+    },
+    "adjustments": [
+      {
+        "title": "降低頻率",
+        "detail": "改成每日一次或手動執行以減少耗用。"
+      },
+      {
+        "title": "停用",
+        "detail": "不需要時刪除排程。"
+      }
+    ],
+    "outputContract": [
+      "回覆只有 hello"
+    ],
+    "failureHandling": [
+      "模型多說話：加強「No other words」或換模型",
+      "排程不可用：改手動送出"
+    ],
+    "testCases": [
+      {
+        "name": "單次執行",
+        "input": "送出 Prompt",
+        "expectation": "只回 hello",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "連續排程",
+        "input": "連續多次觸發",
+        "expectation": "每次都只回 hello 且耗用可查",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "停用排程",
+        "input": "刪除任務",
+        "expectation": "不再觸發",
+        "status": "NOT_TESTED"
+      }
+    ],
+    "acceptance": [
+      "回覆僅 hello",
+      "使用者能查到排程與耗用"
+    ],
+    "composition": {
+      "capability": {
+        "id": "scheduled-hello-ping",
+        "name": "定時 hello 請求",
+        "problem": "需要在固定時間送出最小請求",
+        "input": "排程設定",
+        "output": "一次只含 hello 的回覆",
+        "gate": "效果須由使用者自行驗證；不需要時停用"
+      },
+      "example": "建立排程 → 定時送出 hello → 觀察用量顯示 → 人工決定是否保留",
+      "note": "設計示例，未實際執行。"
+    },
+    "privacy": "不含個資。",
+    "limitations": [
+      "用量視窗行為依服務商規則而定，未驗證。",
+      "持續排程會消耗額度。"
+    ],
+    "provenance": {
+      "source": "使用者提供的社群貼文截圖；作者名稱不收錄",
+      "originalPromptPreserved": true,
+      "adaptation": "另行整理的可重用版，非原作者文字；原 prompt 欄位保留素材可見內容。",
+      "testStatus": "NOT_TESTED",
+      "modelExecution": "NOT_RUN"
+    }
+  },
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.1",
+    "taxonomyVersion": "1.0"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "prompt",
+      "source.providedMaterial"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、標題與關鍵詞搜尋六類目錄（resources／skills／prompts／concepts／workflows／combinations），未找到相同項目；相近紀錄已比對，用途不同。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Prompt 欄位表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "Claude 使用方式的提示詞與排程設定，歸 ai-agent。",
+    "readingSpec": {
+      "id": "prompt",
+      "status": "applied",
+      "reason": "依來源提示詞建立 Problem／Input／Copy／Output／Test／Compose；原文放 prompt，整理版放 promptGuide.adaptedPrompt。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有提示詞文字，未有可追溯的實測輸入輸出契約；不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "比對 long-running-agent-operations、capability-cost-routing：只是一個排程用的單句 Prompt，沒有獨立機制，不建立 Concept。"
+    },
+    "riskNotes": "定時排程會持續耗用額度；效果未驗證；可能影響用量計算。未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只整理截圖文字，未建立排程也未執行。"
+    }
+  }
+}

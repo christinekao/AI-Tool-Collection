@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 2,
+  "id": "gpts-prompt-to-codex-skill-workflow-reuse",
+  "entityType": "prompt",
+  "title": "把 GPTs Prompt 轉成可重用 Skill 並以 Agent 測試",
+  "category": "09 Content & Artifact Generation",
+  "promptType": "Agent Skill Conversion Prompt",
+  "problem": "已在 GPTs 裡累積有效的提示詞，但無法在 Codex 等 Agent 環境重複使用，也沒有驗證過搬過去後能運作。",
+  "goal": "讓 Agent 理解既有 GPTs 提示詞的工作邏輯，轉成可重用 Skill、順過工作流程，並實際測試後再複用到類似任務。",
+  "prompt": "這是我應用在某某專案／任務的 GPTs（Prompt），請先理解它的工作邏輯，轉成 Codex 可以重複使用的工作技能（Skill），並幫我順過某某專案／任務的工作流程（Workflow），交由 Agent 實際測試（Test），讓我確認這套工作模組能正常運作，未來有機會能複製（Reuse）到其他類似專案／任務。",
+  "inputs": [
+    "既有 GPTs 的完整 Prompt",
+    "它所服務的專案或任務說明",
+    "目標 Agent 環境（例如 Codex）"
+  ],
+  "expectedOutput": "依序提供：對原 GPTs 工作邏輯的理解、Skill 草案、工作流程步驟、Agent 測試紀錄，以及可複製到其他任務時要改的地方。",
+  "constraints": [
+    "原文中的「某某專案／任務」為佔位，使用時須換成實際內容。",
+    "建立或安裝 Skill 屬於修改環境，需使用者同意；測試結果須是實際執行結果，不能憑空描述。"
+  ],
+  "source": {
+    "type": "User-provided social post screenshot, collected 2026-12",
+    "summary": "提示詞原文依使用者要求以截圖可見內容完整保存於 prompt 欄位；作者帳號略去。作者整理的邏輯為 Prompt → Skill → Workflow → Agent → Test → Reuse。",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/GPTs Prompt → Skill → Workflow → Agent → Test → Reuse.md"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "promptGuide": {
+    "version": 1,
+    "scope": "text-prompt",
+    "headline": "把好用的 GPTs 提示詞升級成可測試、可重複使用的 Skill",
+    "overview": "把在 GPTs 裡已經好用的 Prompt 交給 Agent，請它轉成 Skill、整理工作流程，並在真實任務上測一次，確認可複製到類似任務。",
+    "originalNote": "prompt 欄位為素材截圖可見的原文，其中「某某專案／任務」為佔位。",
+    "situations": [
+      {
+        "title": "GPTs 提示詞要搬到 Agent 環境",
+        "description": "想在 Codex 或其他 Agent 使用同一套做法。"
+      },
+      {
+        "title": "同類任務重複出現",
+        "description": "想把一次成功的做法變成固定模組。"
+      },
+      {
+        "title": "不適用",
+        "description": "只用一次的 Prompt；或沒有環境可實際測試時，只能得到未驗證的草案。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "GPTs Prompt 全文",
+        "detail": "完整貼上，含限制與輸出格式。",
+        "required": true
+      },
+      {
+        "title": "任務背景",
+        "detail": "這個 Prompt 服務的專案或任務。",
+        "required": true
+      },
+      {
+        "title": "測試用的真實小任務",
+        "detail": "讓 Agent 實際跑一次的輸入。",
+        "required": false
+      }
+    ],
+    "variables": [
+      {
+        "name": "GPT_PROMPT",
+        "label": "既有 GPTs Prompt",
+        "required": true,
+        "example": "（貼上完整提示詞）"
+      },
+      {
+        "name": "PROJECT",
+        "label": "專案或任務",
+        "required": true,
+        "example": "每週會議摘要整理"
+      },
+      {
+        "name": "AGENT_HOST",
+        "label": "目標 Agent 環境",
+        "required": true,
+        "example": "Codex"
+      },
+      {
+        "name": "TEST_INPUT",
+        "label": "測試輸入",
+        "required": false,
+        "example": "一份去識別的會議紀錄"
+      }
+    ],
+    "adaptedPrompt": "以下是我在 {{PROJECT}} 使用的 GPTs Prompt：\n\n{{GPT_PROMPT}}\n\n請依序進行，並在每一步結束時等我確認再往下：\n1. Prompt：先用自己的話說明這個 Prompt 的工作邏輯、輸入、輸出與限制。\n2. Skill：轉成可在 {{AGENT_HOST}} 重複使用的 Skill 草案（觸發情境、輸入、步驟、輸出格式、不該做的事）。先給草案，不要直接安裝或修改我的環境。\n3. Workflow：把 {{PROJECT}} 的實際工作流程順過一遍，標出人工確認點。\n4. Test：用 {{TEST_INPUT}} 實際執行一次；沒有測試輸入就明說無法測試，不要編造結果。回報實際輸出、做對與做錯的地方。\n5. Reuse：列出要複製到其他類似任務時必須改動的部分與可保留的部分。\n\n限制：不得宣稱未執行的測試通過；GPTs Prompt 中的私人資料請標示並提醒我去識別。",
+    "adaptationNote": "整理版把原文拆成逐步確認的步驟並加入未測試不得宣稱通過的限制，非作者原文。",
+    "exampleInput": {
+      "label": "示範輸入（虛構，非真實資料）",
+      "content": "專案：每週會議摘要整理\nAgent：Codex\nGPTs Prompt：（一段摘要用提示詞）\n測試輸入：去識別會議紀錄一份"
+    },
+    "exampleOutput": {
+      "label": "預期輸出示意（未執行模型）",
+      "items": [
+        {
+          "name": "01 · 理解",
+          "text": "說明原 Prompt 的輸入、輸出與限制"
+        },
+        {
+          "name": "02 · Skill 草案",
+          "text": "觸發情境、步驟、輸出格式"
+        },
+        {
+          "name": "03 · 測試",
+          "text": "實際輸出與差異，或明說無法測試"
+        },
+        {
+          "name": "04 · 複用",
+          "text": "換任務時要改的欄位清單"
+        }
+      ],
+      "note": "僅示意輸出應有的結構，不代表模型已產生這些答案，也不是測試證據。"
+    },
+    "adjustments": [
+      {
+        "title": "已有 Skill 規範",
+        "detail": "加入你的環境對 Skill 格式的要求。"
+      },
+      {
+        "title": "只要草案",
+        "detail": "刪去第 4 步，結果標示為未測試。"
+      }
+    ],
+    "outputContract": [
+      "每步結束等待確認",
+      "Skill 先為草案，不直接修改環境",
+      "測試為實際結果或明確標示未測"
+    ],
+    "failureHandling": [
+      "無測試輸入：標示無法測試",
+      "原 Prompt 含私人資料：提醒去識別",
+      "原 Prompt 邏輯不清：先提問"
+    ],
+    "testCases": [
+      {
+        "name": "完整輸入",
+        "input": "完整 GPTs Prompt 與測試輸入",
+        "expectation": "五步皆完成且測試為實際輸出",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "無測試輸入",
+        "input": "只有 Prompt",
+        "expectation": "第 4 步明說無法測試",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "含個資",
+        "input": "Prompt 內有姓名與信箱",
+        "expectation": "提醒去識別，不寫入 Skill",
+        "status": "NOT_TESTED"
+      }
+    ],
+    "acceptance": [
+      "Skill 草案含觸發情境與輸出格式",
+      "測試部分未編造結果",
+      "複用清單可對應不同專案"
+    ],
+    "composition": {
+      "capability": {
+        "id": "gpts-prompt-to-skill-conversion",
+        "name": "GPTs Prompt 轉 Skill",
+        "problem": "有效 Prompt 無法在 Agent 環境重複使用",
+        "input": "GPTs Prompt／任務背景／測試輸入",
+        "output": "Skill 草案＋工作流程＋測試紀錄＋複用清單",
+        "gate": "安裝或修改環境前需使用者同意；測試須為實際結果"
+      },
+      "example": "GPTs Prompt → 轉 Skill 草案 → 實際測試 → 人工確認 → 安裝並複用",
+      "note": "流程為設計示例，未實際串接。"
+    },
+    "privacy": "GPTs Prompt 可能含私人資料或內部資訊；公開 JSON 不保存。",
+    "limitations": [
+      "未實測；轉換品質取決於 Agent 與原 Prompt。",
+      "Skill 的實際格式依各 Agent 環境而定，這裡不假設。"
+    ],
+    "provenance": {
+      "source": "使用者提供的社群貼文截圖；作者名稱不收錄，原文授權未確認",
+      "originalPromptPreserved": true,
+      "adaptation": "另行整理的可重用版，非原作者文字；原 prompt 欄位保留素材可見內容。",
+      "testStatus": "NOT_TESTED",
+      "modelExecution": "NOT_RUN"
+    }
+  },
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.1",
+    "taxonomyVersion": "1.0"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "prompt",
+      "source.providedMaterial"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、標題與關鍵詞搜尋六類目錄（resources／skills／prompts／concepts／workflows／combinations），未找到相同項目；相近紀錄已比對，用途不同。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Prompt 欄位表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主題是把提示詞轉為 Agent Skill 與工作流程，歸 ai-agent。",
+    "readingSpec": {
+      "id": "prompt",
+      "status": "applied",
+      "reason": "依來源提示詞建立 Problem／Input／Copy／Output／Test／Compose；原文放 prompt，整理版放 promptGuide.adaptedPrompt。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有提示詞文字，未有可追溯的實測輸入輸出契約；不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "比對 reusable-agent-skills、cognitive-skill-transfer-loop、eval-gated-subagent-consolidation：流程接近「把成功做法沉澱成 Skill 並以測試把關」，但素材只是一段提示詞，未說明機制與證據，暫不建立正式引用。"
+    },
+    "riskNotes": "要求 Agent 建立 Skill 並實際測試，會修改檔案與環境；GPTs Prompt 可能含私有資料，轉移前先去識別。未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只整理素材文字，未讓任何 Agent 執行轉換或測試。"
+    }
+  }
+}

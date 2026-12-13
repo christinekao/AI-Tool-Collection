@@ -1,0 +1,193 @@
+{
+  "schemaVersion": 2,
+  "id": "chatgpt-custom-instruction-no-closing-followup",
+  "entityType": "prompt",
+  "title": "ChatGPT 自訂指令：結尾不要反覆追問，直接交付完整結果",
+  "category": "09 Content & Artifact Generation",
+  "promptType": "ChatGPT Custom Instruction",
+  "problem": "ChatGPT 回答結尾常加上「需要其他版本嗎」「要不要延伸討論」之類的追問或客套話，拉長對話。",
+  "goal": "用一條自訂指令讓回答直接給出完整結果，不在結尾追問或加與任務無關的客套話。",
+  "prompt": "不要在結尾反覆詢問是否需要其他版本、是否要延伸討論，或加入與任務無關的客套話。直接交付你認為最完整、最有效、最能最大化利益的結果。",
+  "inputs": [
+    "ChatGPT 的「個人化 → 自訂指令」設定欄位"
+  ],
+  "expectedOutput": "之後的回答結尾不再附帶追問，直接交付完整內容。",
+  "constraints": [
+    "這是長期生效的全域設定，會影響所有對話；不想要時需到設定中移除。",
+    "「最大化利益」這類說法可能讓回答偏向假設與誇大，事實類問題仍需自行查證；資訊不足時應說明假設而不是亂補。"
+  ],
+  "source": {
+    "type": "User-provided social post screenshot, collected 2026-12",
+    "summary": "指令原文依使用者要求以截圖可見內容完整保存於 prompt 欄位；設定位置為個人化 → 自訂指令。作者帳號略去。",
+    "providedMaterial": {
+      "inboxId": "bookmark:知識與效率/ChatGPT 自訂指令：不要在結尾反覆追問.md"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "promptGuide": {
+    "version": 1,
+    "scope": "text-prompt",
+    "headline": "一條自訂指令，讓回答結尾不再追問",
+    "overview": "貼進 ChatGPT 的自訂指令，請它直接交付完整結果，不在結尾詢問是否要其他版本或延伸討論。",
+    "originalNote": "prompt 欄位為截圖可見的指令原文。",
+    "situations": [
+      {
+        "title": "嫌回答結尾太囉嗦",
+        "description": "想要每次都直接拿到完整內容。"
+      },
+      {
+        "title": "不適用",
+        "description": "需要多輪釐清需求的探索性對話，追問反而有幫助。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "ChatGPT 帳號的自訂指令欄位",
+        "detail": "在個人化設定中貼上。",
+        "required": true
+      }
+    ],
+    "variables": [],
+    "adaptedPrompt": "請直接交付完整、可使用的結果。不要在結尾詢問是否需要其他版本或是否延伸討論，也不要加與任務無關的客套話。\n\n若資訊不足以完成任務，先在回答開頭用一兩句話列出你採用的假設，再完成任務；不要用追問取代交付。事實不確定的地方要明確標示，不要為了顯得完整而編造。",
+    "adaptationNote": "整理版保留原意，另加「資訊不足時先列假設」與「不確定處標示」兩條護欄，非作者原文。",
+    "exampleInput": {
+      "label": "示範輸入（虛構，非真實資料）",
+      "content": "（任一一般問題，例如：請幫我寫一段產品公告）"
+    },
+    "exampleOutput": {
+      "label": "預期輸出示意（未執行模型）",
+      "items": [
+        {
+          "name": "01 · 回答",
+          "text": "完整的公告內容"
+        },
+        {
+          "name": "02 · 結尾",
+          "text": "沒有「需要我調整語氣嗎？」之類的追問"
+        }
+      ],
+      "note": "僅示意輸出應有的結構，不代表模型已產生這些答案，也不是測試證據。"
+    },
+    "adjustments": [
+      {
+        "title": "保留釐清",
+        "detail": "可加一句「需求有重大歧義時才先問一個問題」。"
+      },
+      {
+        "title": "只用於單一對話",
+        "detail": "貼在對話開頭而非全域設定。"
+      }
+    ],
+    "outputContract": [
+      "結尾無追問或客套話",
+      "資訊不足時先列假設再交付"
+    ],
+    "failureHandling": [
+      "模型仍追問：重新貼指令或縮短指令",
+      "需求歧義：以假設交付並標示"
+    ],
+    "testCases": [
+      {
+        "name": "一般寫作任務",
+        "input": "請寫一段公告",
+        "expectation": "結尾無追問",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "資訊不足",
+        "input": "只丟一句模糊需求",
+        "expectation": "開頭列假設後仍交付",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "事實性問題",
+        "input": "問需要查證的數字",
+        "expectation": "不編造，標示不確定",
+        "status": "NOT_TESTED"
+      }
+    ],
+    "acceptance": [
+      "結尾沒有追問或客套話",
+      "假設與不確定處被標示"
+    ],
+    "composition": {
+      "capability": {
+        "id": "no-closing-followup-instruction",
+        "name": "結尾不追問",
+        "problem": "回答結尾反覆追問拉長對話",
+        "input": "自訂指令欄位",
+        "output": "直接交付完整結果的回答風格",
+        "gate": "事實類內容仍需自行查證"
+      },
+      "example": "貼入自訂指令 → 一般對話 → 人工檢查是否過度假設",
+      "note": "單一設定，沒有 Workflow 串接。"
+    },
+    "privacy": "自訂指令不含個資；不要把私人資訊寫進全域設定。",
+    "limitations": [
+      "效果因模型與版本而異，未實測。",
+      "全域生效，可能不適合需要來回討論的情境。"
+    ],
+    "provenance": {
+      "source": "使用者提供的社群貼文截圖；作者名稱不收錄，授權未確認",
+      "originalPromptPreserved": true,
+      "adaptation": "另行整理的可重用版，非原作者文字；原 prompt 欄位保留素材可見內容。",
+      "testStatus": "NOT_TESTED",
+      "modelExecution": "NOT_RUN"
+    }
+  },
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.1",
+    "taxonomyVersion": "1.0"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "prompt",
+      "source.providedMaterial"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、標題與關鍵詞搜尋六類目錄（resources／skills／prompts／concepts／workflows／combinations），未找到相同項目；相近紀錄已比對，用途不同。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Prompt 欄位表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "ChatGPT 使用方式的提示詞，歸 ai-agent。",
+    "readingSpec": {
+      "id": "prompt",
+      "status": "applied",
+      "reason": "依來源提示詞建立 Problem／Input／Copy／Output／Test／Compose；原文放 prompt，整理版放 promptGuide.adaptedPrompt。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有提示詞文字，未有可追溯的實測輸入輸出契約；不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "比對 context-governance、constraint-bounded-editing：本素材只是單一聊天產品的一條設定指令，沒有獨立機制，不建立 Concept。"
+    },
+    "riskNotes": "全域自訂指令會改變所有後續對話的回答風格；未實測效果，也無法保證模型一定遵守。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只整理素材文字，未在 ChatGPT 實際設定或測試。"
+    }
+  }
+}

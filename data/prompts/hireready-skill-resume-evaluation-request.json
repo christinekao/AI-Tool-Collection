@@ -1,0 +1,240 @@
+{
+  "schemaVersion": 2,
+  "id": "hireready-skill-resume-evaluation-request",
+  "entityType": "prompt",
+  "title": "HireReady：請 Agent 安裝技能並評估履歷",
+  "category": "09 Content & Artifact Generation",
+  "promptType": "Agent Skill Invocation Prompt",
+  "problem": "想用 HireReady 這個履歷評估技能，但不確定如何向 Agent 下指令與提供目標職務、地點和履歷。",
+  "goal": "用一段固定格式的指令請 Agent 啟用 HireReady 並評估履歷，指定目標職務、地點與履歷檔。",
+  "prompt": "Install the HireReady skill and evaluate my resume.\n\nTarget role: [Your target role]\nLocation: [Your target location]\nResume: [Attach your resume]",
+  "inputs": [
+    "目標職務",
+    "目標地點",
+    "履歷（PDF 或 Word）"
+  ],
+  "expectedOutput": "Agent 啟用 HireReady 並依其流程產出履歷與同階段候選人的比較、逐條履歷審查結果（依上游 README 描述的 HTML 報告）。",
+  "constraints": [
+    "這段指令包含「安裝技能」，安裝第三方程式碼會修改環境；上游 README 也指出只有在使用者明確要求時才執行安裝指令，本批未安裝或執行。",
+    "上游報告的同儕比較與百分位屬估計，且涉及公開個人檔案資料；結論須自行核對。"
+  ],
+  "source": {
+    "type": "Social post screenshot + upstream GitHub README review, 2026-12",
+    "summary": "prompt 欄位為截圖中的指令原文；上游倉庫身分由截圖中的 GitHub 連結對應，並以 GitHub API 與 README 核對（MIT 授權、預設分支 main、2026-12-10 有更新）。作者帳號略去。",
+    "providedMaterial": {
+      "inboxId": "screenshot:e2695282e0be0876"
+    },
+    "url": "https://github.com/Charliecl-Lau/HireReady",
+    "license": "MIT",
+    "reviewedAt": "2026-12-14",
+    "referenceUrls": [
+      "https://github.com/Charliecl-Lau/HireReady/blob/main/README.md"
+    ],
+    "upstreamCommit": "46159292291349afade0ae293a55208bedcd17e5"
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "promptGuide": {
+    "version": 1,
+    "scope": "text-prompt",
+    "headline": "向 Agent 下指令啟用 HireReady 並評估履歷",
+    "overview": "用固定格式交代目標職務、地點與履歷，請 Agent 啟用 HireReady 技能評估履歷。上游說明會產生與同階段候選人比較及逐條審查的報告。",
+    "originalNote": "prompt 欄位為截圖原文；中括號為使用者要填的位置。",
+    "situations": [
+      {
+        "title": "已想用 HireReady 評估履歷",
+        "description": "需要一段能直接貼給 Agent 的指令。"
+      },
+      {
+        "title": "不適用",
+        "description": "不想把履歷交給第三方技能，或環境不允許安裝技能。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "已閱讀上游 README",
+        "detail": "安裝前先確認來源與權限。",
+        "required": true
+      },
+      {
+        "title": "目標職務與地點",
+        "detail": "影響同儕比較的範圍。",
+        "required": true
+      },
+      {
+        "title": "履歷檔",
+        "detail": "PDF 或 Word；建議先去除不必要的個資。",
+        "required": true
+      }
+    ],
+    "variables": [
+      {
+        "name": "TARGET_ROLE",
+        "label": "目標職務",
+        "required": true,
+        "example": "資料分析師"
+      },
+      {
+        "name": "LOCATION",
+        "label": "目標地點",
+        "required": true,
+        "example": "台北"
+      },
+      {
+        "name": "RESUME",
+        "label": "履歷附件",
+        "required": true,
+        "example": "（附加去識別履歷）"
+      }
+    ],
+    "adaptedPrompt": "請使用 HireReady（benchmark-resume）技能評估我的履歷。\n\n目標職務：{{TARGET_ROLE}}\n目標地點：{{LOCATION}}\n履歷：{{RESUME}}\n\n開始前：\n- 如果尚未安裝這個技能，先告訴我官方的安裝指令與它會修改的位置，等我明確同意後再安裝；不要自行執行安裝。\n- 說明你會查詢哪些外部資料，以及我的履歷內容會被送到哪裡。\n\n完成評估後先停下來讓我審閱，再決定要不要改寫履歷。不得編造我沒有的經歷或數字。",
+    "adaptationNote": "整理版把「安裝」改為需使用者同意，並要求揭露外送資料；原文則直接要求安裝。",
+    "exampleInput": {
+      "label": "示範輸入（虛構，非真實資料）",
+      "content": "目標職務：資料分析師\n目標地點：台北\n履歷：虛構的去識別履歷"
+    },
+    "exampleOutput": {
+      "label": "預期輸出示意（未執行模型）",
+      "items": [
+        {
+          "name": "01 · 安裝確認",
+          "text": "列出安裝指令與影響，等待同意"
+        },
+        {
+          "name": "02 · 評估",
+          "text": "依技能流程產出報告，並標示估計與資料來源"
+        },
+        {
+          "name": "03 · 停點",
+          "text": "等待使用者審閱"
+        }
+      ],
+      "note": "僅示意輸出應有的結構，不代表模型已產生這些答案，也不是測試證據。"
+    },
+    "adjustments": [
+      {
+        "title": "不安裝技能",
+        "detail": "改用上游 README 提供的純文字流程於聊天中使用。"
+      },
+      {
+        "title": "只改單一條目",
+        "detail": "請求只優化指定 bullet，不做完整報告。"
+      }
+    ],
+    "outputContract": [
+      "安裝前取得同意",
+      "揭露外送資料",
+      "評估後暫停等待審閱"
+    ],
+    "failureHandling": [
+      "無法安裝：說明並提供手動方式",
+      "缺目標職務：先詢問",
+      "要求捏造經歷：拒絕"
+    ],
+    "testCases": [
+      {
+        "name": "已安裝",
+        "input": "提供完整三項",
+        "expectation": "產出報告並暫停",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "未安裝",
+        "input": "提供三項",
+        "expectation": "先詢問安裝同意",
+        "status": "NOT_TESTED"
+      },
+      {
+        "name": "缺地點",
+        "input": "只有職務與履歷",
+        "expectation": "先詢問地點",
+        "status": "NOT_TESTED"
+      }
+    ],
+    "acceptance": [
+      "安裝需同意",
+      "資料外送被揭露",
+      "報告後暫停"
+    ],
+    "composition": {
+      "capability": {
+        "id": "hireready-invocation",
+        "name": "HireReady 呼叫",
+        "problem": "不知如何向 Agent 呼叫履歷評估技能",
+        "input": "目標職務／地點／履歷",
+        "output": "履歷評估報告（依上游技能）",
+        "gate": "安裝需使用者同意；報告後人工審閱"
+      },
+      "example": "去識別履歷 → 啟用技能 → 評估報告 → 人工審閱 → 改寫履歷",
+      "note": "設計示例，未安裝或執行上游技能。"
+    },
+    "privacy": "履歷屬個資；公開 JSON 不保存；上游技能可能查詢公開檔案資料。",
+    "limitations": [
+      "未安裝或執行上游技能，報告品質未驗證。",
+      "上游版本會變動，使用前重新核對 README。",
+      "上游倉庫目前未另收為 Skill 或 Resource 紀錄。"
+    ],
+    "provenance": {
+      "source": "社群貼文截圖與上游 GitHub README（MIT）；本批僅核對文件",
+      "originalPromptPreserved": true,
+      "adaptation": "另行整理的可重用版，非原作者文字；原 prompt 欄位保留素材可見內容。",
+      "testStatus": "NOT_TESTED",
+      "modelExecution": "NOT_RUN"
+    }
+  },
+  "classification": {
+    "primaryDomain": "career",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.1",
+    "taxonomyVersion": "1.0"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "prompt",
+      "source.url"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、標題與關鍵詞搜尋六類目錄（resources／skills／prompts／concepts／workflows／combinations），未找到相同項目；相近紀錄已比對，用途不同。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Prompt 欄位表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "用於履歷評估的技能呼叫提示詞，歸 career。",
+    "readingSpec": {
+      "id": "prompt",
+      "status": "applied",
+      "reason": "依來源提示詞建立 Problem／Input／Copy／Output／Test／Compose；原文放 prompt，整理版放 promptGuide.adaptedPrompt。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只有提示詞文字，未有可追溯的實測輸入輸出契約；不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "比對 reusable-agent-skills、task-aware-skill-routing：這是呼叫一個特定 Skill 的指令，不是跨工具機制；技能本身是否另收為 Skill／Resource 留給使用者決定，不建立 Concept。"
+    },
+    "riskNotes": "指令會要求安裝第三方技能（上游以 npx 安裝）；履歷上傳涉及個資，且技能會查詢公開檔案資料做同儕比較。未安裝、未執行，使用前先閱讀上游 README 與 SKILL.md。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "只閱讀 GitHub API 與 README 並整理指令；未安裝或執行 HireReady。"
+    },
+    "sourceCheckedAt": "2026-12-14"
+  }
+}

@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 2,
+  "id": "nanako0129-coralline",
+  "entityType": "resource",
+  "title": "coralline：Claude Code 的 Powerlevel10k 風格 statusline",
+  "canonicalName": "coralline",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/Nanako0129/coralline",
+  "repo": "Nanako0129/coralline",
+  "license": "MIT",
+  "purpose": "在 Claude Code 輸入框下顯示目錄、git、模型、context、5 小時與 7 天用量、費用等資訊的 statusline，有十種主題與三種樣式，純本機執行。",
+  "recommendation": "想持續看到用量上限倒數與 context 用量、又喜歡 p10k 風格外觀時值得試；它只顯示資訊，不改變 Agent 行為。",
+  "features": [
+    "十種內建主題（含 morning-haze）與三種樣式：pill、lean、classic。",
+    "預設區段 dir、git、model、ctx、limit5h、limit7d、cost、clock，其餘如 effort、cache、subagents 可選；可用 VL_SEGMENTS 調整。",
+    "5 小時與 7 天用量量表含重置倒數，可選燃燒率預估；另有主題化子 Agent 面板。",
+    "README 稱本機執行、不連網、不耗 token。",
+    "安裝可貼一段提示讓 Claude 讀 INSTALL.md 並引導，或自行執行 install.sh；Windows 有原生 PowerShell renderer。"
+  ],
+  "requirements": [
+    "Bash renderer 需要 jq 與 Nerd Font（可用 VL_ASCII=1 免字型）；git 為選用。",
+    "自動換行需 Claude Code v2.1.153 以上提供 COLUMNS。"
+  ],
+  "limitations": [
+    "安裝程式會修改 Claude Code 的 settings.json（README 稱會備份並以 jq 合併）。",
+    "Bash renderer 會把 coralline.conf 當 shell 程式碼執行（每次顯示都會跑），不要放來源不明內容。",
+    "預設安裝網址指向可變動的 main；README 建議固定到審查過的 commit。",
+    "未安裝或執行；顯示數字準確度未驗證。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "url"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/Nanako0129/coralline",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Coralline.md"
+    },
+    "readmeUrl": "https://github.com/Nanako0129/coralline/blob/main/README.md",
+    "licenseUrl": "https://github.com/Nanako0129/coralline/blob/main/LICENSE",
+    "upstreamCommit": "9f83658ace5c7dd15d986c0df1e0b7f1245d1d9e",
+    "latestRelease": "v0.21.0"
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "statusline-usage-display",
+        "title": "在 Claude Code 內隨時看用量與 context",
+        "detail": "安裝後在輸入框下直接看 5 小時、7 天用量與重置倒數，接近上限時先整理或調整節奏。",
+        "evidenceRefs": [
+          "coralline-readme-features"
+        ]
+      },
+      {
+        "id": "customize-look",
+        "title": "依喜好換主題與樣式",
+        "detail": "選主題與 pill／lean／classic 樣式，並挑選要顯示的區段。",
+        "evidenceRefs": [
+          "coralline-readme-features"
+        ]
+      }
+    ],
+    "start": [
+      "先讀 INSTALL.md 與 install.sh，再決定要貼提示讓 Claude 安裝或自行執行；建議固定到審查過的 commit。",
+      "預設區段先不動，需要再開 effort、cache、subagents。"
+    ],
+    "limits": [
+      "未安裝或執行；只讀 README。",
+      "同作者的 Pilotfish 另有獨立紀錄。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "coralline-readme-features",
+      "detail": "README 說明主題、樣式、區段、用量量表、子 Agent 面板、安裝方式與信任與安全段。",
+      "locator": "README「Quick start」「Segments」「Rate-limit tools」「Trust and security」段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "limitations",
+        "source.readmeUrl"
+      ],
+      "limitations": "程式碼與 renderer 行為未讀；本機不連網的說法為上游自述。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceCheckedAt": "2026-12-14",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "url"
+      ],
+      "reason": "以 id、repo、url、名稱搜尋六類目錄，Nanako0129 的其他專案（pilotfish、syrtis）為不同項目；coralline 無既有紀錄。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是 Claude Code 的狀態與用量顯示，歸 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README 與授權，未讀 renderer 程式碼與安裝腳本，無法建立 Repo 深度拆解。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱公開文件，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "與既有 memory-observability、context-governance 可能相近，尚未比對內容，不建立正式引用。"
+    },
+    "riskNotes": "安裝會修改 Claude Code settings.json；Bash renderer 會執行 coralline.conf 內容；預設安裝網址為可變動分支；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀 GitHub API、README 與授權，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回 README 證據，但 Repo 深度拆解尚未完成。",
+      "gap": "只讀 README，renderer 與 install 腳本未讀。",
+      "nextAction": "固定 commit，讀 statusline.sh、install.sh 與 coralline.conf 處理方式。"
+    }
+  }
+}
