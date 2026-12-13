@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "id": "firecrawl-firecrawl",
+  "entityType": "resource",
+  "title": "Firecrawl",
+  "canonicalName": "Firecrawl",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/firecrawl/firecrawl",
+  "repo": "firecrawl/firecrawl",
+  "license": "AGPL-3.0（主要）；SDK 與部分 UI 元件為 MIT",
+  "homepage": "https://firecrawl.dev",
+  "purpose": "把網站轉成 AI 可用的乾淨 Markdown 或結構化資料，可用本機單一執行檔、雲端 API 或自架伺服器三種方式。",
+  "recommendation": "要讓 Agent 或 RAG 流程讀取網頁時可評估；想不依賴雲端就在本機爬整站，可看 Firecrawl Local。它與另一筆 Firecrawl MCP Server 是不同項目。",
+  "features": [
+    "三種使用方式：Firecrawl Local（本機單一執行檔，`cargo install firecrawl-local`）、Firecrawl Cloud（託管，另有搜尋與 Alexandria 資料庫）、自架完整伺服器（apps/api）。",
+    "Firecrawl Local 可 scrape、crawl（每頁輸出一個 Markdown 檔）與 map（列出網站所有 URL），需要 JavaScript 的頁面用本機的 Chrome／Chromium 渲染，PDF 與 Office 文件也在本機解析。",
+    "`firecrawl-local init` 會偵測 Claude Code、Claude Desktop、Cursor、Windsurf、Gemini CLI、Codex 並寫入 MCP 設定（先備份）；`firecrawl-local serve` 在本機 3002 埠提供 Firecrawl v2 API，本機路由不需 API Key。",
+    "官方另有 Keyless 方案：MCP、CLI 與 API 每月 1,000 免費額度，不需 API Key 或註冊。",
+    "社群貼文（素材）稱 Firecrawl Local 以 Rust 重寫、整站爬取速度比自架版快 20 倍、100 頁約 550 毫秒、峰值記憶體少 9 倍；README 只確認可由 crates.io 安裝的本機整站爬取，這些數據在 README 未見。"
+  ],
+  "requirements": [
+    "Firecrawl Local 需 Rust 與 C 編譯器（macOS 需 Xcode Command Line Tools）；MCP 伺服器需 Node.js 22 以上。"
+  ],
+  "limitations": [
+    "授權主要為 AGPL-3.0，SDK 與部分 UI 元件為 MIT；自架或修改後提供服務需注意 AGPL 義務。",
+    "社群貼文的效能數字（20 倍、550 毫秒、9 倍）未驗證，不能當官方基準。",
+    "雲端搜尋、Alexandria 與 Agent 功能需雲端帳號或額度；本機版只涵蓋 scrape、crawl、map 等。本批未安裝、未執行。"
+  ],
+  "classification": {
+    "primaryDomain": "data",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/firecrawl/firecrawl",
+    "readmeUrl": "https://github.com/firecrawl/firecrawl/blob/main/README.md",
+    "licenseUrl": "https://github.com/firecrawl/firecrawl/blob/main/LICENSE",
+    "readmeBlobSha": "fbf0dbe521fa0fb14fe36277224f146efd33f5b6",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:資料與分析/Firecrawl.md"
+    },
+    "additionalProvidedMaterial": [
+      {
+        "inboxId": "screenshot:f5dfcadfa29c1a91"
+      }
+    ]
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "local-crawl-markdown",
+        "title": "在本機把整站爬成 Markdown",
+        "detail": "用 firecrawl-local crawl 指定起始網址與頁數上限，輸出一頁一檔的 Markdown，供 RAG 或 Agent 讀取。",
+        "evidenceRefs": [
+          "local-usage"
+        ]
+      },
+      {
+        "id": "agent-web-access",
+        "title": "讓 Agent 以 MCP 讀取網頁",
+        "detail": "執行 init 把 Firecrawl Local 加進支援的 Agent 工具，讓它在本機 scrape、crawl 與 map。",
+        "evidenceRefs": [
+          "local-usage",
+          "cloud-and-selfhost"
+        ]
+      },
+      {
+        "id": "pick-deployment",
+        "title": "選擇 Local、Cloud 或自架",
+        "detail": "依資料是否能離開本機、規模與是否需要搜尋功能，在三種部署方式間決定。",
+        "evidenceRefs": [
+          "cloud-and-selfhost"
+        ]
+      }
+    ],
+    "start": [
+      "先在拋棄式環境讀 README 的 Firecrawl Local 段，確認授權與需求再決定是否編譯安裝。",
+      "只對自己有權爬取的網站試 scrape，並設定頁數上限。"
+    ],
+    "limits": [
+      "官方效能數字未提供，貼文數據需自行驗證。",
+      "AGPL 授權與雲端功能邊界需在採用前確認。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "local-usage",
+      "detail": "README 說明 Firecrawl Local 的安裝、scrape、crawl、map 指令，本機 JS 渲染、init 寫入 MCP 設定與 serve 本機 API。",
+      "locator": "README 的 Firecrawl Local 段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "source.readmeUrl"
+      ],
+      "limitations": "未安裝、未執行；速度與記憶體宣稱未驗證。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "cloud-and-selfhost",
+      "detail": "README 說明另有 Cloud（含搜尋與 Alexandria、Keyless 免費額度）與 apps/api 自架方式，授權為 AGPL-3.0 為主。",
+      "locator": "README 的 Firecrawl Cloud、Self-hosting 與 License 段",
+      "evidenceFields": [
+        "features",
+        "limitations",
+        "source.licenseUrl"
+      ],
+      "limitations": "Cloud 價格、額度與資料條件可能變動；自架細節未讀。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "url",
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo 與名稱比對六類目錄；已有 firecrawl-firecrawl-mcp-server 與 firecrawl-anydoc 屬不同 repo，沒有 firecrawl/firecrawl 本體，故新建，並把 Firecrawl Local 更新截圖併入同一筆。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要用途是把網頁轉成 LLM 可用內容，歸 data；來源為 GitHub 原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README、授權與中繼資料，尚未固定版本程式碼與契約；入口、相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網或素材說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已看過 data/concepts 清單，data-ingestion-normalization 談跨工具的資料輸入契約，Firecrawl 是單一實作產品，不建立正式引用；本筆與 firecrawl-firecrawl-mcp-server 為不同 repo 的不同項目。"
+    },
+    "riskNotes": "爬取可能違反網站條款與 robots；init 會修改各 Agent 工具的 MCP 設定檔，使用前應確認備份；未安裝或執行第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀 README、授權與中繼資料，未安裝或執行。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回來源證據，但深度拆解或來源讀取尚未完成。",
+      "gap": "未固定版本、未讀 Rust 本機版與 apps/api 程式碼，效能宣稱未驗證。",
+      "nextAction": "固定上游 commit，核對 apps/local 的指令介面與 MCP 設定寫入流程，並自行量測效能。"
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "id": "sqlsure-sqlsure",
+  "entityType": "resource",
+  "title": "sqlsure",
+  "canonicalName": "sqlsure",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/sqlsure/sqlsure",
+  "repo": "sqlsure/sqlsure",
+  "license": "Apache-2.0",
+  "homepage": "https://sqlsure.ai/",
+  "purpose": "在 SQL 執行前，依團隊已宣告的資料結構檢查查詢是否會重複計算或誤用指標，並給出可機器套用的修正建議。",
+  "recommendation": "讓 AI 產生 SQL 的團隊可把它放在執行前當關卡；已有 dbt 測試或主外鍵宣告的專案最容易接上。它判斷不了就明說無法驗證，而不是放行。",
+  "features": [
+    "README 稱它以確定性規則（字典查表、不呼叫 LLM）離線檢查 SQL 文字，不連資料庫、不蒐集遙測；`check(sql, model)` 回傳空陣列代表語意安全。",
+    "規則涵蓋一對多 join 後加總造成的重複計算（FANOUT／CHASM）、對比率或平均做加總、半加成性指標跨快照加總、join 鍵不符宣告關係、無條件 cross join，以及敏感欄位外洩等。",
+    "語意模型來源：dbt 的 manifest／schema.yml 測試、主外鍵宣告、資料庫 catalog（SQLite PRAGMA 或 information_schema）、手寫 JSON，另有 OSI 與 WrenAI MDL 載入器。",
+    "三種使用入口：CI 閘門（命令列，違規時以非零碼結束）、MCP 伺服器（讓 Agent 執行前先過檢查）、程式庫，並提供單檔 Agent Skill；每個違規附可機器套用的 fix，供 Agent 自我修正。",
+    "README 自述在兩個 text-to-SQL 基準的 2,568 條專家寫的標準答案上標出 45 個旗標、零誤報，並稱套用修正後 10/10 通過；這些為官方宣稱，本批未重現。"
+  ],
+  "requirements": [
+    "Python 與 pip；需提供語意模型（dbt 測試、PK/FK 或手寫 JSON）。"
+  ],
+  "limitations": [
+    "README 自承不是萬能：無法驗證時回報『無法驗證』；規則為 v0.1，涵蓋範圍有限。",
+    "基準數據與修正成功率是專案自述，未獨立驗證；本批未安裝與執行。",
+    "GitHub 快照約 97 星、3 fork（截圖當時數字），仍屬早期專案。"
+  ],
+  "classification": {
+    "primaryDomain": "data",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "url": "https://github.com/sqlsure/sqlsure",
+    "readmeUrl": "https://github.com/sqlsure/sqlsure/blob/main/README.md",
+    "licenseUrl": "https://github.com/sqlsure/sqlsure/blob/main/LICENSE",
+    "readmeBlobSha": "af204076f722df5353c5ff966ee7da62155f98f1",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:資料與分析/sqlsure.md"
+    }
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "gate-ai-sql",
+        "title": "在 AI 產生 SQL 與執行之間加一道語意檢查",
+        "detail": "Agent 草擬 SQL 後先呼叫 check，違規就依回傳的 fix 修正再檢查，通過才執行。",
+        "evidenceRefs": [
+          "check-and-fix"
+        ]
+      },
+      {
+        "id": "ci-block-doublecount",
+        "title": "在 CI 擋下會重複計算的查詢",
+        "detail": "用命令列對 PR 中的 SQL 檔檢查，違規時讓流程失敗。",
+        "evidenceRefs": [
+          "three-entry-points"
+        ]
+      },
+      {
+        "id": "audit-dbt-repo",
+        "title": "盤點既有 dbt 專案的潛在問題",
+        "detail": "用 scan 工具對 dbt 專案產出報告，找出語意風險查詢。",
+        "evidenceRefs": [
+          "three-entry-points"
+        ]
+      }
+    ],
+    "start": [
+      "在拋棄式環境安裝，跑 README 的 30 秒 demo（5 條錯誤查詢被擋、1 條通過）。",
+      "再用自己的 dbt 測試或 PK/FK 建模型，對測試用 SQL 檢查，不要連正式資料庫。"
+    ],
+    "limits": [
+      "規則集與語意模型品質決定結果，無法驗證不代表正確。",
+      "本批沒有執行 demo 或基準，所有效果數字未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "check-and-fix",
+      "detail": "README 說明 check(sql, model) 的用法、確定性離線規則、各項規則與每個違規附帶的機器可套用修正。",
+      "locator": "README 的 How it works、Quick start、The rules 段",
+      "evidenceFields": [
+        "features",
+        "source.readmeUrl"
+      ],
+      "limitations": "未安裝、未執行；規則涵蓋範圍與修正正確率為專案自述。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    },
+    {
+      "id": "three-entry-points",
+      "detail": "README 列出 CI 閘門、MCP 伺服器、程式庫三種入口，語意模型來源（dbt、PK/FK、catalog、手寫 JSON、OSI、WrenAI MDL）與單檔 Agent Skill。",
+      "locator": "README 的 Three doors 與 Where the rulebook comes from 段",
+      "evidenceFields": [
+        "features",
+        "requirements",
+        "source.readmeUrl"
+      ],
+      "limitations": "MCP 與 Skill 的實際介面、各載入器成熟度未核對。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "url",
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、名稱與 sqlsure 關鍵詞比對六類目錄，未找到相同項目；素材為 Threads 串文 2/5、3/5 的截圖合併，其餘張尚未提供。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要成果是讓 AI 產生的 SQL 更可靠，屬資料與分析，歸 data；來源為 GitHub 原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README、授權與中繼資料，尚未固定版本程式碼與契約；入口、相依與錯誤行為尚未逐一核對。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網或素材說明，尚無可追溯的輸入輸出契約與固定版本程式碼證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已比對 semantic-layer-for-ai（受治理的商業語意契約）與 deterministic-execution-boundary（副作用前由受控程式決定）、quality-gates-verification（以預先定義證據擋放行）：sqlsure 同時用宣告的資料語意與確定性規則在 SQL 執行前阻擋，但僅單一工具證據，是否獨立成『執行前語意檢查』Concept 需更多跨工具案例，故不建立正式引用。"
+    },
+    "riskNotes": "僅解析 SQL 文字、號稱不連資料庫與不外送；但把它接成 MCP 或 CI 閘門時須自行確認權限。未安裝或執行第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀 README、授權與中繼資料，未安裝或執行。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "使用情境已指回來源證據，但深度拆解或來源讀取尚未完成。",
+      "gap": "未固定版本、未讀規則引擎與 MCP 伺服器程式碼，基準與修正成功率未重現。",
+      "nextAction": "固定上游 commit，核對 check 的規則實作、MCP 工具定義，並在合成資料上驗證 demo。"
+    }
+  }
+}
