@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "id": "xai-org-grok-build",
+  "entityType": "resource",
+  "title": "Grok Build CLI",
+  "canonicalName": "Grok Build CLI",
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "url": "https://github.com/xai-org/grok-build",
+  "repo": "xai-org/grok-build",
+  "license": "Apache-2.0",
+  "purpose": "xAI（SpaceXAI）的終端機 Coding Agent，全螢幕 TUI，可讀改程式、執行指令，並能延續其他工具（Claude Code、Codex、Cursor）的工作階段與設定。",
+  "recommendation": "想在別的 Coding Agent 額度用完或要換工具時接手同一份工作、或想試另一個 Agent 引擎的人可試；先用拋棄式專案，安裝腳本與帳號權限需自行審閱。",
+  "features": [
+    "官方 repo 為 `grok` CLI/TUI 與 Agent 執行環境的 Rust 原始碼（定期從內部 monorepo 同步，SOURCE_REV 記錄對應提交）；可互動、無頭（腳本／CI）或經 ACP 嵌入編輯器。",
+    "相容性（官方教學文件）：自動讀取 AGENTS.md、CLAUDE.md、.claude/rules、.cursor/rules，以及 Claude／Cursor 的 skills、commands、MCP 設定與 hooks；`/import-claude` 可匯入 ~/.claude 設定。",
+    "`/resume-claude`、`/resume-codex`、`/resume-cursor` skill 可接續那些工具最近的工作階段（文件所述）；素材描述的 `/resume` 重新載入工作階段，本批僅在文件確認 resume-* 這組。",
+    "`grok inspect` 可列出從各處探索到的規則、skill 與 MCP；各相容來源可在 config 關閉。"
+  ],
+  "requirements": [
+    "官方二進位安裝（macOS／Linux／Windows）或用 Rust 與 DotSlash 自行編譯；需要 xAI 服務存取。"
+  ],
+  "limitations": [
+    "官方安裝為 curl 管線腳本，執行前應先審閱。",
+    "跨工具接續與設定匯入會讀取你其他 Agent 的工作階段與設定，需注意敏感內容。",
+    "本批只讀 README 與一份教學文件，未安裝、未執行，未核對 resume 的實際轉換品質。"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "contentFormat": "repository",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "formatEvidenceFields": [
+      "repo"
+    ],
+    "taxonomyVersion": "1.0",
+    "reviewStatus": "needs-review"
+  },
+  "source": {
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Grok Build CLI：resume 與跨工具 Session 相容.md"
+    },
+    "url": "https://github.com/xai-org/grok-build",
+    "readmeUrl": "https://github.com/xai-org/grok-build/blob/main/README.md",
+    "readmeBlobSha": "4569db83fe4fee02ba656f8eaa52db22e43e8e63",
+    "licenseUrl": "https://github.com/xai-org/grok-build/blob/main/LICENSE",
+    "homepage": "https://x.ai/cli",
+    "upstreamSourceRev": "559751fdcec02d413e4c57c8832ab275e4f44980"
+  },
+  "readerGuide": {
+    "mappingVersion": 2,
+    "useCases": [
+      {
+        "id": "cross-agent-handoff",
+        "title": "在別的 Agent 額度用完時接手工作",
+        "detail": "在同一專案以 Grok Build 的 resume-claude、resume-codex、resume-cursor 接續最近的工作階段，並沿用已有的 AGENTS.md、CLAUDE.md 與 skills。",
+        "evidenceRefs": [
+          "compat-doc"
+        ]
+      }
+    ],
+    "start": [
+      "先在拋棄式專案執行 `grok inspect` 看它讀到哪些規則與設定，再試一次 resume，確認不會洩漏不該共享的內容。"
+    ],
+    "limits": [
+      "需 xAI 帳號與服務；接續品質未驗證。"
+    ]
+  },
+  "agentEvidence": [
+    {
+      "id": "compat-doc",
+      "detail": "官方 docs/tutorial 的「Coming from Claude, Cursor, or Codex」說明自動探索的檔案、/import-claude、resume-* skill 與 grok inspect。",
+      "locator": "crates/codegen/xai-grok-pager/docs/tutorial/01-coming-from-another-tool.md",
+      "evidenceFields": [
+        "features"
+      ],
+      "limitations": "未核對 Rust 實作（compat 相關程式碼）與實際行為。",
+      "evidenceStatus": "source-reviewed",
+      "runtimeStatus": "not-tested"
+    }
+  ],
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "repo",
+      "source.readmeUrl",
+      "source.licenseUrl"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "repo"
+      ],
+      "reason": "以 id、repo、url、名稱與 \"grok-build\" 比對六類目錄，未找到相同項目。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不加 Tag，主題由 Domain 與 Content Format 表達，避免新增暫用標籤。"
+    },
+    "classificationReason": "主要成果是終端機 Coding Agent 與跨工具接續，歸 ai-agent；格式為原始碼儲存庫。",
+    "readingSpec": {
+      "id": "repo",
+      "status": "deferred",
+      "reason": "目前只讀 README、授權與公開文件，尚未固定版本逐一核對程式入口、相依與錯誤行為。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "只查閱 README／官網說明或使用者提供素材，尚無可追溯的輸入輸出契約與固定版本證據，暫不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已看過既有 Concept：cross-agent-harness-portability 與 cross-agent-memory-portability 最相近，尚未逐一比對內容，故不建立正式引用。"
+    },
+    "riskNotes": "安裝腳本與帳號授權、讀取其他 Agent 的工作階段與設定；未安裝或執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀公開文件或整理使用者提供素材，未安裝或執行任何第三方程式。"
+    },
+    "layerReview": {
+      "status": "deferred",
+      "reason": "已知用途已對應 README／素材證據；深度拆解尚未完成。",
+      "gap": "未固定版本核對 compat.rs 與 resume skills 實作。",
+      "nextAction": "固定 SOURCE_REV，核對 xai-grok-config 的 compat 模組與 resume-* skill 內容。"
+    }
+  }
+}
