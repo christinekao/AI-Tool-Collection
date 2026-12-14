@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-code-github-vercel-cloudflare-domain-deploy-workflow",
+  "entityType": "workflow",
+  "title": "低成本做網站上線：Codex／Claude Code 做站 → GitHub → Vercel 自動部署 → Cloudflare 買網域",
+  "goal": "已有產品、不想花大錢請人做網站的人，用 AI 訂閱自己完成網站與上線。",
+  "problem": "想要網站又不想花錢外包，且不熟部署與網域設定。",
+  "solutionStrategy": "作者五步：請 Codex 或 Claude Code 做網站並討論想要的樣子；申請 GitHub 帳號讓 AI 同步程式碼；申請 Vercel 並綁定 GitHub 專案，GitHub 有更動自動重新部署；購買網域（作者用 Cloudflare）；把網域加進 Vercel 並設定 DNS，較複雜可請 AI 協助。",
+  "stages": [
+    {
+      "id": "build",
+      "title": "請 AI 做網站",
+      "purpose": "與 Codex 或 Claude Code 討論並產生網站。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropics-claude-code"
+        },
+        {
+          "type": "resource",
+          "id": "openai-codex"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "網站程式碼"
+      ],
+      "gate": "先看過成品再進下一步。"
+    },
+    {
+      "id": "github",
+      "title": "同步到 GitHub",
+      "purpose": "讓 AI 把程式碼推到 GitHub。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "GitHub repo"
+      ],
+      "gate": "不上傳機密。"
+    },
+    {
+      "id": "vercel",
+      "title": "綁定 Vercel 自動部署",
+      "purpose": "Vercel 綁定 repo，之後推送自動重新部署。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "vercel"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "線上網站"
+      ],
+      "gate": "部署結果能開啟。"
+    },
+    {
+      "id": "domain",
+      "title": "購買網域並設定 DNS",
+      "purpose": "買網域，在 Vercel 加入自訂網域並設定 DNS。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "自訂網域"
+      ],
+      "gate": "網域指向正確且啟用 HTTPS。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "網站可由 GitHub 推送自動部署",
+    "自訂網域可開啟"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。DNS 與帳號設定錯誤可能造成網站無法連線，帳號請啟用雙重驗證。"
+    ]
+  },
+  "useCases": [
+    "個人品牌或小產品官網低成本上線"
+  ],
+  "notes": "原始 Threads 截圖已找回，作者 linyh98，是作者的實作流程建議。Cloudflare 網域註冊在庫內沒有對應紀錄，不寫引用；與 cloudflare-pages-direct-upload-static-site（Cloudflare 直接上傳，不經 Git）是不同路線。價格說法為作者主觀。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:軟體工程/Web Deploy Workflow Claude Code → GitHub → Vercel → Cloudfla.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "github"
+  ],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "automation"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是網站建置與部署的流程，屬軟體開發。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 security-as-workflow-gate、design-to-code-loop，這份是單一做法的部署流程，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。DNS 與帳號設定錯誤可能造成網站無法連線，帳號請啟用雙重驗證。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "anthropics-claude-code"
+    },
+    {
+      "type": "resource",
+      "id": "openai-codex"
+    },
+    {
+      "type": "resource",
+      "id": "vercel"
+    }
+  ]
+}

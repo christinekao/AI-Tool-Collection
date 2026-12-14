@@ -1,0 +1,175 @@
+{
+  "schemaVersion": 2,
+  "id": "ai-agent-sandbox-vercel-preview-supabase-branching-workflow",
+  "entityType": "workflow",
+  "title": "AI Agent Sandbox：dev 分支 + Vercel Preview + Supabase Branching + 瀏覽器自動化",
+  "goal": "讓 Agent 在碰不到 production 的獨立環境中開發、測試，人只負責 review 結果再合併。",
+  "problem": "讓 Agent 直接改正式環境或正式資料庫風險高；只測程式碼又測不出使用者真的會遇到的 bug。",
+  "solutionStrategy": "作者做法：分 main 與 dev 兩個分支，搭配 Vercel Preview 與 Supabase Branching，開 dev 分支就自動得到獨立預覽環境與專屬 dev 資料庫；再給 Agent 瀏覽器操作能力（作者甚至提供 cookies 讓它直接登入），讓它像真人操作網站；最後用 Maestro MCP 或腳本自動跑 E2E 並建立 sandbox，驗證後才合併回 main。",
+  "stages": [
+    {
+      "id": "branches",
+      "title": "建立 main／dev 分支與資料庫",
+      "purpose": "main 對應 production，dev 對應預覽環境與 Supabase branching 開出的 dev 資料庫。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "vercel"
+        },
+        {
+          "type": "resource",
+          "id": "supabase"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "dev 預覽環境",
+        "dev 資料庫"
+      ],
+      "gate": "Agent 的所有改動與資料操作只發生在 dev。"
+    },
+    {
+      "id": "browser-use",
+      "title": "給 Agent 瀏覽器操作能力",
+      "purpose": "讓 Agent 在預覽環境登入並實際點按、填表、跑完整流程。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "playwright"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "實際操作發現的 bug"
+      ],
+      "gate": "用於登入的 cookies 僅限 dev 環境、測試帳號，不放 production 憑證。"
+    },
+    {
+      "id": "e2e-automation",
+      "title": "串接 E2E 自動化",
+      "purpose": "用 Maestro MCP 或腳本自動建 sandbox、跑測試。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "mobile-dev-inc-maestro"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "測試結果"
+      ],
+      "gate": "測試通過再進入 review。"
+    },
+    {
+      "id": "review-merge",
+      "title": "人工 review 後合併",
+      "purpose": "人檢視 Agent 的結果，確認後才 merge 回 main。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "合併至 main"
+      ],
+      "gate": "未經人 review 不合併 production。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "Agent 操作無法觸及 production 資料庫",
+    "dev 預覽環境可由實際操作流程重現 bug",
+    "合併前有人工 review"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "提供 cookies 給 Agent 有帳號濫用與外洩風險，只應用於 dev 的測試帳號；未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。"
+    ]
+  },
+  "useCases": [
+    "讓 Agent 持續開發新功能與修 bug 而不弄壞正式環境",
+    "全端 Web 專案的 Agent 隔離測試"
+  ],
+  "notes": "素材為同一串 Threads 的 2/6、3/6、5/6、6/6，缺 1/6 與 4/6，未補寫；『把 cookies 給 Agent』是作者做法，不是通用的安全建議，應只用在測試帳號與 dev 環境。Vercel Preview 與 Supabase branching 為實際平台功能，但自動化細節取決於專案設定。Playwright 為本庫對應的瀏覽器自動化資源，原貼文未指名工具。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/AI Agent Sandbox：Vercel Preview + Supabase Branching + Brows.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "原串缺 1/6 與 4/6，細節未能核對；原貼文未指定瀏覽器自動化工具。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是 Agent 開發與測試的環境隔離與驗收，屬軟體開發；Agent 協作為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 agent-credential-isolation、security-as-workflow-gate、quality-gates-verification，這份是單一做法的步驟整理（環境隔離為已有原理的案例），不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "提供 cookies 給 Agent 有帳號濫用與外洩風險，只應用於 dev 的測試帳號；未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "vercel"
+    },
+    {
+      "type": "resource",
+      "id": "supabase"
+    },
+    {
+      "type": "resource",
+      "id": "playwright"
+    },
+    {
+      "type": "resource",
+      "id": "mobile-dev-inc-maestro"
+    }
+  ]
+}

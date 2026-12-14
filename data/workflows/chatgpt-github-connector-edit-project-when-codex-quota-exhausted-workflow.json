@@ -1,0 +1,149 @@
+{
+  "schemaVersion": 2,
+  "id": "chatgpt-github-connector-edit-project-when-codex-quota-exhausted-workflow",
+  "entityType": "workflow",
+  "title": "Codex 額度用完時：用 ChatGPT 連接 GitHub 專案直接修改",
+  "goal": "Codex 用量為 0 時，仍能在一般 ChatGPT 對話中讓模型閱讀並修改整個專案。",
+  "problem": "Codex 額度用盡就中斷開發，又不想另付 API 費用。",
+  "solutionStrategy": "作者做法：把完整專案上傳到私人 GitHub repo；在 ChatGPT 的 Apps／Plugins 連接 GitHub 並授權指定 repo；回一般聊天視窗選模型，貼上專案網址並說明要改什麼；讓它閱讀專案、持續修改並檢查。重點是一般 ChatGPT 對話與 Codex 是不同介面。",
+  "stages": [
+    {
+      "id": "upload",
+      "title": "專案放上私人 GitHub",
+      "purpose": "把完整專案上傳到私人 repository。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "私人 repo"
+      ],
+      "gate": "不含機密與憑證。"
+    },
+    {
+      "id": "connect",
+      "title": "ChatGPT 連接 GitHub",
+      "purpose": "在 Apps／Plugins 連接 GitHub，只授權指定的 repo。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "openai-chatgpt"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "已授權的連接"
+      ],
+      "gate": "授權範圍僅限需要的 repo。"
+    },
+    {
+      "id": "instruct",
+      "title": "在一般聊天中下指令",
+      "purpose": "選擇模型、貼上專案網址並說明修改需求。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "修改內容"
+      ],
+      "gate": "修改範圍與需求一致。"
+    },
+    {
+      "id": "verify",
+      "title": "檢查結果",
+      "purpose": "讓模型檢查，並由人確認變更再採用。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "確認後的變更"
+      ],
+      "gate": "人工 review 後才採用。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "連接範圍限於指定 repo",
+    "變更經人 review",
+    "Codex 額度外也能繼續修改"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "授權 ChatGPT 存取 GitHub repo 會擴大資料暴露，建議只授權單一私人 repo 並先移除機密；未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。"
+    ]
+  },
+  "useCases": [
+    "Codex 額度用完時的臨時替代做法"
+  ],
+  "notes": "同一貼文在兩張截圖重複，已合併，作者 bee_magic_9047。模型名稱、配額與 connector 行為會隨產品版本變，保留為作者當時的做法，不是永久規則；ChatGPT 實際能否讀寫 repo 取決於連接器與方案，未查證。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Codex 額度用完後用 ChatGPT + GitHub 修改專案.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "github"
+  ],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "連接器能力與方案限制未查證，只依貼文。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是用不同 AI 介面修改程式專案，屬軟體開發；Agent 為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 cross-agent-harness-portability、capability-cost-routing，這是單一替代做法，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "授權 ChatGPT 存取 GitHub repo 會擴大資料暴露，建議只授權單一私人 repo 並先移除機密；未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "openai-chatgpt"
+    }
+  ]
+}

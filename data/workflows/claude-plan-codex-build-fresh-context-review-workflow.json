@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-plan-codex-build-fresh-context-review-workflow",
+  "entityType": "workflow",
+  "title": "雙模型開發：Claude 釐清與規劃、Codex 實作、全新上下文獨立審查",
+  "goal": "把規劃與實作分給不同模型，並用交接文件與獨立審查維持一致，減少自己審自己的盲點。",
+  "problem": "單一模型自己寫自己審容易帶著『我寫的應該沒問題』的預設；規劃與寫程式的強項也未必在同一個模型。",
+  "solutionStrategy": "三位作者的共通做法：Claude 討論需求、拆解並寫成含功能需求、技術規範、驗收條件的完整計畫；交給 Codex 實作；完成後 Claude Code 先 review 一輪，再開新的 Codex agent／獨立上下文做第二輪 review，避免它帶著撰寫過程的預設。可用兩個互相呼叫的外掛在兩邊切換，遇事不決也可讓兩個模型討論。",
+  "stages": [
+    {
+      "id": "clarify-plan",
+      "title": "Claude 釐清需求並寫計畫",
+      "purpose": "把需求拆清楚，寫成含功能需求、技術規範與驗收條件的開發計畫（交接文件）。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropic-claude-ai"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "開發計畫"
+      ],
+      "gate": "驗收條件可檢查再交付實作。"
+    },
+    {
+      "id": "build",
+      "title": "Codex 依計畫實作",
+      "purpose": "把計畫交給 Codex 執行並驗證。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "openai-codex"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "實作成果"
+      ],
+      "gate": "依計畫驗收條件自我檢查。"
+    },
+    {
+      "id": "claude-review",
+      "title": "Claude Code 第一輪 review",
+      "purpose": "由另一家模型檢查實作是否符合計畫。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropics-claude-code"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "review 意見"
+      ],
+      "gate": "問題修正後再進下一輪。"
+    },
+    {
+      "id": "fresh-review",
+      "title": "全新上下文第二輪 review",
+      "purpose": "開新的 Codex agent 或獨立上下文，用乾淨視角重新審查。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "openai-codex-plugin-cc"
+        },
+        {
+          "type": "resource",
+          "id": "sendbird-cc-plugin-codex"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "第二輪 review 結果"
+      ],
+      "gate": "審查者沒有參與先前撰寫過程。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "計畫含可檢查的驗收條件",
+    "至少一輪由不同模型或不同上下文審查",
+    "審查者未參與實作"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。兩個外掛需自行核對權限，Agent 之間互相呼叫會擴大可執行範圍。"
+    ]
+  },
+  "useCases": [
+    "Claude 規劃 + Codex 實作的個人開發",
+    "需要避免自審偏誤的 AI 程式開發"
+  ],
+  "notes": "素材為 Threads 原串 5/10–7/10 的部分，並非完整 10 頁；整合三位作者說法，Claude／GPT 版本名稱為當時說法不寫入。作者提到的實測案例（Token 費用計算器）沒有手動改程式碼、review 曾抓到問題，屬作者說法。與 claude-codex-herdr-worktree-issue-to-merge-workflow（issue 到 merge 的自動化、Claude 規劃 Codex 審查）及 dual-agent-website-handoff-and-verification（網站專用的 handoff.md）不同，這份重點是全新上下文的獨立審查。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Claude + GPT Dual-Model Development Workflow.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "claude-code",
+    "codex",
+    "code-review",
+    "handoff"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "原串只有部分頁面，未取得完整內容與作者原文。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是多模型分工與審查的開發流程，屬 Agent 協作。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 heterogeneous-model-review、quality-gates-verification、spec-driven-agent-development，這份是異質模型審查的開發案例，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。兩個外掛需自行核對權限，Agent 之間互相呼叫會擴大可執行範圍。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "anthropic-claude-ai"
+    },
+    {
+      "type": "resource",
+      "id": "openai-codex"
+    },
+    {
+      "type": "resource",
+      "id": "anthropics-claude-code"
+    },
+    {
+      "type": "resource",
+      "id": "openai-codex-plugin-cc"
+    },
+    {
+      "type": "resource",
+      "id": "sendbird-cc-plugin-codex"
+    }
+  ]
+}

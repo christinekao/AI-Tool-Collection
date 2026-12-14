@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 2,
+  "id": "prompt-caching-production-transcript-eval-workflow",
+  "entityType": "workflow",
+  "title": "Prompt Caching 前綴設計 + 把 production transcript 變成 regression eval",
+  "goal": "讓 eval 成本低，並用真實失敗對話建立持續更新的回歸測試集。",
+  "problem": "靜態前綴很前面就放變數，使 prompt caching 失效、eval 費用暴增；人工硬想 edge case 又不貼近真實問題。",
+  "solutionStrategy": "作者說法兩點：一是 preamble 設計要讓不變的靜態前綴放前面、變數放後面，才用得上 prompt caching；二是監控真實互動，抓到幻覺或 tool routing 失敗，就把整段 trajectory 抽出，轉成 regression case，形成資料飛輪。",
+  "stages": [
+    {
+      "id": "stable-prefix",
+      "title": "穩定可快取的前綴",
+      "purpose": "把靜態內容放前面、變數放後面，避免破壞快取。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "可快取的 prompt 結構"
+      ],
+      "gate": "eval 與正式呼叫共用穩定前綴。"
+    },
+    {
+      "id": "mine-transcripts",
+      "title": "從 transcript 找失敗",
+      "purpose": "監控真實互動，找出幻覺與 tool routing 失敗。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "失敗 trajectory"
+      ],
+      "gate": "個資與機密先去識別。"
+    },
+    {
+      "id": "to-regression",
+      "title": "轉成 regression case",
+      "purpose": "把失敗 trajectory 轉成可重跑的 eval case。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "regression eval 集"
+      ],
+      "gate": "case 有明確預期結果。"
+    },
+    {
+      "id": "rerun",
+      "title": "改版時重跑",
+      "purpose": "每次改 prompt 或模型就重跑 eval。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "eval 結果"
+      ],
+      "gate": "原失敗案例要通過且不退步。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "prompt 前綴順序有明確說明",
+    "真實失敗案例已轉成 eval",
+    "改版後重跑結果可比較"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。production transcript 含使用者資料，轉成 eval 前要去識別。"
+    ]
+  },
+  "useCases": [
+    "LLM 應用的成本與品質維運",
+    "Agent 的回歸測試集建立"
+  ],
+  "notes": "原截圖上方作者與開頭被裁掉，Source Author 留白，只保存可見部分。Prompt Caching 與 Transcript→Eval 在庫內仍可各自作為概念，本筆是這篇文章的流程整理。『靜態前綴放前』為作者說法，未另行對官方文件查證。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Prompt Caching + Production Transcript → Eval Workflow.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "token-efficiency",
+    "verification"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "貼文開頭與作者被裁掉，未能核對原文與官方文件。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是 LLM 應用的評測與成本，屬 Agent；軟體為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 capability-regression-agent-evaluation、reflective-agent-learning、capability-cost-routing，Transcript→regression 是 capability-regression-agent-evaluation 的資料來源案例，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。production transcript 含使用者資料，轉成 eval 前要去識別。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": []
+}

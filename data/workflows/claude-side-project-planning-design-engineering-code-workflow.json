@@ -1,0 +1,171 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-side-project-planning-design-engineering-code-workflow",
+  "entityType": "workflow",
+  "title": "Claude side project：Chat 規劃 → Claude Design 做 UI → Chat 出工程計畫 → Claude Code 實作",
+  "goal": "把規劃、設計、開發三種思考拆開，各在適合的階段處理，並可平行延伸。",
+  "problem": "全部塞在 Claude Code 裡雖然可行，但規劃、設計、實作混在同一條線，難以分頭迭代。",
+  "solutionStrategy": "作者六步：在 Claude chat 反覆規劃；讓 chat 輸出給 Claude Design 的初始 prompt；在 Claude Design 反覆修 UI，完成後匯出 html；回到 chat，附上 html 並考慮規劃內容，產出工程計畫；把工程計畫 prompt 加 html 交給 Claude Code 開始建置；之後小改直接在 Claude Code，大功能則回到第一步。",
+  "stages": [
+    {
+      "id": "plan",
+      "title": "Chat 反覆規劃",
+      "purpose": "在 Claude chat 釐清並迭代規劃。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropic-claude-ai"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "規劃",
+        "Claude Design 初始 prompt"
+      ],
+      "gate": "規劃確認再進設計。"
+    },
+    {
+      "id": "design",
+      "title": "Claude Design 修 UI",
+      "purpose": "在 Claude Design 反覆調整 UI，完成後輸出 html。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "UI html"
+      ],
+      "gate": "UI 確認再進工程計畫。"
+    },
+    {
+      "id": "eng-plan",
+      "title": "回 Chat 出工程計畫",
+      "purpose": "給 chat html 並結合規劃，產生 engineering plan。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "工程計畫 prompt"
+      ],
+      "gate": "計畫與規劃、UI 一致。"
+    },
+    {
+      "id": "build",
+      "title": "Claude Code 實作",
+      "purpose": "把工程計畫與 html 交給 Claude Code 建置。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropics-claude-code"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "實作成果"
+      ],
+      "gate": "實作符合 html 與計畫。"
+    },
+    {
+      "id": "iterate",
+      "title": "迭代",
+      "purpose": "小改直接在 Claude Code；加大功能則回到規劃。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "新版本"
+      ],
+      "gate": "判斷改動大小再選回哪一階段。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "規劃、設計、工程計畫與實作各有明確產物",
+    "大功能變更會回到規劃階段"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。"
+    ]
+  },
+  "useCases": [
+    "個人 side project 從想法到實作"
+  ],
+  "notes": "依 albertyuw 截圖保存，截圖沒有可確認的原貼網址。Claude Chat／Claude Design／Claude Code 是流程中的階段，不合併成同一產品。與 ai-website-five-stage-claude-design-codex-workflow 同樣用 Claude Design，但這份是通用 side project 流程。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Claude Side Project Planning → Design → Engineering → Code.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "claude-code",
+    "design-to-code"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "design",
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "原貼文網址未取得，只依截圖。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是跨 Claude 產品階段的開發流程，屬 Agent 協作；設計與軟體為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 design-to-code-loop、spec-driven-agent-development、prompt-to-output-comparative-learning，這份是單一作者的流程案例，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "anthropic-claude-ai"
+    },
+    {
+      "type": "resource",
+      "id": "anthropics-claude-code"
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "schemaVersion": 2,
+  "id": "codebase-md-claude-md-domain-index-workflow",
+  "entityType": "workflow",
+  "title": "替 AI 建專案索引：CODEBASE.md + CLAUDE.md 核心檔案清單 + @domain 標註",
+  "goal": "讓 AI 在開新 session 或遇到問題時先知道往哪裡找，減少搜尋與理解專案的 token 成本。",
+  "problem": "AI 每次都要重新掃專案找路，耗費時間與 token。",
+  "solutionStrategy": "作者把專案索引分三層：CODEBASE.md 放全系統索引（流程架構圖、Store／API 對照表、功能頁速查表）；CLAUDE.md 放核心檔案清單，每檔一行說明用途；在檔案開頭加 @domain 標註職責與資料流向。作者比喻為資料庫 index：內容不變，只是先做好路標。",
+  "stages": [
+    {
+      "id": "codebase-md",
+      "title": "建立 CODEBASE.md 全系統索引",
+      "purpose": "整理流程架構圖、Store／API 對照表與功能頁速查表。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "CODEBASE.md"
+      ],
+      "gate": "索引項目能指到真實檔案與模組。"
+    },
+    {
+      "id": "claude-md-index",
+      "title": "在 CLAUDE.md 列核心檔案",
+      "purpose": "把最常用的核心檔案各以一行說明用途。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropics-claude-code"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "CLAUDE.md 檔案清單"
+      ],
+      "gate": "每檔僅一行，避免變成長文。"
+    },
+    {
+      "id": "domain-tag",
+      "title": "在檔案加 @domain 標註",
+      "purpose": "讓 AI 讀到檔案第一行就知道職責與資料流向。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "帶 @domain 的原始檔"
+      ],
+      "gate": "標註與實際職責一致，改檔時同步更新。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "新 session 能依索引找到相關檔案",
+    "索引內容與程式碼現況一致"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。索引過期會誤導 AI，需隨程式碼更新。"
+    ]
+  },
+  "useCases": [
+    "中大型專案中減少 AI 重複掃描",
+    "多人或多 session 共用的專案導覽"
+  ],
+  "notes": "完整保存截圖中可見的三點方法；@domain 是作者自訂的註解慣例，不是工具內建功能；成效（省 token）為作者說法，未量測。與 codebase-agent-context-stack（圖譜加固定 Git 版本定位）不同，這份是人工維護的文字索引。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/CODEBASE.md + CLAUDE.md + @domain：替 AI 建專案索引.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是替 coding agent 組織上下文索引，屬 Agent 協作；軟體專案為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 progressive-context-recall、context-governance、codebase-knowledge-graph，這份是這些原理的人工維護案例（短索引先定位），不新增 Concept，也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。索引過期會誤導 AI，需隨程式碼更新。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "anthropics-claude-code"
+    }
+  ]
+}

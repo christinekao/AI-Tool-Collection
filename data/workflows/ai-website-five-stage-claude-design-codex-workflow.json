@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 2,
+  "id": "ai-website-five-stage-claude-design-codex-workflow",
+  "entityType": "workflow",
+  "title": "AI 做網站：需求架構 → Claude Design 視覺 → Artifacts 原型 → Codex 整理成專案 → CMS 與 SEO",
+  "goal": "把網站從需求到上線拆成階段，讓 AI 負責加速原型，人負責 CTA、品牌語氣與 SEO 判斷。",
+  "problem": "AI 生成的網頁看起來正常，但內部常藏有 bundle 錯誤、圖層壓到內容、JSON parse 問題；一次要 AI 做完整站也容易失控。",
+  "solutionStrategy": "作者建議分五個階段推進（首頁 → 元件拆分 → RWD → 內頁模板 → 正式填內容），並給出六步流程：Claude 整理需求架構、Claude Design 定視覺、Artifacts 逐區塊做原型、Codex 整理成正式專案、接到 CMS 架構、導入 AI SEO 與自動化。上線前人工再查一遍。",
+  "stages": [
+    {
+      "id": "requirements",
+      "title": "整理需求架構",
+      "purpose": "用 Claude 把需求與網站架構理清。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropic-claude-ai"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "需求與架構"
+      ],
+      "gate": "架構確認再進入視覺。"
+    },
+    {
+      "id": "visual",
+      "title": "定視覺",
+      "purpose": "用 Claude Design 決定視覺方向（作者認為細膩度與美感比 Codex 好）。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "視覺方向"
+      ],
+      "gate": "視覺方向確認再做原型。"
+    },
+    {
+      "id": "prototype",
+      "title": "逐區塊做原型",
+      "purpose": "用 Artifacts 依首頁、元件、RWD、內頁模板逐步做出原型。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "區塊原型"
+      ],
+      "gate": "每個區塊先檢查版面與內容壓疊問題。"
+    },
+    {
+      "id": "project",
+      "title": "整理成正式專案",
+      "purpose": "用 Codex 把原型整理成正式專案結構。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "openai-codex"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "正式專案"
+      ],
+      "gate": "人工檢查 bundle 錯誤、圖層、JSON parse。"
+    },
+    {
+      "id": "cms-seo",
+      "title": "接 CMS 與 SEO 自動化",
+      "purpose": "接到 CMS 架構，再導入 AI SEO 與自動化。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "可維護網站"
+      ],
+      "gate": "CTA 位置、品牌語氣、SEO 欄位由人判斷。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "每階段有可檢查的產物",
+    "上線前完成人工檢查 bundle／圖層／JSON 問題",
+    "CTA、品牌語氣、SEO 欄位由人確認"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。原稿提醒 AI 產出需人工查核再上線。"
+    ]
+  },
+  "useCases": [
+    "用 AI 從零做公司或個人網站",
+    "把 AI 原型整理成可維護專案"
+  ],
+  "notes": "素材是 Threads 截圖，作者與『詳細教學』連結不在畫面中，未能取得；『Claude Design 比 Codex 美感好』是作者的主觀觀察。與庫內 claude-side-project-planning-design-engineering-code-workflow 同為 Claude Design 流程，但這份以網站頁面階段與 CMS／SEO 為主；與 ai-website-design-skill-selection-workflow（依任務選 skill）不同。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "screenshot:768b1247b60e54fe"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "design",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "只有截圖摘要，缺作者與教學連結，Claude Design 與 CMS 細節未能核對。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "網站設計與建置流程，屬 UI／UX；軟體實作為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 design-to-code-loop、outcome-first-minimal-brief-ai-web-design、quality-gates-verification，這份是單一作者的步驟整理，沒有跨工具的獨立機制，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。原稿提醒 AI 產出需人工查核再上線。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "anthropic-claude-ai"
+    },
+    {
+      "type": "resource",
+      "id": "openai-codex"
+    }
+  ]
+}

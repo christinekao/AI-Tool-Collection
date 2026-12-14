@@ -1,0 +1,170 @@
+{
+  "schemaVersion": 2,
+  "id": "shark-brainstorm-grilling-brainstorming-openspec-workflow",
+  "entityType": "workflow",
+  "title": "shark-brainstorm：同步索引 → 拷問 → 發想 → 產出 OpenSpec change",
+  "goal": "把模糊主題先收斂成問題，再發散方案，最後固化成 OpenSpec change，每段銜接都需人核准。",
+  "problem": "需求發想若只用單一技能，容易太早發散或沒有留下可審的規格。",
+  "solutionStrategy": "作者的流程：同步 master 並重建 codebase 圖（透過 MCP 的 index_repository，非 skill）；主題還毛糙時用 grilling 一次一題、附建議答案、只把決策留給人；用 superpowers:brainstorming 做互動式發想；用 opsx:propose 產出 openspec change，並刻意覆寫 brainstorming 預設結尾（原本接 writing-plans）；最後清掉中繼設計檔並回報。邏輯為拷問收斂、發想發散、固化成 artifacts。",
+  "stages": [
+    {
+      "id": "sync-index",
+      "title": "同步並重建 codebase 圖",
+      "purpose": "同步 master，用 MCP 重建 repo 索引。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "最新程式碼索引"
+      ],
+      "gate": "在乾淨的最新分支上開始。"
+    },
+    {
+      "id": "grilling",
+      "title": "拷問收斂",
+      "purpose": "主題還粗時，一次一題，由 AI 自查事實、只留決策給人。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "mattpocock-skills"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "釐清後的問題"
+      ],
+      "gate": "人核准後才往下。"
+    },
+    {
+      "id": "brainstorm",
+      "title": "發想方案",
+      "purpose": "互動式發想，需人核准。",
+      "uses": [
+        {
+          "type": "skill",
+          "id": "obra-superpowers"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "方案"
+      ],
+      "gate": "人核准方案。"
+    },
+    {
+      "id": "openspec",
+      "title": "產出 OpenSpec change",
+      "purpose": "用 opsx:propose 把方案固化成 openspec change，取代預設的 writing-plans 收尾。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "openspec change"
+      ],
+      "gate": "proposal 內容與核准的方案一致。"
+    },
+    {
+      "id": "cleanup",
+      "title": "清理與回報",
+      "purpose": "清除中繼設計檔、撤掉 auto-commit，回報結果。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "回報"
+      ],
+      "gate": "只刪中繼檔，不動正式變更。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "三段銜接點都有人核准",
+    "產出 openspec change",
+    "中繼檔已清理"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。流程含刪檔與撤銷 auto-commit 的步驟，採用前先確認範圍。"
+    ]
+  },
+  "useCases": [
+    "把粗略需求變成可審的規格提案"
+  ],
+  "notes": "原圖是流程設計截圖，作者不可見，Source Author 留空。拷問階段對應的 mattpocock-skills 內有 grilling 指南（庫內已有紀錄），brainstorming 對應 obra-superpowers；OpenSpec 與 index_repository 所用的 MCP 在庫內沒有對應紀錄，不寫正式引用；/shark-brainstorm 是作者自訂指令，未取得其內容。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/shark-brainstorm：Grilling → Brainstorming → OpenSpec.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "human-approval",
+    "mcp"
+  ],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "自訂 shark-brainstorm 指令與 OpenSpec／索引 MCP 未取得，只依流程圖。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是需求發想到規格的流程，屬軟體開發；Agent 協作為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 spec-driven-agent-development、evidence-before-execution、quality-gates-verification，這份是規格導向發想的串接案例，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。流程含刪檔與撤銷 auto-commit 的步驟，採用前先確認範圍。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "mattpocock-skills"
+    },
+    {
+      "type": "skill",
+      "id": "obra-superpowers"
+    }
+  ]
+}

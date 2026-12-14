@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-code-shard-parallel-worktrees-workflow",
+  "entityType": "workflow",
+  "title": "Claude Code /shard：以隔離 worktree 並行處理多個任務",
+  "goal": "在單一對話窗中同時推進 2–3 個任務，不互踩檔案也不各自 push。",
+  "problem": "在同一專案同時開 3 個 Claude 視窗，會互踩檔案、各自 push，造成部署連環出問題。",
+  "solutionStrategy": "作者說的做法：用 /shard A ; B ; C 把任務分開，各在隔離的 worktree 進行，自動 land 回主線，並對部署做安全節流；一個對話窗當 2–3 個用。",
+  "stages": [
+    {
+      "id": "split",
+      "title": "用 /shard 切分任務",
+      "purpose": "列出彼此獨立的任務，一次交給 /shard。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropics-claude-code"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "多個隔離 worktree"
+      ],
+      "gate": "任務之間不改同一批檔案。"
+    },
+    {
+      "id": "land",
+      "title": "各 worktree 完成並 land",
+      "purpose": "作者稱由工具自動把結果 land 回主線。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "合併後程式碼"
+      ],
+      "gate": "合併前確認測試通過、無衝突。"
+    },
+    {
+      "id": "deploy-throttle",
+      "title": "部署節流",
+      "purpose": "作者稱部署有安全節流，避免多任務同時部署。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "部署結果"
+      ],
+      "gate": "部署不同時觸發。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "多任務在各自隔離目錄完成",
+    "合併後沒有互踩檔案",
+    "部署不重疊"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。/shard 來源未確認，不要直接執行不明指令或外掛。"
+    ]
+  },
+  "useCases": [
+    "單人在一個專案同時推進多個獨立功能"
+  ],
+  "notes": "只是一則簡短貼文。/shard 不在官方命令文件（code.claude.com/docs/en/commands）的內建命令中（已查，未找到），可能是作者自訂 skill 或特定版本／外掛功能，來源與行為未能核實，因此只保存作者說法與其中的 worktree 隔離想法，不當作 Claude Code 的內建能力。相近紀錄：claude-codex-herdr-worktree-issue-to-merge-workflow（Herdr 多工）。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Claude Code shard 多工作樹並行開發.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "claude-code",
+    "worktree"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "/shard 的實際來源與行為未查證（官方命令表中沒有），自動 land 與部署節流為作者說法。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是並行 Agent 任務的隔離與合併，屬 Agent 協作。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 long-running-agent-operations、lease-based-agent-task-coordination、agent-runtime-harness，這份只是單一指令的使用說明，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。/shard 來源未確認，不要直接執行不明指令或外掛。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "anthropics-claude-code"
+    }
+  ]
+}

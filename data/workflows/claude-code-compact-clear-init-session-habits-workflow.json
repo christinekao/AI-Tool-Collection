@@ -1,0 +1,151 @@
+{
+  "schemaVersion": 2,
+  "id": "claude-code-compact-clear-init-session-habits-workflow",
+  "entityType": "workflow",
+  "title": "Claude Code 工作習慣：/compact、/clear、/init 與先討論再改程式",
+  "goal": "用總結、清空、專案說明檔與書面筆記控制上下文大小，並在動工前先討論方案。",
+  "problem": "對話越長，每次都重送先前上下文而耗 token；AI 每次重掃專案了解架構；先改再發現錯，來回修改。",
+  "solutionStrategy": "作者做法：一個任務結束就用 /compact 總結（作者說會存成檔案供下次引用）並 /clear 清空；用 /init 產生專案架構的 CLAUDE.md 讓 AI 自動引用，之後可再執行更新；讓 AI 把筆記寫成檔案；動手前請 AI 先思考並提出問題，討論完且同意後才改程式。",
+  "stages": [
+    {
+      "id": "summarize-clear",
+      "title": "任務結束時總結並清空",
+      "purpose": "用 /compact 總結、/clear 清空，避免每次重傳舊上下文。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "anthropics-claude-code"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "session 總結"
+      ],
+      "gate": "重要決策與狀態已寫入檔案再清空。"
+    },
+    {
+      "id": "init",
+      "title": "用 /init 建立專案說明",
+      "purpose": "產生記錄專案架構的 CLAUDE.md，必要時重新執行更新。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "CLAUDE.md"
+      ],
+      "gate": "內容不含機密，且與目前架構一致。"
+    },
+    {
+      "id": "notes",
+      "title": "讓 AI 寫書面筆記",
+      "purpose": "把歷程與架構記成檔案，取代讓 AI 猜測。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "筆記檔"
+      ],
+      "gate": "筆記可被新 session 讀取。"
+    },
+    {
+      "id": "discuss-first",
+      "title": "動工前先討論",
+      "purpose": "請 AI 先思考修改方式、列出問題與程式碼，未同意前不改。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "確認過的修改方案"
+      ],
+      "gate": "使用者明確同意後才改程式。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "任務結束有可接續的總結或筆記",
+    "新 session 能靠 CLAUDE.md 與筆記接續",
+    "改程式前有確認方案"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。/clear 後未寫入檔案的資訊會消失。"
+    ]
+  },
+  "useCases": [
+    "Claude Code 長期專案的 token 管理",
+    "減少反覆改錯"
+  ],
+  "notes": "這是 powwer.kuo 的獨立文章，與庫內 Claude Code token 管理相關資料主題相近但不是同一篇，故分開保存。官方命令文件（code.claude.com/docs/en/commands）確認 /clear 開新對話並清空上下文、/compact 以摘要釋放上下文、/init 產生 CLAUDE.md；但『總結會自動存成檔案』是作者描述，官方命令表未如此寫，不作為事實。",
+  "source": {
+    "type": "使用者收藏的社群貼文摘要（provided-material）＋Claude Code 官方命令文件",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Claude Code compact + clear + init 工作習慣.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "claude-code",
+    "context-engineering",
+    "token-efficiency"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞（含主要工具名）搜尋六類目錄，沒有相同做法的既有 Workflow；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是 coding agent 的上下文與 token 管理，屬 Agent 協作。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 context-governance、progressive-context-recall、file-first-memory-source-of-truth，這份是上下文治理的個人習慣案例，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。/clear 後未寫入檔案的資訊會消失。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀使用者提供的素材，沒有實際跑過這個流程；步驟與成效皆為作者說法。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "anthropics-claude-code"
+    }
+  ]
+}
