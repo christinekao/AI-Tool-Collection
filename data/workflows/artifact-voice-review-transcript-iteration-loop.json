@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 2,
+  "id": "artifact-voice-review-transcript-iteration-loop",
+  "entityType": "workflow",
+  "title": "Artifact → 語音逐章審查 → 轉錄 → 標記共識的迭代",
+  "goal": "用口說審查取代逐句打字回覆，讓每輪修改範圍越來越小。",
+  "problem": "看到 Agent 的回覆就急著打字，容易零碎、缺乏完整推理；多份文件來回辯論範圍一直擴大。",
+  "solutionStrategy": "先請 Agent 把想法做成 HTML 報告，人邊看邊錄音、逐章口述意見與反駁；錄音一次轉錄後交 Agent，要求依意見修改，並標明已有共識、同意與不同意之處，第二輪只處理剩下的歧見。",
+  "stages": [
+    {
+      "id": "agent-html-report",
+      "title": "Agent 產出 HTML 報告",
+      "purpose": "請 Agent 把完整想法做成 HTML 報告書（artifact）。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "v1 報告"
+      ],
+      "gate": "報告分章節，方便逐章審查。"
+    },
+    {
+      "id": "voice-review",
+      "title": "逐章錄音審查",
+      "purpose": "打開錄音程式，一次專注一章，說出看法、疑問與推理，不即時回 Agent。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "錄音檔"
+      ],
+      "gate": "錄音含私人內容時不上傳不受信任服務。"
+    },
+    {
+      "id": "transcribe",
+      "title": "一次轉錄",
+      "purpose": "用作者設定的 Gemini 方式請 Agent 一次轉錄整份錄音（作者的設定教學連結被截斷，未收）。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "逐字稿"
+      ],
+      "gate": "逐字稿需人快速檢查專有名詞。"
+    },
+    {
+      "id": "revise-and-mark",
+      "title": "修改並標記共識",
+      "purpose": "Agent 依逐字稿修改 HTML，並標註哪些已共識、哪些同意、哪些不同意。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "v2 報告",
+        "共識／歧見清單"
+      ],
+      "gate": "不同意處須附 Agent 的理由，由人決定。"
+    },
+    {
+      "id": "narrow-round",
+      "title": "縮小範圍再辯論",
+      "purpose": "第二輪只針對歧見辯論，修改期間人可休息。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "收斂後的版本"
+      ],
+      "gate": "沒有新歧見即停止。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "每輪都有共識與歧見清單",
+    "第二輪範圍小於第一輪"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "錄音可能含私人或機密內容，轉錄服務需先確認資料處理。"
+    ]
+  },
+  "useCases": [
+    "多份不同背景文件的審查",
+    "需要深思的規格與策略討論"
+  ],
+  "notes": "原貼文是 Threads 截圖，作者在文中說明自己的做法與時間感受。與一般 HTML 報告流程（html-report-output-for-agent-deliverables）與影片製作語音審查（sample-first-voice-review-video-skill-capture）是同作者思路但用途不同，分開保存。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Artifact + Voice Review + Gemini Transcript Iteration.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "human-in-the-loop"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "content"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "作者說明連結被截斷，沒有取得 Gemini 設定教學；語音轉錄工具未驗證。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞搜尋六類目錄，沒有相同做法的既有紀錄；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "核心是人與 Agent 的審查迭代方式，屬 AI 系統與 Agent。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 reference-as-prompt-evidence、quality-gates-verification、reusable-agent-skills、content-production-pipeline，這份素材是單一做法的步驟整理，沒有跨工具的獨立機制，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀素材與（如有）官方文件，沒有實際跑過這個流程。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "artifact-cafe"
+    }
+  ]
+}

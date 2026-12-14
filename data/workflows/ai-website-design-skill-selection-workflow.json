@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 2,
+  "id": "ai-website-design-skill-selection-workflow",
+  "entityType": "workflow",
+  "title": "AI 建站：依任務選對應 skill 與工具的順序",
+  "goal": "在 AI 建網站時，每個階段有清楚的對應 skill 或工具。",
+  "problem": "同時載入太多 skill 容易風格混亂。",
+  "solutionStrategy": "作者的對應：新網站用 frontend-design；方向用主 session 問 brief；只載入 1 個風格 skill；參考站用 design-dna；改造既有網站用 impeccable 或 redesign-existing-projects；React＋Tailwind 用 tailwind-design-system 與 shadcn；動效或 3D 視需要用 GSAP／Three.js；驗收用 web-design-guidelines、fixing 與 Playwright。",
+  "stages": [
+    {
+      "id": "brief",
+      "title": "問 brief 定方向",
+      "purpose": "主 session 釐清需求。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "brief"
+      ],
+      "gate": "方向確認再進入設計。"
+    },
+    {
+      "id": "design",
+      "title": "新站設計與風格",
+      "purpose": "frontend-design，風格 skill 只載入一個。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "frontend-design"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "設計稿"
+      ],
+      "gate": "一次只載入 1 個風格 skill。"
+    },
+    {
+      "id": "build",
+      "title": "實作",
+      "purpose": "React＋Tailwind＋shadcn，需要時加 GSAP／Three.js。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "tailwindlabs-tailwindcss"
+        },
+        {
+          "type": "resource",
+          "id": "shadcn-ui"
+        },
+        {
+          "type": "resource",
+          "id": "greensock-gsap"
+        },
+        {
+          "type": "resource",
+          "id": "mrdoob-three-js"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "網站"
+      ],
+      "gate": "效果不影響可用性。"
+    },
+    {
+      "id": "restyle",
+      "title": "改造既有網站",
+      "purpose": "使用 impeccable。",
+      "uses": [
+        {
+          "type": "resource",
+          "id": "impeccable"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "改造版"
+      ],
+      "gate": "保留原功能。"
+    },
+    {
+      "id": "verify",
+      "title": "驗收",
+      "purpose": "web-design-guidelines 與 Playwright。",
+      "uses": [
+        {
+          "type": "skill",
+          "id": "vercel-labs-web-design-guidelines"
+        },
+        {
+          "type": "resource",
+          "id": "playwright"
+        }
+      ],
+      "unresolvedUses": [],
+      "outputs": [
+        "驗收結果"
+      ],
+      "gate": "通過再交付。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "各階段有明確 skill",
+    "只載入單一風格 skill",
+    "有驗收結果"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "各 skill 需自行審查權限。"
+    ]
+  },
+  "useCases": [
+    "AI 建置網站"
+  ],
+  "notes": "design-dna、redesign-existing-projects、tailwind-design-system 與 fixing 本批未找到對應紀錄，不寫正式引用。原貼文截圖為順序摘要，各 skill 仍獨立保存。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Design/AI Website Workflow.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "design",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "只有貼文摘要，部分 skill 身分未確認。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞搜尋六類目錄，沒有相同做法的既有紀錄；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "網站設計與建置流程，屬 UI／UX 與前端。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 reference-as-prompt-evidence、quality-gates-verification、reusable-agent-skills、content-production-pipeline，這份素材是單一做法的步驟整理，沒有跨工具的獨立機制，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀素材與（如有）官方文件，沒有實際跑過這個流程。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "frontend-design"
+    },
+    {
+      "type": "resource",
+      "id": "impeccable"
+    },
+    {
+      "type": "resource",
+      "id": "shadcn-ui"
+    },
+    {
+      "type": "resource",
+      "id": "tailwindlabs-tailwindcss"
+    },
+    {
+      "type": "resource",
+      "id": "greensock-gsap"
+    },
+    {
+      "type": "resource",
+      "id": "mrdoob-three-js"
+    },
+    {
+      "type": "resource",
+      "id": "playwright"
+    },
+    {
+      "type": "skill",
+      "id": "vercel-labs-web-design-guidelines"
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 2,
+  "id": "oracle-cloud-free-vm-capacity-retry-checklist",
+  "entityType": "workflow",
+  "title": "Oracle Cloud 免費 VM 搶不到容量時的重試清單",
+  "goal": "在 Oracle Cloud 免費層的 VM 一直顯示容量不足時，用社群分享的三個調整提高取得機率。",
+  "problem": "熱門區域的 Always Free VM 常因容量不足而建立失敗，需要反覆嘗試。",
+  "solutionStrategy": "依社群貼文整理的三步：把帳號改成按量付費、約每 60–90 秒重試一次建立、把規格調成 2 OCPU／12GB。屬作者個人經驗，成功率與政策以 Oracle 官方為準。",
+  "stages": [
+    {
+      "id": "switch-billing",
+      "title": "改成按量付費",
+      "purpose": "作者表示先把帳號改為按量付費（Pay As You Go）。需綁付款方式，是否仍保有免費額度要以官方條款核對。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "帳號計費設定"
+      ],
+      "gate": "改計費方案與付款資訊由使用者本人操作並確認費用，Agent 不代填。"
+    },
+    {
+      "id": "retry-interval",
+      "title": "設定間隔重試建立",
+      "purpose": "每隔約 60–90 秒再試一次建立實例，避免過密請求。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "重試紀錄"
+      ],
+      "gate": "自動化重試可能違反服務條款或被限流；先看官方規範，不用不明第三方腳本。"
+    },
+    {
+      "id": "downsize-spec",
+      "title": "調整規格",
+      "purpose": "作者最後調成 2 OCPU／12GB 才搶到，比最大規格更容易成功。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "可建立的實例規格"
+      ],
+      "gate": "不得超出免費層上限，避免產生費用。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "清楚標示三步皆為社群經驗",
+    "使用者自行確認計費與條款後才執行"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "改為按量付費可能產生費用。",
+      "重試腳本可能違反服務條款。"
+    ]
+  },
+  "useCases": [
+    "想取得免費雲端 VM 練習自架",
+    "自架小型服務前取得主機"
+  ],
+  "notes": "素材是 Threads 截圖，OCR 文字含同頁其他貼文（FDE 轉職提問）與雜訊，只取 Oracle 搶 VM 的部分；有效性、地區與政策皆未驗證，也未讀 Oracle 官方文件。庫內 side-project-free-cloud-resources-list 有免費雲端資源清單，可一併參考。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "screenshot:08d249bf156d5050"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "cloud",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "只有截圖 OCR 文字，沒有原貼文網址與完整留言，也沒查官方條款。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞搜尋六類目錄，沒有相同做法的既有紀錄；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "取得雲端 VM 的流程，屬雲端與基礎設施。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 reference-as-prompt-evidence、quality-gates-verification、reusable-agent-skills、content-production-pipeline，這份素材是單一做法的步驟整理，沒有跨工具的獨立機制，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀素材與（如有）官方文件，沒有實際跑過這個流程。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "side-project-free-cloud-resources-list"
+    }
+  ]
+}

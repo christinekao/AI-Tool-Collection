@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 2,
+  "id": "html-report-output-for-agent-deliverables",
+  "entityType": "workflow",
+  "title": "請 Agent 把計畫、規格與分析輸出成單一 HTML 報告",
+  "goal": "讓 Agent 的計畫、規格或分析結果以一份自成一體的 HTML 呈現，人先看成果、需要改時再請 Agent 改。",
+  "problem": "Markdown 的優點是人好手改，但現在內容多半由 Agent 修改，人只是閱讀；純文字長文不易呈現實際輸出與結構。",
+  "solutionStrategy": "在要求中指定輸出為單一 HTML 檔、不用 Markdown；把實際輸出與說明整理成可直接打開的網頁，修改仍透過 Agent 進行。",
+  "stages": [
+    {
+      "id": "request-html",
+      "title": "指定輸出為單一 HTML",
+      "purpose": "在任務說明中要求計畫、規格或分析結果輸出為單一、可獨立開啟的 HTML 檔。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "report.html"
+      ],
+      "gate": "檔案可離線開啟，不依賴本機未提交的資源。"
+    },
+    {
+      "id": "review-in-browser",
+      "title": "在瀏覽器審閱",
+      "purpose": "人用瀏覽器看整體結構與實際輸出範例。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "審閱意見"
+      ],
+      "gate": "重點看結論與證據是否對得上，不因版面漂亮就放行。"
+    },
+    {
+      "id": "iterate-via-agent",
+      "title": "由 Agent 迭代修改",
+      "purpose": "把意見交回 Agent 改 HTML，而不是手改檔案。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "新版 HTML"
+      ],
+      "gate": "保留舊版以便比較；需要長期維護的規格仍保留可編輯的原始文字版。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "輸出是單一可開啟的 HTML",
+    "審閱意見能對應到具體章節並已回寫"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "HTML 報告若內嵌外部腳本需自行檢查，不要打開不明來源的 HTML。"
+    ]
+  },
+  "useCases": [
+    "給主管或團隊看的計畫與規格",
+    "分析結果的互動式呈現"
+  ],
+  "notes": "素材是 Threads 貼文摘要，作者引用 Claude 官方文章與一個 HTML 範例，但網址被截斷，本批沒有找到可核對的原文，故不寫外部網址。庫內 qingyuna-answer-me-with-html 是相近主題的 Resource，這裡只收流程。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Claude HTML Output  HTML Reports.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "html",
+    "claude"
+  ],
+  "classification": {
+    "primaryDomain": "content",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "作者所引官方文章與範例網址被截斷，未能讀到原文，只依貼文摘要。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞搜尋六類目錄，沒有相同做法的既有紀錄；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是 Agent 產出文件的格式選擇，屬內容產出；Agent 協作為次領域。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 reference-as-prompt-evidence、quality-gates-verification、reusable-agent-skills、content-production-pipeline，這份素材是單一做法的步驟整理，沒有跨工具的獨立機制，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀素材與（如有）官方文件，沒有實際跑過這個流程。"
+    }
+  },
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "qingyuna-answer-me-with-html"
+    }
+  ]
+}

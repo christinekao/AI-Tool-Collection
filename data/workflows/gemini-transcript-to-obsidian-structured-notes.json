@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "id": "gemini-transcript-to-obsidian-structured-notes",
+  "entityType": "workflow",
+  "title": "Gemini 長上下文逐字稿 → 結構化 Obsidian 筆記",
+  "goal": "把長內容逐字稿整理成有行動價值、日後會回頭看的 Obsidian 筆記，而不只是讀起來順的版本。",
+  "problem": "只整理成閱讀版再丟進筆記庫，容易成為永遠不會回來看的知識堆。",
+  "solutionStrategy": "利用 Gemini 的長上下文處理逐字稿，除了好讀版，另要求輸出重點摘要、可執行清單、相關標籤與可問自己的問題；作者計畫累積數篇後再做標籤、反向連結，最後做成 Skills。",
+  "stages": [
+    {
+      "id": "get-transcript",
+      "title": "取得逐字稿",
+      "purpose": "下載長內容（影片、音訊）逐字稿。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "逐字稿"
+      ],
+      "gate": "確認有權使用該內容。"
+    },
+    {
+      "id": "structure",
+      "title": "請 Gemini 結構化整理",
+      "purpose": "輸出好讀版、重點摘要、可執行清單、相關標籤、自問問題。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "結構化筆記"
+      ],
+      "gate": "摘要要能回指原文段落，不能憑空補充。"
+    },
+    {
+      "id": "store",
+      "title": "存入 Obsidian",
+      "purpose": "把筆記放入 Obsidian vault。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "筆記檔"
+      ],
+      "gate": "保留來源連結以便回查。"
+    },
+    {
+      "id": "link-and-skill",
+      "title": "累積後補標籤與反向連結，再做成 Skill",
+      "purpose": "作者計畫先處理五篇，再建立標籤與反向連結並固化為 Skills（為計畫而非已完成）。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "連結與可重用 Skill"
+      ],
+      "gate": "未驗證前不當作已完成。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "每篇筆記含摘要、行動、標籤、問題四類產出",
+    "能回查原逐字稿"
+  ],
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "逐字稿若含他人內容須注意著作權與隱私。"
+    ]
+  },
+  "useCases": [
+    "長影音學習整理",
+    "研究逐字稿處理"
+  ],
+  "notes": "素材是 Threads 對話，建議的『再多一層』來自留言者，作者回覆其目前做法與後續計畫。與庫內 llm-maintained-knowledge-wiki 概念相近，但此處只是單一做法。",
+  "source": {
+    "type": "使用者收藏的社群貼文／截圖摘要（provided-material）",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:知識與效率/Gemini → Obsidian 長內容知識整理工作流.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "data",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "ai-description-reviewed",
+    "evidenceFields": [
+      "title",
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.2-review"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.providedMaterial"
+    ],
+    "sourceGap": "只有貼文摘要，沒有實際筆記樣本或 Gemini 提示詞。",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "已用 id、標題與關鍵詞搜尋六類目錄，沒有相同做法的既有紀錄；相近紀錄的差異見 notes。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "只用已受控的詞彙或不放標籤，沒有未匹配標籤。"
+    },
+    "classificationReason": "重點是知識整理與筆記管理，屬資料、分析與知識。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格：階段、產物與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "來源為作者經驗分享，沒有可追溯的 Input／Output 契約，不建立 taxonomy Capability。"
+    },
+    "conceptReview": {
+      "decision": "none",
+      "reason": "已比對 reference-as-prompt-evidence、quality-gates-verification、reusable-agent-skills、content-production-pipeline，這份素材是單一做法的步驟整理，沒有跨工具的獨立機制，不新增 Concept 也不寫正式引用。"
+    },
+    "riskNotes": "未安裝或執行任何第三方工具、未登入任何服務；步驟與模型／產品名稱皆為作者當時說法，版本與可用性會變。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅閱讀素材與（如有）官方文件，沒有實際跑過這個流程。"
+    }
+  }
+}
