@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "id": "orchestrator-mcp-parallel-cli-workers",
+  "entityType": "workflow",
+  "title": "強模型協調＋MCP 操作本機＋多個 CLI worker 平行執行",
+  "goal": "由較強模型統籌拆任務、分工、整合、測試與部署，並把子任務交給多個 CLI worker 平行處理。",
+  "problem": "單一 agent 串行處理效率低，較便宜的模型在適合位置才能發揮。",
+  "solutionStrategy": "協調者模型透過 MCP 操作本機開發環境，派發子任務給多個 CLI worker，再整合並測試。",
+  "stages": [
+    {
+      "id": "plan",
+      "title": "拆任務與分工",
+      "purpose": "協調者把工作切成可平行的子任務。",
+      "uses": [],
+      "outputs": [
+        "子任務清單"
+      ],
+      "gate": "子任務彼此獨立"
+    },
+    {
+      "id": "run",
+      "title": "平行執行",
+      "purpose": "多個 CLI worker 各自處理子任務。",
+      "uses": [],
+      "outputs": [
+        "各 worker 產出"
+      ],
+      "gate": "各自產出可驗收"
+    },
+    {
+      "id": "integrate",
+      "title": "整合、測試與部署",
+      "purpose": "協調者整合結果、跑測試並部署。",
+      "uses": [],
+      "outputs": [
+        "整合後的版本",
+        "測試結果"
+      ],
+      "gate": "測試通過才部署；部署需使用者授權"
+    }
+  ],
+  "useCases": [
+    "可切分的多模組開發任務"
+  ],
+  "notes": "作者的實驗心得，不代表固定最佳架構；模型與工具版本持續變動，素材提到的工具（GPT-5.6 Sol、AGY CLI）本次未查證。",
+  "source": {
+    "type": "User-provided note (provided-material)",
+    "summary": "依素材與公開文件整理的規劃用 Workflow；未執行。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/GPT-5.6 Sol + MCP + AGY CLI Multi-Agent Workflow.md"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial.inboxId"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal"
+      ],
+      "reason": "以關鍵詞搜尋六類目錄，沒有同方法的 Workflow；與 capability-cost-routing 等 Concept 為案例關係，不重複建立。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "tags 留空，不使用未受控詞彙。"
+    },
+    "classificationReason": "素材描述 agent 協作流程，Primary 為 ai-agent，Secondary 為 software。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Workflow schema，以階段、產物與 Gate 表達；階段不綁定未查證的工具。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測任何工具，不新增正式 Capability 或 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 capability-cost-routing、long-running-agent-operations、heterogeneous-model-review、lease-based-agent-task-coordination，本流程是其案例或組合，不新建 Concept。"
+    },
+    "riskNotes": "MCP 擁有本機操作與部署能力，須限制權限；本次未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅整理素材與可查文件；流程未實際執行，作者成效與比例為個人經驗。"
+    }
+  }
+}

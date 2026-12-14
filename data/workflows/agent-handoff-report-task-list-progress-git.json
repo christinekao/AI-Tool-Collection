@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 2,
+  "id": "agent-handoff-report-task-list-progress-git",
+  "entityType": "workflow",
+  "title": "跨 Agent 交接：交接報告＋task list／progress.md／Git 紀錄",
+  "goal": "換下一個 AI 工具（如 Codex）接手時，不丟失進度與決策，能安全續做。",
+  "problem": "前一個 AI 的上下文無法直接帶給下一個工具，只靠一份報告可能遺漏狀態。",
+  "solutionStrategy": "前一個 AI 產出交接報告，並以 task list、progress.md 與 Git 紀錄保存做到哪；接手工具先讀這些再繼續。",
+  "stages": [
+    {
+      "id": "report",
+      "title": "產出交接報告",
+      "purpose": "前一個 AI 寫出目前狀態、決策與未完成事項。",
+      "uses": [],
+      "outputs": [
+        "交接報告"
+      ],
+      "gate": "報告列出完成與未完成項"
+    },
+    {
+      "id": "track",
+      "title": "維護 task list 與 progress.md",
+      "purpose": "持續更新任務清單與進度檔，並以 Git 紀錄實際做到哪。",
+      "uses": [],
+      "outputs": [
+        "task list",
+        "progress.md",
+        "Git 紀錄"
+      ],
+      "gate": "進度檔與 Git 紀錄一致"
+    },
+    {
+      "id": "resume",
+      "title": "接手並核對",
+      "purpose": "下一個工具讀報告與紀錄後再續做，先核對與現況一致。",
+      "uses": [],
+      "outputs": [
+        "接手確認"
+      ],
+      "gate": "不一致時先對齊再動手"
+    }
+  ],
+  "useCases": [
+    "Claude Code 與 Codex 等工具之間換手"
+  ],
+  "notes": "來源是貼文提問與一則回覆的建議（task list、progress.md、Git），原主文作者被截圖裁掉，未假設作者；非官方方法。",
+  "source": {
+    "type": "User-provided note (provided-material)",
+    "summary": "依素材與公開文件整理的規劃用 Workflow；未執行。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/AI Coding Handoff：Report → Codex + task list  progress.md  G.md"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial.inboxId"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal"
+      ],
+      "reason": "以關鍵詞搜尋六類目錄，沒有同方法的 Workflow；與 capability-cost-routing 等 Concept 為案例關係，不重複建立。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "tags 留空，不使用未受控詞彙。"
+    },
+    "classificationReason": "素材描述 agent 協作流程，Primary 為 ai-agent，Secondary 為 software。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Workflow schema，以階段、產物與 Gate 表達；階段不綁定未查證的工具。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測任何工具，不新增正式 Capability 或 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 cross-agent-memory-portability、file-first-memory-source-of-truth、context-governance；本流程是其簡化案例，不新建 Concept。"
+    },
+    "riskNotes": "交接報告可能含敏感內容；本次未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅整理素材與可查文件；流程未實際執行，作者成效與比例為個人經驗。"
+    }
+  }
+}

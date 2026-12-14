@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 2,
+  "id": "firstmate-tmux-agent-orchestration",
+  "entityType": "workflow",
+  "title": "Firstmate：以 tmux 管理多個 AI agent 進程的專案協調者",
+  "goal": "讓人只在前後端參與，中間由 AI agents 平行完成，並由一個『大副』負責追蹤哪些在進行、哪些待審。",
+  "problem": "平行工具能同時做多件事，但人仍得自己管理進度與待審項目。",
+  "solutionStrategy": "人當 captain 向 firstmate 介紹專案；firstmate 依指示呼叫 AI 並以 tmux 管理進程，回報進度供審查。",
+  "stages": [
+    {
+      "id": "onboard",
+      "title": "介紹專案",
+      "purpose": "向 firstmate 說明所有專案。",
+      "uses": [],
+      "outputs": [
+        "專案清單"
+      ],
+      "gate": "專案範圍明確"
+    },
+    {
+      "id": "delegate",
+      "title": "委派與管理進程",
+      "purpose": "firstmate 呼叫 AI 並以 tmux 管理進程。",
+      "uses": [],
+      "outputs": [
+        "進行中的任務"
+      ],
+      "gate": "能列出各任務狀態"
+    },
+    {
+      "id": "review",
+      "title": "回報與審查",
+      "purpose": "firstmate 回報完成項目，由人審查。",
+      "uses": [],
+      "outputs": [
+        "待審清單"
+      ],
+      "gate": "人核准後才視為完成"
+    }
+  ],
+  "useCases": [
+    "同時推進多個專案或任務的個人開發"
+  ],
+  "notes": "素材僅 1/2 且來源 URL 被截斷，無法唯一確認作者專案或 repo，所以不附外部連結；其實作細節未查證。",
+  "source": {
+    "type": "User-provided note (provided-material)",
+    "summary": "依素材與公開文件整理的規劃用 Workflow；未執行。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI 與自動化/Firstmate AI Agent Workflow.md"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial.inboxId"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal"
+      ],
+      "reason": "以關鍵詞搜尋六類目錄，沒有同方法的 Workflow；與 capability-cost-routing 等 Concept 為案例關係，不重複建立。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "tags 留空，不使用未受控詞彙。"
+    },
+    "classificationReason": "素材描述 agent 協作流程，Primary 為 ai-agent，Secondary 為 software。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Workflow schema，以階段、產物與 Gate 表達；階段不綁定未查證的工具。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測任何工具，不新增正式 Capability 或 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 capability-cost-routing、long-running-agent-operations、heterogeneous-model-review、lease-based-agent-task-coordination，本流程是其案例或組合，不新建 Concept。"
+    },
+    "riskNotes": "tmux 進程管理涉及本機權限；身分未能唯一確認，須使用者提供連結；本次未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅整理素材與可查文件；流程未實際執行，作者成效與比例為個人經驗。"
+    }
+  }
+}

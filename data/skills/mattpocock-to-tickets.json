@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 2,
+  "id": "mattpocock-to-tickets",
+  "entityType": "skill",
+  "title": "Matt Pocock /to-tickets — 拆成 tracer-bullet 垂直切片 ticket",
+  "purpose": "把 spec、計畫或當前對話拆成多張 ticket：每張是穿過各層的 tracer-bullet 垂直切片、可單獨 demo，大小以單一新 context window 可完成為準，並明確寫出 blocking 相依。",
+  "problem": "把 spec、計畫或當前對話拆成多張 ticket：每張是穿過各層的 tracer-bullet 垂直切片、可單獨 demo，大小以單一新 context window 可完成為準，並明確寫出 blocking 相依。",
+  "inputs": [
+    "spec issue、計畫或對話",
+    "已設定的 issue tracker 與 triage label"
+  ],
+  "outputs": [
+    "含 blocking edges 的 ticket 集合"
+  ],
+  "execution": "上游說明為使用者手動輸入 /to-tickets；依垂直切片而非水平分層拆分，宣告每張 ticket 的 blocking 關係並發佈至 tracker。",
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "mattpocock-skills"
+    }
+  ],
+  "source": {
+    "url": "https://github.com/mattpocock/skills/blob/main/docs/engineering/to-tickets.md",
+    "type": "Official upstream documentation",
+    "summary": "Upstream documentation read 2026-12-14; not installed or executed.",
+    "reviewedAt": "2026-12-14",
+    "versionEvidence": "mattpocock/skills 預設分支 main（commit dc4eb4d7 時查得，MIT）",
+    "reviewScope": "2026-12-14 只閱讀上游官方說明文件；未安裝、未執行，第三方 Runtime／安全／授權另行審查未做。",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Matt Pocock to-tickets.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "whenToUse": [
+    "spec 需分多個 session 實作，需拆成 agent 可各自接手的票。",
+    "整個變更能放進一個 context window 時直接 implement；由他人帶來的工作應用 triage 而非此 Skill。"
+  ],
+  "constraints": [
+    "水平切片造成最後才整合｜以垂直切片拆分",
+    "相依遺漏｜每張 ticket 都要列 blocking edges"
+  ],
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "把 spec、計畫或當前對話拆成多張 ticket：每張是穿過各層的 tracer-bullet 垂直切片、可單獨 demo，大小以單一新 context window 可完成為準，並明確寫出 blocking 相依。",
+    "introNote": "依官方說明文件整理的操作契約；本知識庫未安裝或執行此 Skill。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "spec 需分多個 session 實作，需拆成 agent 可各自接手的票。"
+      },
+      {
+        "label": "正式觸發及前提",
+        "value": "手動輸入 /to-tickets 或 /to-tickets #<spec_issue>"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "spec 需分多個 session 實作，需拆成 agent 可各自接手的票。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "整個變更能放進一個 context window 時直接 implement；由他人帶來的工作應用 triage 而非此 Skill。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "spec issue、計畫或對話",
+        "detail": "缺少輸入先向使用者確認，不補造內容。"
+      },
+      {
+        "title": "已設定的 issue tracker 與 triage label",
+        "detail": "缺少輸入先向使用者確認，不補造內容。"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "讀取來源",
+        "detail": "取得 spec 或對話中的計畫",
+        "result": "拆分依據"
+      },
+      {
+        "number": "02",
+        "title": "垂直拆分",
+        "detail": "每張穿過 schema、API、UI、測試",
+        "result": "可 demo 的切片"
+      },
+      {
+        "number": "03",
+        "title": "宣告相依並發佈",
+        "detail": "標明 blocking edges 後寫入 tracker",
+        "result": "ticket 集合"
+      }
+    ],
+    "howToUse": {
+      "trigger": "手動輸入 /to-tickets 或 /to-tickets #<spec_issue>",
+      "meaning": "上游說明為使用者手動輸入 /to-tickets；依垂直切片而非水平分層拆分，宣告每張 ticket 的 blocking 關係並發佈至 tracker。",
+      "usageNote": "第三方命令須使用者明確授權，收藏本身不會自動執行。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "含 blocking edges 的 ticket 集合"
+      }
+    ],
+    "composition": {
+      "problem": "把 spec、計畫或當前對話拆成多張 ticket：每張是穿過各層的 tracer-bullet 垂直切片、可單獨 demo，大小以單一新 context window 可完成為準，並明確寫出 blocking 相依。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "spec issue、計畫或對話；已設定的 issue tracker 與 triage label",
+          "output": "含 blocking edges 的 ticket 集合",
+          "gate": "輸出可回查到上游文件所述的步驟；未執行者標示未驗證"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "水平切片造成最後才整合",
+        "action": "以垂直切片拆分"
+      },
+      {
+        "title": "控制 2",
+        "risk": "相依遺漏",
+        "action": "每張 ticket 都要列 blocking edges"
+      }
+    ],
+    "acceptance": [
+      "輸出與上游文件所述的角色邊界一致",
+      "沒有未經同意的檔案、Tracker 或 Git 副作用"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/mattpocock/skills/blob/main/docs/engineering/to-tickets.md",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "mattpocock/skills 預設分支 main（commit dc4eb4d7 時查得，MIT）",
+      "execution": "NOT_EXECUTED",
+      "notes": "僅閱讀官方說明文件；第三方安全、執行、授權與整合均未實測。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "搜尋 data 六類目錄的 id、title、URL，沒有同名或同 upstream 文件的 Skill；與既有 mattpocock-skills Resource 為集合與單項關係，不重複。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不使用未受控標籤；tags 留空。"
+    },
+    "classificationReason": "官方文件描述為 coding agent 的工程流程 Skill；Primary 為 software，Secondary 為 ai-agent。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "applied",
+      "reason": "已依 Skill 規格補 Trigger、Input、Execution、Output、Risk 與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測或確認工具契約，不新增正式 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 spec-driven-agent-development、quality-gates-verification、risk-adaptive-agent-code-review、reusable-agent-skills 等最接近的 Concept，本 Skill 是其案例而非新原理，不新建 Concept。"
+    },
+    "riskNotes": "水平切片造成最後才整合｜以垂直切片拆分；相依遺漏｜每張 ticket 都要列 blocking edges；本次未執行第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "上游官方說明文件已讀；Runtime、Security、License、Integration 皆未測試。"
+    }
+  }
+}

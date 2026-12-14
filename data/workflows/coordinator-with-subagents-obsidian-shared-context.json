@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "id": "coordinator-with-subagents-obsidian-shared-context",
+  "entityType": "workflow",
+  "title": "單一協調者＋多 SubAgent，以 Obsidian 知識庫同步資訊",
+  "goal": "由一位協調者（Opus 等級模型）統籌多個 SubAgent，並以共用知識庫維持資訊一致。",
+  "problem": "多個 session 或 agent 各自作業時資訊分歧。",
+  "solutionStrategy": "人只對協調者說話，協調者對 SubAgent 分派；Obsidian 知識庫作為協調者與 SubAgent 的共同上下文。",
+  "stages": [
+    {
+      "id": "brief",
+      "title": "向協調者交辦",
+      "purpose": "使用者只與協調者溝通目標。",
+      "uses": [],
+      "outputs": [
+        "任務描述"
+      ],
+      "gate": "目標與範圍明確"
+    },
+    {
+      "id": "dispatch",
+      "title": "分派 SubAgent",
+      "purpose": "協調者拆分工作並派給多個 SubAgent，皆讀寫共用知識庫。",
+      "uses": [],
+      "outputs": [
+        "各 SubAgent 產出"
+      ],
+      "gate": "每個任務有對應紀錄"
+    },
+    {
+      "id": "integrate",
+      "title": "整合與回報",
+      "purpose": "協調者彙整結果並更新知識庫。",
+      "uses": [],
+      "outputs": [
+        "整合結果",
+        "更新的知識庫"
+      ],
+      "gate": "知識庫與結果一致"
+    }
+  ],
+  "useCases": [
+    "日常多任務的個人工作流"
+  ],
+  "notes": "素材只有第 1/2 則，第 2 則未提供；『可解決日常 90% 以上工作』是作者個人感受，非驗證結果。",
+  "source": {
+    "type": "User-provided note (provided-material)",
+    "summary": "依素材與公開文件整理的規劃用 Workflow；未執行。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Fable  Opus 秘書長 + 多 SubAgent 工作流.md"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial.inboxId"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal"
+      ],
+      "reason": "以關鍵詞搜尋六類目錄，沒有同方法的 Workflow；與 capability-cost-routing 等 Concept 為案例關係，不重複建立。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "tags 留空，不使用未受控詞彙。"
+    },
+    "classificationReason": "素材描述 agent 協作流程，Primary 為 ai-agent，Secondary 為 software。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Workflow schema，以階段、產物與 Gate 表達；階段不綁定未查證的工具。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測任何工具，不新增正式 Capability 或 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 capability-cost-routing、long-running-agent-operations、heterogeneous-model-review、lease-based-agent-task-coordination，本流程是其案例或組合，不新建 Concept。"
+    },
+    "riskNotes": "知識庫寫入衝突與機密外洩需自行控管；本次未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅整理素材與可查文件；流程未實際執行，作者成效與比例為個人經驗。"
+    }
+  }
+}

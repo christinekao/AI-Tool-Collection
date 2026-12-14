@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 2,
+  "id": "opus-orchestrator-sonnet-subagent-delegation",
+  "entityType": "workflow",
+  "title": "Opus 主線規劃審查＋Sonnet subagent 執行的分工流程",
+  "goal": "讓較強模型負責需求釐清、拆解、架構判斷與最終審查，把規格明確的機械式實作交給指定較輕模型的 subagent，兼顧品質與 token／成本。",
+  "problem": "全程用最強模型寫程式成本高，全程用輕量模型又難以承擔需求釐清與架構判斷。",
+  "solutionStrategy": "主線不自己動手寫碼；先拆出規格清楚的任務，用 .claude/agents/ 中自訂的 subagent（frontmatter 指定模型）執行，完成後主線再審一次。",
+  "stages": [
+    {
+      "id": "clarify",
+      "title": "釐清與拆解",
+      "purpose": "主線模型釐清需求、拆任務、判斷哪些需要深度判斷。",
+      "uses": [],
+      "outputs": [
+        "任務清單",
+        "規格明確／需判斷的分類"
+      ],
+      "gate": "規格不明的任務留在主線，不下放"
+    },
+    {
+      "id": "delegate",
+      "title": "委派機械式任務",
+      "purpose": "把規格清楚的任務交給指定輕量模型的 subagent。",
+      "uses": [],
+      "outputs": [
+        "subagent 產出的變更"
+      ],
+      "gate": "每個任務有明確輸入與驗收條件"
+    },
+    {
+      "id": "review",
+      "title": "主線最終審查",
+      "purpose": "主線檢查 subagent 成果是否符合規格與專案規則。",
+      "uses": [],
+      "outputs": [
+        "審查結論",
+        "需返工項目"
+      ],
+      "gate": "未通過審查不視為完成"
+    }
+  ],
+  "useCases": [
+    "需求複雜但實作部分可高度規格化的工程任務"
+  ],
+  "notes": "作者自訂的分工策略，不是官方唯一推薦模式。官方 Claude Code 文件確認 subagent 可定義於 .claude/agents/；『指定 model』與『自動繼承 CLAUDE.md』兩點本次未逐項查證。",
+  "source": {
+    "type": "User-provided note and official Claude Code docs",
+    "summary": "依素材與公開文件整理的規劃用 Workflow；未執行。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Claude Code Subagents：Opus 主管 + Sonnet 工人.md"
+    },
+    "url": "https://code.claude.com/docs/en/sub-agents"
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "partial",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal"
+      ],
+      "reason": "以關鍵詞搜尋六類目錄，沒有同方法的 Workflow；與 capability-cost-routing 等 Concept 為案例關係，不重複建立。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "tags 留空，不使用未受控詞彙。"
+    },
+    "classificationReason": "素材描述 agent 協作流程，Primary 為 ai-agent，Secondary 為 software。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Workflow schema，以階段、產物與 Gate 表達；階段不綁定未查證的工具。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測任何工具，不新增正式 Capability 或 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 capability-cost-routing、long-running-agent-operations、heterogeneous-model-review、lease-based-agent-task-coordination，本流程是其案例或組合，不新建 Concept。"
+    },
+    "riskNotes": "委派任務若規格不清會放大錯誤；成本節省為作者說法，未量測。本次未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅整理素材與可查文件；流程未實際執行，作者成效與比例為個人經驗。"
+    },
+    "sourceGap": "只確認官方文件存在並描述 .claude/agents/ 的 subagent 定義；frontmatter model 欄位與 CLAUDE.md 繼承行為未逐項核對，其餘為素材轉述。"
+  }
+}

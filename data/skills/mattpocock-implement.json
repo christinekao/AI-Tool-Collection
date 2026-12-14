@@ -1,0 +1,216 @@
+{
+  "schemaVersion": 2,
+  "id": "mattpocock-implement",
+  "entityType": "skill",
+  "title": "Matt Pocock /implement — 執行已決定的 spec／ticket",
+  "purpose": "把已經決定的 ticket、spec 或對話中同意的計畫實作成 commit：驅動 TDD、持續 typecheck、結尾呼叫 code-review，過程不重新訪談或另提設計。",
+  "problem": "把已經決定的 ticket、spec 或對話中同意的計畫實作成 commit：驅動 TDD、持續 typecheck、結尾呼叫 code-review，過程不重新訪談或另提設計。",
+  "inputs": [
+    "已決定的 ticket、spec 或對話內已同意的計畫",
+    "目前分支與可執行的測試／typecheck 指令"
+  ],
+  "outputs": [
+    "實作後的程式變更與測試",
+    "commit（寫入目前分支）"
+  ],
+  "execution": "上游文件說明須由使用者手動輸入 /implement（disable-model-invocation）；依 spec 實作，使用 tdd 於接縫處測試，結尾呼叫 code-review 並 commit 到目前分支。",
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "mattpocock-skills"
+    }
+  ],
+  "source": {
+    "url": "https://github.com/mattpocock/skills/blob/main/docs/engineering/implement.md",
+    "type": "Official upstream documentation",
+    "summary": "Upstream documentation read 2026-12-14; not installed or executed.",
+    "reviewedAt": "2026-12-14",
+    "versionEvidence": "mattpocock/skills 預設分支 main（commit dc4eb4d7 時查得，MIT）",
+    "reviewScope": "2026-12-14 只閱讀上游官方說明文件；未安裝、未執行，第三方 Runtime／安全／授權另行審查未做。",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Matt Pocock implement.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "whenToUse": [
+    "計畫已定，要把一張 ticket 或一份小型 spec 變成 commit。",
+    "計畫尚未成形時應先用 grilling 類 Skill；不適合做需求探索。"
+  ],
+  "constraints": [
+    "重新設計已定案的內容｜不開訪談、不提替代方案",
+    "直接 commit 到目前分支｜執行前確認分支與授權",
+    "一次吞多張 ticket｜上游建議一張 ticket 一個 session"
+  ],
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "把已經決定的 ticket、spec 或對話中同意的計畫實作成 commit：驅動 TDD、持續 typecheck、結尾呼叫 code-review，過程不重新訪談或另提設計。",
+    "introNote": "依官方說明文件整理的操作契約；本知識庫未安裝或執行此 Skill。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "計畫已定，要把一張 ticket 或一份小型 spec 變成 commit。"
+      },
+      {
+        "label": "正式觸發及前提",
+        "value": "手動輸入 /implement #ticket 或 /implement（agent 不會自行觸發）"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "計畫已定，要把一張 ticket 或一份小型 spec 變成 commit。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "計畫尚未成形時應先用 grilling 類 Skill；不適合做需求探索。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "已決定的 ticket、spec 或對話內已同意的計畫",
+        "detail": "缺少輸入先向使用者確認，不補造內容。"
+      },
+      {
+        "title": "目前分支與可執行的測試／typecheck 指令",
+        "detail": "缺少輸入先向使用者確認，不補造內容。"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "讀入決定",
+        "detail": "取得 ticket／spec／已同意計畫，不重開訪談",
+        "result": "明確輸入"
+      },
+      {
+        "number": "02",
+        "title": "TDD 實作",
+        "detail": "在接縫處驅動 tdd 並持續 typecheck、跑測試",
+        "result": "通過的變更"
+      },
+      {
+        "number": "03",
+        "title": "審查與提交",
+        "detail": "呼叫 code-review 後 commit 至目前分支",
+        "result": "commit"
+      }
+    ],
+    "howToUse": {
+      "trigger": "手動輸入 /implement #ticket 或 /implement（agent 不會自行觸發）",
+      "meaning": "上游文件說明須由使用者手動輸入 /implement（disable-model-invocation）；依 spec 實作，使用 tdd 於接縫處測試，結尾呼叫 code-review 並 commit 到目前分支。",
+      "usageNote": "第三方命令須使用者明確授權，收藏本身不會自動執行。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "實作後的程式變更與測試"
+      },
+      {
+        "name": "交付成果 2",
+        "description": "commit（寫入目前分支）"
+      }
+    ],
+    "composition": {
+      "problem": "把已經決定的 ticket、spec 或對話中同意的計畫實作成 commit：驅動 TDD、持續 typecheck、結尾呼叫 code-review，過程不重新訪談或另提設計。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "已決定的 ticket、spec 或對話內已同意的計畫；目前分支與可執行的測試／typecheck 指令",
+          "output": "實作後的程式變更與測試；commit（寫入目前分支）",
+          "gate": "輸出可回查到上游文件所述的步驟；未執行者標示未驗證"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "重新設計已定案的內容",
+        "action": "不開訪談、不提替代方案"
+      },
+      {
+        "title": "控制 2",
+        "risk": "直接 commit 到目前分支",
+        "action": "執行前確認分支與授權"
+      },
+      {
+        "title": "控制 3",
+        "risk": "一次吞多張 ticket",
+        "action": "上游建議一張 ticket 一個 session"
+      }
+    ],
+    "acceptance": [
+      "輸出與上游文件所述的角色邊界一致",
+      "沒有未經同意的檔案、Tracker 或 Git 副作用"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/mattpocock/skills/blob/main/docs/engineering/implement.md",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "mattpocock/skills 預設分支 main（commit dc4eb4d7 時查得，MIT）",
+      "execution": "NOT_EXECUTED",
+      "notes": "僅閱讀官方說明文件；第三方安全、執行、授權與整合均未實測。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "搜尋 data 六類目錄的 id、title、URL，沒有同名或同 upstream 文件的 Skill；與既有 mattpocock-skills Resource 為集合與單項關係，不重複。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不使用未受控標籤；tags 留空。"
+    },
+    "classificationReason": "官方文件描述為 coding agent 的工程流程 Skill；Primary 為 software，Secondary 為 ai-agent。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "applied",
+      "reason": "已依 Skill 規格補 Trigger、Input、Execution、Output、Risk 與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測或確認工具契約，不新增正式 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 spec-driven-agent-development、quality-gates-verification、risk-adaptive-agent-code-review、reusable-agent-skills 等最接近的 Concept，本 Skill 是其案例而非新原理，不新建 Concept。"
+    },
+    "riskNotes": "重新設計已定案的內容｜不開訪談、不提替代方案；直接 commit 到目前分支｜執行前確認分支與授權；一次吞多張 ticket｜上游建議一張 ticket 一個 session；本次未執行第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "上游官方說明文件已讀；Runtime、Security、License、Integration 皆未測試。"
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 2,
+  "id": "mattpocock-code-review",
+  "entityType": "skill",
+  "title": "Matt Pocock /code-review — Standards 與 Spec 雙軸獨立審查",
+  "purpose": "對一個固定比較點（commit、branch、tag）的 diff，以 Standards（是否符合 repo 規範）與 Spec（是否做對需求）兩條軸分別審查，各由獨立 sub-agent 執行並分開報告，不合併成單一結論。",
+  "problem": "對一個固定比較點（commit、branch、tag）的 diff，以 Standards（是否符合 repo 規範）與 Spec（是否做對需求）兩條軸分別審查，各由獨立 sub-agent 執行並分開報告，不合併成單一結論。",
+  "inputs": [
+    "要比較的固定點（commit／branch／tag／HEAD~N）",
+    "原始 spec 或 issue（Spec 軸需要；找不到時不自行發明需求）"
+  ],
+  "outputs": [
+    "Standards 軸審查結果與最嚴重問題",
+    "Spec 軸審查結果與最嚴重問題"
+  ],
+  "execution": "先檢查 ref 可解析且 diff 非空；再為兩條軸各啟動 sub-agent；回報時每軸各列最嚴重問題，不跨軸挑出單一贏家。",
+  "resourceRefs": [
+    {
+      "type": "resource",
+      "id": "mattpocock-skills"
+    }
+  ],
+  "source": {
+    "url": "https://github.com/mattpocock/skills/blob/main/docs/engineering/code-review.md",
+    "type": "Official upstream documentation",
+    "summary": "Upstream documentation read 2026-12-14; not installed or executed.",
+    "reviewedAt": "2026-12-14",
+    "versionEvidence": "mattpocock/skills 預設分支 main（commit dc4eb4d7 時查得，MIT）",
+    "reviewScope": "2026-12-14 只閱讀上游官方說明文件；未安裝、未執行，第三方 Runtime／安全／授權另行審查未做。",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Matt Pocock code-review.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [
+      "ai-agent"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "purpose"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "whenToUse": [
+    "需要同時確認「寫法合 repo 慣例」與「做的是對的事」的 diff 審查。",
+    "要找 null path、race 等行為 bug 時，上游說明建議改用其他審查工具。"
+  ],
+  "constraints": [
+    "軸間互相掩蓋｜兩軸分開報告、不混成單一裁決",
+    "缺 spec 時發明需求｜找不到 spec 就明說，不自行補需求"
+  ],
+  "skillGuide": {
+    "version": 1,
+    "scope": "agent-skill",
+    "overview": "對一個固定比較點（commit、branch、tag）的 diff，以 Standards（是否符合 repo 規範）與 Spec（是否做對需求）兩條軸分別審查，各由獨立 sub-agent 執行並分開報告，不合併成單一結論。",
+    "introNote": "依官方說明文件整理的操作契約；本知識庫未安裝或執行此 Skill。",
+    "facts": [
+      {
+        "label": "用途",
+        "value": "需要同時確認「寫法合 repo 慣例」與「做的是對的事」的 diff 審查。"
+      },
+      {
+        "label": "正式觸發及前提",
+        "value": "輸入 /code-review 或請 agent 審查某分支／PR；須提供固定比較點"
+      },
+      {
+        "label": "執行驗證狀態",
+        "value": "SOURCE REVIEWED／RUNTIME NOT TESTED"
+      }
+    ],
+    "situations": [
+      {
+        "title": "適合使用",
+        "description": "需要同時確認「寫法合 repo 慣例」與「做的是對的事」的 diff 審查。"
+      },
+      {
+        "title": "不適合／停止條件",
+        "description": "要找 null path、race 等行為 bug 時，上游說明建議改用其他審查工具。"
+      }
+    ],
+    "preparation": [
+      {
+        "title": "要比較的固定點（commit／branch／tag／HEAD~N）",
+        "detail": "缺少輸入先向使用者確認，不補造內容。"
+      },
+      {
+        "title": "原始 spec 或 issue（Spec 軸需要；找不到時不自行發明需求）",
+        "detail": "缺少輸入先向使用者確認，不補造內容。"
+      }
+    ],
+    "process": [
+      {
+        "number": "01",
+        "title": "驗證輸入",
+        "detail": "確認固定點可解析、diff 不為空",
+        "result": "明確的審查範圍"
+      },
+      {
+        "number": "02",
+        "title": "平行審查",
+        "detail": "Standards 與 Spec 各由獨立 sub-agent 執行",
+        "result": "兩份獨立報告"
+      },
+      {
+        "number": "03",
+        "title": "分軸回報",
+        "detail": "各軸列最嚴重問題，不合併排名",
+        "result": "雙軸報告"
+      }
+    ],
+    "howToUse": {
+      "trigger": "輸入 /code-review 或請 agent 審查某分支／PR；須提供固定比較點",
+      "meaning": "先檢查 ref 可解析且 diff 非空；再為兩條軸各啟動 sub-agent；回報時每軸各列最嚴重問題，不跨軸挑出單一贏家。",
+      "usageNote": "第三方命令須使用者明確授權，收藏本身不會自動執行。"
+    },
+    "deliverables": [
+      {
+        "name": "主要成果",
+        "description": "Standards 軸審查結果與最嚴重問題"
+      },
+      {
+        "name": "交付成果 2",
+        "description": "Spec 軸審查結果與最嚴重問題"
+      }
+    ],
+    "composition": {
+      "problem": "對一個固定比較點（commit、branch、tag）的 diff，以 Standards（是否符合 repo 規範）與 Spec（是否做對需求）兩條軸分別審查，各由獨立 sub-agent 執行並分開報告，不合併成單一結論。",
+      "capabilities": [
+        {
+          "id": "documented-skill-contract",
+          "title": "文件層級操作契約",
+          "input": "要比較的固定點（commit／branch／tag／HEAD~N）；原始 spec 或 issue（Spec 軸需要；找不到時不自行發明需求）",
+          "output": "Standards 軸審查結果與最嚴重問題；Spec 軸審查結果與最嚴重問題",
+          "gate": "輸出可回查到上游文件所述的步驟；未執行者標示未驗證"
+        }
+      ],
+      "note": "候選流程非已安裝 Capability，也不新增 Graph 連結。"
+    },
+    "safety": [
+      {
+        "title": "控制 1",
+        "risk": "軸間互相掩蓋",
+        "action": "兩軸分開報告、不混成單一裁決"
+      },
+      {
+        "title": "控制 2",
+        "risk": "缺 spec 時發明需求",
+        "action": "找不到 spec 就明說，不自行補需求"
+      }
+    ],
+    "acceptance": [
+      "輸出與上游文件所述的角色邊界一致",
+      "沒有未經同意的檔案、Tracker 或 Git 副作用"
+    ],
+    "provenance": {
+      "sourceUrl": "https://github.com/mattpocock/skills/blob/main/docs/engineering/code-review.md",
+      "reviewedAt": "2026-12-14",
+      "reviewedVersion": "mattpocock/skills 預設分支 main（commit dc4eb4d7 時查得，MIT）",
+      "execution": "NOT_EXECUTED",
+      "notes": "僅閱讀官方說明文件；第三方安全、執行、授權與整合均未實測。"
+    }
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "source-checked",
+    "sourceEvidenceFields": [
+      "source.url"
+    ],
+    "sourceCheckedAt": "2026-12-14",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "source.url"
+      ],
+      "reason": "搜尋 data 六類目錄的 id、title、URL，沒有同名或同 upstream 文件的 Skill；與既有 mattpocock-skills Resource 為集合與單項關係，不重複。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "不使用未受控標籤；tags 留空。"
+    },
+    "classificationReason": "官方文件描述為 coding agent 的工程流程 Skill；Primary 為 software，Secondary 為 ai-agent。",
+    "readingSpec": {
+      "id": "skill",
+      "status": "applied",
+      "reason": "已依 Skill 規格補 Trigger、Input、Execution、Output、Risk 與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測或確認工具契約，不新增正式 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 spec-driven-agent-development、quality-gates-verification、risk-adaptive-agent-code-review、reusable-agent-skills 等最接近的 Concept，本 Skill 是其案例而非新原理，不新建 Concept。"
+    },
+    "riskNotes": "軸間互相掩蓋｜兩軸分開報告、不混成單一裁決；缺 spec 時發明需求｜找不到 spec 就明說，不自行補需求；本次未執行第三方程式。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "上游官方說明文件已讀；Runtime、Security、License、Integration 皆未測試。"
+    }
+  }
+}

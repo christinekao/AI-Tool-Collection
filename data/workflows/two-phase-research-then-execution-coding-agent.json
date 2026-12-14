@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "id": "two-phase-research-then-execution-coding-agent",
+  "entityType": "workflow",
+  "title": "兩階段 Coding Agent：先研究產出 research.md，再依其執行測試",
+  "goal": "把 agent 式開發拆成研究與執行兩階段，讓實作建立在已掃描專案與相依關係的書面研究上。",
+  "problem": "agent 直接動手易在未理解專案結構與相依時修改，導致返工。",
+  "solutionStrategy": "第一階段只分析需求、掃描專案、找出相依並評估做法，產出 research.md；第二階段依其建立 Goal、修改、測試、修正直到完成。",
+  "stages": [
+    {
+      "id": "research",
+      "title": "研究階段",
+      "purpose": "分析需求、掃描整個專案、找出相依關係、評估最佳實作方式。",
+      "uses": [],
+      "outputs": [
+        "research.md"
+      ],
+      "gate": "research.md 涵蓋需求、相依與選定做法才進入執行"
+    },
+    {
+      "id": "execute",
+      "title": "執行階段",
+      "purpose": "依 research.md 建立 Goal、修改程式、執行測試並修正。",
+      "uses": [],
+      "outputs": [
+        "程式變更",
+        "測試結果"
+      ],
+      "gate": "測試通過；偏離 research.md 須回到研究更新"
+    }
+  ],
+  "useCases": [
+    "中大型既有專案的功能修改"
+  ],
+  "notes": "素材未保留作者，僅為轉述的方法；無官方文件可查。",
+  "source": {
+    "type": "User-provided note (provided-material)",
+    "summary": "依素材與公開文件整理的規劃用 Workflow；未執行。",
+    "providedMaterial": {
+      "inboxId": "bookmark:AI Coding/Two-Phase Coding Agent Workflow Research → Execution.md"
+    }
+  },
+  "status": "unreviewed",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.3-semantic-audit"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial.inboxId"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "goal"
+      ],
+      "reason": "以關鍵詞搜尋六類目錄，沒有同方法的 Workflow；與 capability-cost-routing 等 Concept 為案例關係，不重複建立。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "tags 留空，不使用未受控詞彙。"
+    },
+    "classificationReason": "素材描述 agent 協作流程，Primary 為 ai-agent，Secondary 為 software。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "沿用 Workflow schema，以階段、產物與 Gate 表達；階段不綁定未查證的工具。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "未實測任何工具，不新增正式 Capability 或 Graph Edge。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 spec-driven-agent-development、evidence-before-execution、quality-gates-verification，本流程是其輕量案例，不新建 Concept。"
+    },
+    "riskNotes": "research.md 若錯誤會被執行階段沿用；本次未執行。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅整理素材與可查文件；流程未實際執行，作者成效與比例為個人經驗。"
+    }
+  }
+}
