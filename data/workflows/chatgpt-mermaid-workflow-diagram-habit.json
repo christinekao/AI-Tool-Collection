@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 2,
+  "id": "chatgpt-mermaid-workflow-diagram-habit",
+  "entityType": "workflow",
+  "title": "討論流程時一律附 Mermaid 流程圖的對話規則",
+  "goal": "讓 AI 在與使用者討論工作流程時，除文字外固定產出 Mermaid 流程圖，降低閱讀成本。",
+  "problem": "流程以長段文字說明時難以快速掌握分支與順序，來回確認成本高。",
+  "solutionStrategy": "把「討論流程就畫 Mermaid」寫成對話助理的常駐規則；由使用者檢視圖並修正，圖與文字不一致時以使用者確認的版本為準。",
+  "stages": [
+    {
+      "id": "stage-1",
+      "title": "寫入常駐規則",
+      "purpose": "在助理的自訂指令或技能中加入：討論工作流程時須用 Mermaid 繪圖。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "常駐規則文字"
+      ],
+      "gate": "規則只約束流程類討論，避免所有回答都畫圖。"
+    },
+    {
+      "id": "stage-2",
+      "title": "產生流程圖",
+      "purpose": "助理依對話內容輸出 Mermaid 區塊，節點用動詞短語、分支標明條件。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "Mermaid 程式碼"
+      ],
+      "gate": "圖須能被渲染；語法錯誤時修正後再給。"
+    },
+    {
+      "id": "stage-3",
+      "title": "使用者核對並迭代",
+      "purpose": "使用者檢視圖是否符合真實流程，指出缺漏後重畫。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "確認後的流程圖"
+      ],
+      "gate": "未經使用者確認的圖不當作最終流程。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "流程類討論都附可渲染的 Mermaid 圖",
+    "圖的節點與使用者描述一致"
+  ],
+  "useCases": [
+    "需求討論與流程梳理",
+    "把口述流程轉成可保存的圖"
+  ],
+  "notes": "作者為個人使用習慣，素材附知識搜尋流程圖範例截圖；這是工作習慣而非獨立產品。Mermaid 語法與渲染支援依平台而異，未核對。",
+  "privacy": {
+    "riskLevel": "low",
+    "notes": [
+      "未涉及個資。"
+    ]
+  },
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "low",
+    "risks": [
+      "本紀錄只整理流程，未安裝或執行任何第三方程式；實際採用前須自行核對權限與風險。"
+    ]
+  },
+  "commercialUse": {
+    "status": "not-applicable",
+    "notes": "本紀錄為流程摘要，未涉及授權；所用工具的條款請另行確認。"
+  },
+  "resourceRefs": [],
+  "source": {
+    "type": "使用者提供的收藏素材（社群貼文或截圖轉述），原始來源未能取得",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/ChatGPT Workflow → Mermaid 視覺化習慣.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "mermaid",
+    "workflow"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "content"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial.inboxId"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、標題與關鍵詞搜尋六類目錄，未找到相同流程；相近紀錄見 conceptReview 所列。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "僅使用受控詞彙中的標籤。"
+    },
+    "classificationReason": "依流程要解決的問題與主要成果決定 Primary Domain，而非依工具名稱。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格，僅依素材摘要整理階段與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "素材僅為轉述，無可追溯的 Input／Output 契約，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 explicit-visual-system、evidence-preserving-visual-abstraction、research-to-structured-visualization；皆偏圖像或資料視覺化，本筆為簡單對話習慣，不新建 Concept。"
+    },
+    "riskNotes": "未安裝或執行第三方程式；素材為轉述，工具功能、版本與成效均未核實。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅依提供素材整理，未實測；成效為作者自述。"
+    }
+  }
+}

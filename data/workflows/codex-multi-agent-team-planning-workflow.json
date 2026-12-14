@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "id": "codex-multi-agent-team-planning-workflow",
+  "entityType": "workflow",
+  "title": "Codex 多 Agent 協作：先規劃流程與技能，再小量測試到 MVP",
+  "goal": "把單一對話拆成多職位 Agent 協作，由專案 Agent 先擬定可視化流程並蒐集適用 skill，再以小量測試迭代產出 MVP。",
+  "problem": "單一對話框承擔所有工作，容易 token 耗用高、錯誤多、等待久。",
+  "solutionStrategy": "先與專案 Agent 討論並要求它擬定執行流程，而不是替它規定細節；以 Master Agent 協調多個工作 Agent，先小量測試再放大。作者自述 token、精確度與等待時間皆改善，未視為基準測試。",
+  "stages": [
+    {
+      "id": "stage-1",
+      "title": "與專案 Agent 討論目標",
+      "purpose": "說明需求與限制，請它提出執行流程，並盡量輸出可視化 workflow。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "流程草案"
+      ],
+      "gate": "流程未經使用者確認不開工。"
+    },
+    {
+      "id": "stage-2",
+      "title": "蒐集並審查可用 skill",
+      "purpose": "請 Agent 搜尋適合專案的 skill 並先審查來源與權限後才安裝。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "候選 skill 清單"
+      ],
+      "gate": "第三方 skill 先看內容再安裝；未審查者不安裝。"
+    },
+    {
+      "id": "stage-3",
+      "title": "拆分職位 Agent 並小量測試",
+      "purpose": "由 Master Agent 分派不同職位 Agent，先跑小範圍測試。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "測試結果"
+      ],
+      "gate": "測試失敗先修流程，不擴大規模。"
+    },
+    {
+      "id": "stage-4",
+      "title": "迭代到 MVP",
+      "purpose": "依測試結果調整，直到產出可用的最小版本。",
+      "uses": [],
+      "unresolvedUses": [],
+      "outputs": [
+        "MVP"
+      ],
+      "gate": "以實際驗證為準，不以 Agent 自述完成代替。"
+    }
+  ],
+  "acceptanceCriteria": [
+    "有使用者確認的流程",
+    "每個職位 Agent 職責清楚",
+    "MVP 經測試"
+  ],
+  "useCases": [
+    "新專案啟動",
+    "降低單一對話負擔"
+  ],
+  "notes": "素材為 Threads 截圖轉述，含 Master Agent 架構示意圖；改善幅度為作者個人心得，未獨立驗證。",
+  "privacy": {
+    "riskLevel": "medium",
+    "notes": [
+      "安裝第三方 skill 前須審查，避免外送程式碼或憑證。"
+    ]
+  },
+  "security": {
+    "status": "workflow-template-only",
+    "riskLevel": "medium",
+    "risks": [
+      "本紀錄只整理流程，未安裝或執行任何第三方程式；實際採用前須自行核對權限與風險。"
+    ]
+  },
+  "commercialUse": {
+    "status": "not-applicable",
+    "notes": "本紀錄為流程摘要，未涉及授權；所用工具的條款請另行確認。"
+  },
+  "resourceRefs": [],
+  "source": {
+    "type": "使用者提供的收藏素材（社群貼文或截圖轉述），原始來源未能取得",
+    "reviewedAt": "2026-12-14",
+    "providedMaterial": {
+      "inboxId": "bookmark:Skills/Codex Multi-Agent Collaboration Workflow.md"
+    }
+  },
+  "status": "active",
+  "addedAt": "2026-12-14",
+  "updatedAt": "2026-12-14",
+  "tags": [
+    "codex",
+    "multi-agent",
+    "orchestration",
+    "token-efficiency",
+    "workflow"
+  ],
+  "classification": {
+    "primaryDomain": "ai-agent",
+    "secondaryDomains": [
+      "software"
+    ],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "problem",
+      "goal"
+    ],
+    "classifiedAt": "2026-12-14",
+    "rulesVersion": "v0.1"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.providedMaterial.inboxId"
+    ],
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title"
+      ],
+      "reason": "以 id、標題與關鍵詞搜尋六類目錄，未找到相同流程；相近紀錄見 conceptReview 所列。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "僅使用受控詞彙中的標籤。"
+    },
+    "classificationReason": "依流程要解決的問題與主要成果決定 Primary Domain，而非依工具名稱。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Workflow 使用 standard 規格，僅依素材摘要整理階段與 Gate。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "素材僅為轉述，無可追溯的 Input／Output 契約，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "reused",
+      "reason": "比對 vendor-agnostic-orchestration、agent-organization-control-plane、spec-driven-agent-development、reusable-agent-skills；已涵蓋，不新建。"
+    },
+    "riskNotes": "未安裝或執行第三方程式；素材為轉述，工具功能、版本與成效均未核實。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅依提供素材整理，未實測；成效為作者自述。"
+    }
+  }
+}
