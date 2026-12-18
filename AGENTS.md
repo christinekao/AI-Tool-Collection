@@ -41,4 +41,4 @@
 - 新資料：Tag 最多 6 個、既有資料一次最多新增 2 個；Resource 必過雙層關卡（readerGuide、layerReview）。
 - 每批收錄只更新 `docs/RESOURCE_CONTENT_HANDOFF.md` 的檢查點，不再新增每批報告（D-008）。
 - 個人資訊、私人脈絡不進這個公開 repo；來自截圖的素材要去識別（D-006）。
-- 改 Canonical 資料後跑 `node scripts/build-v2.mjs` 並一起 commit `manifest-v2.json`、`knowledge-graph-v1.json`、`tag-index-v1.json`（已沒有自動同步 workflow，D-008）；`catalog-v2.json` 不 commit。
+- 改 Canonical 資料後跑 `node scripts/build-v2.mjs` 驗證；它產生的 `catalog-v2.json`、`manifest-v2.json`、`knowledge-graph-v1.json`、`tag-index-v1.json` 都不 commit，Pages 與 CI 建置時重新產生（D-008、D-020）。
