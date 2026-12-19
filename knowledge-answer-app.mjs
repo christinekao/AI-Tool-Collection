@@ -101,7 +101,7 @@ async function getJson(url){
 async function initialize(){
  $('#ask-meta').textContent='載入全部收藏與 Knowledge Graph…';
  const [catalog,graph]=await Promise.all([
-  getJson('data/catalog-v2.json'),
+  getJson('data/catalog-index-v1.json'),
   getJson('data/knowledge-graph-v1.json')
  ]);
  if(!Array.isArray(catalog.resources)||!Array.isArray(graph.nodes))throw Error('收藏或知識索引格式不正確');

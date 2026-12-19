@@ -1181,6 +1181,29 @@ try{
   }
  }
  console.log('PASS: Intent answer deep links and 375/430/768/1440 responsive view');
+ // D-023 階段 3：knowledge／playground／ask 三頁讀索引，不再請求 catalog-v2.json（網址前綴不寫死，用 includes 比對）。
+ {
+  const pageRequests=[];
+  ws.addEventListener('message',event=>{
+   const msg=JSON.parse(event.data);
+   if(msg.method==='Network.requestWillBeSent')pageRequests.push(msg.params.request.url);
+  });
+  await send('Network.enable');
+  for(const [entry,readyExpr] of [
+   ['knowledge.html','document.querySelector("#kg-count")?.textContent.includes("正式知識")'],
+   ['playground.html','document.querySelector("#pg-editor .pg-feature")!==null'],
+   ['ask.html','document.querySelector("#ask-meta")?.textContent.includes("已載入")']
+  ]){
+   await send('Page.navigate',{url:'about:blank'});
+   await waitFor('location.href==="about:blank"','Blank page before '+entry);
+   pageRequests.length=0;
+   await send('Page.navigate',{url:origin+'/'+entry});
+   await waitFor(readyExpr,entry+' loaded');
+   assert.ok(pageRequests.some(u=>u.includes('catalog-index-v1.json')),entry+' must request catalog-index-v1.json: '+JSON.stringify(pageRequests));
+   assert.ok(!pageRequests.some(u=>u.includes('catalog-v2.json')),entry+' must not request catalog-v2.json: '+JSON.stringify(pageRequests));
+  }
+  console.log('PASS: knowledge / playground / ask read the catalog index and never request catalog-v2.json');
+ }
  assert.deepEqual(errors,[],'Uncaught browser exceptions: '+errors.join('; '));
  console.log('PASS: Index navigation, direct topic grid, 375px layout, no JS exceptions');
 }finally{
