@@ -3,6 +3,7 @@ import path from 'node:path';
 import {readProblems,buildKnowledgeGraph} from './knowledge-graph-core.mjs';
 import {buildTagIndex} from './tag-taxonomy-core.mjs';
 import {validateResourceLayerLinks} from './resource-layer-links.mjs';
+import {buildCatalogIndex} from './catalog-index-core.mjs';
 
 const types = {resources:'resource',skills:'skill',concepts:'concept',prompts:'prompt',combinations:'combination',workflows:'workflow'};
 const records = {}, errors = [];
@@ -38,6 +39,7 @@ function writeIfChanged(file, content) {
 }
 const catalogText = JSON.stringify(catalog,null,2)+'\n';
 writeIfChanged('data/catalog-v2.json',catalogText);
+writeIfChanged('data/catalog-index-v1.json',JSON.stringify(buildCatalogIndex(catalog))+'\n');
 const oldManifest = fs.existsSync('data/manifest-v2.json') ? JSON.parse(fs.readFileSync('data/manifest-v2.json','utf8')) : null;
 if (oldManifest && JSON.stringify(oldManifest.entities) === JSON.stringify(manifest.entities)) manifest.generatedAt=oldManifest.generatedAt;
 writeIfChanged('data/manifest-v2.json',JSON.stringify(manifest,null,2)+'\n');
