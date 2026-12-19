@@ -225,13 +225,13 @@ function pBind(){
 }
 async function pInit(){
  try{
-  const [cRes,gRes,...rRes]=await Promise.all([fetch('data/catalog-index-v1.json',{cache:'no-store'}),fetch('data/knowledge-graph-v1.json',{cache:'no-store'}),...PG_RECIPES.map(id=>fetch('data/workflow-recipes/'+id+'.json',{cache:'no-store'}))]);
+  const [cRes,gRes,...rRes]=await Promise.all([fetch('data/catalog-index-v1.json'),fetch('data/knowledge-graph-v1.json'),...PG_RECIPES.map(id=>fetch('data/workflow-recipes/'+id+'.json'))]);
   if(!cRes.ok||!gRes.ok)throw Error('Catalog 或 Graph 讀取失敗');
   PG.catalog=await cRes.json();PG.graph=await gRes.json();
   if(!Array.isArray(PG.catalog.workflows)||!Array.isArray(PG.graph.edges))throw Error('資料格式不正確');
   PG.index=WorkflowEngine.indexCatalog(PG.catalog);PG.nodes=new Map(PG.graph.nodes.map(n=>[n.key,n]));
   try{
-   const reviewResponse=await fetch('docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json',{cache:'no-store'});
+   const reviewResponse=await fetch('docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json');
    if(!reviewResponse.ok)throw Error('Review JSON HTTP '+reviewResponse.status);
    const validated=WorkflowReview.inspect(await reviewResponse.json(),PG.catalog);
    if(!validated.ok)throw Error('Review source integrity: '+validated.errors.slice(0,4).join(', '));

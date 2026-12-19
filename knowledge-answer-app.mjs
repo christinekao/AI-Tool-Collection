@@ -91,7 +91,7 @@ async function getJson(url){
  let err;
  for(let attempt=0;attempt<3;attempt++){
   try{
-   const response=await fetch(url,{cache:'no-store'});
+   const response=await fetch(url);
    if(!response.ok)throw Error('HTTP '+response.status);
    return await response.json();
   }catch(error){err=error;if(attempt<2)await new Promise(r=>setTimeout(r,240*(attempt+1)))}
