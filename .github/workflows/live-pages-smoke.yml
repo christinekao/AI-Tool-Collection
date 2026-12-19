@@ -23,8 +23,6 @@ on:
       - 'workflow-review.js'
       - 'scripts/test-playground-review-browser.mjs'
       - 'scripts/wait-playground-release.mjs'
-      - 'data/knowledge-graph-v1.json'
-      - 'data/catalog-v2.json'
       - '.github/workflows/live-pages-smoke.yml'
   pull_request:
     paths:
@@ -50,6 +48,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build derived data (not committed, D-020)
+        run: node scripts/build-v2.mjs
       - name: Check existing deployed GitHub Pages HTTP assets (PR baseline)
         if: github.event_name == 'pull_request'
         run: node scripts/test-live-pages.mjs

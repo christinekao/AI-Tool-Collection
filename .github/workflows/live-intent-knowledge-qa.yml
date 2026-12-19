@@ -15,6 +15,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Build derived data (not committed, D-020)
+        run: node scripts/build-v2.mjs
       - name: Verify public GitHub Pages assets and collection contracts
         run: node scripts/test-live-pages.mjs
       - name: Run full Chromium browser tests against PR candidate (local)
@@ -26,6 +28,10 @@ jobs:
         with:
           ref: ${{ github.event.pull_request.base.sha }}
           path: live-baseline
+      - name: Build derived data for base release (D-020)
+        if: github.event_name == 'pull_request'
+        working-directory: live-baseline
+        run: node scripts/build-v2.mjs
       - name: Verify public release matches checked-out base before Chromium
         if: github.event_name == 'pull_request'
         working-directory: live-baseline

@@ -134,7 +134,7 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 2. 與現有資料去重，更新舊項目或新增真正獨立的實體。
 3. 按 Schema V2 編寫單筆 JSON，建立適當的既有 Concept 關聯。
 4. 依實際素材保留可複用的 Skill、Prompt、Combination 或 Workflow；不是每次都全部新增。
-5. 驗證 JSON、Reference、GitHub Actions Catalog Sync 及 GitHub Pages 部署。
+5. 驗證 JSON、Reference、GitHub Actions 檢查及 Deploy Pages 部署。
 6. 簡短回報「收錄了什麼、資料連結、數量變化、Commit、部署狀態及尚未驗證的部分」。
 
 **除非使用者另有明確要求，不要：**
@@ -177,8 +177,8 @@ data/
 ├── prompts/<id>.json        # Prompt：可獨立複用的指令或模板
 ├── combinations/<id>.json   # Combination：哪些工具／能力可以互補
 ├── workflows/<id>.json      # Workflow：有目標、策略和執行順序的流程
-├── catalog-v2.json          # 自動建置的完整網站資料，非手動 Source of Truth
-└── manifest-v2.json         # 自動建置的 Entity ID 索引，非手動 Source of Truth
+├── catalog-v2.json          # 建置產生、不進 git 的完整網站資料，非手動 Source of Truth
+└── manifest-v2.json         # 建置產生、不進 git 的 Entity ID 索引，非手動 Source of Truth
 ```
 
 必要共同欄位：
@@ -239,7 +239,7 @@ data/
 4. **Classify** — 判斷 Resource／Skill／Prompt／Workflow／Combination／Concept 是否真的各具獨立價值。
 5. **Concept mapping** — 優先重用既有 Concept IDs；避免一個工具創一個概念。查核各種 Typed References 有效。
 6. **Write canonical JSON** — 新增或更新 `data/<type>/<id>.json`。保留原始 `addedAt`，更新既有項目的 `updatedAt`；不要破壞既有欄位、Tags、Refs。
-7. **Validate and publish** — 確認 Script 的實際 Schema、ID/檔名一致、無重複或 dangling refs；推送後追蹤 Catalog Sync 和 GitHub Pages，取得成功結果才宣稱部署完成。
+7. **Validate and publish** — 確認 Script 的實際 Schema、ID/檔名一致、無重複或 dangling refs；合併後追蹤 Deploy Pages，取得成功結果才宣稱部署完成。
 8. **Report** — 只回報實際完成的步驟和證據。
 
 ### 研究與風險註記
@@ -275,30 +275,26 @@ data/
 
 - `data/catalog-v2.json`
 - `data/manifest-v2.json`
+- `data/knowledge-graph-v1.json`
+- `data/tag-index-v1.json`
 
-`main` 的 **V2 Catalog Sync** GitHub Action 監聽這些 V2 原始資料夾，採 Node 22 執行 `node scripts/build-v2.mjs`，成功後視變更由 `github-actions[bot]` 自動 Commit 這兩份索引。
+這四個檔都不進 git：Deploy Pages 與各個 CI workflow 會先跑 `build-v2.mjs` 再使用。
 
-**日常收錄不要直接手動修改 Catalog／Manifest 作為唯一變更。** 即使當下網站顯示新資料，也可能被下一次自動 Build 依單筆原始檔覆寫。若需要手動同步，應以原始檔為準重新 Build。
+**日常收錄只改單筆原始檔**，不要手動修改產生的 Catalog／Manifest。
 
 在可執行 Node.js 的工作環境：
 
 ```bash
 node scripts/build-v2.mjs
 node scripts/validate-v2.mjs
-git diff -- data/catalog-v2.json data/manifest-v2.json
 ```
 
 `scripts/validate-v2.mjs` 是獨立、只讀的完整性驗證工具，不再依賴歷史 Migration Report。`build-v2.mjs` 負責從單筆資料重建索引；兩者用途不同。GitHub Actions 會對正式 V2 資料自動執行檢查。
 
-每次 Push 後：
+合併到 `main` 後：
 
-1. 檢查 **V2 Catalog Sync** Job 為 `completed / success`；失敗要查 Logs，不可標 PASS。
-2. 注意同步 Bot 可能新增一個 **比你的收錄 Commit 更新的 Commit**；再次讀 `main` HEAD，不要把舊 SHA 當成目前部署版本。
-3. 檢查最新 **pages build and deployment** Job 的 `head_sha`、`status`、`conclusion`，直到能證實對應最新版本成功。舊版成功不代表新版部署成功。
-4. 若某次 Pages Run 被 `cancelled`，可能是因為 Bot 新同步 Commit 觸發後續部署；要看較新的 Run，不要單憑取消判定整體失敗。
-5. **GitHub Actions 成功 ≠ 公開網站 HTTP 與資料完全驗證**；若未直接驗證網頁回應，請分別說明。
-
-README 文件變更不屬於 V2 Catalog Sync 的原始資料路徑；**只改 README 不應觸發資料數量變更或額外建立 JSON**。
+1. 檢查最新 **Deploy Pages** Run 的 `head_sha`、`status`、`conclusion`，直到能證實對應最新版本成功。舊版成功不代表新版部署成功。
+2. **GitHub Actions 成功 ≠ 公開網站 HTTP 與資料完全驗證**；若未直接驗證網頁回應，請分別說明。
 
 ## 6. 每次回報格式
 
@@ -310,7 +306,7 @@ AI Tool Collection V2｜收錄結果
 類型：Resource / Skill / Prompt / Workflow / ...
 重複檢查：新收錄 / 已更新 / 已存在（無需變更）
 資料變更：Resources X→Y、Skills X→Y、Prompts X→Y、Workflows X→Y（僅列有變化者）
-驗證：原始資料 / References / Catalog Sync — PASS、FAIL 或未確認
+驗證：原始資料 / References / 建置 — PASS、FAIL 或未確認
 GitHub Pages：完成 / 進行中 / 排隊中 / 失敗 / 未確認
 連結：官方來源、收錄 JSON、Commit、GitHub Actions、網站
 限制：未安裝、未實測、未修改網站 UI；其他未核實的風險
@@ -359,7 +355,7 @@ Website: https://christinekao.github.io/AI-Tool-Collection/
 2. 與目前的 V2 Canonical Records 去重；
 3. 按實際價值判斷 Entity 類型、建立關聯，必要時更新既有項目；
 4. 修改 data/<type>/<id>.json，不要只修改生成的 catalog-v2.json / manifest-v2.json；
-5. 驗證 Schema、References、V2 Catalog Sync 和 GitHub Pages；
+5. 驗證 Schema、References 和 GitHub Pages；
 6. 回報新數量、Source JSON、Commit、Actions、部署狀態及未驗證事項。
 
 不要假設前次聊天的數量、GitHub HEAD 或部署狀態仍是最新。不要自行發明沒有證據的功能、Repo URL 或實測結果。可判斷時直接進行收錄，不必每次詢問我。
