@@ -13,7 +13,7 @@
 
 ## 版本
 
-- 模式：同步（D-021）。照 new-project 的 GITHUB.md：小、中改動 AI 自行開 PR 合併，大變動先問（補上 `check.yml` 之前，中級也先問）；工作紀錄不進這個 public repo，放 `../private-collection/`（D-014）。
+- 模式：同步（D-021）。照 new-project 的 GITHUB.md：小、中改動 AI 自行開 PR 合併，大變動先問（CI 的 `check` 是 main 保護要求的檢查）；工作紀錄不進這個 public repo，放 `../private-collection/`（D-014）。
 - 公開網站：展示用。GitHub Pages 保留，改用 GitHub Actions 發布（D-008）；`data/catalog-v2.json` 不 commit，由建置產生。
 
 ## 找 X 去哪
