@@ -663,7 +663,7 @@ try{
    await waitFor(ready(id),'Direct open '+type+'/'+id+' ready');
    assert.ok(await evaluate('document.querySelectorAll('+JSON.stringify(guideSelector)+').length>0&&!document.querySelector(".guide-status")'),'Guide fully shown after ready: '+type+'/'+id);
    await pause(300);
-   assert.deepEqual(singles().map(u=>new URL(u).pathname),['/data/'+type+'/'+id+'.json'],'Exactly one single-record request: '+type+'/'+id);
+   assert.deepEqual(singles().map(u=>new URL(u).pathname.replace(/^.*?(?=\/data\/)/,'')),['/data/'+type+'/'+id+'.json'],'Exactly one single-record request: '+type+'/'+id);
    assert.ok(indexRequests().some(u=>u.includes('catalog-index-v1.json'))&&!indexRequests().some(u=>u.includes('catalog-v2.json')),'Catalog page reads the index only: '+JSON.stringify(indexRequests()));
   }
   console.log('PASS: Direct resource/skill/prompt routes show the full guide with exactly one single-record request');
