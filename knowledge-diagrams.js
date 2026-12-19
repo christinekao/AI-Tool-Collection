@@ -54,7 +54,7 @@
  async function load(){
   records=[];approvedCoverage=[];
   try{
-   const response=await fetch('data/knowledge-diagrams.json',{cache:'no-store'});
+   const response=await fetch('data/knowledge-diagrams.json');
    if(!response.ok)throw Error('Diagram data HTTP '+response.status);
    const data=await response.json();
    if(data.schemaVersion!==1||!Array.isArray(data.diagrams))throw Error('Invalid diagram data');

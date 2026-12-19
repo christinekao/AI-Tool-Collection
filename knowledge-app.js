@@ -212,7 +212,7 @@ function renderWorkflowStages(record){
 function loadProblemDoc(id){
  if(KG.problemDocs.has(id)||KG.problemLoading.has(id))return;
  KG.problemLoading.add(id);
- fetch('data/problems/'+encodeURIComponent(id)+'.json',{cache:'no-store'})
+ fetch('data/problems/'+encodeURIComponent(id)+'.json')
   .then(response=>{if(!response.ok)throw Error('Problem source unavailable: '+id);return response.json()})
   .then(doc=>{
    if(doc?.schemaVersion!==1||doc?.id!==id)throw Error('Mismatched Problem source '+id);
@@ -335,7 +335,7 @@ async function fetchKnowledgeJson(filename){
  let lastError;
  for(let attempt=1;attempt<=DATA_RETRY_COUNT;attempt++){
   try{
-   const response=await fetch('data/'+filename,{cache:'no-store'});
+   const response=await fetch('data/'+filename);
    if(!response.ok)throw Error(filename+'：HTTP '+response.status);
    const result=await response.json();
    if(!result||typeof result!=='object')throw Error(filename+'：資料格式不正確');

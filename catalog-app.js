@@ -41,7 +41,7 @@ function loadFull(x){
  const key=fullKey(x);
  if(fullRecords.has(key))return Promise.resolve(fullRecords.get(key));
  if(fullLoads.has(key))return fullLoads.get(key);
- const p=fetch('data/'+SINGULAR[x.entityType]+'/'+encodeURIComponent(x.id)+'.json',{cache:'no-store'}).then(res=>{
+ const p=fetch('data/'+SINGULAR[x.entityType]+'/'+encodeURIComponent(x.id)+'.json').then(res=>{
   if(!res.ok)throw Error('HTTP '+res.status);
   return res.json();
  }).then(rec=>{fullRecords.set(key,rec);fullLoads.delete(key);return rec},err=>{fullLoads.delete(key);throw err});
@@ -560,7 +560,7 @@ function wire(){
 }
 async function init(){
  try{
-  const [res,taxRes,,workflowReview]=await Promise.all([fetch('data/catalog-index-v1.json',{cache:'no-store'}),fetch('data/taxonomy-v1.json',{cache:'no-store'}),globalThis.KnowledgeDiagrams?.load(),globalThis.WorkflowReading?.load()]);
+  const [res,taxRes,,workflowReview]=await Promise.all([fetch('data/catalog-index-v1.json'),fetch('data/taxonomy-v1.json'),globalThis.KnowledgeDiagrams?.load(),globalThis.WorkflowReading?.load()]);
    state.workflowReview=workflowReview;
   if(!res.ok||!taxRes.ok)throw Error('HTTP catalog '+res.status+' taxonomy '+taxRes.status);
   const taxonomy=await taxRes.json();
