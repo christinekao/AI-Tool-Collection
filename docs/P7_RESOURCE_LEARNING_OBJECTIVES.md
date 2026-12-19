@@ -36,7 +36,7 @@ UI：`catalog-app.js` 的 `learningGuideHtml()` 在該 Resource 的既有功能�
 
 1. 完整原始 URL、上游 Repo、Commit、舊 `features`、四個 `conceptRefs` 均保留。
 2. 只修改此 Resource 的可選 `learningGuide` 與共享 UI、CSS、測試；不變更六種 Canonical Entity 型別，不新增虛構 Problem／Workflow／Concept。
-3. `node scripts/build-v2.mjs` 將新欄位同步到 `catalog-v2.json`；現有整庫搜尋照常。
+3. `node scripts/build-v2.mjs` 將新欄位同步到 `catalog-v2.json`；搜尋只比對索引欄位（標題、摘要、用途、標籤、分類、來源等），不含導讀內文與審核紀錄（D-023）。
 4. 單元測試檢查 5 項成果、10 篇章節、完整版本化來源、練習與原始收藏不遺失。
 5. Chromium 實測網頁學習成果、展開模組、連結、375／430／768／1440 響應式畫面；無回歸後才合併部署。
 

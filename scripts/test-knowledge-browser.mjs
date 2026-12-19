@@ -90,6 +90,7 @@ try{
   }
   throw Error('Timed out: '+description+'; last='+JSON.stringify(value));
  }
+ const ready=id=>'!!document.querySelector('+JSON.stringify('.detail[data-detail-ready="'+id+'"]')+')'; // catalog-app 詳情載入完成的記號
  await waitFor('document.querySelector("#kg-count")?.textContent.includes("正式知識")','Graph fetch');
  const initial=await evaluate('({title:document.querySelector("#kg-title")?.textContent,exampleOpen:document.querySelector("#kg-examples")?.open,results:document.querySelectorAll("#kg-results .kg-result-card").length,graphHidden:document.querySelector("#kg-node-view")?.hidden})');
  assert.ok(initial.title.includes('從一個問題開始')&&!initial.title.includes('影片'),'Homepage must promote learning, not data-type jargon');
@@ -165,9 +166,9 @@ try{
     'weekly-ai-headhunter-job-search'
  ]) {
    await send('Page.navigate',{url:origin+'/index.html#/prompts/'+id});
-   await waitFor('location.hash.includes('+JSON.stringify(id)+') && !!document.querySelector(".pg-prompt-text[data-prompt-text=adapted]")','Prompt detail '+id);
+   await waitFor(ready(id)+' && !!document.querySelector(".pg-prompt-text[data-prompt-text=adapted]")','Prompt detail '+id);
    const probe=await evaluate(`(async()=>{
-     const record=(await (await fetch('data/catalog-v2.json')).json()).prompts.find(p=>p.id===${JSON.stringify(id)});
+     const record=await (await fetch('data/prompts/'+${JSON.stringify(id)}+'.json')).json();
      const adapted=document.querySelector('[data-prompt-text="adapted"]');
      const original=document.querySelector('[data-prompt-text="original"]');
      const copy=document.querySelector('.pg-editor [data-copy-version]');
@@ -586,7 +587,7 @@ try{
  await evaluate('(()=>{const el=document.querySelector("#q");el.value="tip31812";el.dispatchEvent(new Event("input",{bubbles:true}));return true})()');
  await waitFor('document.querySelector(\'#app a[href="#/resources/tip31812-ai-usage-bar"]\')!==null','AI Usage Bar searchable through all collections');
  await evaluate('document.querySelector(\'#app a[href="#/resources/tip31812-ai-usage-bar"]\').click();true');
- await waitFor('document.querySelector(".detail-panel h2")?.textContent.includes("AI Usage Bar")','AI Usage Bar detail opens');
+ await waitFor('document.querySelector(".detail-panel h2")?.textContent.includes("AI Usage Bar")&&!!document.querySelector(".detail[data-detail-ready=\\"tip31812-ai-usage-bar\\"]")','AI Usage Bar detail opens and guide loaded');
  // The opened record, not the collection list, should align to the full content width.
  await send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
  const detailWidth=await evaluate('(()=>{const m=document.querySelector("main.wrap"),d=document.querySelector(".detail"),mc=getComputedStyle(m),mRect=m.getBoundingClientRect(),rect=d.getBoundingClientRect();return {mainLeft:mRect.left,detailLeft:rect.left,available:mRect.width-parseFloat(mc.paddingLeft)-parseFloat(mc.paddingRight),width:rect.width,paddingLeft:parseFloat(mc.paddingLeft)}})()');
@@ -609,7 +610,7 @@ try{
  await waitFor('document.querySelector(\'#app a[href="#/resources/aiposthub-awesome-opensource-ai-cheat-sheets-guide"]\')!==null','Original article and upstream repo resource searchable');
 
  await evaluate('document.querySelector("#app .card a.title-link").click();true');
- await waitFor('document.querySelector(".detail-panel h2")?.textContent.includes("AI 工程決策速查表")','Article detail opens');
+ await waitFor('document.querySelector(".detail-panel h2")?.textContent.includes("AI 工程決策速查表")&&!!document.querySelector(".detail[data-detail-ready=\\"aiposthub-awesome-opensource-ai-cheat-sheets-guide\\"]")','Article detail opens and guide loaded');
  await waitFor('document.querySelectorAll(".learn-module").length===10','Ten study modules rendered from the saved original Resource');
  const studyContent=await evaluate('({heroHidden:!document.querySelector(".hero")||document.querySelector(".hero").hidden,outcomes:document.querySelectorAll(".learn-outcome").length,modules:document.querySelectorAll(".learn-module-inline").length,notes:document.querySelectorAll(".learn-essentials li").length,exercises:document.querySelectorAll(".learn-apply").length,readPath:document.querySelectorAll(".learn-path li").length,practice:document.querySelectorAll(".learn-practice li").length,sourceLinks:document.querySelectorAll(".learn-reference a[href*=sraodev]").length,defaultExternalLinks:document.querySelectorAll(".learn-path a").length,accordionCount:document.querySelectorAll(".learn-module summary").length,readerCases:document.querySelectorAll("[data-use-case-id]").length})');
  assert.ok(studyContent.heroHidden&&studyContent.outcomes===0&&studyContent.modules===10&&studyContent.notes===30&&studyContent.exercises===10&&studyContent.readPath===0&&studyContent.practice>=4&&studyContent.sourceLinks===10&&studyContent.defaultExternalLinks===0&&studyContent.accordionCount===0&&studyContent.readerCases===4,'Inline lesson must include all source-backed knowledge and keep provenance: '+JSON.stringify(studyContent));
@@ -632,6 +633,105 @@ try{
 
  assert.ok(await evaluate('!!document.querySelector(".external-links a[href*=sraodev]")'),'Upstream source repository link must be visible');
  console.log('PASS: All Collections retains all six data types, both saved sources and independent deep links');
+
+
+ // D-023 階段 2：目錄頁讀索引，詳情開啟時才按需抓單筆。用 CDP 記錄請求（Network）並攔截單筆請求做 404 與延遲（Fetch）。
+ {
+  const SINGLE=/\/data\/(resources|skills|prompts|concepts|combinations|workflows)\/[^/?#]+\.json(\?|$)/;
+  const requests=[],rules=[];
+  ws.addEventListener('message',event=>{
+   const msg=JSON.parse(event.data);
+   if(msg.method==='Network.requestWillBeSent')requests.push(msg.params.request.url);
+   if(msg.method!=='Fetch.requestPaused')return;
+   const {requestId,request}=msg.params,rule=rules.find(r=>request.url.includes(r.match));
+   if(rule?.action==='404')send('Fetch.fulfillRequest',{requestId,responseCode:404,body:Buffer.from('{}').toString('base64')}).catch(()=>{});
+   else if(rule?.action==='delay')setTimeout(()=>send('Fetch.continueRequest',{requestId}).catch(()=>{}),rule.ms);
+   else send('Fetch.continueRequest',{requestId}).catch(()=>{});
+  });
+  await send('Network.enable');
+  await send('Fetch.enable',{patterns:['resources','skills','prompts','concepts','combinations','workflows'].map(t=>({urlPattern:'*/data/'+t+'/*.json',requestStage:'Request'}))});
+  const singles=()=>requests.filter(u=>SINGLE.test(u));
+  const indexRequests=()=>requests.filter(u=>/\/data\/catalog-(index-v1|v2)\.json/.test(u));
+  // 全新載入頁面（先到 about:blank），讓記憶體快取與請求記錄從零開始。
+  const freshOpen=async hash=>{await send('Page.navigate',{url:'about:blank'});await waitFor('location.href==="about:blank"','Blank page before fresh open');requests.length=0;await send('Page.navigate',{url:origin+'/index.html'+hash})};
+  const indexRec=(type,id)=>JSON.parse(fs.readFileSync(path.join(root,'data/catalog-index-v1.json'),'utf8'))[type].find(r=>r.id===id);
+  const promptId='0050-leakage-audited-train-validation-backtest';
+
+  // 1. 直開 resource／skill／prompt：導讀完整顯示，且只多一個單筆請求；列表頁讀的是索引，不再讀 catalog-v2。
+  for(const [type,id,guideSelector] of [['resources','tip31812-ai-usage-bar','.resource-reader-guide [data-use-case-id]'],['skills','addyosmani-agent-skills','.skill-stage'],['prompts',promptId,'.pg-prompt-text[data-prompt-text=adapted]']]){
+   await freshOpen('#/'+type+'/'+id);
+   await waitFor(ready(id),'Direct open '+type+'/'+id+' ready');
+   assert.ok(await evaluate('document.querySelectorAll('+JSON.stringify(guideSelector)+').length>0&&!document.querySelector(".guide-status")'),'Guide fully shown after ready: '+type+'/'+id);
+   await pause(300);
+   assert.deepEqual(singles().map(u=>new URL(u).pathname),['/data/'+type+'/'+id+'.json'],'Exactly one single-record request: '+type+'/'+id);
+   assert.ok(indexRequests().some(u=>u.includes('catalog-index-v1.json'))&&!indexRequests().some(u=>u.includes('catalog-v2.json')),'Catalog page reads the index only: '+JSON.stringify(indexRequests()));
+  }
+  console.log('PASS: Direct resource/skill/prompt routes show the full guide with exactly one single-record request');
+
+  // 2. 直開 concept／workflow：沒有導讀欄位，不多請求，直接 ready。
+  for(const [type,id] of [['concepts','cross-agent-memory-portability'],['workflows','verification-first-agent-inner-loop']]){
+   await freshOpen('#/'+type+'/'+id);
+   await waitFor(ready(id),'Direct open '+type+'/'+id+' ready');
+   await pause(300);
+   assert.equal(singles().length,0,'No single-record request for '+type+'/'+id+': '+JSON.stringify(singles()));
+  }
+  console.log('PASS: Direct concept/workflow routes make no single-record request');
+
+  // 3. 快速切換：第一筆回應延遲，最後顯示第二筆，晚到的第一筆不能蓋掉。
+  {
+   const [a,b]=['tip31812-ai-usage-bar','agent-reach'],titleB=indexRec('resources',b).title;
+   rules.push({match:'/data/resources/'+a+'.json',action:'delay',ms:1500});
+   await freshOpen('#/resources/'+a);
+   for(let i=0;i<60&&!requests.some(u=>u.includes('/data/resources/'+a+'.json'));i++)await pause(50);
+   assert.ok(requests.some(u=>u.includes('/data/resources/'+a+'.json')),'First record request was sent');
+   assert.equal(await evaluate('!!document.querySelector(".detail[data-detail-ready]")'),false,'First record is still loading');
+   await evaluate('location.hash='+JSON.stringify('#/resources/'+b)+';true');
+   await waitFor(ready(b),'Second record ready');
+   await pause(1800);
+   const last=await evaluate('({h2:document.querySelector(".detail-panel h2")?.textContent,ready:document.querySelector(".detail")?.dataset.detailReady,hash:location.hash})');
+   assert.deepEqual(last,{h2:titleB,ready:b,hash:'#/resources/'+b},'Late response of the first record must not replace the last one');
+   rules.length=0;
+  }
+  console.log('PASS: Fast switching shows the last record even when the first response arrives late');
+
+  // 4. 單筆 404：只有導讀區顯示錯誤；標題、列表與搜尋照常；重試可恢復。
+  {
+   const id='agent-reach';
+   rules.push({match:'/data/resources/'+id+'.json',action:'404'});
+   await freshOpen('#/resources/'+id);
+   await waitFor('!!document.querySelector(".detail [data-guide-slot] .guide-status[role=alert] [data-retry-detail]")','Guide error shown');
+   const err=await evaluate('({text:document.querySelector(".guide-status")?.textContent,ready:!!document.querySelector("[data-detail-ready]"),h2:document.querySelector(".detail-panel h2")?.textContent,pageError:document.querySelector("#app")?.textContent.includes("收藏資料載入失敗")})');
+   assert.ok(err.text.includes('這筆紀錄已更新或無法載入，請重新整理')&&!err.ready&&err.h2===indexRec('resources',id).title&&!err.pageError,'Only the guide area reports the failure: '+JSON.stringify(err));
+   await evaluate('document.querySelector("[data-retry-detail]").click();true');
+   await waitFor('!!document.querySelector(".guide-status[role=alert]")&&!document.querySelector("[data-detail-ready]")','Retry fails again while 404 persists');
+   // 列表與搜尋照常
+   await evaluate('location.hash="#/explore";true');
+   await waitFor('document.querySelectorAll("#app .card").length>0','List still renders after a failed record');
+   await evaluate('(()=>{const el=document.querySelector("#q");el.value="agent";el.dispatchEvent(new Event("input",{bubbles:true}));return true})()');
+   await waitFor('document.querySelectorAll("#app .card").length>0&&document.querySelector("#result-title")?.textContent==="搜尋結果"','Search still works after a failed record');
+   // 伺服器恢復後，重新開同一筆即可載入（失敗不留快取）
+   rules.length=0;
+   await evaluate('location.hash='+JSON.stringify('#/resources/'+id)+';true');
+   await waitFor(ready(id),'Record loads after the 404 clears');
+  }
+  console.log('PASS: Single-record 404 only affects the guide area; list and search keep working; failure is not cached');
+
+  // 5. Prompt 複製 adapted 版：先取完整紀錄，再複製 promptGuide.adaptedPrompt。
+  {
+   const adapted=JSON.parse(fs.readFileSync(path.join(root,'data/prompts',promptId+'.json'),'utf8')).promptGuide.adaptedPrompt;
+   await freshOpen('#/prompts/'+promptId);
+   await waitFor(ready(promptId),'Prompt ready');
+   await evaluate('window.__copied=null;Object.defineProperty(navigator,"clipboard",{value:{writeText:t=>{window.__copied=t;return Promise.resolve()}},configurable:true});true');
+   assert.equal(await evaluate('document.querySelector(".pg-editor [data-copy-version]")?.dataset.copyVersion'),'adapted');
+   await evaluate('document.querySelector(".pg-editor [data-copy-version]").click();true');
+   await waitFor('window.__copied!==null','Adapted prompt copied');
+   assert.equal(await evaluate('window.__copied'),adapted,'Copy adapted must copy promptGuide.adaptedPrompt');
+  }
+  console.log('PASS: Prompt adapted copy writes promptGuide.adaptedPrompt');
+
+  await send('Fetch.disable');
+  await send('Network.disable');
+ }
 
  // Phase 3: four distinct resource detail pages, actual rendered DOM at target widths.
  const phase3=[
@@ -918,7 +1018,7 @@ try{
  ];
  for(const [id,selector,phrase] of phase3){
   await send('Page.navigate',{url:origin+'/index.html#/resources/'+id});
-  await waitFor('(()=>{const node=document.querySelector('+JSON.stringify(selector)+');return location.hash==='+JSON.stringify('#/resources/'+id)+'&&node?.textContent.includes('+JSON.stringify(phrase)+')})()','Phase 3 '+id);
+  await waitFor('(()=>{const node=document.querySelector('+JSON.stringify(selector)+');return location.hash==='+JSON.stringify('#/resources/'+id)+'&&'+ready(id)+'&&node?.textContent.includes('+JSON.stringify(phrase)+')})()','Phase 3 '+id);
   for(const width of [375,430,768,1440]){
    await send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
    await pause(140);
