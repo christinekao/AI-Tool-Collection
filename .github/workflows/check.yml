@@ -13,4 +13,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: 安裝中文字型（瀏覽器測試截圖用）
+        run: fc-list :lang=zh family | grep -q . || { sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk; }
       - run: scripts/check --full
+      - name: 保存瀏覽器測試截圖
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-screenshots
+          path: artifacts/*.png
+          if-no-files-found: ignore
