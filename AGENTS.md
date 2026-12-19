@@ -13,7 +13,7 @@
 
 ## 版本
 
-- 模式：本地（D-015）。驗證通過後 AI 自行 commit，不 push；整理與每批收錄（20 份）各開本機分支；合併、推送、改 GitHub Pages 設定都先問使用者。
+- 模式：同步（D-021）。照 new-project 的 GITHUB.md：小、中改動 AI 自行開 PR 合併，大變動先問（補上 `check.yml` 之前，中級也先問）；工作紀錄不進這個 public repo，放 `../private-collection/`（D-014）。
 - 公開網站：展示用。GitHub Pages 保留，改用 GitHub Actions 發布（D-008）；`data/catalog-v2.json` 不 commit，由建置產生。
 
 ## 找 X 去哪
@@ -41,4 +41,4 @@
 - 新資料：Tag 最多 6 個、既有資料一次最多新增 2 個；Resource 必過雙層關卡（readerGuide、layerReview）。
 - 每批收錄只更新 `docs/RESOURCE_CONTENT_HANDOFF.md` 的檢查點，不再新增每批報告（D-008）。
 - 個人資訊、私人脈絡不進這個公開 repo；來自截圖的素材要去識別（D-006）。
-- 改 Canonical 資料後跑 `node scripts/build-v2.mjs` 並一起 commit `manifest-v2.json`、`knowledge-graph-v1.json`、`tag-index-v1.json`（已沒有自動同步 workflow，D-008）；`catalog-v2.json` 不 commit。
+- 改 Canonical 資料後跑 `node scripts/build-v2.mjs` 驗證；它產生的 `catalog-v2.json`、`manifest-v2.json`、`knowledge-graph-v1.json`、`tag-index-v1.json` 都不 commit，Pages 與 CI 建置時重新產生（D-008、D-020）。
