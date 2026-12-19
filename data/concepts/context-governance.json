@@ -43,11 +43,12 @@
     "局部機制支持：持久專案索引文件加決策筆記的做法（Quick Context 類作法），由作者自述維持跨對話一致性；未量測成效。",
     "作者說法（社群貼文，非官方規範）：每次模型大改版請 Claude 查官方指南並審核 CLAUDE.md、Skill、Plugin；另有貼文稱 Claude Code 的 claude --safe-mode 可一次關閉上述擴充作為排查基準，該旗標的行為屬版本時間點資訊，本機 claude --help 未列出，未驗證。",
     "作者建議（社群貼文，影片僅前 60 秒引介，未驗證）：把 AI 代理推進成團隊長期維護的工程工具，重點之一是專案記憶檔（CLAUDE.md／AGENTS.md）寫入測試規範、目錄結構與禁區，免每次對話重講；二是並行工作階段，把探索、實作與審查拆開跑，避免單一視窗 Context 塞爆；三是依團隊語言棧（Rust／TypeScript／Python）選底層框架與 MCP。",
-    "作者說法（社群圖解，轉述 OpenAI 團隊將指令檔維持約 100 行並指向詳細文件；未查證原文）：大量輸出存成檔案只讀需要的部分，子代理在獨立 Context 處理支線再回報。"
+    "作者說法（社群圖解，轉述 OpenAI 團隊將指令檔維持約 100 行並指向詳細文件；未查證原文）：大量輸出存成檔案只讀需要的部分，子代理在獨立 Context 處理支線再回報。",
+    "作者建議（社群貼文截圖 2/5、3/5，其餘頁未取得；未驗證）：Claude Code 操作 6 招——換任務就 /clear、開工前先看 /model 與 /effort（簡單修改不必用最高模型加最高 effort）、已知檔案直接用 @ 指出（例如要修的測試檔）而不讓它搜尋整個 Repository、測試輸出越短越好（數百行 PASS 或 Build Log 進 Context 後可能每輪都被重送）、定期用 /context 看 CLAUDE.md、Memory、Skill、MCP、檔案與對話各佔多少、長任務做到一半用 /compact 先壓成摘要。"
   ],
   "status": "active",
   "addedAt": "2026-09-22",
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-19",
   "tags": [
     "context",
     "token-efficiency",
@@ -116,6 +117,9 @@
       },
       {
         "inboxId": "screenshot:7c04f0b390c58302"
+      },
+      {
+        "inboxId": "bookmark:Skills/Claude Code Context  Token 操作 6 招.md"
       }
     ]
   },
@@ -136,7 +140,7 @@
         "antiPatterns",
         "validationQuestions"
       ],
-      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。 另比對本批截圖摘要，僅整合原條目尚未說明的責任區分、具體情境或驗收條件。 2026-12-14：另比對五份 Threads 筆記（Claude Code 與 Codex 的對話清除／壓縮時機、固定模型、專案索引加決策筆記），其餘主張已被既有『Handoff』『按需選取』涵蓋，僅補任務邊界操作、快取代價與兩份持久文件三項。 2026-12-14：另比對兩份 Skills 資料夾筆記（定期重審 CLAUDE.md、Safe Mode 排查）：原文有 Context 清除／壓縮與擴充說明佔用的說法，但缺『隨模型版本重審指令檔』與『以基準狀態二分排查擴充』；單一 CLI 旗標本身不另收。比對 reusable-agent-skills、deterministic-execution-boundary，責任不同，不另建。 2026-12-14：記憶檔與並行 Session 兩點與既有『兩份固定文件』『任務邊界開新對話』重疊，僅補團隊情境與作者原話式示例；MCP／框架選擇不屬本 Concept，未收。 2026-12-14：另比對 Harness Engineering 五頁圖解第 2 頁；既有『按需選取』『Handoff』『兩份持久文件』已涵蓋索引、分層載入與壓縮，只補『指令檔當索引且每條規則對應曾犯錯誤』、『Agent 看不到的資訊要寫進 Repo』與 Context Rot 概念。"
+      "reason": "比對 Knowledge & Context 六個 Concept 與既有 Memory 群組的責任；整合重述、將測試條件移至驗收，保留各自技術契約與正式身分，逐項對照見第四批品質審查。 另比對本批截圖摘要，僅整合原條目尚未說明的責任區分、具體情境或驗收條件。 2026-12-14：另比對五份 Threads 筆記（Claude Code 與 Codex 的對話清除／壓縮時機、固定模型、專案索引加決策筆記），其餘主張已被既有『Handoff』『按需選取』涵蓋，僅補任務邊界操作、快取代價與兩份持久文件三項。 2026-12-14：另比對兩份 Skills 資料夾筆記（定期重審 CLAUDE.md、Safe Mode 排查）：原文有 Context 清除／壓縮與擴充說明佔用的說法，但缺『隨模型版本重審指令檔』與『以基準狀態二分排查擴充』；單一 CLI 旗標本身不另收。比對 reusable-agent-skills、deterministic-execution-boundary，責任不同，不另建。 2026-12-14：記憶檔與並行 Session 兩點與既有『兩份固定文件』『任務邊界開新對話』重疊，僅補團隊情境與作者原話式示例；MCP／框架選擇不屬本 Concept，未收。 2026-12-14：另比對 Harness Engineering 五頁圖解第 2 頁；既有『按需選取』『Handoff』『兩份持久文件』已涵蓋索引、分層載入與壓縮，只補『指令檔當索引且每條規則對應曾犯錯誤』、『Agent 看不到的資訊要寫進 Repo』與 Context Rot 概念。 2026-12-19：另比對『Claude Code Context / Token 操作 6 招』，其六招已被既有 solutionMethods 涵蓋，僅補『依任務難度降低模型與 effort』與『測試輸出每輪重送』兩個具體說法，並收為作者建議示例。"
     },
     "tagReview": {
       "decision": "retain-unmapped",
@@ -161,6 +165,6 @@
       "status": "not-tested",
       "evidence": "Concept 內容與正式引用保留檢查；第三方 Runtime、模型、整合及授權未實測，Repo CI 與部署另驗。"
     },
-    "sourceCheckedAt": "2026-12-14"
+    "sourceCheckedAt": "2026-12-19"
   }
 }

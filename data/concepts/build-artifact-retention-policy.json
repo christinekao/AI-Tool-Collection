@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 2,
+  "id": "build-artifact-retention-policy",
+  "entityType": "concept",
+  "title": "本機建置產物保留策略：只留最新與上一個穩定版",
+  "coreProblem": "長期用 AI 開發大型專案時，建置產物、舊版本、暫存檔與測試產物持續累積，本機磁碟空間很快耗盡。",
+  "solutionMethods": [
+    "開發初期就訂好規則，而不是空間滿了才清。",
+    "本機建置產物只保留最新版本。",
+    "另保留上一個穩定版本作為回退使用。",
+    "確認不再使用的舊版本、暫存檔與測試產物直接清除。",
+    "原始碼與版本紀錄交給 Git 管理，因此建置產物可以重新產生、不需長期留存。"
+  ],
+  "tradeoffs": [
+    "保留越少越省空間，但回退點變少；上一個穩定版是折衷。",
+    "清除前需確認產物真的可由原始碼重建，否則會丟失無法重現的結果。"
+  ],
+  "signals": [
+    "長期使用 AI 反覆迭代同一大型專案，磁碟空間持續減少。",
+    "本機堆了多份舊建置與測試輸出。"
+  ],
+  "antiPatterns": [
+    "把建置產物當成版本紀錄長期堆放，而不是交給 Git。",
+    "沒有標記哪一版是穩定版就刪除舊版，導致無回退點。"
+  ],
+  "examples": [
+    "作者說法（社群貼文，未驗證成效）：作者在開發初期即訂定上述四條規則，並稱這只是其整套開發規範的一部分，其餘涵蓋模組化、技術債管理、版本控制、開發穩定性與避免 AI 迭代時破壞既有功能；作者表示已寫成 Skill，尚未公開。截圖開頭被截斷，前文未取得。"
+  ],
+  "status": "active",
+  "addedAt": "2026-12-19",
+  "updatedAt": "2026-12-19",
+  "tags": [
+    "git",
+    "coding-agent"
+  ],
+  "classification": {
+    "primaryDomain": "software",
+    "secondaryDomains": [],
+    "purposeFacets": [],
+    "reviewStatus": "needs-review",
+    "evidenceFields": [
+      "coreProblem"
+    ],
+    "classifiedAt": "2026-12-19",
+    "rulesVersion": "v0.1"
+  },
+  "definition": "在開發初期訂下規則：本機只保留最新建置產物與上一個穩定版本，其餘舊產物清除，來源與歷史交給版本控制，以控制磁碟用量並保留回退能力。",
+  "applicationScenarios": [
+    "示意：Agent 長期迭代的前端專案，每次建置後保留最新與上一個穩定輸出，其餘刪除。"
+  ],
+  "validationQuestions": [
+    "被刪除的產物是否都能由原始碼與版本紀錄重建？",
+    "回退用的上一個穩定版是否有明確標記並實際可用？"
+  ],
+  "source": {
+    "type": "user-provided-screenshot",
+    "providedMaterial": {
+      "description": "使用者提供的社群貼文截圖（OCR 文字，開頭被截斷），作者說法。",
+      "platform": "Threads"
+    },
+    "inboxId": "screenshot:3824efacfea6751d"
+  },
+  "intakeReview": {
+    "policyVersion": "1.0",
+    "sourceStatus": "provided-material",
+    "sourceEvidenceFields": [
+      "source.inboxId"
+    ],
+    "sourceCheckedAt": "2026-12-19",
+    "dedupeReview": {
+      "decision": "new",
+      "checkedFields": [
+        "id",
+        "title",
+        "definition"
+      ],
+      "reason": "以 id、標題與建置產物、磁碟空間關鍵詞搜尋六類目錄，未找到相同概念；相近為 Handoff 與 Git 紀錄類 Workflow，責任不同。"
+    },
+    "tagReview": {
+      "decision": "all-mapped",
+      "reason": "僅使用受控詞彙中的標籤。"
+    },
+    "classificationReason": "依概念要解決的問題決定 Primary Domain，而非依來源平台。",
+    "readingSpec": {
+      "id": "standard",
+      "status": "applied",
+      "reason": "Concept 使用 standard 規格，僅依素材整理定義、做法與限制。"
+    },
+    "capabilityReview": {
+      "decision": "none",
+      "reason": "抽象概念，無可追溯的 Input／Output 契約，不建立 Capability。"
+    },
+    "conceptReview": {
+      "decision": "candidate",
+      "reason": "已檢查現有 Concept，未找到涵蓋產物保留的原理；暫不建立正式 Typed Reference。"
+    },
+    "riskNotes": "未執行任何內容；規則為作者自述，OCR 開頭殘缺，成效未驗證。",
+    "verification": {
+      "status": "not-tested",
+      "evidence": "僅依提供素材整理，未實測；說法為作者自述。"
+    }
+  }
+}
