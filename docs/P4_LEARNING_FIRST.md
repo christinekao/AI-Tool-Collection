@@ -44,7 +44,7 @@
 - `knowledge.html`／`knowledge-style.css`：重新安排閱讀先後與響應式樣式。
 - `scripts/test-problem-learning.mjs`：逐項驗證教學完整性、引用及六種資料型別未變。
 - `scripts/test-knowledge-browser.mjs`：檢查首次使用入口、完整教學、來源導讀、深連結、跨裝置版面。
-- `.github/workflows/p1-graph-tests.yml`：加入以上測試。
+- `scripts/check --full`：自動跑以上測試（CI 的 `check.yml` 執行它）。
 
 ## 驗收 Gate
 
