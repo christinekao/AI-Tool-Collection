@@ -365,7 +365,7 @@ async function init(){
  try{
   const [data,catalog,,workflowReview]=await Promise.all([
    fetchKnowledgeJson('knowledge-graph-v1.json'),
-   fetchKnowledgeJson('catalog-v2.json'),
+   fetchKnowledgeJson('catalog-index-v1.json'),
    globalThis.KnowledgeDiagrams?.load(),globalThis.WorkflowReading?.load()
   ]);
   setData(data);KG.catalog=catalog;KG.workflowReview=workflowReview;
