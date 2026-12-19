@@ -10,6 +10,9 @@ import os from 'node:os';
 import http from 'node:http';
 import {spawn,spawnSync} from 'node:child_process';
 
+// 實際 Workflow 數量從建置後的 catalog 讀，不寫死（收錄會讓它變多）。
+const workflowCount=JSON.parse(fs.readFileSync(path.join(process.cwd(),'data/catalog-v2.json'),'utf8')).workflows.length;
+
 const root=process.cwd(),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'workflow-review-ui-'));
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const which=s=>{const r=spawnSync('which',[s],{encoding:'utf8'});return r.status===0?r.stdout.trim():null};
@@ -89,7 +92,7 @@ try{
  // Discoverability and filter
  await wait('document.querySelector("#pg-editor .pg-review-discover")!==null','homepage discovery');
  const ready=await evaluate('({reviewed:PG.reviewCases.size,filterDisabled:document.querySelector("#pg-review-only").disabled,count:document.querySelectorAll("#pg-flows [data-flow-id]").length})');
- assert.deepEqual(ready,{reviewed:17,filterDisabled:false,count:36});
+ assert.deepEqual(ready,{reviewed:17,filterDisabled:false,count:workflowCount});
  await evaluate('document.querySelector("#pg-review-only").click();true');
  const filtered=await evaluate('({count:document.querySelectorAll("#pg-flows [data-flow-id]").length,checked:document.querySelector("#pg-review-only").checked})');
  assert.equal(filtered.count,17);assert.equal(filtered.checked,true);
@@ -151,7 +154,7 @@ try{
  await wait('document.querySelector("#pg-flows [data-clear-filters]")!==null','Task B no results recovery');
  await evaluate('document.querySelector("#pg-flows [data-clear-filters]").click();true');
  const taskB=await evaluate('({count:document.querySelectorAll("#pg-flows [data-flow-id]").length,emptyInput:document.querySelector("#pg-search").value,reviewChecked:document.querySelector("#pg-review-only").checked,clearHidden:document.querySelector("#pg-clear-filters").hidden,deepLink:location.search.includes("workflow=ai-vector-asset-code-stack")})');
- assert.deepEqual(taskB,{count:36,emptyInput:'',reviewChecked:false,clearHidden:true,deepLink:true});
+ assert.deepEqual(taskB,{count:workflowCount,emptyInput:'',reviewChecked:false,clearHidden:true,deepLink:true});
  console.log('PASS: Task B Vector-stage evidence, search, zero-results recovery and retained workflow link');
  // Task C: Do not invent tools; explicit Workflow wins over a conflicting Problem URL.
  await visit('playground.html?workflow=goal-build-evidence-learning-loop');
