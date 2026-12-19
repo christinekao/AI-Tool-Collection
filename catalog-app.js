@@ -4,7 +4,7 @@ const SINGULAR={resource:'resources',skill:'skills',concept:'concepts',prompt:'p
 let TOPICS=[];
 let DOMAIN_ALIASES={};
 let FEATURED_TAGS=new Map();
-const state={topic:'all',type:'all',query:'',limit:24,detail:null,returnHash:'#/explore',data:null,items:[],byType:{},aliases:new Map(),focusResultsOnRoute:false};
+const state={topic:'all',type:'all',query:'',limit:24,detail:null,returnHash:'#/explore',data:null,items:[],byType:{},aliases:new Map(),focusResultsOnRoute:false,full:null,detailStatus:'ready'};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=s=>typeof s==='string'?s.trim():'';
@@ -33,6 +33,21 @@ function indexData(){
   }
  }
 }
+const hasGuide=(x,field)=>list(x.detailFields).includes(field);
+const fullKey=x=>x.entityType+':'+x.id;
+const fullRecords=new Map(),fullLoads=new Map();
+/* 單筆完整紀錄：同一筆只抓一次（含進行中的 promise）；失敗不留快取，重試會重抓。 */
+function loadFull(x){
+ const key=fullKey(x);
+ if(fullRecords.has(key))return Promise.resolve(fullRecords.get(key));
+ if(fullLoads.has(key))return fullLoads.get(key);
+ const p=fetch('data/'+SINGULAR[x.entityType]+'/'+encodeURIComponent(x.id)+'.json',{cache:'no-store'}).then(res=>{
+  if(!res.ok)throw Error('HTTP '+res.status);
+  return res.json();
+ }).then(rec=>{fullRecords.set(key,rec);fullLoads.delete(key);return rec},err=>{fullLoads.delete(key);throw err});
+ fullLoads.set(key,p);
+ return p;
+}
 function matchTopic(x,topic){
  if(topic==='all')return true;
  const c=x.classification;
@@ -57,7 +72,7 @@ function score(x,topic,terms){
 }
 function filtered(){
  const terms=state.query.trim().toLowerCase().split(/\s+/).filter(Boolean);
- const rows=state.items.filter(x=>(state.type==='all'||SINGULAR[x.entityType]===state.type)&&matchTopic(x,state.topic)&&terms.every(t=>JSON.stringify(x).toLowerCase().includes(t)));
+ const rows=state.items.filter(x=>(state.type==='all'||SINGULAR[x.entityType]===state.type)&&matchTopic(x,state.topic)&&CatalogSearch.matches(x,terms));
  return rows.sort((a,b)=>score(b,state.topic,terms)-score(a,state.topic,terms)||String(b.updatedAt||'').localeCompare(String(a.updatedAt||''))||a.title.localeCompare(b.title));
 }
 function summary(x){
@@ -262,15 +277,20 @@ function resourceReaderGuideHtml(x){
  return '<div class="resource-reader-guide">'+section('它能幫你做什麼？','<div class="reader-cases">'+cases+'</div>')+(shots?section('原始專案畫面','<div class="repo-shots">'+shots+'</div><p class="reader-note">來源為固定版本上游截圖，不代表本站實際安裝或驗證。</p>'):'')+example+compare+section('適合什麼情境？',para(x.recommendation))+section('如何開始使用？','<ol class="reader-start">'+list(g.start).map(v=>'<li>'+esc(v)+'</li>').join('')+'</ol>')+section('限制與注意事項',bullets(g.limits))+'</div>';
 }
 
-function detail(x){
+const GUIDE_LOADING='<div class="guide-status" role="status">載入中…</div>';
+const GUIDE_ERROR='<div class="guide-status" role="alert"><p>這筆紀錄已更新或無法載入，請重新整理。</p><button type="button" data-retry-detail>重試</button></div>';
+function detail(x,status='ready'){
  const s=summary(x);
  const hasLearningGuide=x.entityType==='resource'&&Boolean(x.learningGuide?.modules?.length);
- const hasRepoGuide=x.entityType==='resource'&&Boolean(x.repoGuide?.features?.length);
- const hasReaderGuide=x.entityType==='resource'&&Boolean(x.readerGuide?.useCases?.length);
- const hasSkillGuide=x.entityType==='skill'&&Boolean(x.skillGuide?.process?.length);
- const hasPromptGuide=x.entityType==='prompt'&&Boolean(x.promptGuide?.adaptedPrompt);
+ const hasRepoGuide=x.entityType==='resource'&&hasGuide(x,'repoGuide');
+ const hasReaderGuide=x.entityType==='resource'&&hasGuide(x,'readerGuide');
+ const hasSkillGuide=x.entityType==='skill'&&hasGuide(x,'skillGuide');
+ const hasPromptGuide=x.entityType==='prompt'&&hasGuide(x,'promptGuide');
  // Guide selection follows the canonical guide data; standard resources keep their existing order.
  let body='';
+ const needsFull=list(x.detailFields).length>0;
+ if(needsFull&&status!=='ready')body=status==='error'?GUIDE_ERROR:GUIDE_LOADING;
+ else{
  if(!hasReaderGuide&&!hasLearningGuide&&!hasRepoGuide&&!hasSkillGuide&&!hasPromptGuide){
   body+=section('這是什麼？',para(s.what));
  }
@@ -349,9 +369,10 @@ function detail(x){
    body+=section('相關 Combinations',refsHtml(x.combinationRefs));
    body+=section('開始規劃','<p><a class="workflow-plan-link" href="playground.html?workflow='+encodeURIComponent(x.id)+'">在 Workflow Playground 開啟這個流程</a></p><p>僅供規劃，不會自動安裝或執行外部工具。</p>');
  }
+}
  const urls=[{u:x.url||x.githubUrl,label:'開啟原始收藏'},{u:x.homepage,label:'專案網站／官方 Repo'},{u:x.source?.upstream,label:'上游原始專案'},{u:x.source?.url,label:'查看原始來源'}].filter(a=>url(a.u));
  const unique=[...new Map(urls.map(a=>[a.u,a])).values()];
- return '<div class="detail"><div class="detail-back"><a href="'+esc(state.returnHash)+'">← 返回探索結果</a></div><article class="detail-panel"><div class="detail-header"><span class="type-label">'+esc(kindLabel(x))+'</span><span class="category-label">'+esc(domainLabel(x))+'</span><h2>'+esc(x.title)+'</h2>'+(!hasReaderGuide&&(hasLearningGuide||hasRepoGuide||hasSkillGuide||hasPromptGuide)?'':'<p>'+esc(short(s.what,320))+'</p>')+'<div class="tag-row">'+tags(x.tags,4)+'</div>'+(unique.length?'<div class="external-links">'+unique.map(a=>link(a.u,a.label)).join('')+'</div>':'')+'</div>'+body+'</article></div>';
+ return '<div class="detail"'+(status==='ready'?' data-detail-ready="'+esc(x.id)+'"':'')+'><div class="detail-back"><a href="'+esc(state.returnHash)+'">← 返回探索結果</a></div><article class="detail-panel"><div class="detail-header"><span class="type-label">'+esc(kindLabel(x))+'</span><span class="category-label">'+esc(domainLabel(x))+'</span><h2>'+esc(x.title)+'</h2>'+(!hasReaderGuide&&(hasLearningGuide||hasRepoGuide||hasSkillGuide||hasPromptGuide)?'':'<p>'+esc(short(s.what,320))+'</p>')+'<div class="tag-row">'+tags(x.tags,4)+'</div>'+(unique.length?'<div class="external-links">'+unique.map(a=>link(a.u,a.label)).join('')+'</div>':'')+'</div>'+'<div class="detail-guide" data-guide-slot>'+body+'</div></article></div>';
 }
 // Equal-count decision tables also share row baselines; dissimilar tables keep natural row heights.
 let lessonRowAlignFrame=0;
@@ -402,9 +423,11 @@ function readRoute(){
  if(m){let id;try{id=decodeURIComponent(m[2])}catch{id=m[2]}
   state.detail=state.byType[Object.keys(SINGULAR).find(k=>SINGULAR[k]===m[1])]?.get(id)||null;
   if(!state.detail)state.detailMissing=true;else state.detailMissing=false;
+  state.full=state.detail?fullRecords.get(fullKey(state.detail))||null:null;
+  state.detailStatus=state.detail&&list(state.detail.detailFields).length&&!state.full?'loading':'ready';
   return;
  }
- state.detail=null;state.detailMissing=false;
+ state.detail=null;state.full=null;state.detailMissing=false;
  const p=hash.match(/^#\/explore(?:\/([a-z-]+))?$/);
  if(p&&p[1]){const id=DOMAIN_ALIASES[p[1]]||p[1];if(TOPICS.some(t=>t.id===id))state.topic=id;}
  else if(hash==='#/explore')state.topic='all';
@@ -414,6 +437,28 @@ function readRoute(){
  }
  const tab=hash.match(/^#\/browse\/(resources|skills|concepts|prompts|combinations|workflows)$/);
  if(tab){state.topic='all';state.type=tab[1]}
+}
+const currentDetail=()=>state.full?{...state.detail,...state.full}:state.detail;
+/* 只換導讀區，不捲動；回應回來時路由已換筆就丟掉。 */
+function paintGuide(){
+ const view=$('#app'),slot=view.querySelector('[data-guide-slot]');
+ if(!slot)return;
+ const tpl=document.createElement('template');
+ tpl.innerHTML=detail(currentDetail(),state.detailStatus);
+ slot.replaceChildren(...tpl.content.querySelector('[data-guide-slot]').childNodes);
+ if(state.detailStatus==='ready')view.querySelector('.detail').dataset.detailReady=state.detail.id;
+ scheduleLessonDecisionRowAlignment();
+}
+function ensureDetail(){
+ const x=state.detail;
+ if(!x||state.detailStatus!=='loading')return;
+ loadFull(x).then(rec=>{
+  if(state.detail!==x)return;
+  state.full=rec;state.detailStatus='ready';paintGuide();
+ },()=>{
+  if(state.detail!==x)return;
+  state.detailStatus='error';paintGuide();
+ });
 }
 function topicCards(){
  return TOPICS.map(t=>{
@@ -427,7 +472,7 @@ function render(){
  const paths=$('#knowledge-paths');if(paths)paths.hidden=Boolean(state.detail||state.detailMissing||location.hash==='#/browse/all'||(location.hash&&location.hash!=='#/explore'));
  const askLink=$('#catalog-ask-link');if(askLink){const q=state.query.trim().slice(0,350);askLink.href='ask.html'+(q?'?q='+encodeURIComponent(q):'');}
  const view=$('#app');
- if(state.detail){$('#discover').hidden=true;$('#filters').hidden=true;$('#result-header').hidden=true;$('#more').hidden=true;view.innerHTML=detail(state.detail);scheduleLessonDecisionRowAlignment();return}
+ if(state.detail){$('#discover').hidden=true;$('#filters').hidden=true;$('#result-header').hidden=true;$('#more').hidden=true;view.innerHTML=detail(currentDetail(),state.detailStatus);scheduleLessonDecisionRowAlignment();ensureDetail();return}
  if(state.detailMissing){$('#discover').hidden=true;$('#filters').hidden=true;$('#result-header').hidden=true;$('#more').hidden=true;view.innerHTML='<p>找不到這筆收藏。<a href="#/explore">返回全部收藏</a></p>';return}
  $('#discover').hidden=location.hash==='#/browse/all';$('#filters').hidden=false;$('#result-header').hidden=false;
  $('#topics').innerHTML=topicCards();
@@ -448,7 +493,10 @@ function render(){
 }
 function reset(){state.topic='all';state.type='all';state.query='';state.limit=24;$('#q').value='';navTo('#/explore')}
 async function copyPrompt(id,button,version='original'){
- const record=state.byType.prompt?.get(id);
+ let record=state.byType.prompt?.get(id);
+ if(record&&version==='adapted'&&hasGuide(record,'promptGuide')){
+  try{record=await loadFull(record)}catch{$('#status').textContent='無法取得完整 Prompt，請重新整理後再試。';return}
+ }
  const p=version==='adapted'&&text(record?.promptGuide?.adaptedPrompt)?record.promptGuide.adaptedPrompt:record?.prompt;
  if(!p)return;
  try{
@@ -498,6 +546,7 @@ function wire(){
   }
   const b=e.target.closest('[data-copy]');
   if(b)copyPrompt(b.dataset.copy,b,b.dataset.copyVersion||'original');
+  else if(e.target.closest('[data-retry-detail]')){state.detailStatus='loading';paintGuide();ensureDetail()}
   else if(e.target.closest('[data-reset]'))reset();
   else if(e.target.closest('.title-link,.view-link'))state.returnHash=location.hash==='#/browse/all'?'#/browse/all':state.topic==='all'?'#/explore':'#/explore/'+state.topic;
  });
@@ -511,7 +560,7 @@ function wire(){
 }
 async function init(){
  try{
-  const [res,taxRes,,workflowReview]=await Promise.all([fetch('data/catalog-v2.json',{cache:'no-store'}),fetch('data/taxonomy-v1.json',{cache:'no-store'}),globalThis.KnowledgeDiagrams?.load(),globalThis.WorkflowReading?.load()]);
+  const [res,taxRes,,workflowReview]=await Promise.all([fetch('data/catalog-index-v1.json',{cache:'no-store'}),fetch('data/taxonomy-v1.json',{cache:'no-store'}),globalThis.KnowledgeDiagrams?.load(),globalThis.WorkflowReading?.load()]);
    state.workflowReview=workflowReview;
   if(!res.ok||!taxRes.ok)throw Error('HTTP catalog '+res.status+' taxonomy '+taxRes.status);
   const taxonomy=await taxRes.json();

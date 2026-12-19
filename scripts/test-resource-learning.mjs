@@ -3,6 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {validateResourceLayerLinks,resolveResourceLayerLinks} from './resource-layer-links.mjs';
+import {indexRecord} from './catalog-index-core.mjs';
+// 頁面的 detail() 讀索引筆（含 detailFields）；測試用完整紀錄時補上同一個欄位。
+const detailOf=(ctx,rec)=>ctx.detail({...rec,detailFields:indexRecord(rec).detailFields});
 
 const ID='aiposthub-awesome-opensource-ai-cheat-sheets-guide';
 const resource=JSON.parse(fs.readFileSync('data/resources/'+ID+'.json','utf8'));
@@ -75,7 +78,7 @@ test('Phase 3: both new structured guides render from canonical data and prior g
  assert.notEqual(code,js,'Remove only startup invocation for pure rendering tests');
  vm.runInContext(code,context,{filename:'catalog-app.js'});
  const read=id=>JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));
- const html=id=>{const d=read(id);const built=catalog.resources.find(r=>r.id===id);assert.ok(built);assert.deepEqual(built.repoGuide,d.repoGuide);assert.deepEqual(built.learningGuide,d.learningGuide);return context.detail(built);};
+ const html=id=>{const d=read(id);const built=catalog.resources.find(r=>r.id===id);assert.ok(built);assert.deepEqual(built.repoGuide,d.repoGuide);assert.deepEqual(built.learningGuide,d.learningGuide);return detailOf(context,built);};
  const repo=html('agent-reach');
  assert.match(repo,/class="resource-reader-guide"/);
  assert.doesNotMatch(repo,/class="repo-guide"|class="repo-shots"|核心判斷規則/);
@@ -114,7 +117,7 @@ test('Phase 3 batch 02: catalog, guide routes and review boundaries',()=>{
   for(const key of ['id','url','classification','tags','conceptRefs','workflowRefs','features','requirements','limitations','repoGuide','learningGuide'])assert.deepEqual(built[key],d[key],id+' '+key);
   assert.equal(d.intakeReview.verification.status,'not-tested',id);
   assert.equal(d.intakeReview.capabilityReview.decision,'none',id);
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   if(d.repoGuide){
    if(d.readerGuide){
     assert.match(html,/class="resource-reader-guide"/);
@@ -174,7 +177,7 @@ test('Human and agent layers resolve both directions and reject unsupported mapp
  }
  const context=vm.createContext({URL});
  vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
- const html=context.detail(built);
+ const html=detailOf(context,built);
  assert.match(html,/data-use-case-id="document-extraction"/);
  assert.match(html,/data-example-id="resume-extraction"/);
  assert.doesNotMatch(html,/pydantic_ai_slim\/pydantic_ai|class="repo-guide"/);
@@ -201,7 +204,7 @@ test('Dual-layer batch 01: four source-grounded reader guides preserve bidirecti
   assert.ok(reverse[0].useCaseIds.includes(caseId),id);
   assert.ok(reverse[0].exampleStepIds.length,id);
   assert.ok(forward.example.steps.some(x=>x.externalDependency),id);
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|核心判斷規則|agent_reach\/runtime|src\/smolagents\//,id);
  }
@@ -232,7 +235,7 @@ test('Dual-layer batch 02: six reader pages preserve evidence and human learning
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.equal((html.match(/class="learn-module learn-module-inline"/g)||[]).length,chapters,id);
   assert.doesNotMatch(html,/class="repo-guide"/,id);
@@ -267,7 +270,7 @@ test('Dual-layer batch 03: eight resource guides preserve source knowledge and p
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.equal((html.match(/class="learn-module learn-module-inline"/g)||[]).length,chapters,id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
@@ -302,7 +305,7 @@ test('Dual-layer batch 04: five source-mapped repositories and two documented de
     if(expected==='mapped'){assert.ok(unit.sourceUrls?.length&&unit.sourceUrls.every(url=>url.includes(d.source.upstreamCommit)));assert.ok(unit.symbols?.length);}
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   if(expected==='deferred'){assert.equal(d.intakeReview.sourceStatus,'partial');assert.ok(d.intakeReview.layerReview.gap&&d.intakeReview.layerReview.nextAction);}
@@ -339,7 +342,7 @@ test('Dual-layer batch 05: five scoped source contracts and preserved historical
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   assert.ok(d.repoGuide.architecture.nodes.every(n=>n.files?.length));
@@ -371,7 +374,7 @@ test('Dual-layer batch 06: ten official-document mappings with honest integratio
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -405,7 +408,7 @@ test('Dual-layer batch 07: eight official document mappings with data, rights an
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -437,7 +440,7 @@ test('Dual-layer batch 08: scoped runtime contracts and two explicit implementat
     if(expected==='mapped'){assert.ok(unit.sourceUrls?.length&&unit.sourceUrls.every(url=>url.includes(d.source.upstreamCommit)));assert.ok(unit.symbols?.length);}
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   if(expected==='deferred'){assert.equal(d.intakeReview.sourceStatus,'partial');assert.match(d.intakeReview.layerReview.gap,/404/);assert.ok(d.intakeReview.layerReview.nextAction);}
@@ -471,7 +474,7 @@ test('Dual-layer batch 09: four scoped agent contracts and an explicit permissio
     if(expected==='mapped'){assert.ok(unit.sourceUrls?.length&&unit.sourceUrls.every(url=>url.includes(d.source.upstreamCommit)));assert.ok(unit.symbols?.length);}
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   if(expected==='deferred'){assert.equal(d.intakeReview.sourceStatus,'partial');assert.match(d.intakeReview.layerReview.gap,/404/);assert.ok(d.intakeReview.layerReview.nextAction);}
@@ -505,7 +508,7 @@ test('Dual-layer batch 10: three workflow and model/data integration contracts',
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   assert.ok(d.repoGuide.rebuild.gaps.length);
@@ -537,7 +540,7 @@ test('Dual-layer batch 11: document, assistant and desktop interface contracts',
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   assert.ok(d.repoGuide.rebuild.gaps.length);
@@ -569,7 +572,7 @@ test('Dual-layer batch 12: frontend component and styling contracts',()=>{
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   assert.ok(d.repoGuide.rebuild.gaps.length);
@@ -602,7 +605,7 @@ test('Dual-layer batch 13: copyable components and animation contracts',()=>{
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   assert.ok(d.repoGuide.rebuild.gaps.length);
@@ -634,7 +637,7 @@ test('Dual-layer batch 14: animation, approval UI and skill source contracts',()
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   assert.ok(d.repoGuide.rebuild.gaps.length);
@@ -667,7 +670,7 @@ test('Dual-layer batch 15: community examples and web guidance validation bounda
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -698,7 +701,7 @@ test('Dual-layer batch 16: design skills and Git simulator learning boundaries',
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -731,7 +734,7 @@ test('Dual-layer batch 17: design handoff, diagram privacy and visual asset righ
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -764,7 +767,7 @@ test('Dual-layer batch 18: publishing and design recommendation boundaries',()=>
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -796,7 +799,7 @@ test('Dual-layer batch 19: desktop IPC, architecture sharing and generated code 
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -824,7 +827,7 @@ test('Dual-layer batch 20: learning materials preserve teaching and evidence',()
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.equal((html.match(/class="learn-module learn-module-inline"/g)||[]).length,3,id);
   assert.doesNotMatch(html,/class="repo-guide"/,id);
@@ -853,7 +856,7 @@ test('Dual-layer batch 21: research and licensed icon package boundaries',()=>{
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -882,7 +885,7 @@ test('Dual-layer batch 21: SVG teaching preserves data and evidence',()=>{
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.equal((html.match(/class="learn-module learn-module-inline"/g)||[]).length,3,id);
   assert.doesNotMatch(html,/class="repo-guide"/,id);
@@ -911,7 +914,7 @@ test('Dual-layer batch 22: resume versioning and code index boundaries',()=>{
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -931,7 +934,7 @@ test('Dual-layer batch 22: code graph remains a concept, not an executable repos
  for(const key of ['title','input','process','output','destination','note'])assert.ok(d.readerGuide.example[key].trim().length>=12,id+' '+key);
  for(const uc of d.readerGuide.useCases)for(const ref of uc.evidenceRefs){assert.ok(d.agentEvidence.some(u=>u.id===ref&&u.runtimeStatus==='not-tested'));assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id));}
  const context=vm.createContext({URL});vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
- const html=context.detail(built);assert.ok(html.includes('規劃共用驗證函式的修改影響檢查')&&html.includes('class="resource-reader-guide"'));assert.doesNotMatch(html,/class="repo-guide"/);
+ const html=detailOf(context,built);assert.ok(html.includes('規劃共用驗證函式的修改影響檢查')&&html.includes('class="resource-reader-guide"'));assert.doesNotMatch(html,/class="repo-guide"/);
 });
 
 test('Dual-layer batch 23: graph coverage and branch-specific source boundaries',()=>{
@@ -956,7 +959,7 @@ test('Dual-layer batch 23: graph coverage and branch-specific source boundaries'
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -983,7 +986,7 @@ test('Dual-layer batch 23: code review teaching and evidence',()=>{
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.equal((html.match(/class="learn-module learn-module-inline"/g)||[]).length,3,id);
   assert.doesNotMatch(html,/class="repo-guide"/,id);
@@ -1013,7 +1016,7 @@ test('Dual-layer batch 24: agent collaboration permissions and evidence boundari
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -1045,7 +1048,7 @@ test('Dual-layer batch 25: output estimates, deterministic CI and sandbox bounda
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -1077,7 +1080,7 @@ test('Dual-layer batch 26: agent architecture, worktrees and task sync',()=>{
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -1109,7 +1112,7 @@ test('Dual-layer batch 27: editor permissions, terminal persistence and cost con
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -1141,7 +1144,7 @@ test('Dual-layer batch 28: budget scope, context governance and career evidence'
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -1328,7 +1331,7 @@ for(const [batch,topic,rows] of [
      assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
     }
    }
-   const html=context.detail(built);
+   const html=detailOf(context,built);
    assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
    assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   }
@@ -1359,7 +1362,7 @@ test('Dual-layer batch 36: memory capture, scoped retrieval and historical sourc
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);
+  const html=detailOf(context,built);
   assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
   assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
@@ -2494,7 +2497,7 @@ for(const [batch,topic,rows] of [
      assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
     }
    }
-   const html=context.detail(built);
+   const html=detailOf(context,built);
    assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);
    assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
   }
@@ -2625,7 +2628,7 @@ test('Dual-layer batches 77–81: all 14 candidates keep scoped source evidence,
     assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id),id+' '+ref);
    }
   }
-  const html=context.detail(built);assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
+  const html=detailOf(context,built);assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
  const load=id=>JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));
  for(const id of ['designed-to-scale','stitch-mcp','land-book-design-inspiration','particles-casberry']){const d=load(id);assert.equal(d.intakeReview.sourceStatus,'partial',id);assert.ok(d.intakeReview.sourceGap,id);assert.ok(d.source.reviewScope.includes('未'),id);}
@@ -2645,7 +2648,7 @@ test('Dual-layer closeout batches 82–84: limited source, stable IDs and read-o
   assert.equal(d.readerGuide.mappingVersion,version,id);assert.equal(d.intakeReview.layerReview.status,status,id);assert.equal(d.intakeReview.verification.status,'not-tested',id);assert.equal(d.readerGuide.example.verificationStatus,'design-only',id);
   if(status==='deferred'){assert.equal(d.intakeReview.sourceStatus,'partial',id);assert.ok(d.agentEvidence.every(x=>x.evidenceStatus==='partial'),id);assert.ok(d.intakeReview.layerReview.gap&&d.intakeReview.layerReview.nextAction,id);}
   for(const uc of d.readerGuide.useCases){const result=resolveResourceLayerLinks(d,{caseId:uc.id});for(const ref of version===1?uc.capabilityRefs:uc.evidenceRefs){assert.ok((version===1?result.capabilities:result.evidence).some(x=>x.id===ref&&x.runtimeStatus==='not-tested'),id);assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(x=>x.id===uc.id),id);}}
-  const html=context.detail(built);assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
+  const html=detailOf(context,built);assert.ok(html.includes(title)&&html.includes('class="resource-reader-guide"'),id);assert.doesNotMatch(html,/class="repo-guide"|class="repo-rebuild-stage"/,id);
  }
  for(const id of ['codex-router','viral-hook-title','whisper-ui','skillgodak-hgtv']){const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));assert.equal(d.intakeReview.sourceStatus,'partial',id);assert.ok(!d.readerGuide?.mappingVersion,id);}
 });
