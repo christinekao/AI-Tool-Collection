@@ -38,7 +38,9 @@ if(process.env.REQUIRE_CURRENT_DIAGRAMS==='1'){
   ['knowledge-diagrams.css','css',text=>text.includes('.kd-figure')&&text.includes('.kd-connector')],
   ['data/knowledge-diagrams.json','json',text=>{const d=JSON.parse(text);return d.schemaVersion===1&&d.diagrams?.some(x=>x.id==='skill-contract')}],
   ['index.html','text/html',text=>text.includes('knowledge-diagrams.js')&&text.includes('knowledge-diagrams.css')],
-  ['knowledge.html','text/html',text=>text.includes('knowledge-diagrams.js')&&text.includes('knowledge-diagrams.css')]
+  ['knowledge.html','text/html',text=>text.includes('knowledge-diagrams.js')&&text.includes('knowledge-diagrams.css')],
+  // 精簡索引（D-023）：六類都在、沒有詳情欄位、有導讀的筆有 detailFields
+  ['data/catalog-index-v1.json','json',text=>{const j=JSON.parse(text),detail=['intakeReview','agentEvidence','repoGuide','readerGuide','skillGuide','promptGuide'];return j.schemaVersion===2&&j.resources?.length>=500&&['skills','concepts','prompts','combinations','workflows'].every(t=>j[t]?.length>0)&&Object.values(j).filter(Array.isArray).flat().every(r=>detail.every(k=>!(k in r)))&&j.prompts.every(r=>r.detailFields?.includes('promptGuide'))}]
  );
 }
 async function fetchWithTransientRetry(url){
