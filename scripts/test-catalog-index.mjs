@@ -1,4 +1,4 @@
-// 精簡索引（D-023）與 catalog、manifest、單筆檔一致。需要先跑 build-v2.mjs（scripts/check 會先跑）。
+// 精簡索引（D-023）與 catalog、manifest、單筆檔一致。需要先跑 build-v2.mjs；由 scripts/check --full 執行（CI 的 check）。
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -24,6 +24,7 @@ test('每筆 = catalog 那筆去掉詳情欄位，再加 detailFields',()=>{
   const {detailFields,...rest}=r;
   const expected=Object.fromEntries(Object.entries(full).filter(([k])=>!DETAIL_ONLY.includes(k)));
   assert.deepEqual(rest,expected,t+'/'+full.id);
+  for(const f of GUIDE_FIELDS)if(f in full)assert.equal(typeof full[f],'object',t+'/'+full.id+' '+f+' 應為物件');
   const withContent=GUIDE_FIELDS.filter(f=>full[f]&&Object.keys(full[f]).length);
   assert.deepEqual(detailFields||[],withContent,t+'/'+full.id);
  });
