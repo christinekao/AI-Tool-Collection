@@ -64,9 +64,9 @@ node --test scripts/test-knowledge-graph.mjs
 node scripts/test-knowledge-browser.mjs
 ~~~
 
-`.github/workflows/v2-catalog-sync.yml` 監聽資料／Graph Build 程式更新並提交聚合索引。`.github/workflows/v2-data-validate.yml` 會驗證 Source／Catalog／Manifest／Graph 的一致性。
+`.github/workflows/check.yml` 跑 `scripts/check --full`：建置 Catalog／Graph（不 commit），驗證 Source／Catalog／Manifest／Graph 的一致性。
 
-`.github/workflows/p1-graph-tests.yml` 對 Graph 連結與網站互動執行測試，並保存 375px、1440px 等寬度的瀏覽器截圖。
+同一支 `check` 也跑瀏覽器測試（`scripts/test-knowledge-browser.mjs`），檢查 Graph 連結與網站互動，並保存 375px、1440px 等寬度的截圖。
 
 ## P1 MVP 驗證證據
 

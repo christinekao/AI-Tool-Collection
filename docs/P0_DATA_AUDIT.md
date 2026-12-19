@@ -54,8 +54,7 @@ node scripts/validate-v2.mjs
 
 - `scripts/build-v2.mjs`：驗證基本 Schema、ID、References，產生 Catalog 和 Manifest。
 - `scripts/validate-v2.mjs`：不修改資料；核對每筆 Source JSON、Catalog、Manifest 及 Typed References。
-- `.github/workflows/v2-catalog-sync.yml`：偵測 Canonical Source 變更並更新索引。
-- `.github/workflows/v2-data-validate.yml`：於正式分支檢查資料完整性。
+- `.github/workflows/check.yml`：PR 和 main 都跑 `scripts/check --full`（建置、驗證、全部離線測試與瀏覽器測試）。
 
 驗收還須檢查 GitHub Actions 及 Pages 部署對應最新 Commit；CI Success 不等於已實測瀏覽器畫面。
 

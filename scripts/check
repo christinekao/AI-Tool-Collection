@@ -1,6 +1,7 @@
 #!/bin/sh
 # 驗收入口：建置、驗證、收錄與分類關卡。通過時只印一行；失敗時印出失敗那一步的輸出。
-# --full 另跑其餘離線測試（不含 live／browser 測試，和只對一次性遷移分支有效的 tag-cleanup）。
+# --full 另跑其餘離線測試、稽核、頁面 JS 語法，和瀏覽器測試（有 Chrome 才跑；本機沒有就略過，CI 一定有）。
+# 不含 live 測試（部署後才跑）和只對一次性遷移分支有效的 tag-cleanup。CI 只跑這支，不另寫檢查。
 cd "$(dirname "$0")/.."
 n=0
 run() {
@@ -20,5 +21,15 @@ if [ "${1:-}" = "--full" ]; then
     case "$t" in *live*|*browser*|*tag-cleanup*|*taxonomy-v1*|*intake-gate*|*tag-governance*|*preservation*) continue ;; esac
     run node --test "$t"
   done
+  run node scripts/audit-domain-classification.mjs
+  run node scripts/audit-knowledge-relations.mjs
+  for f in *.js *.mjs; do run node --check "$f"; done
+  chrome=
+  for b in google-chrome-stable google-chrome chromium chromium-browser; do command -v "$b" >/dev/null 2>&1 && chrome=1; done
+  if [ -n "$chrome" ]; then
+    run node scripts/test-knowledge-browser.mjs
+  else
+    skip="（本機沒有 Chrome，略過瀏覽器測試）"
+  fi
 fi
-echo "scripts/check：$n 項通過"
+echo "scripts/check：$n 項通過${skip:-}"
