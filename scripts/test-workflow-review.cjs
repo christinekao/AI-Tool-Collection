@@ -3,7 +3,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const view=require('../workflow-review.js');
-const review=JSON.parse(fs.readFileSync('docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','utf8'));
+const review=JSON.parse(fs.readFileSync('data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','utf8'));
 const read=folder=>fs.readdirSync(path.join('data',folder)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join('data',folder,f),'utf8')));
 const canonical={workflows:read('workflows'),combinations:read('combinations')};
 const copy=()=>structuredClone(review);

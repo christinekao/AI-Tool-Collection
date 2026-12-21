@@ -8,7 +8,7 @@
  const list=x=>Array.isArray(x)?x:[];
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const has=(refs,type,id)=>list(refs).some(x=>x?.type===type&&x.id===id);
- async function load(){try{const r=await fetch('docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json');return r.ok?await r.json():null}catch{return null}}
+ async function load(){try{const r=await fetch('data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json');return r.ok?await r.json():null}catch{return null}}
  function model(flow,catalog,review,validator){
   if(!reviewedIDs.has(flow?.id)||flow.entityType!=='workflow')return null;
   const ws=list(catalog?.workflows).filter(w=>w.id===flow.id),cs=list(catalog?.combinations).filter(c=>c.id===flow.id);
@@ -47,7 +47,7 @@
    const unmatched=validator.unassignedOptions(m.row);
    if(unmatched.length)h+='<h4>尚未定位階段的正式成員</h4><ul>'+unmatched.map(o=>'<li data-unassigned-resource="'+esc(o.resourceId)+'">'+member(o.resourceId)+'</li>').join('')+'</ul>';
   }
-  return h+'<p><strong>下一個證據：</strong>'+esc(m.row.nextEvidence)+'</p><p><a href="docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json">查看 Audit06 原始審查資料</a></p></section>';
+  return h+'<p><strong>下一個證據：</strong>'+esc(m.row.nextEvidence)+'</p><p><a href="data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json">查看 Audit06 原始審查資料</a></p></section>';
  }
  return Object.freeze({load,model,render});
 });

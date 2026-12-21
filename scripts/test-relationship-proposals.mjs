@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
-const review=read('docs/RELATIONSHIP_AUDIT02_PROPOSALS_20261123.json');
+const review=read('data/relationship-audit/RELATIONSHIP_AUDIT02_PROPOSALS_20261123.json');
 const list=x=>Array.isArray(x)?x:[];
 const nonempty=x=>typeof x==='string'&&x.trim().length>=12;
 const canonical={

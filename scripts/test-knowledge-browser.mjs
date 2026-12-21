@@ -330,7 +330,7 @@ try{
 
 
  // Workflow-first: all 17 reviewed pairs, source-bound stage candidates and safety lanes.
- const readingReview=JSON.parse(fs.readFileSync(path.join(root,'docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'),'utf8'));
+ const readingReview=JSON.parse(fs.readFileSync(path.join(root,'data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'),'utf8'));
  assert.equal(readingReview.cases.length,17);
  for(const row of readingReview.cases){
   const id=row.id,combo=JSON.parse(fs.readFileSync(path.join(root,'data/combinations',id+'.json'),'utf8'));

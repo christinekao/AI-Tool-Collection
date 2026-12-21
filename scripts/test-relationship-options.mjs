@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import {loadCanonical} from './audit-knowledge-relations.mjs';
 import {checkAudit06} from './validate-relationship-options.mjs';
 const canonical=loadCanonical();
-const matrix=JSON.parse(fs.readFileSync('docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','utf8'));
+const matrix=JSON.parse(fs.readFileSync('data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','utf8'));
 const copy=()=>structuredClone(matrix);
 const verify=m=>checkAudit06(m,canonical);
 
