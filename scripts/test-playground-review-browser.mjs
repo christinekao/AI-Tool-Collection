@@ -149,7 +149,7 @@ try{
  await evaluate('document.querySelector("#pg-flows [data-flow-id=ai-vector-asset-code-stack]").click();true');
  await wait('location.search.includes("workflow=ai-vector-asset-code-stack")&&document.querySelectorAll("#pg-editor .pg-review-option").length===4','Task B source options');
  const caseLink=await evaluate('document.querySelector("#pg-review-summary .pg-source-link")?.href');
- assert.ok(caseLink.endsWith('#ai-vector-asset-code-stack'));
+ assert.ok(caseLink.endsWith('RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'));
  await evaluate('(()=>{document.querySelector("#pg-review-only").click();const input=document.querySelector("#pg-search");input.value="impossible-no-results-999";input.dispatchEvent(new Event("input",{bubbles:true}));return true})()');
  await wait('document.querySelector("#pg-flows [data-clear-filters]")!==null','Task B no results recovery');
  await evaluate('document.querySelector("#pg-flows [data-clear-filters]").click();true');
