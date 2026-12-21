@@ -24,6 +24,6 @@ The `Unified Intake Gate` CI job repeats the changed-file check. Report real PAS
 
 ## Cross-session progress handoff
 
-Intake progress is recorded in `../private-collection/DEVNOTE.md` (D-014), not in this repo; no per-batch report or rolling handoff file is kept (D-008). Before starting another batch, verify the latest `main`, previous PRs/IDs, CI and deployment status; never trust a stale chat or note count. Record distinct IDs, done/remaining totals, PR/commit, tests with actual results, unresolved risks, and the exact next action.
+Intake progress is recorded in the root `DEVNOTE.md` (a git-ignored symlink, D-029), not in git; no per-batch report or rolling handoff file is kept (D-008). Before starting another batch, verify the latest `main`, previous PRs/IDs, CI and deployment status; never trust a stale chat or note count. Record distinct IDs, done/remaining totals, PR/commit, tests with actual results, unresolved risks, and the exact next action.
 
 Authorized legacy Tag cleanup is limited to the approved batch; retain an inspectable diff and unique source/technical evidence and do not silently remove controlled facets or user-priority markers. Rebuild and validate derived indexes.
