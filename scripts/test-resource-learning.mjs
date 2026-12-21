@@ -3085,19 +3085,11 @@ test('Resource quality batch 15: final six practical starts and independent veri
 });
 
 
-test('Resource audit 20261126: historical report coverage and current layer reconciliation',()=>{
- const ids=new Set(fs.readdirSync('data/resources').filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5)));
- const reviewed=new Set();
- for(let n=1;n<=15;n++){
-  const file='docs/RESOURCE_CONTENT_REVIEW_BATCH'+String(n).padStart(2,'0')+'_20261126.md';
-  const rows=fs.readFileSync(file,'utf8').split('\n').filter(l=>l.startsWith('|')).map(l=>l.split('|')[1]?.trim().replace(/\x60/g,'')).filter(id=>ids.has(id));
-  assert.equal(rows.length,n===15?6:20,file);
-  for(const id of rows){assert.ok(!reviewed.has(id),'duplicate review '+id);reviewed.add(id);}
- }
- assert.equal(reviewed.size,286);
+test('Resource layer review: every current resource satisfies layerReview invariants',()=>{
+ const ids=fs.readdirSync('data/resources').filter(f=>f.endsWith('.json')).map(f=>f.slice(0,-5)).sort();
  const counts={mapped:0,'evidence-linked':0,deferred:0,'source-blocked':0};
  const deferred=[],blocked=[];let runtimeTested=0;
- for(const id of [...reviewed].sort()){
+ for(const id of ids){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));
   const state=d.intakeReview?.layerReview?.status;
   if(state===undefined){
@@ -3113,5 +3105,5 @@ test('Resource audit 20261126: historical report coverage and current layer reco
   }
   if(d.intakeReview?.verification?.status==='tested')runtimeTested++;
  }
- console.log('RESOURCE_AUDIT_RECONCILIATION '+JSON.stringify({reviewed:reviewed.size,totalCurrent:ids.size,notInHistoricalReview:[...ids].filter(id=>!reviewed.has(id)),counts,deferred,blocked,runtimeTested}));
+ console.log('RESOURCE_LAYER_REVIEW '+JSON.stringify({total:ids.length,counts,deferred,blocked,runtimeTested}));
 });

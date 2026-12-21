@@ -126,7 +126,7 @@ V1 root-level aggregate and intake JSON files were retired from the default bran
 - **Historical metadata:** Resource `legacyMetadata` preserves legacy display/research status, concept review time, other historical fields and the original source-file names. These fields are historical evidence, not current verification.
 - **Historical workflow:** a `legacyPurpose` may preserve an older stage description without overwriting a later improved `purpose`.
 - **Identity scope:** do not equate an entire repository (e.g. `anthropics/skills`) with one of its component Skills (e.g. `frontend-design`).
-- **Parity evidence:** the strict source audit and cleanup record are in [docs/P0_DATA_AUDIT.md](docs/P0_DATA_AUDIT.md). Legacy migration scripts must not be re-run on the current V2 source.
+- **Parity evidence:** the strict source audit passed before cleanup; the record is in Git history and the backup branch above. Legacy migration scripts must not be re-run on the current V2 source.
 
 ## Future intake rule
 
@@ -134,21 +134,21 @@ New collection flow:
 
 `Research → dedupe → Resource/Skill/Prompt as needed → Problem/Concept extraction → reusable Workflow if supported → optional reusable Combination → validate references and evidence → publish`
 
-Only entities that add independent knowledge are created. A Combination is optional and must not be duplicated merely because a Workflow uses several tools; see [Knowledge Layers Policy](docs/KNOWLEDGE_LAYERS_POLICY.md). Do not manufacture every entity for every new tool.
+Only entities that add independent knowledge are created. A Combination is optional and must not be duplicated merely because a Workflow uses several tools; see [Knowledge Layers Policy](KNOWLEDGE_LAYERS_POLICY.md). Do not manufacture every entity for every new tool.
 
 
 ## Classification dimensions (2026-11-19)
 
-[Single-source taxonomy](data/taxonomy-v1.json) and [classification architecture](docs/CLASSIFICATION_ARCHITECTURE_V2.md) define Domain, Content Format and evidence-backed Capability independently of six Entity Types. Optional `classification.contentFormat` (currently Resource only), `classification.formatEvidenceFields` and `classification.capabilities: [{id,evidenceFields,status}]` add no new Entity Types and do not change stable IDs, original category, resourceType, tags or typed references. Unknown capability = empty/absent; the status `canonical-described` is not execution proof. Run `node scripts/test-taxonomy-v1.mjs` and `node scripts/validate-v2.mjs` after modifying classification.
+[Single-source taxonomy](../data/taxonomy-v1.json) and [classification architecture](CLASSIFICATION_ARCHITECTURE_V2.md) define Domain, Content Format and evidence-backed Capability independently of six Entity Types. Optional `classification.contentFormat` (currently Resource only), `classification.formatEvidenceFields` and `classification.capabilities: [{id,evidenceFields,status}]` add no new Entity Types and do not change stable IDs, original category, resourceType, tags or typed references. Unknown capability = empty/absent; the status `canonical-described` is not execution proof. Run `node scripts/test-taxonomy-v1.mjs` and `node scripts/validate-v2.mjs` after modifying classification.
 
 For stronger capability evidence, `source-reviewed` requires `verificationEvidence.sourceUrl` and `verificationEvidence.reviewedAt`, and `runtime-tested` requires a `verificationEvidence.testRun` with `executedAt`, `scenario`, and `result`. An ID or Domain match alone is never execution proof.
 
 
 ## Mandatory intake review for future records
 
-For every newly added or substantively updated Canonical entity, follow [Unified Intake Policy](docs/UNIFIED_INTAKE_POLICY.md). The additional `intakeReview` object records source evidence, dedupe decision, taxonomy rationale, applicable reading spec, Capability and Concept review, safety, and real verification status. It applies to all six Entity Types but does not migrate historical records automatically. Existing classification-only edits, tag removals/controlled-alias replacements, and date-only changes do not trigger historical backfill; adding any Tags requires the shared intake review.
+For every newly added or substantively updated Canonical entity, follow [Unified Intake Policy](UNIFIED_INTAKE_POLICY.md). The additional `intakeReview` object records source evidence, dedupe decision, taxonomy rationale, applicable reading spec, Capability and Concept review, safety, and real verification status. It applies to all six Entity Types but does not migrate historical records automatically. Existing classification-only edits, tag removals/controlled-alias replacements, and date-only changes do not trigger historical backfill; adding any Tags requires the shared intake review.
 
-The required CI check is [Unified Intake Gate](.github/workflows/unified-intake-gate.yml). It validates the presence, evidence paths, claimed Guide existence and status shape; it **cannot** verify the truth of sources, dedupe completeness or actual model behavior without external review.
+The required CI check is [Unified Intake Gate](../.github/workflows/unified-intake-gate.yml). It validates the presence, evidence paths, claimed Guide existence and status shape; it **cannot** verify the truth of sources, dedupe completeness or actual model behavior without external review.
 
 
 ## Normalized legacy Tags (derived, non-destructive)
