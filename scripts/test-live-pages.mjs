@@ -32,7 +32,7 @@ if(process.env.REQUIRE_CURRENT_DIAGRAMS==='1'){
   ['workflow-reading.js','javascript',text=>text.includes('WorkflowReading')&&text.includes('data-workflow-reading')&&text.includes('REVIEW ONLY')],
   ['workflow-reading.css','css',text=>text.includes('.wf-reading')&&text.includes('.wf-reading-stages')],
   ['workflow-review.js','javascript',text=>text.includes('WorkflowReview')&&text.includes('interoperabilityVerified')],
-  ['docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','json',text=>{const j=JSON.parse(text);return j.authority==='review-only'&&j.migrationApproved===false&&j.graphPromotionApproved===false&&j.cases?.length===17}],
+  ['data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','json',text=>{const j=JSON.parse(text);return j.authority==='review-only'&&j.migrationApproved===false&&j.graphPromotionApproved===false&&j.cases?.length===17}],
   ...['index.html','v2.html','knowledge.html'].map(page=>[page,'text/html',text=>['workflow-reading.js','workflow-reading.css','workflow-review.js'].every(asset=>text.includes(asset))]),
   ['knowledge-diagrams.js','javascript',text=>text.includes('KnowledgeDiagrams')&&text.includes('renderDiagram')],
   ['knowledge-diagrams.css','css',text=>text.includes('.kd-figure')&&text.includes('.kd-connector')],

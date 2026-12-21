@@ -61,7 +61,7 @@ function pReviewSummary(workflowId){
   '<div><dt>工具候選</dt><dd>'+row.options.length+' 個原有 Resource（'+matched+' 個有階段對應）</dd></div>'+
   '<div><dt>依據</dt><dd>'+pEsc(WorkflowReview.sourceLabel(row.sourceLevel))+'</dd></div></dl>'+
   '<div class="pg-review-decision"><strong>目前缺口</strong><p>'+pEsc(row.gap)+'</p><strong>下一個驗證項目</strong><p>'+pEsc(row.nextEvidence)+'</p></div>'+
-  '<a class="pg-source-link" href="https://github.com/christinekao/AI-Tool-Collection/blob/main/docs/RELATIONSHIP_AUDIT_PHASE06_20261124.md#'+encodeURIComponent(workflowId)+'" target="_blank" rel="noopener noreferrer">查看 Audit 06 逐筆審查依據</a></section>';
+  '<a class="pg-source-link" href="data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json" target="_blank" rel="noopener noreferrer">查看 Audit 06 原始審查資料</a></section>';
 }
 function pReviewStageOptions(workflowId,stageIndex){
  const row=PG.reviewCases.get(workflowId);
@@ -231,7 +231,7 @@ async function pInit(){
   if(!Array.isArray(PG.catalog.workflows)||!Array.isArray(PG.graph.edges))throw Error('資料格式不正確');
   PG.index=WorkflowEngine.indexCatalog(PG.catalog);PG.nodes=new Map(PG.graph.nodes.map(n=>[n.key,n]));
   try{
-   const reviewResponse=await fetch('docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json');
+   const reviewResponse=await fetch('data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json');
    if(!reviewResponse.ok)throw Error('Review JSON HTTP '+reviewResponse.status);
    const validated=WorkflowReview.inspect(await reviewResponse.json(),PG.catalog);
    if(!validated.ok)throw Error('Review source integrity: '+validated.errors.slice(0,4).join(', '));

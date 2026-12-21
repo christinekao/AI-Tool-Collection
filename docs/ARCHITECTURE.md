@@ -29,7 +29,7 @@
 | `check-intake-gate.mjs` | 比較 `--base`／`--head` 兩個 commit，新增或內容有變的 Canonical 必須有 `intakeReview`（來源、去重、分類、雙層）；未改動的歷史紀錄不查 |
 | `check-tag-governance.mjs` | 同樣用 base／head：Tag 數量上限與新增詞彙的來源要求（上限值在 `taxonomy-v1.json` 的 `tagGovernance`） |
 | `audit-*.mjs` | 唯讀稽核（分類、知識關聯、Concept 關聯），`check --full` 會跑 |
-| `relationship-*-core.mjs`、`validate-relationship-options.mjs`、`fixtures/` | Workflow 關係審查（Audit 03–06）的模擬與靜態驗證；對應 `docs/RELATIONSHIP_AUDIT*.json` |
+| `relationship-*-core.mjs`、`validate-relationship-options.mjs`、`fixtures/` | Workflow 關係審查（Audit 03–06）的模擬與靜態驗證；對應 `data/relationship-audit/*.json` |
 | `test-*.mjs`／`.cjs` | 離線測試；`*browser*` 與 `*live*` 需要 Chrome 或線上網址 |
 | `wait-playground-release.mjs` | 等線上 Pages 的資料與本次 checkout 一致，再跑部署後測試 |
 | `check` | 驗收入口（見第 5 節） |
@@ -50,7 +50,7 @@
 
 | 頁面 | 主要程式 | 啟動時讀取 | 按需讀取 |
 |---|---|---|---|
-| `index.html`、`v2.html`（同一份 `catalog-app.js` 的兩個入口） | `catalog-app.js`、`catalog-search-core.js`、`knowledge-diagrams.js`、`workflow-review.js`、`workflow-reading.js` | `data/catalog-index-v1.json`、`data/taxonomy-v1.json`、`data/knowledge-diagrams.json`、`docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json` | 單筆 `data/<type>/<id>.json` |
+| `index.html`、`v2.html`（同一份 `catalog-app.js` 的兩個入口） | `catalog-app.js`、`catalog-search-core.js`、`knowledge-diagrams.js`、`workflow-review.js`、`workflow-reading.js` | `data/catalog-index-v1.json`、`data/taxonomy-v1.json`、`data/knowledge-diagrams.json`、`data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json` | 單筆 `data/<type>/<id>.json` |
 | `knowledge.html` | `knowledge-app.js`、`knowledge-learning.js`、`workflow-engine.js`、`knowledge-diagrams.js`、`workflow-review.js`、`workflow-reading.js` | `data/knowledge-graph-v1.json`、`data/catalog-index-v1.json`（失敗重試 3 次） | `data/problems/<id>.json` |
 | `playground.html` | `playground-app.js`、`workflow-engine.js`、`workflow-review.js` | `data/catalog-index-v1.json`、`data/knowledge-graph-v1.json`、`data/workflow-recipes/` 三筆、audit06 JSON | — |
 | `ask.html` | `knowledge-answer-app.mjs`、`knowledge-answer-core.mjs` | `data/catalog-index-v1.json`、`data/knowledge-graph-v1.json` | — |
@@ -83,7 +83,7 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 |---|---|---|
 | `check.yml`（`check`） | PR、push main | `scripts/check --full`；上傳瀏覽器截圖。main 保護要求這項（D-021） |
 | `unified-intake-gate.yml` | 動到 Canonical、收錄規則文件（`UNIFIED_INTAKE_POLICY.md`、`TAG_STANDARDIZATION_V1.md`、`RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md`）、`AGENTS.md`、`CLAUDE.md` 等時 | 建置、Tag 治理、`check-intake-gate.mjs`（`fetch-depth: 0`，用 base／head SHA） |
-| `pages.yml`（Deploy Pages） | push main、手動 | `node scripts/build-v2.mjs`；把 `*.html *.js *.mjs *.css`、整個 `data/`、`docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json` 複製到 `_site/` 發布。其餘 `docs/` 不部署 |
+| `pages.yml`（Deploy Pages） | push main、手動 | `node scripts/build-v2.mjs`；把 `*.html *.js *.mjs *.css`、整個 `data/` 複製到 `_site/` 發布。`docs/` 不部署 |
 | `live-pages-smoke.yml` | push main 或 PR 動到頁面、測試、audit06 JSON | PR：檢查現有線上資產＋本機 Chromium；main：等新版上線，再檢查線上資產與線上 Chromium |
 | `live-intent-knowledge-qa.yml` | PR 動到 `test-live-pages.mjs` 或本檔、手動 | 公開資產檢查、PR 候選的 Chromium、與 base release 比對 |
 
@@ -104,7 +104,7 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 | `docs/KNOWLEDGE_LAYERS_POLICY.md` | 六種 Entity 的保留邊界、Combination 何時才建、萃取步驟 | 決定建哪一類、要不要建 Combination 時 |
 | `docs/LEARNING_CONTENT_SPEC.md` | 教學型 Resource 的固定章節結構、文字品質與去重、排版驗收 | 寫教學型 Resource 的導讀時 |
 | `docs/CLASSIFICATION_ARCHITECTURE_V2.md` | 分類三維度：Domain × Format × Capability | 決定 `classification` 時 |
-| `docs/RELATIONSHIP_AUDIT*.json` | Workflow 關係審查的資料；audit06 檔被網站讀 | 不手改 |
+| `data/relationship-audit/*.json` | Workflow 關係審查的資料（Audit 02、06）；audit06 檔被網站讀，隨 `data/` 發布；不屬 Canonical entity，建置與驗證不掃描 | 不手改 |
 
 ## 7. 演進（原 P0–P7）
 

@@ -330,7 +330,7 @@ try{
 
 
  // Workflow-first: all 17 reviewed pairs, source-bound stage candidates and safety lanes.
- const readingReview=JSON.parse(fs.readFileSync(path.join(root,'docs/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'),'utf8'));
+ const readingReview=JSON.parse(fs.readFileSync(path.join(root,'data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'),'utf8'));
  assert.equal(readingReview.cases.length,17);
  for(const row of readingReview.cases){
   const id=row.id,combo=JSON.parse(fs.readFileSync(path.join(root,'data/combinations',id+'.json'),'utf8'));
@@ -407,7 +407,7 @@ try{
  console.log('PASS: Deployed Audit07 Workflow Preview shows 17 review-only cases and 4 source-bound Enterprise RAG options');
 
  const audit08=await evaluate('({auditLink:document.querySelector("#pg-review-summary .pg-source-link")?.href,selectedWorkflow:PG.workflowId,search:location.search})');
- assert.ok(audit08.auditLink.endsWith('#stack')&&audit08.selectedWorkflow==='stack','Deployed audit case deep link incorrect: '+JSON.stringify(audit08));
+ assert.ok(audit08.auditLink.endsWith('RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json')&&audit08.selectedWorkflow==='stack','Deployed audit case link incorrect: '+JSON.stringify(audit08));
  await send('Page.navigate',{url:origin+'/playground.html?problem=verify-ai-generated-code&workflow=stack'});
  await waitFor('typeof PG!=="undefined"&&PG.workflowId==="stack"&&document.querySelector("#pg-review-summary")!==null','Deployed Task C explicit Workflow query precedence');
  const resolved=await evaluate('({workflow:PG.workflowId,problem:PG.problemId,urlProblem:new URL(location.href).searchParams.get("problem")})');
