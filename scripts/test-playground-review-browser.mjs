@@ -133,7 +133,7 @@ try{
  await evaluate('document.querySelector("#pg-editor .pg-review-discover [data-flow-id=stack]").click();true');
  await wait('location.search.includes("workflow=stack") && PG.workflowId==="stack" && document.querySelector("#pg-review-summary")!==null','Task A selected URL');
  const taskA=await evaluate('({link:document.querySelector("#pg-review-summary .pg-source-link")?.href,choices:document.querySelectorAll("#pg-reviewed-stages .pg-review-option").length,stageMap:document.querySelectorAll("#pg-reviewed-stages .pg-review-source-stage").length})');
- assert.ok(taskA.link.endsWith('#stack'),'Task A should deep-link to the exact audit case '+JSON.stringify(taskA));
+ assert.ok(taskA.link.endsWith('/data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'),'Task A should link to the audit06 review data '+JSON.stringify(taskA));
  assert.equal(taskA.choices,4);
  assert.ok(taskA.stageMap>=4);
  await evaluate('history.back();true');
