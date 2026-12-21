@@ -1,4 +1,4 @@
-// 網站用的精簡索引（D-023，設計：private-collection/docs/catalog-split-design.md）。
+// 網站用的精簡索引（D-023，說明見 docs/ARCHITECTURE.md）。
 // 索引 = catalog 每筆去掉 DETAIL_ONLY 欄位，再加 detailFields：有內容的導讀欄位。
 // 頁面要看導讀時，才去抓 data/<type>/<id>.json 單筆檔（與 catalog 那筆完全相同）。
 export const DETAIL_ONLY=['intakeReview','agentEvidence','repoGuide','readerGuide','skillGuide','promptGuide'];

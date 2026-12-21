@@ -2,7 +2,7 @@
 
 > **AI 工具、Skills、Concepts、Prompts、Combinations、Workflows 的可追溯知識庫。**
 >
-> 本 README 保存長期架構；**Phase 2 Skills 的最新工作進度與接手步驟**以 [Skills Session Handoff](docs/SKILL_CONTENT_HANDOFF.md) 為準。已完成的 Resources 歷史及來源缺口見 [Resources Session Handoff](docs/RESOURCE_CONTENT_HANDOFF.md)。新的 ChatGPT／Claude／Codex Session 應先核對 GitHub main、AGENTS.md、現行 Schema 與各項 CI，不可只依賴前一段聊天。 **Phase 2 Prompts 最新進度與待辦**見 [Prompts Session Handoff](docs/PROMPT_CONTENT_HANDOFF.md)。
+> 本 README 保存長期架構；各階段的工作進度記在 `../private-collection/DEVNOTE.md`（D-014），不在這個公開 repo。新的 ChatGPT／Claude／Codex Session 應先核對 GitHub main、AGENTS.md、現行 Schema 與各項 CI，不可只依賴前一段聊天。程式與資料流見 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 - **網站：** https://christinekao.github.io/AI-Tool-Collection/
 - **GitHub：** https://github.com/christinekao/AI-Tool-Collection
@@ -39,7 +39,7 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 
 **架構現況：** 正式 V2 Entity 仍只有六種；此外有獨立但不屬於 V2 Entity 的人工策展 Problem Layer，以及由原始資料產生的 Knowledge Graph 投影。
 
-**P0 已完成（2026-11-12）：** 已通過舊資料一致性稽核並退役根目錄的 V1 資料與過時遷移流程。原始檔保留於 [清理前備份分支](https://github.com/christinekao/AI-Tool-Collection/tree/backup/p0-before-legacy-cleanup-20261112)，詳細證據參見 [P0 Data Audit](docs/P0_DATA_AUDIT.md)。正式 Source of Truth 只有各個 V2 單筆 JSON。
+**P0 已完成（2026-11-12）：** 已通過舊資料一致性稽核並退役根目錄的 V1 資料與過時遷移流程。原始檔保留於 [清理前備份分支](https://github.com/christinekao/AI-Tool-Collection/tree/backup/p0-before-legacy-cleanup-20261112)。正式 Source of Truth 只有各個 V2 單筆 JSON。
 
 ---
 
@@ -47,7 +47,6 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 
 - `data/problems/<id>.json`：針對重要問題逐筆策展的可維護資料；**原有五筆影片製作案例已保留，另有跨領域 Problem；它們都不是知識庫的唯一主題**。
 - **互動網站：** [跨領域知識探索](https://christinekao.github.io/AI-Tool-Collection/knowledge.html)：預設搜尋全部 Resource、Concept、Skill、Prompt、Combination、Workflow，並可從任一節點查看雙向關聯。人工策展的跨領域 Problem 放在可選的「已整理的 Problem 範例」內。搜尋文字相符不等於已確認問題適配。
-- **完整維護與驗證紀錄：** [docs/P1_KNOWLEDGE_GRAPH.md](docs/P1_KNOWLEDGE_GRAPH.md)。
 - `scripts/knowledge-graph-core.mjs`：驗證 Problem 與現有六類實體的 Typed References，產生雙向可探索的 Graph 投影。
 - `data/knowledge-graph-v1.json`：自動產生的索引，**不可當成新的維護來源**。
 - `node scripts/build-v2.mjs`：同時重建 Catalog、Manifest 及 Knowledge Graph。
@@ -65,7 +64,6 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 - **有依賴條件的組合：** `data/workflow-recipes/<id>.json` 是**可逐筆維護的人工策展範本**，定義步驟的 `requires`、`produces`、`optional`、候選工具與來源欄位。組合器會動態重算，選掉必要工具時停止下游步驟，而非直接連箭頭。
 - **第一個驗證範例：** `website-build-review.json`（需求 → 可選的設計 → 實作 → QA），只是驗證 Workflow Engine 的一個案例，**不限定網站的主題範圍**。
 - **測試：** `node --test scripts/test-workflow-engine.cjs` 檢查依賴、替代候選工具、略過步驟及錯誤資料；`node scripts/test-knowledge-browser.mjs` 檢查真實頁面互動。
-- **設計紀錄：** [docs/P2_DYNAMIC_WORKFLOW.md](docs/P2_DYNAMIC_WORKFLOW.md)。
 
 **重要限制：** 這是規劃工具，不會執行、安裝或自動串接候選 Tool。即使內部條件判斷為「結構可接續」，也**不代表實際 API、檔案格式、權限或輸出品質已驗證**。
 
@@ -77,7 +75,6 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 - **[Workflow Playground](playground.html)：** 優先展示 Problem 連結的推薦 Flow，保留原本 36 筆 Workflow 階段可讀性；其中 3 筆有可編輯 Recipe（網站建置、Agent 開發交付、企業知識問答）。自由草稿可新增／移除／排序工具並在目前瀏覽器保存。
 - **原始六類維持不變：** 270 Resources／123 Skills／68 Concepts／34 Prompts／36 Workflows／17 Combinations，總共 548 筆 V2 Entity。原五筆 Problem 加 15 筆跨領域 Problem，共 20 筆；Problem 不屬於第七種 V2 Entity。
 - **保留證據界線：** Recipe 的 requires／produces 僅驗證規劃依賴；其他 Workflow 不虛構 Stage Tool，相關候選不等於可直接串接。
-- **完整盤點、變更邊界、待驗證項目：** [docs/P3_WORKFLOW_PLAYGROUND.md](docs/P3_WORKFLOW_PLAYGROUND.md)。
 
 
 
@@ -88,7 +85,6 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 - **[Learning-first Knowledge Explorer](knowledge.html)**：首頁提供明確的學習入口，而不是只展示資料型態及工具清單；從 Problem 進入「核心原理 → 來源 Concept → 可操作步驟／產物／驗收 → 情境選擇 → 虛構範例 → 實際練習 → 來源與限制」。
 - **已有十份完整的跨領域問題教學**，寫在原本 `data/problems/<id>.json` 的可選 `learning` 欄位中；其他十個 Problem 仍能閱讀來源支持的 Concept／Workflow，但會標示為尚未補完整教學。
 - **六種 V2 Canonical Entity、Graph 與獨立 Playground 原有資料全部保留**。這個階段是以內容理解和可驗收練習為主的增量改版，不是驗證所有第三方工具的最新能力。
-- 文件與測試詳見 [P4 Learning-first 設計及驗收](docs/P4_LEARNING_FIRST.md)。
 
 ---
 
@@ -100,7 +96,6 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 - **新增來源 1：** [AI 郵報／awesome-opensource-ai-cheat-sheets 導讀](data/resources/aiposthub-awesome-opensource-ai-cheat-sheets-guide.json)；保留原始文章 URL、上游 GitHub Repo、版本、十大速查表的用途與可延伸的工程驗收方法。
 - **新增來源 2：** [tip31812/ai-usage-bar](data/resources/tip31812-ai-usage-bar.json)；保留 Repo、Swift／SwiftUI 程式結構、安裝條件、可擴充的 Provider、敏感憑證與非公開用量 API 風險、未執行狀態。
 - **Implementation 是方向，不是已部署的功能：** 未來可從收藏進入 Preflight → Spec → Plan → Execute → Verify，但執行需要相應環境、可用工具與授權。
-- **完整邊界及驗收：** [P5 Collection Foundation](docs/P5_COLLECTION_FOUNDATION.md)。
 
 ---
 
@@ -110,7 +105,6 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 - **不把收藏庫縮成 20 個 Problem 或 10 篇固定教材**，且不把文字搜尋結果誤認為已經驗證的工具互補關係；結果中的每項事實附可檢視的正式來源。
 - **完整收藏永遠獨立**：`index.html#/browse/all` 繼續列出所有 Canonical JSON；此功能不修改任何現有資料。
 - **明確能力邊界**：這版是靜態頁面使用的來源支持檢索與欄位組織，**不是** LLM 推理、向量搜尋、第三方即時研究或有權限執行器。當收藏不足或未記載相容性，直接顯示缺口。
-- 介面、搜尋流程、測試與後續真正語意檢索／LLM 後端計畫：[P6 規格](docs/P6_INTENT_AWARE_KNOWLEDGE.md)。
 
 ---
 
@@ -118,9 +112,8 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 
 - **完整教材案例：** [Awesome Open-Source AI Cheat Sheets](data/resources/aiposthub-awesome-opensource-ai-cheat-sheets-guide.json) 提供十篇來源支持的主題。2026-11-18 已以「AI 系統設計」作為品質基準，補完其餘九章的判斷表、三個原則與整合式檢查、案例、練習與可驗收產物。
 - **最新版頁面順序：** 「適合什麼情境？ → 主要功能 → 使用條件 → 限制與注意事項 → 十個主題的重點筆記」，再顯示整體練習、來源與相關延伸。避免重複的頂部用途摘要、「學完能掌握什麼？」和「先看哪裡？」。
-- **固定寫作與設計規格（往後優先遵守）：** [LEARNING_CONTENT_SPEC.md](docs/LEARNING_CONTENT_SPEC.md)；此文件是教學型 Resource 的 Single Source of Truth。舊版 P7 設計紀錄僅供參照，不覆寫新版順序與去重規則。
+- **固定寫作與設計規格（往後優先遵守）：** [LEARNING_CONTENT_SPEC.md](docs/LEARNING_CONTENT_SPEC.md)；此文件是教學型 Resource 的 Single Source of Truth。
 - **資料保留：** 其他 Resource 不硬套教學章節；沿用原 ID、Canonical Source、原始章節與版本化連結。
-- **設計歷史與驗收：** [P7 Resource Learning Outcomes](docs/P7_RESOURCE_LEARNING_OBJECTIVES.md)。
 
 ---
 
@@ -155,15 +148,17 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 | 優先順序 | 檔案 | 作用 |
 |---|---|---|
 | 1 | [README.md](README.md) | 任務範圍與跨 Session 工作方式 |
-| 2 | [SCHEMA_V2.md](SCHEMA_V2.md) | 六種 Entity、欄位、Typed References 與分離規則 |
+| 2 | [docs/SCHEMA_V2.md](docs/SCHEMA_V2.md) | 六種 Entity、欄位、Typed References 與分離規則 |
 | 3 | [data/schema-v2.json](data/schema-v2.json) | 機器可讀的 V2 類型與必備欄位 |
 | 4 | [data/](data/) | **唯一 V2 Canonical Source**：一筆實體一個 JSON |
 | 5 | [scripts/build-v2.mjs](scripts/build-v2.mjs) | 驗證單筆原始檔並產生 Catalog／Manifest |
-| 6 | [.github/workflows/v2-catalog-sync.yml](.github/workflows/v2-catalog-sync.yml) | `main` 分支更新原始檔時的自動同步 |
+| 6 | [.github/workflows/check.yml](.github/workflows/check.yml) | PR 與 `main` 的驗收（`scripts/check --full`）；發布見 `pages.yml` |
 | 7 | [scripts/validate-v2.mjs](scripts/validate-v2.mjs) | 只讀驗證 Source／Catalog／Manifest 與 Typed References |
-| 8 | [docs/P0_DATA_AUDIT.md](docs/P0_DATA_AUDIT.md) | V1 退役核對、備份分支及資料保留紀錄 |
+| 8 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 程式、資料流、建置產物、CI／Pages；末段「規則文件」表列出收錄時要參考的文件 |
+| 9 | [docs/UNIFIED_INTAKE_POLICY.md](docs/UNIFIED_INTAKE_POLICY.md)、[docs/TAG_STANDARDIZATION_V1.md](docs/TAG_STANDARDIZATION_V1.md)、[docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md](docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md) | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約（CI 會讀） |
+| 10 | [docs/SKILL_RESOURCE_SPEC.md](docs/SKILL_RESOURCE_SPEC.md)、[docs/KNOWLEDGE_LAYERS_POLICY.md](docs/KNOWLEDGE_LAYERS_POLICY.md)、[docs/LEARNING_CONTENT_SPEC.md](docs/LEARNING_CONTENT_SPEC.md)、[docs/CLASSIFICATION_ARCHITECTURE_V2.md](docs/CLASSIFICATION_ARCHITECTURE_V2.md)、[docs/AGENT_RULES.md](docs/AGENT_RULES.md) | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構、舊版協作規則 |
 
-**唯一維護規則：**以 `data/` 的 Canonical JSON、`SCHEMA_V2.md`、`data/schema-v2.json` 與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從備份分支查閱。
+**唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/SCHEMA_V2.md`、`data/schema-v2.json` 與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從備份分支查閱。
 
 ## 3. V2 資料結構與分類
 
@@ -346,7 +341,7 @@ https://github.com/christinekao/AI-Tool-Collection
 Repository: https://github.com/christinekao/AI-Tool-Collection
 Website: https://christinekao.github.io/AI-Tool-Collection/
 
-請先閱讀 Repo 根目錄 README.md、SCHEMA_V2.md、data/schema-v2.json、scripts/build-v2.mjs、.github/workflows/v2-catalog-sync.yml，並讀取 main 最新版本。
+請先閱讀 Repo 根目錄 README.md、docs/ARCHITECTURE.md、docs/SCHEMA_V2.md、data/schema-v2.json、scripts/build-v2.mjs、docs/UNIFIED_INTAKE_POLICY.md，並讀取 main 最新版本。
 
 這個 Session 只做「收錄新的 AI 工具、GitHub Repo、Skill、Prompt、Concept 或 Workflow」，不安裝、不實測外部工具、不修改網站 UI、不重構專案。
 
