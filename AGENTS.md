@@ -22,14 +22,14 @@
 |---|---|
 | 收錄規則（唯一來源） | `docs/UNIFIED_INTAKE_POLICY.md`；舊版完整規則 `docs/AGENT_RULES.md` |
 | 長期架構、程式與資料流、CI | `README.md`、`docs/ARCHITECTURE.md`（含規則文件表） |
-| Entity 欄位定義 | `docs/SCHEMA_V2.md`、`data/schema-v2.json` |
+| Entity 欄位定義 | `docs/SCHEMA_V2.md` |
 | 收錄前必讀 | `docs/UNIFIED_INTAKE_POLICY.md`、`docs/TAG_STANDARDIZATION_V1.md`、`docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md` |
 | 依類型參考 | `docs/SKILL_RESOURCE_SPEC.md`、`docs/KNOWLEDGE_LAYERS_POLICY.md`、`docs/LEARNING_CONTENT_SPEC.md`、`docs/CLASSIFICATION_ARCHITECTURE_V2.md`、`docs/AGENT_RULES.md` |
 | 正式資料（進 git，一筆一檔） | `data/{resources,skills,prompts,concepts,workflows,combinations}/*.json` |
 | 人工策展的 Problem、Workflow 範本 | `data/problems/`、`data/workflow-recipes/` |
 | 待查來源 | `data/pending-sources/` |
 | 自動產生的索引（不可手改） | `data/catalog-v2.json`（不進 git）、`data/manifest-v2.json`、`data/knowledge-graph-v1.json`、`data/tag-index-v1.json` |
-| Schema／詞彙 | `data/schema-v2.json`、`data/taxonomy-v1.json` |
+| Schema／詞彙 | `data/taxonomy-v1.json` |
 | 建置、驗證、關卡 | `scripts/`（`build-v2.mjs`、`validate-v2.mjs`、`check-intake-gate.mjs`） |
 | 網站 | 根目錄 `*.html`、`*-app.js`、`*.css` |
 | 待收錄素材 | `../inbox/data/index.jsonl` |

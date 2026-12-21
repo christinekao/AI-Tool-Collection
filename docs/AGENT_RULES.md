@@ -4,7 +4,7 @@
 
 The **single source of truth** for new records, source review, dedupe, taxonomy, content specs, Concept/Capability relationships, security and verification is [docs/UNIFIED_INTAKE_POLICY.md](docs/UNIFIED_INTAKE_POLICY.md). Read it **before** creating, substantively editing, or adding Tags to `data/{resources,skills,prompts,concepts,workflows,combinations}/*.json`.
 
-Read [README.md](README.md), [SCHEMA_V2.md](SCHEMA_V2.md), [data/schema-v2.json](data/schema-v2.json), [data/taxonomy-v1.json](data/taxonomy-v1.json) and the applicable type-specific guide. Use one common intake checklist; apply **only the relevant** reading template. Do not auto-create all six Entity Types.
+Read [README.md](../README.md), [SCHEMA_V2.md](SCHEMA_V2.md), [data/taxonomy-v1.json](../data/taxonomy-v1.json) and the applicable type-specific guide. Use one common intake checklist; apply **only the relevant** reading template. Do not auto-create all six Entity Types.
 
 Follow Lean Tags: reuse existing IDs and aliases; new records 0–6 Tags; at most two new Tags per existing record; no automatic vocabulary expansion. Read [Tag Standardization](docs/TAG_STANDARDIZATION_V1.md) and run `node --test scripts/test-tag-governance.mjs` and `node scripts/check-tag-governance.mjs --base <base-sha> --head <head-sha>` in addition to the existing gates.
 

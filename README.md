@@ -75,16 +75,15 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 |---|---|---|
 | 1 | [README.md](README.md) | 任務範圍與跨 Session 工作方式 |
 | 2 | [docs/SCHEMA_V2.md](docs/SCHEMA_V2.md) | 六種 Entity、欄位、Typed References 與分離規則 |
-| 3 | [data/schema-v2.json](data/schema-v2.json) | 機器可讀的 V2 類型與必備欄位 |
-| 4 | [data/](data/) | **唯一 V2 Canonical Source**：一筆實體一個 JSON |
-| 5 | [scripts/build-v2.mjs](scripts/build-v2.mjs) | 驗證單筆原始檔並產生 Catalog／Manifest |
-| 6 | [.github/workflows/check.yml](.github/workflows/check.yml) | PR 與 `main` 的驗收（`scripts/check --full`）；發布見 `pages.yml` |
-| 7 | [scripts/validate-v2.mjs](scripts/validate-v2.mjs) | 只讀驗證 Source／Catalog／Manifest 與 Typed References |
-| 8 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 程式、資料流、建置產物、CI／Pages；末段「規則文件」表列出收錄時要參考的文件 |
-| 9 | [docs/UNIFIED_INTAKE_POLICY.md](docs/UNIFIED_INTAKE_POLICY.md)、[docs/TAG_STANDARDIZATION_V1.md](docs/TAG_STANDARDIZATION_V1.md)、[docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md](docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md) | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約（CI 會讀） |
-| 10 | [docs/SKILL_RESOURCE_SPEC.md](docs/SKILL_RESOURCE_SPEC.md)、[docs/KNOWLEDGE_LAYERS_POLICY.md](docs/KNOWLEDGE_LAYERS_POLICY.md)、[docs/LEARNING_CONTENT_SPEC.md](docs/LEARNING_CONTENT_SPEC.md)、[docs/CLASSIFICATION_ARCHITECTURE_V2.md](docs/CLASSIFICATION_ARCHITECTURE_V2.md)、[docs/AGENT_RULES.md](docs/AGENT_RULES.md) | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構、舊版協作規則 |
+| 3 | [data/](data/) | **唯一 V2 Canonical Source**：一筆實體一個 JSON |
+| 4 | [scripts/build-v2.mjs](scripts/build-v2.mjs) | 驗證單筆原始檔並產生 Catalog／Manifest |
+| 5 | [.github/workflows/check.yml](.github/workflows/check.yml) | PR 與 `main` 的驗收（`scripts/check --full`）；發布見 `pages.yml` |
+| 6 | [scripts/validate-v2.mjs](scripts/validate-v2.mjs) | 只讀驗證 Source／Catalog／Manifest 與 Typed References |
+| 7 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 程式、資料流、建置產物、CI／Pages；末段「規則文件」表列出收錄時要參考的文件 |
+| 8 | [docs/UNIFIED_INTAKE_POLICY.md](docs/UNIFIED_INTAKE_POLICY.md)、[docs/TAG_STANDARDIZATION_V1.md](docs/TAG_STANDARDIZATION_V1.md)、[docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md](docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md) | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約（CI 會讀） |
+| 9 | [docs/SKILL_RESOURCE_SPEC.md](docs/SKILL_RESOURCE_SPEC.md)、[docs/KNOWLEDGE_LAYERS_POLICY.md](docs/KNOWLEDGE_LAYERS_POLICY.md)、[docs/LEARNING_CONTENT_SPEC.md](docs/LEARNING_CONTENT_SPEC.md)、[docs/CLASSIFICATION_ARCHITECTURE_V2.md](docs/CLASSIFICATION_ARCHITECTURE_V2.md)、[docs/AGENT_RULES.md](docs/AGENT_RULES.md) | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構、舊版協作規則 |
 
-**唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/SCHEMA_V2.md`、`data/schema-v2.json` 與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從備份分支查閱。
+**唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/SCHEMA_V2.md` 與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從備份分支查閱。
 
 ## 3. V2 資料結構與分類
 
@@ -267,7 +266,7 @@ https://github.com/christinekao/AI-Tool-Collection
 Repository: https://github.com/christinekao/AI-Tool-Collection
 Website: https://christinekao.github.io/AI-Tool-Collection/
 
-請先閱讀 Repo 根目錄 README.md、docs/ARCHITECTURE.md、docs/SCHEMA_V2.md、data/schema-v2.json、scripts/build-v2.mjs、docs/UNIFIED_INTAKE_POLICY.md，並讀取 main 最新版本。
+請先閱讀 Repo 根目錄 README.md、docs/ARCHITECTURE.md、docs/SCHEMA_V2.md、scripts/build-v2.mjs、docs/UNIFIED_INTAKE_POLICY.md，並讀取 main 最新版本。
 
 這個 Session 只做「收錄新的 AI 工具、GitHub Repo、Skill、Prompt、Concept 或 Workflow」，不安裝、不實測外部工具、不修改網站 UI、不重構專案。
 
