@@ -8,7 +8,7 @@ import fs from 'node:fs';
 const taxonomy=JSON.parse(fs.readFileSync(new URL('../data/taxonomy-v1.json',import.meta.url),'utf8'));
 export const DOMAIN_DEFS=Object.freeze(taxonomy.domains);
 const known = new Set(DOMAIN_DEFS.map(x=>x.id));
-/* Explicitly selected sample from docs/CLASSIFICATION_PILOT_20261119.md.
+/* Explicitly selected pilot sample (2026-11-19).
  * These are proposals, not independently verified classification labels. */
 export const PILOT = Object.freeze({
 'resource:tip31812-ai-usage-bar':['ai-agent','software'],

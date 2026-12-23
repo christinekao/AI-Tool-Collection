@@ -24,7 +24,7 @@
 | 長期架構、程式與資料流、CI | `README.md`、`docs/ARCHITECTURE.md`（含規則文件表） |
 | Entity 欄位定義 | `docs/ARCHITECTURE.md`「欄位定義」 |
 | 收錄前必讀 | `docs/intake-policy.md`、`docs/tag-rules.md`、`docs/resource-layer-rules.md` |
-| 依類型參考 | `docs/skill-content-rules.md`、`docs/knowledge-layers.md`、`docs/learning-content-rules.md`、`docs/classification-rules.md` |
+| 依類型參考 | `docs/skill-content-rules.md`、`docs/knowledge-layers.md`、`docs/repo-content-rules.md`、`docs/prompt-content-rules.md`、`docs/knowledge-diagram-rules.md`、`docs/learning-content-rules.md`、`docs/classification-rules.md` |
 | 正式資料（進 git，一筆一檔） | `data/{resources,skills,prompts,concepts,workflows,combinations}/*.json` |
 | 人工策展的 Problem、Workflow 範本 | `data/problems/`、`data/workflow-recipes/` |
 | 待查來源 | `data/pending-sources/` |

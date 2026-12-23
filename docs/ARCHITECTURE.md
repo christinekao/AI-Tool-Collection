@@ -255,6 +255,9 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 | `docs/resource-layer-rules.md` | Resource 人類／Agent 雙層閱讀與雙向對應契約；CI 會讀 | **收錄或修改 Resource 前必讀** |
 | `docs/skill-content-rules.md` | Skill 的閱讀順序、資料模型、Release Gate | 收錄或修改 Skill 時 |
 | `docs/knowledge-layers.md` | 六種 Entity 的保留邊界、Combination 何時才建、萃取步驟 | 決定建哪一類、要不要建 Combination 時 |
+| `docs/repo-content-rules.md` | 純 GitHub Repo 的理解／重建／組合規格與 `repoGuide` 欄位 | 深度拆解 Repo 時 |
+| `docs/prompt-content-rules.md` | Prompt 的閱讀順序、`promptGuide` 欄位、原始版與改良版分離 | 收錄或修改 Prompt 時 |
+| `docs/knowledge-diagram-rules.md` | 圖解的教學價值 Gate、`data/knowledge-diagrams.json` 欄位、驗收 | 新增或修改圖解時 |
 | `docs/learning-content-rules.md` | 教學型 Resource 的固定章節結構、文字品質與去重、排版驗收 | 寫教學型 Resource 的導讀時 |
 | `docs/classification-rules.md` | 分類三維度：Domain × Format × Capability | 決定 `classification` 時 |
 | `data/relationship-audit/*.json` | Workflow 關係審查的資料（Audit 02、06）；audit06 檔被網站讀，隨 `data/` 發布；不屬 Canonical entity，建置與驗證不掃描 | 不手改 |

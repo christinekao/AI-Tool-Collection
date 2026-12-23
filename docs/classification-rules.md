@@ -29,9 +29,9 @@
 | 適用 | 規範 | 核心 |
 |---|---|---|
 | 深度學習教材 | [Learning Content Spec](learning-content-rules.md) | 問題、取捨、例子、練習、可驗收成果 |
-| 純 Repo 深入分析 | [Repo Resource Spec](REPO_RESOURCE_SPEC.md) | Understand → Rebuild → Compose |
+| 純 Repo 深入分析 | [Repo Resource Spec](repo-content-rules.md) | Understand → Rebuild → Compose |
 | Agent Skill | [Skill Resource Spec](skill-content-rules.md) | 觸發、輸入、執行步驟、輸出、風險與 Gate |
-| Prompt | [Prompt Resource Spec](PROMPT_RESOURCE_SPEC.md) | Problem → Input → Copy → Output → Test → Compose |
+| Prompt | [Prompt Resource Spec](prompt-content-rules.md) | Problem → Input → Copy → Output → Test → Compose |
 
 既有 `repoGuide`／`learningGuide`／`skillGuide`／`promptGuide` 不變，且不能以 Format 自動判定應使用哪個完整內容版型。
 

@@ -79,4 +79,4 @@
 
 ## 舊 Tags 的限定批次精簡
 
-預設保留歷史 Tags。只有使用者明確授權的限定批次，才可刪除已有其他欄位佐證的冗餘詞；不得刪除唯一技術內容、來源、受控分類或使用者標記。保留逐項依據及 Git diff，從 Canonical 重建所有衍生索引，不以 UI 隱藏替代清理。未確認項目保留。見 [首批核對紀錄](TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md)。
+預設保留歷史 Tags。只有使用者明確授權的限定批次，才可刪除已有其他欄位佐證的冗餘詞；不得刪除唯一技術內容、來源、受控分類或使用者標記。保留逐項依據及 Git diff，從 Canonical 重建所有衍生索引，不以 UI 隱藏替代清理。未確認項目保留。首批核對紀錄見 git 歷史：`git show 990ec1f^:docs/TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md`。

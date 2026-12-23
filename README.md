@@ -14,7 +14,7 @@
 
 工具更新速度快，因此收藏原始 Resource／Skill／Prompt 後，應優先萃取跨工具有效的 Concept、辨識可重用 Workflow，再按 Input／Output／Gate 和證據選擇目前可用的實作工具。**Problem → Concept → Workflow → Implementation Options** 是主要理解路徑，不是要求每篇來源都產生四筆資料。
 
-Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值才建立**；原有資料不因分類改版自動合併、刪除或更名。完整使用邊界與驗收詳見 [Knowledge Layers Policy](docs/knowledge-layers.md)。首輪 548 筆的領域註記已寫入每筆 V2 Canonical 的可選 `classification`，保留原始 `category`／`tags` 與六種 Entity；詳見 [全庫分類報告](docs/CLASSIFICATION_ROLLOUT_20261119.md) 與 [主題、來源形式、能力分類架構](docs/classification-rules.md)。分類目前均為候選，需複核項目不代表已驗證。
+Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值才建立**；原有資料不因分類改版自動合併、刪除或更名。完整使用邊界與驗收詳見 [Knowledge Layers Policy](docs/knowledge-layers.md)。首輪 548 筆的領域註記已寫入每筆 V2 Canonical 的可選 `classification`，保留原始 `category`／`tags` 與六種 Entity；詳見 [主題、來源形式、能力分類架構](docs/classification-rules.md)。分類目前均為候選，需複核項目不代表已驗證。
 
 ## 核心理念｜Problem-Centric Knowledge Graph（以問題為核心的知識關聯圖）
 
@@ -299,4 +299,4 @@ Website: https://christinekao.github.io/AI-Tool-Collection/
 **精簡 Tag 原則：**先重用既有詞彙，不自動擴充全域分類。新紀錄最多六個 Tag，既有紀錄每次最多新增兩個；受控詞彙擴充須具至少三筆實際使用與書面證據，並經獨立審查。詳見 [Tag Standardization](docs/tag-rules.md) 與 Unified Intake Gate。
 
 
-**舊 Tags 精簡：**經使用者明確授權，可逐批刪除已證實冗餘的舊 Tags；保留唯一技術知識、來源、分類與使用者標記。首批 12 筆的核對及變更依據見 [批次核對紀錄](docs/TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md)。
+**舊 Tags 精簡：**經使用者明確授權，可逐批刪除已證實冗餘的舊 Tags；保留唯一技術知識、來源、分類與使用者標記。首批 12 筆的核對及變更依據見 git 歷史：`git show 990ec1f^:docs/TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md`。
