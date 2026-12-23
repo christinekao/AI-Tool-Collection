@@ -8,15 +8,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import http from 'node:http';
-import {spawn,spawnSync} from 'node:child_process';
+import {spawn} from 'node:child_process';
+import {chromeBin} from './find-chrome.mjs';
 
 // 實際 Workflow 數量從建置後的 catalog 讀，不寫死（收錄會讓它變多）。
 const workflowCount=JSON.parse(fs.readFileSync(path.join(process.cwd(),'data/catalog-v2.json'),'utf8')).workflows.length;
 
 const root=process.cwd(),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'workflow-review-ui-'));
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const which=s=>{const r=spawnSync('which',[s],{encoding:'utf8'});return r.status===0?r.stdout.trim():null};
-const chromeBin=['google-chrome-stable','google-chrome','chromium','chromium-browser'].map(which).find(Boolean);
 if(!chromeBin)throw Error('Chrome/Chromium is required for this browser smoke');
 const mime={'.html':'text/html;charset=utf-8','.json':'application/json;charset=utf-8','.css':'text/css;charset=utf-8','.js':'text/javascript;charset=utf-8'};
 let chrome,ws,server;

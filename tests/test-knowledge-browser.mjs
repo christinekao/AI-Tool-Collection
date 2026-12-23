@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import http from 'node:http';
-import {spawn,spawnSync} from 'node:child_process';
+import {spawn} from 'node:child_process';
+import {chromeBin} from './find-chrome.mjs';
 
 const root=process.cwd(),tmp=fs.mkdtempSync(path.join(os.tmpdir(),'kg-browser-'));
 const catalogRecordCount=Object.values(JSON.parse(fs.readFileSync(path.join(root,'data/manifest-v2.json'),'utf8')).entities).reduce((n,ids)=>n+ids.length,0);
@@ -16,8 +17,6 @@ const screenshotDir=path.join(root,'artifacts');
 const ports={};
 let server,chrome,ws;
 const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
-const which=bin=>{const r=spawnSync('which',[bin],{encoding:'utf8'});return r.status===0?r.stdout.trim():null};
-const chromeBin=['google-chrome-stable','google-chrome','chromium','chromium-browser'].map(which).find(Boolean);
 if(!chromeBin)throw Error('Chrome/Chromium executable is required for browser tests');
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8'};
 server=http.createServer((req,res)=>{
