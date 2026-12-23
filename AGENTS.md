@@ -9,7 +9,7 @@
 
 ## 驗收指令
 
-`scripts/check`（建置、驗證、分類／收錄關卡測試，每次 commit 由 presubmit 執行）；交付前跑 `scripts/check --full`。新增或實質修改 Canonical 紀錄時另跑 `node scripts/check-intake-gate.mjs --base <base> --head <head>`。
+`scripts/check`（建置、驗證、分類／收錄關卡測試，每次 commit 由 presubmit 執行）；交付前跑 `scripts/check --full`。新增或實質修改 Canonical 紀錄時另跑 `node scripts/check-intake-gate.mjs --base <base> --head <head>` 和 `node scripts/check-tag-governance.mjs --base <base> --head <head>`。
 
 ## 版本
 
