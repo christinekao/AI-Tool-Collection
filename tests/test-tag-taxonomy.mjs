@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {buildTagIndex,normalizeTagKey,normalizeTags,vocabularyIndex} from './tag-taxonomy-core.mjs';
+import {buildTagIndex,normalizeTagKey,normalizeTags,vocabularyIndex} from '../scripts/tag-taxonomy-core.mjs';
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8')),t=read('data/taxonomy-v1.json');
 test('Tag vocabulary IDs, dimensions and aliases are unique and valid',()=>{
  const lookup=vocabularyIndex(t);
@@ -51,7 +51,7 @@ test('Only a compact cross-domain tag set is featured, while all original Tags s
  assert.ok(t.tagPresentation.maxCard<=2&&t.tagPresentation.maxDetail<=4);
  assert.equal(t.tagPresentation.allowNoTags,true);
  assert.equal(t.tagPresentation.rawTagsSearchable,true);
- const ui=fs.readFileSync('catalog-app.js','utf8');
+ const ui=fs.readFileSync('src/catalog-app.js','utf8');
  assert.match(ui,/FEATURED_TAGS/);
  assert.match(ui,/list\(x\.tags\)\.join/,'raw tag search must remain');
  assert.ok(!ui.includes('tags(x.tags,12)'),'details must not flood the page');

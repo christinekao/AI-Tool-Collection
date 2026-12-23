@@ -14,11 +14,11 @@ on:
       - 'scripts/check-intake-gate.mjs'
       - 'scripts/resource-layer-links.mjs'
       - 'docs/resource-layer-rules.md'
-      - 'scripts/test-intake-gate.mjs'
+      - 'tests/test-intake-gate.mjs'
       - 'data/taxonomy-v1.json'
       - 'scripts/tag-taxonomy-core.mjs'
       - 'scripts/check-tag-governance.mjs'
-      - 'scripts/test-tag-governance.mjs'
+      - 'tests/test-tag-governance.mjs'
       - 'docs/tag-rules.md'
       - '.github/workflows/unified-intake-gate.yml'
   push:
@@ -33,11 +33,11 @@ on:
       - 'scripts/check-intake-gate.mjs'
       - 'scripts/resource-layer-links.mjs'
       - 'docs/resource-layer-rules.md'
-      - 'scripts/test-intake-gate.mjs'
+      - 'tests/test-intake-gate.mjs'
       - 'data/taxonomy-v1.json'
       - 'scripts/tag-taxonomy-core.mjs'
       - 'scripts/check-tag-governance.mjs'
-      - 'scripts/test-tag-governance.mjs'
+      - 'tests/test-tag-governance.mjs'
       - 'docs/tag-rules.md'
       - '.github/workflows/unified-intake-gate.yml'
   workflow_dispatch:
@@ -54,11 +54,11 @@ jobs:
         with:
           node-version: '22'
       - name: Validate shared intake contract positive, negative, regression cases
-        run: node --test scripts/test-intake-gate.mjs
+        run: node --test tests/test-intake-gate.mjs
       - name: Build catalog (not committed, D-008)
         run: node scripts/build-v2.mjs
       - name: Test lean Tag governance
-        run: node --test scripts/test-tag-governance.mjs
+        run: node --test tests/test-tag-governance.mjs
       - name: Enforce lean Tags and source-backed vocabulary changes
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}

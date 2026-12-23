@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import {webcrypto} from 'node:crypto';
 const payload=JSON.parse(fs.readFileSync('data/knowledge-diagrams.json','utf8'));
 const ids=new Set(fs.readdirSync('data/concepts').filter(x=>x.endsWith('.json')).map(x=>x.slice(0,-5)));
-const sandbox={};vm.createContext(sandbox);vm.runInContext(fs.readFileSync('knowledge-diagrams.js','utf8'),sandbox);
+const sandbox={};vm.createContext(sandbox);vm.runInContext(fs.readFileSync('src/knowledge-diagrams.js','utf8'),sandbox);
 const api=sandbox.KnowledgeDiagrams;
 const nonempty=v=>typeof v==='string'&&v.trim().length>0;
 test('all previously illustrated principles/candidates are preserved, using real Concept IDs',()=>{
@@ -54,11 +54,11 @@ test('diagram text is escaped and roles cannot inject arbitrary HTML',()=>{
 });
 test('all detail entrypoints load the shared renderer before the main app',()=>{
  for(const [path,main] of [['index.html','catalog-app.js'],['v2.html','catalog-app.js'],['knowledge.html','knowledge-app.js']]){
-  const html=fs.readFileSync(path,'utf8');assert.ok(html.includes('knowledge-diagrams.css'));
+  const html=fs.readFileSync('src/'+path,'utf8');assert.ok(html.includes('knowledge-diagrams.css'));
   assert.ok(html.indexOf('knowledge-diagrams.js')>=0&&html.indexOf('knowledge-diagrams.js')<html.indexOf(main),path);
  }
  for(const file of ['catalog-app.js','knowledge-app.js']){
-  const code=fs.readFileSync(file,'utf8');assert.ok(code.includes('KnowledgeDiagrams?.load()')&&code.includes('KnowledgeDiagrams?.renderConcept?.('));
+  const code=fs.readFileSync('src/'+file,'utf8');assert.ok(code.includes('KnowledgeDiagrams?.load()')&&code.includes('KnowledgeDiagrams?.renderConcept?.('));
  }
 });
 
@@ -70,7 +70,7 @@ test('reviewed diagram coverage is exact and fail-closed in all detail views',as
  assert.ok(diagram,'pilot diagram exists');
  const boot=async(data,crypto=webcrypto,fail=false)=>{
   const s={crypto,TextEncoder,console:{warn(){}},fetch:async()=>{if(fail)throw Error('offline');return {ok:true,json:async()=>data}}};
-  vm.createContext(s);vm.runInContext(fs.readFileSync('knowledge-diagrams.js','utf8'),s);
+  vm.createContext(s);vm.runInContext(fs.readFileSync('src/knowledge-diagrams.js','utf8'),s);
   await s.KnowledgeDiagrams.load();return s.KnowledgeDiagrams;
  };
  const good=await boot(payload);

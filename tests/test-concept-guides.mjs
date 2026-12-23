@@ -70,8 +70,8 @@ test('Batch 04 preserves original high-detail records and does not convert scena
  assert.ok(architecture.layers?.length>=3&&architecture.relatedConceptRefs?.length===3,'architecture layers and formal references intact');
 });
 test('Both detail renderers label hypothetical scenarios and validation gates',()=>{
- const knowledge=fs.readFileSync('knowledge-app.js','utf8');
- const catalog=fs.readFileSync('catalog-app.js','utf8');
+ const knowledge=fs.readFileSync('src/knowledge-app.js','utf8');
+ const catalog=fs.readFileSync('src/catalog-app.js','utf8');
  for(const content of [knowledge,catalog]){
   assert.ok(content.includes('候選跨領域應用（非實測）'));
   assert.ok(content.includes('驗證時該問'));

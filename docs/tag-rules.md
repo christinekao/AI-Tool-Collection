@@ -37,7 +37,7 @@
 3. 先保留原始 Tag。只有單義、可驗證的別名才加入受控詞彙；跨義詞與來源專有名稱不硬塞進 Domain。
 4. `scripts/tag-taxonomy-core.mjs` 從六類 Canonical 產出 `data/tag-index-v1.json`，每筆包含 `normalized: [{id,dimension,sourceTags}]` 與 `unmapped`。後者仍能從 Canonical Search 找到。
 5. 新建、實質改寫或增加 Tags，`intakeReview.tagReview` 必須記錄決策；新增加的每個未匹配 Tag 需填 `unmappedJustifications` 逐項說明。單純移除或合併舊 Tags、等價別名替換可免完整重審。
-6. `node scripts/build-v2.mjs` 會重建 Tag Index；`node scripts/validate-v2.mjs`、`node --test scripts/test-tag-taxonomy.mjs` 必須一致。不得手動改生成索引代替 Canonical 更新。
+6. `node scripts/build-v2.mjs` 會重建 Tag Index；`node scripts/validate-v2.mjs`、`node --test tests/test-tag-taxonomy.mjs` 必須一致。不得手動改生成索引代替 Canonical 更新。
 
 ## 規模與尚未完成的內容
 
@@ -74,7 +74,7 @@
 - 未對應受控詞彙的特定來源術語保留為 Raw Tags／`unmapped`，不會因其存在就自動建立新分類。
 - 想擴充**全域 Tag Vocabulary** 時，必須已有至少 **3 筆不同 Canonical 實際使用該詞／別名**，並說明「為何現有 Tag 無法表達」、「改善哪種搜尋／使用情境」、記錄至少 3 個具體 Entity IDs；CI 會交叉比對；語意必要性仍須獨立審查。只出現一次或兩次的專有名稱繼續保留，不升格全域 Tag。
 - 既有 Vocabulary 只補真正有用且出現在資料中的別名；不為別名製造額外 Canonical ID。
-- `data/taxonomy-v1.json` 的 `tagGovernance` 是統一數量與治理門檻；`scripts/check-tag-governance.mjs` 是差異檢查、`scripts/test-tag-governance.mjs` 是負案例／回歸檢驗。**測試通過不表示語意正確，也不等於允許 Agent 自行核准擴充標準。**
+- `data/taxonomy-v1.json` 的 `tagGovernance` 是統一數量與治理門檻；`scripts/check-tag-governance.mjs` 是差異檢查、`tests/test-tag-governance.mjs` 是負案例／回歸檢驗。**測試通過不表示語意正確，也不等於允許 Agent 自行核准擴充標準。**
 - 以上預設上限針對**新資料與新增的 Tag**，不是回溯改寫或刪除既有資料；如少量具體例外確有必要，先提政策修改供審查，不自行繞過 Gate。
 
 ## 舊 Tags 的限定批次精簡

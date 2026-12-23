@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createRequire} from 'node:module';
 
-const {matches}=createRequire(import.meta.url)('../catalog-search-core.js');
+const {matches}=createRequire(import.meta.url)('../src/catalog-search-core.js');
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const ID='abi-screenshot-to-code';
 const GUIDE_ONLY_TERM='stream_code'; // 只出現在這筆的 repoGuide／readerGuide 內文

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {recordTagProblems,vocabularyProblems,checkChanges} from './check-tag-governance.mjs';
+import {recordTagProblems,vocabularyProblems,checkChanges} from '../scripts/check-tag-governance.mjs';
 const tax=JSON.parse(fs.readFileSync('data/taxonomy-v1.json','utf8'));
 const base=()=>({id:'test',entityType:'resource',tags:['claude-code','python'],classification:{primaryDomain:'ai-agent',secondaryDomains:[]}});
 test('new record: concise, non-duplicate, non-generic tags',()=>{

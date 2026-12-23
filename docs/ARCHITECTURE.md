@@ -154,7 +154,7 @@ Only entities that add independent knowledge are created. A Combination is optio
 
 #### Classification dimensions (2026-11-19)
 
-[Single-source taxonomy](../data/taxonomy-v1.json) and [classification architecture](classification-rules.md) define Domain, Content Format and evidence-backed Capability independently of six Entity Types. Optional `classification.contentFormat` (currently Resource only), `classification.formatEvidenceFields` and `classification.capabilities: [{id,evidenceFields,status}]` add no new Entity Types and do not change stable IDs, original category, resourceType, tags or typed references. Unknown capability = empty/absent; the status `canonical-described` is not execution proof. Run `node scripts/test-taxonomy-v1.mjs` and `node scripts/validate-v2.mjs` after modifying classification.
+[Single-source taxonomy](../data/taxonomy-v1.json) and [classification architecture](classification-rules.md) define Domain, Content Format and evidence-backed Capability independently of six Entity Types. Optional `classification.contentFormat` (currently Resource only), `classification.formatEvidenceFields` and `classification.capabilities: [{id,evidenceFields,status}]` add no new Entity Types and do not change stable IDs, original category, resourceType, tags or typed references. Unknown capability = empty/absent; the status `canonical-described` is not execution proof. Run `node tests/test-taxonomy-v1.mjs` and `node scripts/validate-v2.mjs` after modifying classification.
 
 For stronger capability evidence, `source-reviewed` requires `verificationEvidence.sourceUrl` and `verificationEvidence.reviewedAt`, and `runtime-tested` requires a `verificationEvidence.testRun` with `executedAt`, `scenario`, and `result`. An ID or Domain match alone is never execution proof.
 
@@ -168,7 +168,7 @@ The required CI check is [Unified Intake Gate](../.github/workflows/unified-inta
 
 The only vocabulary is `data/taxonomy-v1.json` (`tagDimensions` and `tagVocabulary`). Canonical `tags` and old `category` are kept **verbatim**. The generated `data/tag-index-v1.json` provides per-record normalized typed hints, original tag evidence, unresolved raw tags and live coverage metrics. No generic tag is allowed to create Domain/Entity Type/Capability/Concept/Graph edge or imply LICENSE/source/runtime verification.
 
-Run `node scripts/build-v2.mjs`, `node --test scripts/test-tag-taxonomy.mjs`, and `node scripts/validate-v2.mjs`; `scripts/check-intake-gate.mjs` requires newly added, substantively updated, or Tag-expanded Canonical records to document `intakeReview.tagReview`, with individual justifications for new unresolved Tags. The background index is not a new Canonical entity type.
+Run `node scripts/build-v2.mjs`, `node --test tests/test-tag-taxonomy.mjs`, and `node scripts/validate-v2.mjs`; `scripts/check-intake-gate.mjs` requires newly added, substantively updated, or Tag-expanded Canonical records to document `intakeReview.tagReview`, with individual justifications for new unresolved Tags. The background index is not a new Canonical entity type.
 
 ## 2. 建置與驗證（`scripts/`）
 
@@ -184,8 +184,8 @@ Run `node scripts/build-v2.mjs`, `node --test scripts/test-tag-taxonomy.mjs`, an
 | `check-intake-gate.mjs` | 比較 `--base`／`--head` 兩個 commit，新增或內容有變的 Canonical 必須有 `intakeReview`（來源、去重、分類、雙層）；未改動的歷史紀錄不查 |
 | `check-tag-governance.mjs` | 同樣用 base／head：Tag 數量上限與新增詞彙的來源要求（上限值在 `taxonomy-v1.json` 的 `tagGovernance`） |
 | `audit-*.mjs` | 唯讀稽核（分類、知識關聯、Concept 關聯），`check --full` 會跑 |
-| `relationship-*-core.mjs`、`validate-relationship-options.mjs`、`fixtures/` | Workflow 關係審查（Audit 03–06）的模擬與靜態驗證；對應 `data/relationship-audit/*.json` |
-| `test-*.mjs`／`.cjs` | 離線測試；`*browser*` 與 `*live*` 需要 Chrome 或線上網址 |
+| `relationship-*-core.mjs`、`validate-relationship-options.mjs` | Workflow 關係審查（Audit 03–06）的模擬與靜態驗證；對應 `data/relationship-audit/*.json` |
+| `tests/test-*.mjs`／`.cjs`、`tests/fixtures/` | 離線測試與其固定資料；`*browser*` 與 `*live*` 需要 Chrome 或線上網址 |
 | `wait-playground-release.mjs` | 等線上 Pages 的資料與本次 checkout 一致，再跑部署後測試 |
 | `check` | 驗收入口（見第 5 節） |
 
@@ -199,9 +199,9 @@ Run `node scripts/build-v2.mjs`, `node --test scripts/test-tag-taxonomy.mjs`, an
 | `tag-index-v1.json` | `validate-v2.mjs` |
 | `knowledge-graph-v1.json` | `knowledge.html`、`playground.html`、`ask.html` |
 
-## 3. 網站（根目錄）
+## 3. 網站（`src/`）
 
-純靜態，無打包；頁面用 `<script src="…?v=…">` 的版本字串破快取。
+純靜態，無打包；原始檔在 `src/`，發布時攤平到網站最上層（與 `data/` 同層），頁面用 `<script src="…?v=…">` 的版本字串破快取。
 
 | 頁面 | 主要程式 | 啟動時讀取 | 按需讀取 |
 |---|---|---|---|
@@ -238,11 +238,11 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 |---|---|---|
 | `check.yml`（`check`） | PR、push main | `scripts/check --full`；上傳瀏覽器截圖。main 保護要求這項（D-021） |
 | `unified-intake-gate.yml` | 動到 Canonical、收錄規則文件（`intake-policy.md`、`tag-rules.md`、`resource-layer-rules.md`）、`AGENTS.md`、`CLAUDE.md` 等時 | 建置、Tag 治理、`check-intake-gate.mjs`（`fetch-depth: 0`，用 base／head SHA） |
-| `pages.yml`（Deploy Pages） | push main、手動 | `node scripts/build-v2.mjs`；把 `*.html *.js *.mjs *.css`、整個 `data/` 複製到 `_site/` 發布。`docs/` 不部署 |
+| `pages.yml`（Deploy Pages） | push main、手動 | `node scripts/build-v2.mjs`；把 `src/*`、整個 `data/` 複製到 `_site/` 發布。`docs/` 不部署 |
 | `live-pages-smoke.yml` | push main 或 PR 動到頁面、測試、audit06 JSON | PR：檢查現有線上資產＋本機 Chromium；main：等新版上線，再檢查線上資產與線上 Chromium |
 | `live-intent-knowledge-qa.yml` | PR 動到 `test-live-pages.mjs` 或本檔、手動 | 公開資產檢查、PR 候選的 Chromium、與 base release 比對 |
 
-`scripts/check` 通過時印一行：build → `validate-v2` → taxonomy、收錄關卡、Tag 治理、collection-preservation 測試；`--full` 再跑其餘 `test-*`、兩項稽核、所有根目錄 `*.js *.mjs` 的語法檢查，以及（有 Chrome 才跑）`test-knowledge-browser.mjs`。不含 live 測試。
+`scripts/check` 通過時印一行：build → `validate-v2` → taxonomy、收錄關卡、Tag 治理、collection-preservation 測試；`--full` 再跑其餘 `tests/test-*`、兩項稽核、所有 `src/*.js`、`src/*.mjs` 的語法檢查，以及（有 Chrome 才跑）`test-knowledge-browser.mjs`。不含 live 測試。
 
 ## 6. 規則文件
 

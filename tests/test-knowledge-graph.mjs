@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {buildKnowledgeGraph} from './knowledge-graph-core.mjs';
+import {buildKnowledgeGraph} from '../scripts/knowledge-graph-core.mjs';
 
 const empty=()=>({schemaVersion:2,resources:[],skills:[],concepts:[],prompts:[],combinations:[],workflows:[]});
 const concept={schemaVersion:2,id:'visual-flow',entityType:'concept',title:'Visual Flow',coreProblem:'Disjointed editing stages'};
@@ -49,7 +49,7 @@ test('search index covers all V2 entities without manufacturing semantic links',
 
 // Relationship census uses the same explicit reference traversal as the graph.
 // These tests measure structural coverage, not semantic evidence or runtime success.
-import {auditConceptRelations,loadConceptCensusCatalog} from './audit-concept-relations.mjs';
+import {auditConceptRelations,loadConceptCensusCatalog} from '../scripts/audit-concept-relations.mjs';
 test('Concept census separates repeated paths, distinct directed pairs and reciprocal pairs',()=>{
  const c=empty();
  c.resources=[{...resource,extra:{type:'concept',id:'visual-flow'},intakeReview:{layerReview:{status:'mapped'}}},{...resource,id:'only-cited',conceptRefs:[],tags:['visual-flow']},{...resource,id:'unlinked',conceptRefs:[],intakeReview:{sourceStatus:'partial'}}];

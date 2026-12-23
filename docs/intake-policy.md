@@ -109,8 +109,8 @@
 ## Gate 與責任分工
 
 - `scripts/check-intake-gate.mjs`：只對新建及實質修改的 Canonical 紀錄執行上面的**可機械檢查**條件。輸入為 Git commit base/head；對分類資料的舊版批次補標不強迫改寫其餘內容。
-- `scripts/test-intake-gate.mjs`：正例、負例、回歸樣本。GitHub Actions 在 PR 和 main push 執行，失敗就不能聲稱 Release Gate 通過。
-- `scripts/test-taxonomy-v1.mjs`、`scripts/build-v2.mjs`、`scripts/validate-v2.mjs`：檢查受控詞彙、Manifest、Graph 和 Typed References，不能由 intake review 代替。
+- `tests/test-intake-gate.mjs`：正例、負例、回歸樣本。GitHub Actions 在 PR 和 main push 執行，失敗就不能聲稱 Release Gate 通過。
+- `tests/test-taxonomy-v1.mjs`、`scripts/build-v2.mjs`、`scripts/validate-v2.mjs`：檢查受控詞彙、Manifest、Graph 和 Typed References，不能由 intake review 代替。
 - **Human / independent review**：Domain 是否真的適當、來源是否可信、Capability 的 Input/Output 是否實際相容、可否合併、Browser／Pages 是否驗證，仍要由獨立審核負責。
 - CI 檢查通過只代表「申報完整與可檢驗欄位合法」，不是每一個內容字句或工具可靠性都已驗證；若 Repository 未設 Required Check / Branch Protection，直接推送仍有可能繞過 PR Gate，應在 GitHub Repository 設為 Required Check 才能阻止錯誤合併。
 

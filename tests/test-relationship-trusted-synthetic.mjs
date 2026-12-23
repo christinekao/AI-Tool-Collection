@@ -2,9 +2,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {evaluateTrustedSyntheticRoute,checkTrustedSyntheticEvidence} from './relationship-trusted-synthetic-core.mjs';
+import {evaluateTrustedSyntheticRoute,checkTrustedSyntheticEvidence} from '../scripts/relationship-trusted-synthetic-core.mjs';
 
-const original=JSON.parse(fs.readFileSync('scripts/fixtures/relationship-audit04-untrusted.json','utf8'));
+const original=JSON.parse(fs.readFileSync('tests/fixtures/relationship-audit04-untrusted.json','utf8'));
 const route=()=>structuredClone(original.route);
 const evidence=()=>structuredClone(original.evidence);
 const safe=r=>{

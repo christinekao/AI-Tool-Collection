@@ -2,7 +2,7 @@ name: Live Intent Knowledge QA
 on:
   pull_request:
     paths:
-      - 'scripts/test-live-pages.mjs'
+      - 'tests/test-live-pages.mjs'
       - '.github/workflows/live-intent-knowledge-qa.yml'
   workflow_dispatch:
 permissions:
@@ -18,10 +18,10 @@ jobs:
       - name: Build derived data (not committed, D-020)
         run: node scripts/build-v2.mjs
       - name: Verify public GitHub Pages assets and collection contracts
-        run: node scripts/test-live-pages.mjs
+        run: node tests/test-live-pages.mjs
       - name: Run full Chromium browser tests against PR candidate (local)
         if: github.event_name == 'pull_request'
-        run: node scripts/test-knowledge-browser.mjs
+        run: node tests/test-knowledge-browser.mjs
       - name: Checkout base release for public-site baseline
         if: github.event_name == 'pull_request'
         uses: actions/checkout@v4
@@ -37,13 +37,13 @@ jobs:
         working-directory: live-baseline
         env:
           LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
-        run: node ../scripts/wait-playground-release.mjs
+        run: node scripts/wait-playground-release.mjs
       - name: Run full Chromium browser tests against public site (base release)
         if: github.event_name == 'pull_request'
         working-directory: live-baseline
         env:
           LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
-        run: node scripts/test-knowledge-browser.mjs
+        run: node ../tests/test-knowledge-browser.mjs
       - name: Wait for dispatched checkout's exact Pages release
         if: github.event_name != 'pull_request'
         run: node scripts/wait-playground-release.mjs
@@ -51,7 +51,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
-        run: node scripts/test-knowledge-browser.mjs
+        run: node tests/test-knowledge-browser.mjs
       - name: Save QA screenshots
         if: always()
         uses: actions/upload-artifact@v4

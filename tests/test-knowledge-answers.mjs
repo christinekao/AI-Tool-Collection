@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {createAnswer,classifyIntent,indexKnowledge,searchKnowledge} from '../knowledge-answer-core.mjs';
+import {createAnswer,classifyIntent,indexKnowledge,searchKnowledge} from '../src/knowledge-answer-core.mjs';
 
 const catalog=JSON.parse(fs.readFileSync('data/catalog-v2.json','utf8'));
 const graph=JSON.parse(fs.readFileSync('data/knowledge-graph-v1.json','utf8'));

@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {DETAIL_ONLY,GUIDE_FIELDS,indexRecord} from './catalog-index-core.mjs';
+import {DETAIL_ONLY,GUIDE_FIELDS,indexRecord} from '../scripts/catalog-index-core.mjs';
 
 const read=p=>JSON.parse(fs.readFileSync(p,'utf8'));
 const types=['resources','skills','concepts','prompts','combinations','workflows'];

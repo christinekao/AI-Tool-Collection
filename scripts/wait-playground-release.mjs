@@ -18,7 +18,7 @@ for(const type of types){
 }
 // Catalog equality alone cannot identify a UI-only Pages release.
 const visualFiles=['index.html','v2.html','knowledge.html','catalog-app.js','knowledge-app.js','knowledge-diagrams.js','knowledge-diagrams.css','workflow-reading.js','workflow-reading.css','workflow-review.js','catalog-style.css','ask.html','knowledge-answer-app.mjs','knowledge-answer-core.mjs','knowledge-answer.css','playground.html','playground-app.js','playground-style.css'];
-const visualExpected=Object.fromEntries(visualFiles.map(file=>[file,fs.readFileSync(file,'utf8')]));
+const visualExpected=Object.fromEntries(visualFiles.map(file=>[file,fs.readFileSync(path.join('src',file),'utf8')]));
 // catalog-index-v1.json（D-023）只在這個 checkout 會產生它時才比對：PR 的腳本也會對 main 的 checkout 跑。
 const jsonFiles=['data/knowledge-diagrams.json','data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json',...(fs.existsSync('data/catalog-index-v1.json')?['data/catalog-index-v1.json']:[])];
 const jsonExpected=Object.fromEntries(jsonFiles.map(file=>[file,JSON.parse(fs.readFileSync(file,'utf8'))]));
