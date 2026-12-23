@@ -8,14 +8,14 @@
 
 一律遵守：
 
-1. **Preflight**：先讀最新 README、SCHEMA_V2.md、`data/taxonomy-v1.json` 和本政策；確認目標分支與是否已有相同紀錄，不沿用舊 Session 的假設。
+1. **Preflight**：先讀最新 README、[欄位定義](ARCHITECTURE.md#欄位定義schema-v2)、`data/taxonomy-v1.json` 和本政策；確認目標分支與是否已有相同紀錄，不沿用舊 Session 的假設。
 2. **Source & Dedupe**：優先取得原始來源／完整 Prompt，查核版本、授權及限制；以 ID、名稱、URL、Repo 等查重。無可讀依據時留在 `data/pending-sources/`，不編造 Capability 或正式 Graph 連結。
-3. **Classify**：**採 Lean Tags，必要才加，不自動擴充詞庫。** 新資料最多六個有辨識價值的 Raw Tags，既有資料一次最多新增兩個；等價別名替換不算新增語意。新增全域受控 Tag 至少需三筆不同 Canonical 紀錄實際使用、書面必要性及搜尋效益與獨立審查。不得新增泛用詞、重複別名或已存在的 Domain。詳見 [Tag Standardization](TAG_STANDARDIZATION_V1.md)。依 [Tag Standardization](TAG_STANDARDIZATION_V1.md) 統一原始 Tag 的術語、同義詞與 Facet；預設保留原始 Tags（經授權的冗餘清理除外）與舊 Category，將 `data/taxonomy-v1.json` 當作唯一受控詞彙，不得把技術／授權／歷史狀態誤當 Domain 或來源驗證。新增、實質改寫或增加 Tags 時必須記錄 `intakeReview.tagReview`（all-mapped／retain-unmapped／new-vocabulary-proposed）與理由，新增的未匹配 Tag 要逐項寫入 `unmappedJustifications`；刪除冗餘 Tag 或等價別名替換可免完整審查。所有 Entity 都填唯一 Primary Domain，Secondary 最多兩個。Resource 優先填 Content Format；Capability 只憑可指回欄位的行為證據指派，未確認就留空。Purpose 不屬於 Domain。
+3. **Classify**：**採 Lean Tags，必要才加，不自動擴充詞庫。** 新資料最多六個有辨識價值的 Raw Tags，既有資料一次最多新增兩個；等價別名替換不算新增語意。新增全域受控 Tag 至少需三筆不同 Canonical 紀錄實際使用、書面必要性及搜尋效益與獨立審查。不得新增泛用詞、重複別名或已存在的 Domain。詳見 [Tag Standardization](tag-rules.md)。依 [Tag Standardization](tag-rules.md) 統一原始 Tag 的術語、同義詞與 Facet；預設保留原始 Tags（經授權的冗餘清理除外）與舊 Category，將 `data/taxonomy-v1.json` 當作唯一受控詞彙，不得把技術／授權／歷史狀態誤當 Domain 或來源驗證。新增、實質改寫或增加 Tags 時必須記錄 `intakeReview.tagReview`（all-mapped／retain-unmapped／new-vocabulary-proposed）與理由，新增的未匹配 Tag 要逐項寫入 `unmappedJustifications`；刪除冗餘 Tag 或等價別名替換可免完整審查。所有 Entity 都填唯一 Primary Domain，Secondary 最多兩個。Resource 優先填 Content Format；Capability 只憑可指回欄位的行為證據指派，未確認就留空。Purpose 不屬於 Domain。
 4. **Explain for humans + preserve for Agents**：先用繁體中文解釋情境、功能、準備、流程、輸出、限制；機器需要的觸發、I/O、技術規則、Source、測試 Gate 不可因精簡頁面而刪掉。所有新建或實質改寫 Resource 強制執行下方「雙層知識收錄 Gate」，先確認用途，再建立可雙向解析的底層證據。
 5. **Select applicable reading spec**：四套規格不是每筆全套照抄，而是共用收錄 Gate + 適用的專門規格：
-   - 深入教材：[`LEARNING_CONTENT_SPEC.md`](LEARNING_CONTENT_SPEC.md)，需要可驗收的學習成果。
+   - 深入教材：[`learning-content-rules.md`](learning-content-rules.md)，需要可驗收的學習成果。
    - Repo 深度拆解：[`REPO_RESOURCE_SPEC.md`](REPO_RESOURCE_SPEC.md)，Understand → Rebuild → Compose。
-   - Agent Skill：[`SKILL_RESOURCE_SPEC.md`](SKILL_RESOURCE_SPEC.md)，Trigger → Input → Execution → Output → Risk → Gate。
+   - Agent Skill：[`skill-content-rules.md`](skill-content-rules.md)，Trigger → Input → Execution → Output → Risk → Gate。
    - Prompt：[`PROMPT_RESOURCE_SPEC.md`](PROMPT_RESOURCE_SPEC.md)，Problem → Input → Copy → Output → Test → Compose；原始 Prompt 與改良版分離。
    - Concept／Workflow／Combination 或一般 Resource：依 Schema V2 與 Knowledge Layers Policy，使用 `standard`，不強迫套錯誤的特殊版型。
 6. **Review Concept and Capability relationships**：先找現有 Concept，記錄重用、候選或不新增的原因；只在能說明相容性和 I/O、版本、風險後建立正式 Typed Reference。Combination 只有跨 Workflow 有獨立重用價值才新增。
@@ -86,7 +86,7 @@
 
 ## Resource 雙層知識收錄 Gate（2026-11-24）
 
-本節是所有 Agent 的強制收錄規則；欄位與查詢方式參閱 [Human / Agent 雙層閱讀規格](RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md)。適用新建或實質改寫 Resource；未改寫的歷史資料不回溯要求。純分類、日期、等價 Tag 清理或僅增加 Tag 仍按原有 Intake 規則，不強迫舊資料補寫雙層；已完成映射的資料則不得藉更新刪除映射或能力。
+本節是所有 Agent 的強制收錄規則；欄位與查詢方式參閱 [Human / Agent 雙層閱讀規格](resource-layer-rules.md)。適用新建或實質改寫 Resource；未改寫的歷史資料不回溯要求。純分類、日期、等價 Tag 清理或僅增加 Tag 仍按原有 Intake 規則，不強迫舊資料補寫雙層；已完成映射的資料則不得藉更新刪除映射或能力。
 
 ### 收錄順序與品質
 

@@ -41,7 +41,7 @@ node scripts/resource-layer-links.mjs pydantic-pydantic-ai --capability typed-ou
 
 ## 所有 Resource 的強制收錄契約
 
-[Unified Intake Policy](UNIFIED_INTAKE_POLICY.md) 是唯一的收錄政策。所有新建或實質改寫 Resource 必須保存 intakeReview.layerReview，且不能省略 mappingVersion。原有未改寫資料不回溯強制。已完成映射的能力不能靜默刪除。
+[Unified Intake Policy](intake-policy.md) 是唯一的收錄政策。所有新建或實質改寫 Resource 必須保存 intakeReview.layerReview，且不能省略 mappingVersion。原有未改寫資料不回溯強制。已完成映射的能力不能靜默刪除。
 
 - mappingVersion=1：固定版本程式碼能力，使用 capabilityRefs；適用已完成來源深度查核的 Repo / SDK。layerReview.status=mapped。
 - mappingVersion=2：文件或操作證據，使用 evidenceRefs 指向同一 Resource 的 agentEvidence 局部 ID；適用 Service、Collection、Learning、Dataset 等，或尚未取得足夠程式碼的 Repo。layerReview.status=evidence-linked 或 deferred。

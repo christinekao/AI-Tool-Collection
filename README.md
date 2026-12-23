@@ -14,7 +14,7 @@
 
 工具更新速度快，因此收藏原始 Resource／Skill／Prompt 後，應優先萃取跨工具有效的 Concept、辨識可重用 Workflow，再按 Input／Output／Gate 和證據選擇目前可用的實作工具。**Problem → Concept → Workflow → Implementation Options** 是主要理解路徑，不是要求每篇來源都產生四筆資料。
 
-Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值才建立**；原有資料不因分類改版自動合併、刪除或更名。完整使用邊界與驗收詳見 [Knowledge Layers Policy](docs/KNOWLEDGE_LAYERS_POLICY.md)。首輪 548 筆的領域註記已寫入每筆 V2 Canonical 的可選 `classification`，保留原始 `category`／`tags` 與六種 Entity；詳見 [全庫分類報告](docs/CLASSIFICATION_ROLLOUT_20261119.md) 與 [主題、來源形式、能力分類架構](docs/CLASSIFICATION_ARCHITECTURE_V2.md)。分類目前均為候選，需複核項目不代表已驗證。
+Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值才建立**；原有資料不因分類改版自動合併、刪除或更名。完整使用邊界與驗收詳見 [Knowledge Layers Policy](docs/knowledge-layers.md)。首輪 548 筆的領域註記已寫入每筆 V2 Canonical 的可選 `classification`，保留原始 `category`／`tags` 與六種 Entity；詳見 [全庫分類報告](docs/CLASSIFICATION_ROLLOUT_20261119.md) 與 [主題、來源形式、能力分類架構](docs/classification-rules.md)。分類目前均為候選，需複核項目不代表已驗證。
 
 ## 核心理念｜Problem-Centric Knowledge Graph（以問題為核心的知識關聯圖）
 
@@ -74,16 +74,16 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 | 優先順序 | 檔案 | 作用 |
 |---|---|---|
 | 1 | [README.md](README.md) | 任務範圍與跨 Session 工作方式 |
-| 2 | [docs/SCHEMA_V2.md](docs/SCHEMA_V2.md) | 六種 Entity、欄位、Typed References 與分離規則 |
+| 2 | [docs/ARCHITECTURE.md「欄位定義」](docs/ARCHITECTURE.md#欄位定義schema-v2) | 六種 Entity、欄位、Typed References 與分離規則 |
 | 3 | [data/](data/) | **唯一 V2 Canonical Source**：一筆實體一個 JSON |
 | 4 | [scripts/build-v2.mjs](scripts/build-v2.mjs) | 驗證單筆原始檔並產生 Catalog／Manifest |
 | 5 | [.github/workflows/check.yml](.github/workflows/check.yml) | PR 與 `main` 的驗收（`scripts/check --full`）；發布見 `pages.yml` |
 | 6 | [scripts/validate-v2.mjs](scripts/validate-v2.mjs) | 只讀驗證 Source／Catalog／Manifest 與 Typed References |
 | 7 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | 程式、資料流、建置產物、CI／Pages；末段「規則文件」表列出收錄時要參考的文件 |
-| 8 | [docs/UNIFIED_INTAKE_POLICY.md](docs/UNIFIED_INTAKE_POLICY.md)、[docs/TAG_STANDARDIZATION_V1.md](docs/TAG_STANDARDIZATION_V1.md)、[docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md](docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md) | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約（CI 會讀） |
-| 9 | [docs/SKILL_RESOURCE_SPEC.md](docs/SKILL_RESOURCE_SPEC.md)、[docs/KNOWLEDGE_LAYERS_POLICY.md](docs/KNOWLEDGE_LAYERS_POLICY.md)、[docs/LEARNING_CONTENT_SPEC.md](docs/LEARNING_CONTENT_SPEC.md)、[docs/CLASSIFICATION_ARCHITECTURE_V2.md](docs/CLASSIFICATION_ARCHITECTURE_V2.md)、[docs/AGENT_RULES.md](docs/AGENT_RULES.md) | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構、舊版協作規則 |
+| 8 | [docs/intake-policy.md](docs/intake-policy.md)、[docs/tag-rules.md](docs/tag-rules.md)、[docs/resource-layer-rules.md](docs/resource-layer-rules.md) | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約（CI 會讀） |
+| 9 | [docs/skill-content-rules.md](docs/skill-content-rules.md)、[docs/knowledge-layers.md](docs/knowledge-layers.md)、[docs/learning-content-rules.md](docs/learning-content-rules.md)、[docs/classification-rules.md](docs/classification-rules.md) | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構 |
 
-**唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/SCHEMA_V2.md` 與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從備份分支查閱。
+**唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/ARCHITECTURE.md` 的「欄位定義」與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從備份分支查閱。
 
 ## 3. V2 資料結構與分類
 
@@ -145,11 +145,11 @@ data/
 
 ## 所有 AI 協作者共用的收錄與驗收政策（2026-11-19）
 
-原始 5,407 個 Tag 使用次數／2,431 個不同 Tag 與 82 種舊 Category 已建立可回溯的 [標準化規則](docs/TAG_STANDARDIZATION_V1.md)；標準 Domain 已覆蓋全部 548 筆，`data/tag-index-v1.json` 會從未修改的原始 Tags 自動生成受控維度與待覆核清單。Tag 只作為原始線索，不能自動當成已驗證能力、授權或測試結果；新增 Tag 必須接受共用 Intake Gate 審查，僅刪減或替換為相同受控 ID 的別名可免重審。
+原始 5,407 個 Tag 使用次數／2,431 個不同 Tag 與 82 種舊 Category 已建立可回溯的 [標準化規則](docs/tag-rules.md)；標準 Domain 已覆蓋全部 548 筆，`data/tag-index-v1.json` 會從未修改的原始 Tags 自動生成受控維度與待覆核清單。Tag 只作為原始線索，不能自動當成已驗證能力、授權或測試結果；新增 Tag 必須接受共用 Intake Gate 審查，僅刪減或替換為相同受控 ID 的別名可免重審。
 
-不論使用 ChatGPT、Claude、Codex 或其他 Agent，新增／實質修改 Canonical 記錄都必須先遵守 [Unified Intake Policy](docs/UNIFIED_INTAKE_POLICY.md) 與根目錄 [AGENTS.md](AGENTS.md)。同一套來源查核、去重、Domain／Format／Capability、Concept 審查及 CI Release Gate；Resource／Skill／Prompt 依適用的專門閱讀規格，**不是每筆硬套四套**。新增或實質改寫資料須保存 `intakeReview`，GitHub Actions [Unified Intake Gate](.github/workflows/unified-intake-gate.yml) 會執行檢查。無來源時使用 Pending Sources，不虛構資料。
+不論使用 ChatGPT、Claude、Codex 或其他 Agent，新增／實質修改 Canonical 記錄都必須先遵守 [Unified Intake Policy](docs/intake-policy.md) 與根目錄 [AGENTS.md](AGENTS.md)。同一套來源查核、去重、Domain／Format／Capability、Concept 審查及 CI Release Gate；Resource／Skill／Prompt 依適用的專門閱讀規格，**不是每筆硬套四套**。新增或實質改寫資料須保存 `intakeReview`，GitHub Actions [Unified Intake Gate](.github/workflows/unified-intake-gate.yml) 會執行檢查。無來源時使用 Pending Sources，不虛構資料。
 
-所有新建或實質改寫 Resource 必須通過 [雙層知識收錄 Gate](docs/UNIFIED_INTAKE_POLICY.md#resource-雙層知識收錄-gate2026-11-24)：人類用途、Agent 技術／來源證據、雙向對應、明確的 mapped / evidence-linked / deferred 狀態。詳細欄位與 Agent 查詢見 [Human / Agent 規格](docs/RESOURCE_HUMAN_AGENT_LAYER_SPEC_20261124.md)。未改寫的歷史紀錄不回溯強制；不得略過新資料的對應審查。
+所有新建或實質改寫 Resource 必須通過 [雙層知識收錄 Gate](docs/intake-policy.md#resource-雙層知識收錄-gate2026-11-24)：人類用途、Agent 技術／來源證據、雙向對應、明確的 mapped / evidence-linked / deferred 狀態。詳細欄位與 Agent 查詢見 [Human / Agent 規格](docs/resource-layer-rules.md)。未改寫的歷史紀錄不回溯強制；不得略過新資料的對應審查。
 
 ## 4. 每次收錄的標準作業程序（SOP）
 
@@ -266,7 +266,7 @@ https://github.com/christinekao/AI-Tool-Collection
 Repository: https://github.com/christinekao/AI-Tool-Collection
 Website: https://christinekao.github.io/AI-Tool-Collection/
 
-請先閱讀 Repo 根目錄 README.md、docs/ARCHITECTURE.md、docs/SCHEMA_V2.md、scripts/build-v2.mjs、docs/UNIFIED_INTAKE_POLICY.md，並讀取 main 最新版本。
+請先閱讀 Repo 根目錄 README.md、docs/ARCHITECTURE.md、scripts/build-v2.mjs、docs/intake-policy.md，並讀取 main 最新版本。
 
 這個 Session 只做「收錄新的 AI 工具、GitHub Repo、Skill、Prompt、Concept 或 Workflow」，不安裝、不實測外部工具、不修改網站 UI、不重構專案。
 
@@ -296,7 +296,7 @@ Website: https://christinekao.github.io/AI-Tool-Collection/
 
 
 
-**精簡 Tag 原則：**先重用既有詞彙，不自動擴充全域分類。新紀錄最多六個 Tag，既有紀錄每次最多新增兩個；受控詞彙擴充須具至少三筆實際使用與書面證據，並經獨立審查。詳見 [Tag Standardization](docs/TAG_STANDARDIZATION_V1.md) 與 Unified Intake Gate。
+**精簡 Tag 原則：**先重用既有詞彙，不自動擴充全域分類。新紀錄最多六個 Tag，既有紀錄每次最多新增兩個；受控詞彙擴充須具至少三筆實際使用與書面證據，並經獨立審查。詳見 [Tag Standardization](docs/tag-rules.md) 與 Unified Intake Gate。
 
 
 **舊 Tags 精簡：**經使用者明確授權，可逐批刪除已證實冗餘的舊 Tags；保留唯一技術知識、來源、分類與使用者標記。首批 12 筆的核對及變更依據見 [批次核對紀錄](docs/TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md)。
