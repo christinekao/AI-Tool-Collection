@@ -14,16 +14,16 @@
 4. **Explain for humans + preserve for Agents**：先用繁體中文解釋情境、功能、準備、流程、輸出、限制；機器需要的觸發、I/O、技術規則、Source、測試 Gate 不可因精簡頁面而刪掉。所有新建或實質改寫 Resource 強制執行下方「雙層知識收錄 Gate」，先確認用途，再建立可雙向解析的底層證據。
 5. **Select applicable reading spec**：四套規格不是每筆全套照抄，而是共用收錄 Gate + 適用的專門規格：
    - 深入教材：[`learning-content-rules.md`](learning-content-rules.md)，需要可驗收的學習成果。
-   - Repo 深度拆解：[`REPO_RESOURCE_SPEC.md`](REPO_RESOURCE_SPEC.md)，Understand → Rebuild → Compose。
+   - Repo 深度拆解：[`repo-content-rules.md`](repo-content-rules.md)，Understand → Rebuild → Compose。
    - Agent Skill：[`skill-content-rules.md`](skill-content-rules.md)，Trigger → Input → Execution → Output → Risk → Gate。
-   - Prompt：[`PROMPT_RESOURCE_SPEC.md`](PROMPT_RESOURCE_SPEC.md)，Problem → Input → Copy → Output → Test → Compose；原始 Prompt 與改良版分離。
+   - Prompt：[`prompt-content-rules.md`](prompt-content-rules.md)，Problem → Input → Copy → Output → Test → Compose；原始 Prompt 與改良版分離。
    - Concept／Workflow／Combination 或一般 Resource：依 Schema V2 與 Knowledge Layers Policy，使用 `standard`，不強迫套錯誤的特殊版型。
 6. **Review Concept and Capability relationships**：先找現有 Concept，記錄重用、候選或不新增的原因；只在能說明相容性和 I/O、版本、風險後建立正式 Typed Reference。Combination 只有跨 Workflow 有獨立重用價值才新增。
 7. **Verify & Deliver**：檢查來源完整性、Schema、分類、引用、內容、Prompt 原文、敏感資料、構建、知識圖譜、頁面回歸；分開記錄 Source Reviewed、Build／Runtime／Security／Integration 的真實測試狀態。不能把 Commit 或 GitHub Actions 通過當作 Pages 已部署。
 
 ## 視覺知識交付（2026-11-30）
 
-所有 AI 協作者在整理或實質改善知識時，若圖解能說清楚原理、角色責任、結構、資料流、決策或驗收，應將圖解與原理一併留於知識庫，不只出現在聊天回報中。先讀 [Knowledge Diagram Spec](KNOWLEDGE_DIAGRAM_SPEC.md)。圖解依適用情境選用，不要求每筆有圖、不重複文字或以裝飾代替解釋；正式知識、原始來源與 Typed References 不因示意圖而更動。候選組合／流程及未實測效果須明標，圖形本身不構成新的 Canonical Entity 或 Graph Edge。新增圖解需通過資料、來源 ID、兩種詳情入口及響應式驗收。
+所有 AI 協作者在整理或實質改善知識時，若圖解能說清楚原理、角色責任、結構、資料流、決策或驗收，應將圖解與原理一併留於知識庫，不只出現在聊天回報中。先讀 [Knowledge Diagram Spec](knowledge-diagram-rules.md)。圖解依適用情境選用，不要求每筆有圖、不重複文字或以裝飾代替解釋；正式知識、原始來源與 Typed References 不因示意圖而更動。候選組合／流程及未實測效果須明標，圖形本身不構成新的 Canonical Entity 或 Graph Edge。新增圖解需通過資料、來源 ID、兩種詳情入口及響應式驗收。
 
 ## 知識整合與去重 Gate（使用者確認，2026-11-30）
 
