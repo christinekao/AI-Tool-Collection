@@ -279,4 +279,4 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 
 ## 8. 尚未完成（原 P0–P7 與各批 handoff 留下的）
 
-進度與下一步記在根目錄 `DEVNOTE.md` 的 `## CURRENT`（symlink，實體不進這個公開 repo，D-029）。
+進度與下一步記在根目錄 `DEVNOTE.md` 的 `## CURRENT`（只在本機，不進這個公開 repo，D-032）。

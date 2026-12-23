@@ -2,7 +2,7 @@
 
 > **AI 工具、Skills、Concepts、Prompts、Combinations、Workflows 的可追溯知識庫。**
 >
-> 本 README 保存長期架構；各階段的工作進度記在根目錄的 `DEVNOTE.md`（不進 git 的 symlink，D-029），不在這個公開 repo。新的 ChatGPT／Claude／Codex Session 應先核對 GitHub main、AGENTS.md、現行 Schema 與各項 CI，不可只依賴前一段聊天。程式與資料流見 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+> 本 README 保存長期架構；各階段的工作進度記在根目錄的 `DEVNOTE.md`（只在本機、不進 git，D-032），不在這個公開 repo。新的 ChatGPT／Claude／Codex Session 應先核對 GitHub main、AGENTS.md、現行 Schema 與各項 CI，不可只依賴前一段聊天。程式與資料流見 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
 
 - **網站：** https://christinekao.github.io/AI-Tool-Collection/
 - **GitHub：** https://github.com/christinekao/AI-Tool-Collection
