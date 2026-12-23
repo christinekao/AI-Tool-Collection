@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 正式資料（Canonical，Source of Truth） | `data/{resources,skills,prompts,concepts,workflows,combinations}/<id>.json` | 是 | 六類，一筆一檔；檔名必須等於 `id`（build 會檢查） |
 | 策展層 | `data/problems/`（20 筆）、`data/workflow-recipes/`（3 筆） | 是 | Problem 與 Workflow 範本，不是第七種 Entity |
-| 詞彙與 Schema | `data/taxonomy-v1.json`、`data/classification-regression-v1.json` | 是 | `taxonomy-v1.json`：Tag／分類單一來源，build、收錄關卡與網站都讀；`classification-regression-v1.json`：分類稽核與測試用；欄位定義以 下方「欄位定義」 與 build 的檢查為準 |
+| 詞彙與 Schema | `data/taxonomy-v1.json`、`data/classification-regression-v1.json` | 是 | `taxonomy-v1.json`：Tag／分類單一來源，build、收錄關卡與網站都讀；`classification-regression-v1.json`：分類稽核與測試用；欄位定義以下方「欄位定義」與 build 的檢查為準 |
 | 圖解 | `data/knowledge-diagrams.json` | 是 | `knowledge-diagrams.js` 讀 |
 | 待查來源 | `data/pending-sources/` | 是 | 不進 catalog |
 | 建置產物 | `catalog-v2.json`、`catalog-index-v1.json`、`manifest-v2.json`、`tag-index-v1.json`、`knowledge-graph-v1.json` | 否（`.gitignore`，D-008、D-020、D-023） | 不可手改；本機要先 `node scripts/build-v2.mjs` |
@@ -246,7 +246,7 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 
 ## 6. 規則文件
 
-收錄與改資料時要參考的文件，都留在原處。
+收錄與改資料時要參考的文件。
 
 | 文件 | 管什麼 | 何時讀 |
 |---|---|---|
