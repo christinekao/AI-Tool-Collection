@@ -3,9 +3,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {randomBytes} from 'node:crypto';
-import {createSyntheticIssuer,createSyntheticGate} from './relationship-signed-synthetic-core.mjs';
+import {createSyntheticIssuer,createSyntheticGate} from '../scripts/relationship-signed-synthetic-core.mjs';
 
-const fixture=JSON.parse(fs.readFileSync('scripts/fixtures/relationship-audit04-untrusted.json','utf8'));
+const fixture=JSON.parse(fs.readFileSync('tests/fixtures/relationship-audit04-untrusted.json','utf8'));
 const route=()=>structuredClone(fixture.route);
 const evidence=()=>structuredClone(fixture.evidence);
 const start=Date.UTC(2026,10,23,12,0,0);

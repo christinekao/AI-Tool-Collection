@@ -3,39 +3,39 @@ on:
   push:
     branches: [main]
     paths:
-      - 'workflow-reading.js'
-      - 'workflow-reading.css'
+      - 'src/workflow-reading.js'
+      - 'src/workflow-reading.css'
       - 'data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'
-      - 'scripts/test-live-pages.mjs'
-      - 'scripts/test-knowledge-browser.mjs'
+      - 'tests/test-live-pages.mjs'
+      - 'tests/test-knowledge-browser.mjs'
       - 'data/knowledge-diagrams.json'
-      - 'knowledge-diagrams.js'
-      - 'knowledge-diagrams.css'
-      - 'index.html'
-      - 'v2.html'
-      - 'catalog-app.js'
-      - 'knowledge-app.js'
-      - 'knowledge-learning.js'
-      - 'knowledge.html'
-      - 'playground.html'
-      - 'playground-app.js'
-      - 'playground-style.css'
-      - 'workflow-review.js'
-      - 'scripts/test-playground-review-browser.mjs'
+      - 'src/knowledge-diagrams.js'
+      - 'src/knowledge-diagrams.css'
+      - 'src/index.html'
+      - 'src/v2.html'
+      - 'src/catalog-app.js'
+      - 'src/knowledge-app.js'
+      - 'src/knowledge-learning.js'
+      - 'src/knowledge.html'
+      - 'src/playground.html'
+      - 'src/playground-app.js'
+      - 'src/playground-style.css'
+      - 'src/workflow-review.js'
+      - 'tests/test-playground-review-browser.mjs'
       - 'scripts/wait-playground-release.mjs'
       - '.github/workflows/live-pages-smoke.yml'
   pull_request:
     paths:
-      - 'workflow-reading.js'
-      - 'workflow-reading.css'
+      - 'src/workflow-reading.js'
+      - 'src/workflow-reading.css'
       - 'data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json'
-      - 'playground-app.js'
-      - 'playground.html'
-      - 'playground-style.css'
-      - 'workflow-review.js'
-      - 'scripts/test-playground-review-browser.mjs'
-      - 'scripts/test-live-pages.mjs'
-      - 'scripts/test-knowledge-browser.mjs'
+      - 'src/playground-app.js'
+      - 'src/playground.html'
+      - 'src/playground-style.css'
+      - 'src/workflow-review.js'
+      - 'tests/test-playground-review-browser.mjs'
+      - 'tests/test-live-pages.mjs'
+      - 'tests/test-knowledge-browser.mjs'
       - '.github/workflows/live-pages-smoke.yml'
   workflow_dispatch:
 permissions:
@@ -52,9 +52,9 @@ jobs:
         run: node scripts/build-v2.mjs
       - name: Check existing deployed GitHub Pages HTTP assets (PR baseline)
         if: github.event_name == 'pull_request'
-        run: node scripts/test-live-pages.mjs
+        run: node tests/test-live-pages.mjs
       - name: Check Audit 07 review-only UI in local Chromium (PR and main checkout)
-        run: node scripts/test-playground-review-browser.mjs
+        run: node tests/test-playground-review-browser.mjs
       - name: Wait for the current Pages release before deployed Chromium
         if: github.event_name != 'pull_request'
         run: node scripts/wait-playground-release.mjs
@@ -62,7 +62,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           REQUIRE_CURRENT_DIAGRAMS: '1'
-        run: node scripts/test-live-pages.mjs
+        run: node tests/test-live-pages.mjs
       - name: Ensure Traditional Chinese glyphs for deployed visual QA
         if: github.event_name != 'pull_request'
         run: |
@@ -74,7 +74,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           LIVE_SITE_BASE: https://christinekao.github.io/AI-Tool-Collection
-        run: node scripts/test-knowledge-browser.mjs
+        run: node tests/test-knowledge-browser.mjs
       - name: Preserve deployed browser screenshots
         if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4

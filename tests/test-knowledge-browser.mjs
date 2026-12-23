@@ -22,8 +22,9 @@ if(!chromeBin)throw Error('Chrome/Chromium executable is required for browser te
 const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8'};
 server=http.createServer((req,res)=>{
  const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
- const filename=path.resolve(root,'.'+pathname);
- if(!filename.startsWith(root+path.sep)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){
+ const inData=pathname.startsWith('/data/'),dir=path.join(root,inData?'data':'src');
+ const filename=path.resolve(inData?root:dir,'.'+pathname);
+ if(!filename.startsWith(dir+path.sep)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){
   res.writeHead(404);res.end('Not found');return;
  }
  res.setHeader('Content-Type',mime[path.extname(filename)]||'text/plain');

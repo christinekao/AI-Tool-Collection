@@ -38,7 +38,7 @@
 ## 第一輪試行與 Release Gate
 先標註 **17 筆：10 Resources、3 Skills、4 Prompts**，其中 10 筆 Resource 具有來源形式，13 個能力指派有可回查欄位。其餘 531 筆既有資料保持不變；原分類與 ID 不刪改。
 
-- `node scripts/test-taxonomy-v1.mjs`：詞彙、548 筆 Domain、17 筆樣本、證據欄位及舊版相容性。
+- `node tests/test-taxonomy-v1.mjs`：詞彙、548 筆 Domain、17 筆樣本、證據欄位及舊版相容性。
 - `node scripts/build-v2.mjs`、`node scripts/validate-v2.mjs`：Catalog、Manifest、Typed Reference 與 Knowledge Graph Integrity。
 - 網站 375／430／768／1440px 及部署需另行實測，未測不得宣稱通過。
 - 本輪未新增 Format／Capability 網站篩選器（資料尚未完成全庫標準化），不改舊路由。

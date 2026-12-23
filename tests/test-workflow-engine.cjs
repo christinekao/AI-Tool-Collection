@@ -1,6 +1,6 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const engine=require('../workflow-engine.js');
+const engine=require('../src/workflow-engine.js');
 const fs=require('node:fs');
 const recipe=JSON.parse(fs.readFileSync('data/workflow-recipes/website-build-review.json','utf8'));
 const catalog=JSON.parse(fs.readFileSync('data/catalog-v2.json','utf8'));

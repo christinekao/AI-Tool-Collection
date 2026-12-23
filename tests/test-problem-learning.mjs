@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import {readProblems} from './knowledge-graph-core.mjs';
+import {readProblems} from '../scripts/knowledge-graph-core.mjs';
 
 const catalog=JSON.parse(fs.readFileSync('data/catalog-v2.json','utf8'));
 const kinds={resource:'resources',skill:'skills',concept:'concepts',prompt:'prompts',workflow:'workflows',combination:'combinations'};

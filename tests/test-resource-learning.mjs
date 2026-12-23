@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import {validateResourceLayerLinks,resolveResourceLayerLinks} from './resource-layer-links.mjs';
-import {indexRecord} from './catalog-index-core.mjs';
+import {validateResourceLayerLinks,resolveResourceLayerLinks} from '../scripts/resource-layer-links.mjs';
+import {indexRecord} from '../scripts/catalog-index-core.mjs';
 // 頁面的 detail() 讀索引筆（含 detailFields）；測試用完整紀錄時補上同一個欄位。
 const detailOf=(ctx,rec)=>ctx.detail({...rec,detailFields:indexRecord(rec).detailFields});
 
@@ -72,7 +72,7 @@ test('generated public catalog includes complete structured guide without removi
 });
 
 test('Phase 3: both new structured guides render from canonical data and prior guides remain intact',()=>{
- const js=fs.readFileSync('catalog-app.js','utf8');
+ const js=fs.readFileSync('src/catalog-app.js','utf8');
  const context=vm.createContext({URL});
  const code=js.replace(/\ninit\(\);\s*$/,'\n');
  assert.notEqual(code,js,'Remove only startup invocation for pure rendering tests');
@@ -107,7 +107,7 @@ test('Phase 3: both new structured guides render from canonical data and prior g
 
 test('Phase 3 batch 02: catalog, guide routes and review boundaries',()=>{
  const context=vm.createContext({URL});
- const code=fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n');
+ const code=fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n');
  vm.runInContext(code,context,{filename:'catalog-app.js'});
  const ids=['pydantic-pydantic-ai','huggingface-smolagents','microsoft-ai-agents-for-beginners','nirdiamant-genai-agents','anthropics-skills','openrouter-ai','google-pagespeed-insights'];
  for(const id of ids){
@@ -176,7 +176,7 @@ test('Human and agent layers resolve both directions and reject unsupported mapp
   const copy=structuredClone(d);mutate(copy);assert.match(validateResourceLayerLinks(copy).join('\n'),pattern);
  }
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  const html=detailOf(context,built);
  assert.match(html,/data-use-case-id="document-extraction"/);
  assert.match(html,/data-example-id="resume-extraction"/);
@@ -185,7 +185,7 @@ test('Human and agent layers resolve both directions and reject unsupported mapp
 
 test('Dual-layer batch 01: four source-grounded reader guides preserve bidirectional evidence',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,caseId,unitId,title] of [
   ['agent-reach','web-research','normalized-read','整理三篇研究文章'],
   ['huggingface-smolagents','multi-tool-task','named-tool-calling','庫存查詢與缺貨分析'],
@@ -212,7 +212,7 @@ test('Dual-layer batch 01: four source-grounded reader guides preserve bidirecti
 
 test('Dual-layer batch 02: six reader pages preserve evidence and human learning material',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title,expected,chapters] of [
   ['addyosmani-agent-skills','驗收表單儲存功能','evidence-linked',0],
   ['nirdiamant-genai-agents','比較客服問題的分流方法','evidence-linked',0],
@@ -245,7 +245,7 @@ test('Dual-layer batch 02: six reader pages preserve evidence and human learning
 
 test('Dual-layer batch 03: eight resource guides preserve source knowledge and practical reader views',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title,expected,chapters] of [
   ['tip31812-ai-usage-bar','安排兩種 Coding Agent 的工作','mapped',0],
   [ID,'設計公司內部文件問答','evidence-linked',10],
@@ -285,7 +285,7 @@ test('Dual-layer batch 03: eight resource guides preserve source knowledge and p
 
 test('Dual-layer batch 04: five source-mapped repositories and two documented deferred reviews',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title,expected] of [["systran-faster-whisper","為產品介紹影片建立字幕草稿","mapped"],["manimcommunity-manim","製作一段幾何變化解說影片","mapped"],["mrdoob-three-js","製作網頁 3D 產品預覽","mapped"],["comfy-org-comfyui","批次生成產品概念圖","mapped"],["lottiefiles-dotlottie-web","為表單儲存加入完成動畫","mapped"],["infiniflow-ragflow","建立公司規章問答測試","deferred"],["toeverything-affine","整理個人 AI 工具研究工作區","deferred"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -321,7 +321,7 @@ test('Dual-layer batch 04: five source-mapped repositories and two documented de
 
 test('Dual-layer batch 05: five scoped source contracts and preserved historical context',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["blender-blender","渲染產品旋轉預覽"],["heygen-com-hyperframes","製作三段式產品介紹影片"],["theatlasteam-motion-design-skill","製作可互動的數字滾動示意"],["microsoft-autogen","研究撰稿與審查代理的協作"],["roocodeinc-roo-code","設計規劃與開發模式的權限測試"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -353,7 +353,7 @@ test('Dual-layer batch 05: five scoped source contracts and preserved historical
 
 test('Dual-layer batch 06: ten official-document mappings with honest integration boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["recraft","製作網站分類圖示"],["remove-bg","整理電商商品去背流程"],["rive","設計表單儲存狀態動畫"],["pinterest-visual-reference","建立作品集視覺靈感看板"],["landing-love","研究作品集首頁滾動動效"],["maxibestof","規劃編輯式作品集首頁"],["motion-sites","設計知識庫卡片的微互動"],["google-stitch","規劃履歷投遞管理介面"],["vercel-ai-gateway","驗證摘要服務的模型備援"],["pythonanywhere","部署簡單的公開筆記展示頁"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -387,7 +387,7 @@ test('Dual-layer batch 06: ten official-document mappings with honest integratio
 
 test('Dual-layer batch 07: eight official document mappings with data, rights and access boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["higgsfield-ai","規劃三鏡頭商品宣傳短片"],["inspora","建立產品品牌風格參考表"],["chatcut","剪輯產品操作示範影片"],["motionsites-ai","規劃投遞管理 Dashboard"],["vercel-skills-sh","選擇程式審查 Skill"],["meigen-ai","設計商品海報的生成測試"],["openai-codex-security","規劃合成表單專案安全審查"],["ibkr-portfolioanalyst","設計每月資產與交易回顧"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -421,7 +421,7 @@ test('Dual-layer batch 07: eight official document mappings with data, rights an
 
 test('Dual-layer batch 08: scoped runtime contracts and two explicit implementation gaps',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title,expected] of [["llm","比較三個模型的摘要表現","mapped"],["ollama-ollama","設計本機研究筆記摘要服務","mapped"],["playwright","驗收申請表單儲存功能","mapped"],["n8n-io-n8n","規劃每日報表整理流程","mapped"],["orca","分開開發網頁與回歸測試","deferred"],["hindsight","設計跨任務研究記憶測試","deferred"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -455,7 +455,7 @@ test('Dual-layer batch 08: scoped runtime contracts and two explicit implementat
 
 test('Dual-layer batch 09: four scoped agent contracts and an explicit permission gap',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title,expected] of [["openai-codex","修正表單儲存錯誤","mapped"],["openui","呈現研究摘要與來源卡片","mapped"],["vercel-labs-skills-cli","規劃專案專用程式審查技能","mapped"],["browser-use-browser-use","整理公開文件的指定欄位","mapped"],["anomalyco-opencode","先分析再修正網頁顯示問題","deferred"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -489,7 +489,7 @@ test('Dual-layer batch 09: four scoped agent contracts and an explicit permissio
 
 test('Dual-layer batch 10: three workflow and model/data integration contracts',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["langgenius-dify","規劃每週報表摘要流程"],["open-webui-open-webui","規劃本機模型聊天介面"],["unclecode-crawl4ai","規劃公開文件的知識庫匯入"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -521,7 +521,7 @@ test('Dual-layer batch 10: three workflow and model/data integration contracts',
 
 test('Dual-layer batch 11: document, assistant and desktop interface contracts',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["opendatalab-mineru","規劃研究文件解析與搜尋"],["openclaw-openclaw","規劃只讀個人研究助理"],["r0x0r-pywebview","規劃本機 HTML 筆記閱讀器"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -553,7 +553,7 @@ test('Dual-layer batch 11: document, assistant and desktop interface contracts',
 
 test('Dual-layer batch 12: frontend component and styling contracts',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["ant-design-ant-design","規劃申請審核管理頁"],["chakra-ui-chakra-ui","規劃投遞管理系統的設計規則"],["saadeghi-daisyui","規劃知識庫主題與側邊導覽"],["lucide-icons","規劃知識庫導覽及工具列圖示"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -586,7 +586,7 @@ test('Dual-layer batch 12: frontend component and styling contracts',()=>{
 
 test('Dual-layer batch 13: copyable components and animation contracts',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["shadcn-ui","規劃履歷管理系統的共用元件"],["motion-dev","規劃知識庫詳情面板動效"],["magicuidesign-magicui","規劃作品集成果數字與功能展示"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -618,7 +618,7 @@ test('Dual-layer batch 13: copyable components and animation contracts',()=>{
 
 test('Dual-layer batch 14: animation, approval UI and skill source contracts',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["anime-js","規劃作品集功能展示動畫"],["kokonut-ui","規劃 AI 研究助理的操作核准介面"],["gsap-skills","規劃產品首頁滾動展示的 Agent 任務"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -651,7 +651,7 @@ test('Dual-layer batch 14: animation, approval UI and skill source contracts',()
 
 test('Dual-layer batch 15: community examples and web guidance validation boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["uiverse-io-galaxy","規劃知識庫搜尋欄與卡片樣式"],["motion-dev-animations-skill","規劃作品集卡片動效驗收"],["googlechrome-modern-web-guidance","規劃知識庫的原生響應式導覽"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -682,7 +682,7 @@ test('Dual-layer batch 15: community examples and web guidance validation bounda
 
 test('Dual-layer batch 16: design skills and Git simulator learning boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["elayadesign-ai-design-skills","規劃產品首頁與 Figma 設計規則"],["leonxlnx-taste-skill","規劃企業首頁的設計與驗收流程"],["impeccable","審查履歷管理系統的既有頁面"],["frontend-design","規劃具有明確主題的作品集首頁"],["pcottle-learn-git-branching","練習 Local Git 的分支與合併"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -714,7 +714,7 @@ test('Dual-layer batch 16: design skills and Git simulator learning boundaries',
 
 test('Dual-layer batch 17: design handoff, diagram privacy and visual asset rights',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["stitch-skills","規劃履歷投遞管理畫面的設計迭代"],["cathrynlavery-diagram-design","規劃資料管線的技術交接圖"],["yanliudesign-mono-color-skill","規劃雙色展覽海報的視覺配方"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -747,7 +747,7 @@ test('Dual-layer batch 17: design handoff, diagram privacy and visual asset righ
 
 test('Dual-layer batch 18: publishing and design recommendation boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["gzh-design-skill","規劃技術教學長文的公眾號排版"],["baoyu-skill","規劃 AI 教材文章的封面與插圖發布"],["ui-ux-gold-standard","規劃資料分析 Dashboard 的共用設計規則"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -779,7 +779,7 @@ test('Dual-layer batch 18: publishing and design recommendation boundaries',()=>
 
 test('Dual-layer batch 19: desktop IPC, architecture sharing and generated code boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["electron","規劃離線個人知識庫的桌面應用"],["oh-my-mermaid","規劃知識庫專案的可展開架構文件"],["abi-screenshot-to-code","規劃履歷管理介面截圖的前端原型重建"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -811,7 +811,7 @@ test('Dual-layer batch 19: desktop IPC, architecture sharing and generated code 
 
 test('Dual-layer batch 20: learning materials preserve teaching and evidence',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["react-frontend-backend-for-beginners","判斷履歷管理網站的前後端及部署方式"],["ryanhanwu-how-to-ask-questions-the-smart-way","將無法儲存的表單問題整理成工程除錯單"],["dslab-lessons","規劃第一支 AI 影音的學習與驗收流程"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -836,7 +836,7 @@ test('Dual-layer batch 20: learning materials preserve teaching and evidence',()
 
 test('Dual-layer batch 21: research and licensed icon package boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["research-to-diagram","規劃 AI Agent 元件關係的研究圖解"],["kubai087-kubai-icons","規劃履歷管理系統的統一功能圖示"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -869,7 +869,7 @@ test('Dual-layer batch 21: research and licensed icon package boundaries',()=>{
 
 test('Dual-layer batch 21: SVG teaching preserves data and evidence',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["claude-svg-animation-logo-loading-chart-tutorial","規劃資料分析網站的動畫與靜態替代方案"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -894,7 +894,7 @@ test('Dual-layer batch 21: SVG teaching preserves data and evidence',()=>{
 
 test('Dual-layer batch 22: resume versioning and code index boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["reactive-resume","規劃職缺專屬履歷版本及面試追蹤"],["codebase-index","規劃修改履歷表單前的程式影響分析"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -933,13 +933,13 @@ test('Dual-layer batch 22: code graph remains a concept, not an executable repos
  assert.equal(d.repo,'');assert.equal(d.url,'');assert.equal(d.repoGuide,undefined);
  for(const key of ['title','input','process','output','destination','note'])assert.ok(d.readerGuide.example[key].trim().length>=12,id+' '+key);
  for(const uc of d.readerGuide.useCases)for(const ref of uc.evidenceRefs){assert.ok(d.agentEvidence.some(u=>u.id===ref&&u.runtimeStatus==='not-tested'));assert.ok(resolveResourceLayerLinks(d,{capabilityId:ref}).useCases.some(c=>c.id===uc.id));}
- const context=vm.createContext({URL});vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ const context=vm.createContext({URL});vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  const html=detailOf(context,built);assert.ok(html.includes('規劃共用驗證函式的修改影響檢查')&&html.includes('class="resource-reader-guide"'));assert.doesNotMatch(html,/class="repo-guide"/);
 });
 
 test('Dual-layer batch 23: graph coverage and branch-specific source boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["codebase-memory-mcp","規劃跨模組功能與部署路徑的追蹤"],["graphify-labs-graphify","規劃程式碼與公開技術筆記的知識圖譜"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -970,7 +970,7 @@ test('Dual-layer batch 23: graph coverage and branch-specific source boundaries'
 
 test('Dual-layer batch 23: code review teaching and evidence',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["anthropic-solving-code-review-at-anthropic","規劃 AI 修改表單功能的風險分級驗收"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -996,7 +996,7 @@ test('Dual-layer batch 23: code review teaching and evidence',()=>{
 
 test('Dual-layer batch 24: agent collaboration permissions and evidence boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["pingdotgg-t3code","規劃多個 Coding Agent 的分支與遠端核准流程"],["claude-codex-harness-sync","規劃 Claude Code 與 Codex 的共用開發規則維護"],["df3011212-codex-local-board","規劃多專案 Agent 工作進度與驗收看板"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -1028,7 +1028,7 @@ test('Dual-layer batch 24: agent collaboration permissions and evidence boundari
 
 test('Dual-layer batch 25: output estimates, deterministic CI and sandbox boundaries',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["rtk","規劃 Coding Agent 的終端輸出與除錯回溯"],["github-agentic-workflows","規劃 CI 失敗分析與受控 Issue 回報流程"],["anthropics-sandbox-runtime","規劃 MCP Server 的檔案與網路最小權限"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -1060,7 +1060,7 @@ test('Dual-layer batch 25: output estimates, deterministic CI and sandbox bounda
 
 test('Dual-layer batch 26: agent architecture, worktrees and task sync',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["anthropics-single-agent-loop-kit","規劃客服 Agent 架構精簡與逐次驗收"],["agentic-system-lab-harness-relay","規劃多 Agent 平行修正與人工選擇最佳方案"],["humanlayer","規劃跨 Session 的履歷系統功能開發與審查"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -1092,7 +1092,7 @@ test('Dual-layer batch 26: agent architecture, worktrees and task sync',()=>{
 
 test('Dual-layer batch 27: editor permissions, terminal persistence and cost controls',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["zed-industries-zed","規劃編輯器內的 AI 程式修改與權限審查"],["herdrdev-herdr","規劃多主機 Coding Agent 終端與交接監控"],["microsoft-tokeneconomizer","規劃重複開發任務的成本與品質對照實驗"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -1124,7 +1124,7 @@ test('Dual-layer batch 27: editor permissions, terminal persistence and cost con
 
 test('Dual-layer batch 28: budget scope, context governance and career evidence',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  for(const [id,title] of [["paperclip","規劃 AI Cowork 團隊的任務派發與預算治理"],["graft","規劃大型專案的結構化讀取與 Context 控制"],["strelov1-freehire-mcp","規劃 JD 搜尋、證據式履歷與求職進度管理"]]){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
   assert.ok(built,id);
@@ -1307,7 +1307,7 @@ for(const [batch,topic,rows] of [
 ]){
  test('Dual-layer batch '+batch+': '+topic,()=>{
   const context=vm.createContext({URL});
-  vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+  vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
   for(const [id,title,version] of rows){
    const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
    assert.ok(built,id);
@@ -1341,7 +1341,7 @@ for(const [batch,topic,rows] of [
 
 test('Dual-layer batch 36: memory capture, scoped retrieval and historical source',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  const load=id=>JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8'));
  for(const [id,title] of [["ai-memory","規劃跨 Coding Agent 的持久記憶與交接"],["amp-agent-memory-protocol","規劃多 Agent 的 GitHub 記憶索引與按需讀取"],["hermes-memory-wiki","規劃個人 Agent 歷史對話的唯讀知識索引"]]){
   const d=load(id),built=catalog.resources.find(r=>r.id===id);
@@ -2467,7 +2467,7 @@ for(const [batch,topic,rows] of [
 ]){
  test('Dual-layer batch '+batch+': '+topic,()=>{
   const context=vm.createContext({URL});
-  vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+  vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
   for(const [id,title,version,status,format,sourceKind] of rows){
    const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);
    assert.ok(built,id);
@@ -2507,7 +2507,7 @@ for(const [batch,topic,rows] of [
 
 test('Dual-layer batches 77–81: all 14 candidates keep scoped source evidence, user examples, and visible reader guides',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  const cases=[
   [
     "bencho",
@@ -2639,7 +2639,7 @@ test('Dual-layer batches 77–81: all 14 candidates keep scoped source evidence,
 
 test('Dual-layer closeout batches 82–84: limited source, stable IDs and read-only evidence review',()=>{
  const context=vm.createContext({URL});
- vm.runInContext(fs.readFileSync('catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
+ vm.runInContext(fs.readFileSync('src/catalog-app.js','utf8').replace(/\ninit\(\);\s*$/,'\n'),context);
  const rows=[["reverse-skill-2","規劃自有測試案例的證據完整性驗收",1,"mapped"],["reverse-skill","規劃重複資安工具收藏的引用保留與證據驗收",2,"deferred"],["irons163-orchestrate-sol-terra-luna","規劃三層 Agent 分工的歷史來源與委派契約",2,"deferred"],["wellmade","規劃設計收藏庫的分類與作者來源驗收",2,"deferred"]];
  for(const [id,title,version,status] of rows){
   const d=JSON.parse(fs.readFileSync('data/resources/'+id+'.json','utf8')),built=catalog.resources.find(r=>r.id===id);

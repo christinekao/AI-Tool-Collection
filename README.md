@@ -7,7 +7,7 @@
 - **網站：** https://christinekao.github.io/AI-Tool-Collection/
 - **GitHub：** https://github.com/christinekao/AI-Tool-Collection
 - **主要分支：** `main`
-- **介面：** `index.html`（GitHub Pages 靜態網站）
+- **介面：** `src/index.html`（GitHub Pages 靜態網站）
 - **主要任務：** 接收使用者提供的工具名稱、GitHub 連結、官網、文章、截圖或 Prompt，依既有格式核實、分類、去重、收錄並發布
 
 ## 長期知識層次與萃取原則（2026-11-19）
@@ -60,7 +60,7 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 
 - 安裝或執行收錄的外部工具、Skill、腳本、Agent、模型或交易策略。
 - 建立帳號、提供 API Key、連接私人系統或執行付費 API。
-- 修改網站 UI、CSS、`index.html`、架構、Schema 或自動化流程。
+- 修改網站 UI、CSS、`src/index.html`、架構、Schema 或自動化流程。
 - 大量重構、清理或刪除既有資料。
 - 把開源 Repo 的作者宣稱、社群貼文、測試範例誤說成已經實測成功。
 - 只因為某篇文章提到多種用途，就製造無關的 Concept／Skill／Workflow。

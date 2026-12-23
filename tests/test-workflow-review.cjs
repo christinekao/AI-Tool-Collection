@@ -2,7 +2,7 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const view=require('../workflow-review.js');
+const view=require('../src/workflow-review.js');
 const review=JSON.parse(fs.readFileSync('data/relationship-audit/RELATIONSHIP_AUDIT06_OPTIONS_REVIEW_20261124.json','utf8'));
 const read=folder=>fs.readdirSync(path.join('data',folder)).filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join('data',folder,f),'utf8')));
 const canonical={workflows:read('workflows'),combinations:read('combinations')};
@@ -86,7 +86,7 @@ test('helpers gracefully handle unknown stage and missing row',()=>{
  assert.match(view.sourceLabel('canonical-stage-text-only'),/原始 Workflow/);
 });
 
-const reading=require('../workflow-reading.js');
+const reading=require('../src/workflow-reading.js');
 const readingCatalog={...canonical,resources:read('resources')};
 const flow=id=>readingCatalog.workflows.find(w=>w.id===id);
 test('all 17 reviewed pairs: formal members and exact review-only stage options, no mutation',()=>{

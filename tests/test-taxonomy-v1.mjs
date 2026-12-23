@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {DOMAIN_DEFS,classifyRecord} from './domain-classifier-v1.mjs';
+import {DOMAIN_DEFS,classifyRecord} from '../scripts/domain-classifier-v1.mjs';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const t=read('data/taxonomy-v1.json'),dirs={resources:'resource',skills:'skill',concepts:'concept',prompts:'prompt',combinations:'combination',workflows:'workflow'};
@@ -64,7 +64,7 @@ test('Samples have independent Entity Type, Domain, Format and Capability',()=>{
  assert.equal(hermes.classification.capabilities[0].status,'canonical-described');
 });
 test('Catalog UI loads domain vocabulary rather than embedding a duplicate',()=>{
- const js=fs.readFileSync(path.join(root,'catalog-app.js'),'utf8');
+ const js=fs.readFileSync(path.join(root,'src/catalog-app.js'),'utf8');
  assert.match(js,/fetch\('data\/taxonomy-v1\.json'/);assert.doesNotMatch(js,/const TOPICS=\[/);
 });
 

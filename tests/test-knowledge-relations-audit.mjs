@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {auditKnowledgeRelations,loadCanonical} from './audit-knowledge-relations.mjs';
+import {auditKnowledgeRelations,loadCanonical} from '../scripts/audit-knowledge-relations.mjs';
 const original=loadCanonical();
 
 test('Audit is read-only, complete and never equates duplicate signals with deletion approval',()=>{

@@ -31,7 +31,8 @@
 | 自動產生的索引（不可手改） | `data/catalog-v2.json`（不進 git）、`data/manifest-v2.json`、`data/knowledge-graph-v1.json`、`data/tag-index-v1.json` |
 | Schema／詞彙 | `data/taxonomy-v1.json` |
 | 建置、驗證、關卡 | `scripts/`（`build-v2.mjs`、`validate-v2.mjs`、`check-intake-gate.mjs`） |
-| 網站 | 根目錄 `*.html`、`*-app.js`、`*.css` |
+| 網站 | `src/` |
+| 測試 | `tests/` |
 | 待收錄素材 | `../inbox/data/index.jsonl` |
 | 各批收錄進度、這次和上次在做什麼、決策、bug | 根目錄 `DEVNOTE.md`、`DECISIONS.md`、`BUGS.md`（symlink，實體在 `../private-collection/records/ai-tool-collection/`，D-029） |
 | 兩個收藏共通的決策（分類、收件匣、合併） | `../private-collection/DECISIONS.md`（private-collection 的 D-002、D-012 等；本專案決策的編號自成一套） |

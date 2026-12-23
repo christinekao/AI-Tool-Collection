@@ -23,12 +23,14 @@ let chrome,ws,server;
 const errors=[];
 try{
  server=http.createServer((req,res)=>{
-  let filename;
+  let filename,dir;
   try{
    const pathname=decodeURIComponent(new URL(req.url,'http://127.0.0.1').pathname);
-   filename=path.resolve(root,'.'+pathname);
+   const inData=pathname.startsWith('/data/');
+   dir=path.join(root,inData?'data':'src');
+   filename=path.resolve(inData?root:dir,'.'+pathname);
   }catch{res.writeHead(400);res.end();return}
-  if(!filename.startsWith(root+path.sep)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){
+  if(!filename.startsWith(dir+path.sep)||!fs.existsSync(filename)||!fs.statSync(filename).isFile()){
    res.writeHead(404);res.end('Not found');return;
   }
   res.setHeader('Content-Type',mime[path.extname(filename)]||'text/plain;charset=utf-8');

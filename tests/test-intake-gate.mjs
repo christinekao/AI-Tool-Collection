@@ -2,8 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {reviewErrors,isContentChange,needsTagReview,shouldCheckIntake} from './check-intake-gate.mjs';
-import {resolveResourceLayerLinks} from './resource-layer-links.mjs';
+import {reviewErrors,isContentChange,needsTagReview,shouldCheckIntake} from '../scripts/check-intake-gate.mjs';
+import {resolveResourceLayerLinks} from '../scripts/resource-layer-links.mjs';
 const taxonomy=JSON.parse(fs.readFileSync('data/taxonomy-v1.json','utf8'));
 const sample=()=>({
  id:'sample-entry',title:'Sample',entityType:'resource',tags:[],classification:{primaryDomain:'software',secondaryDomains:[],contentFormat:'repository',capabilities:[]},
