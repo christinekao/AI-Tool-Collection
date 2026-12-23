@@ -22,13 +22,14 @@
 |---|---|
 | 收錄規則（唯一來源） | `docs/intake-policy.md` |
 | 長期架構、程式與資料流、CI | `README.md`、`docs/ARCHITECTURE.md`（含規則文件表） |
+| 啟動、部署、回滾、故障排除 | `docs/OPERATIONS.md` |
 | Entity 欄位定義 | `docs/ARCHITECTURE.md`「欄位定義」 |
 | 收錄前必讀 | `docs/intake-policy.md`、`docs/tag-rules.md`、`docs/resource-layer-rules.md` |
 | 依類型參考 | `docs/skill-content-rules.md`、`docs/knowledge-layers.md`、`docs/repo-content-rules.md`、`docs/prompt-content-rules.md`、`docs/knowledge-diagram-rules.md`、`docs/learning-content-rules.md`、`docs/classification-rules.md` |
 | 正式資料（進 git，一筆一檔） | `data/{resources,skills,prompts,concepts,workflows,combinations}/*.json` |
 | 人工策展的 Problem、Workflow 範本 | `data/problems/`、`data/workflow-recipes/` |
 | 待查來源 | `data/pending-sources/` |
-| 自動產生的索引（不可手改） | `data/catalog-v2.json`（不進 git）、`data/manifest-v2.json`、`data/knowledge-graph-v1.json`、`data/tag-index-v1.json` |
+| 自動產生的索引（不可手改、不進 git） | `data/catalog-v2.json`、`data/catalog-index-v1.json`、`data/manifest-v2.json`、`data/knowledge-graph-v1.json`、`data/tag-index-v1.json` |
 | Schema／詞彙 | `data/taxonomy-v1.json` |
 | 建置、驗證、關卡 | `scripts/`（`build-v2.mjs`、`validate-v2.mjs`、`check-intake-gate.mjs`） |
 | 網站 | `src/` |
@@ -45,4 +46,4 @@
 - 新資料：Tag 最多 6 個、既有資料一次最多新增 2 個；Resource 必過雙層關卡（readerGuide、layerReview）。
 - 每批收錄前先核對最新 `main`、前次 PR 與 ID、CI 和部署狀態；CI PASS 不等於網站已部署。進度（ID、完成／剩餘數、PR、實際測試結果、風險、下一步）記在根目錄 `DEVNOTE.md`，不在這個 repo 新增每批報告或交接檔（D-008、D-029）。
 - 個人資訊、私人脈絡不進這個公開 repo；來自截圖的素材要去識別（目前沒有對應的決策編號）。
-- 改 Canonical 資料後跑 `node scripts/build-v2.mjs` 驗證；它產生的 `catalog-v2.json`、`manifest-v2.json`、`knowledge-graph-v1.json`、`tag-index-v1.json` 都不 commit，Pages 與 CI 建置時重新產生（D-008、D-020）。
+- 改 Canonical 資料後跑 `node scripts/build-v2.mjs` 驗證；它產生的 `catalog-v2.json`、`catalog-index-v1.json`、`manifest-v2.json`、`knowledge-graph-v1.json`、`tag-index-v1.json` 都不 commit，Pages 與 CI 建置時重新產生（D-008、D-020）。

@@ -24,9 +24,7 @@ if [ "${1:-}" = "--full" ]; then
   run node scripts/audit-domain-classification.mjs
   run node scripts/audit-knowledge-relations.mjs
   for f in src/*.js src/*.mjs; do run node --check "$f"; done
-  chrome=
-  for b in google-chrome-stable google-chrome chromium chromium-browser; do command -v "$b" >/dev/null 2>&1 && chrome=1; done
-  if [ -n "$chrome" ]; then
+  if node tests/find-chrome.mjs >/dev/null; then
     run node tests/test-knowledge-browser.mjs
   else
     skip="（本機沒有 Chrome，略過瀏覽器測試）"

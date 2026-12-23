@@ -135,14 +135,14 @@ Workflow stages may reference a Combination when several interchangeable tools i
 
 #### V1 retirement and historical provenance (2026-11-12)
 
-V1 root-level aggregate and intake JSON files were retired from the default branch after the P0 strict parity audit passed. They remain available through Git history and the [P0 pre-cleanup backup branch](https://github.com/christinekao/AI-Tool-Collection/tree/backup/p0-before-legacy-cleanup-20261112).
+V1 root-level aggregate and intake JSON files were retired from the default branch after the P0 strict parity audit passed. They remain available through Git history (the last version is the parent of commit `2d647af`).
 
 - **One source of truth:** edit only `data/<type>/<id>.json` for normal ingestion.
 - **Generated views:** `data/catalog-v2.json` and `data/manifest-v2.json` are build outputs.
 - **Historical metadata:** Resource `legacyMetadata` preserves legacy display/research status, concept review time, other historical fields and the original source-file names. These fields are historical evidence, not current verification.
 - **Historical workflow:** a `legacyPurpose` may preserve an older stage description without overwriting a later improved `purpose`.
 - **Identity scope:** do not equate an entire repository (e.g. `anthropics/skills`) with one of its component Skills (e.g. `frontend-design`).
-- **Parity evidence:** the strict source audit passed before cleanup; the record is in Git history and the backup branch above. Legacy migration scripts must not be re-run on the current V2 source.
+- **Parity evidence:** the strict source audit passed before cleanup; the record is in Git history. Legacy migration scripts must not be re-run on the current V2 source.
 
 #### Future intake rule
 
@@ -234,6 +234,8 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 
 ## 5. CI 與部署（`.github/workflows/`）
 
+啟動、上線後確認、回滾與故障排除見 [OPERATIONS.md](OPERATIONS.md)。
+
 | Workflow | 觸發 | 做什麼 |
 |---|---|---|
 | `check.yml`（`check`） | PR、push main | `scripts/check --full`；上傳瀏覽器截圖。main 保護要求這項（D-021） |
@@ -266,7 +268,7 @@ data/taxonomy-v1.json┘                 ├→ catalog-index-v1.json ─→ 四
 
 | 階段 | 結果 |
 |---|---|
-| P0（2026-11-12） | 通過 V1→V2 一致性稽核，退役根目錄 V1 資料與遷移腳本；歷史欄位移入 Resource 的 `legacyMetadata`；清理前的檔案留在備份分支 `backup/p0-before-legacy-cleanup-20261112`。舊遷移腳本不可再跑 |
+| P0（2026-11-12） | 通過 V1→V2 一致性稽核，退役根目錄 V1 資料與遷移腳本；歷史欄位移入 Resource 的 `legacyMetadata`；清理前的檔案在 git 歷史（`2d647af` 的前一個 commit）。舊遷移腳本不可再跑 |
 | P1 | Problem Layer（`data/problems/`）與 Knowledge Graph 投影；`knowledge.html` 以所選 Problem 為中心顯示局部關聯圖。Graph 只投影既有 Typed Reference，不把 Tag 相似當關聯 |
 | P2 | 以知識詳情為主、Dynamic Workflow Builder：Workflow Recipe（`data/workflow-recipes/`）與 `workflow-engine.js`，只規劃、標示「未驗證相容性」 |
 | P3 | 獨立的 `playground.html`；新增 15 個 Problem（累計 20）與 Recipe 的不確定性標示 |

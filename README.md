@@ -83,7 +83,7 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 | 8 | [docs/intake-policy.md](docs/intake-policy.md)、[docs/tag-rules.md](docs/tag-rules.md)、[docs/resource-layer-rules.md](docs/resource-layer-rules.md) | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約（CI 會讀） |
 | 9 | [docs/skill-content-rules.md](docs/skill-content-rules.md)、[docs/knowledge-layers.md](docs/knowledge-layers.md)、[docs/learning-content-rules.md](docs/learning-content-rules.md)、[docs/classification-rules.md](docs/classification-rules.md) | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構 |
 
-**唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/ARCHITECTURE.md` 的「欄位定義」與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從備份分支查閱。
+**唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/ARCHITECTURE.md` 的「欄位定義」與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從 git 歷史查閱。
 
 ## 3. V2 資料結構與分類
 
@@ -97,7 +97,8 @@ data/
 ├── prompts/<id>.json        # Prompt：可獨立複用的指令或模板
 ├── combinations/<id>.json   # Combination：哪些工具／能力可以互補
 ├── workflows/<id>.json      # Workflow：有目標、策略和執行順序的流程
-├── catalog-v2.json          # 建置產生、不進 git 的完整網站資料，非手動 Source of Truth
+├── catalog-v2.json          # 建置產生、不進 git 的完整資料（網頁不讀，建置與測試用），非手動 Source of Truth
+├── catalog-index-v1.json    # 建置產生、不進 git 的網頁索引，網頁啟動時讀這個
 └── manifest-v2.json         # 建置產生、不進 git 的 Entity ID 索引，非手動 Source of Truth
 ```
 
@@ -194,11 +195,12 @@ data/
 `scripts/build-v2.mjs` 會依各資料夾內檔名排序讀取 JSON，檢查共同欄位、`id`／檔名／`entityType`／`schemaVersion` 一致性及 Typed References，然後產生：
 
 - `data/catalog-v2.json`
+- `data/catalog-index-v1.json`
 - `data/manifest-v2.json`
 - `data/knowledge-graph-v1.json`
 - `data/tag-index-v1.json`
 
-這四個檔都不進 git：Deploy Pages 與各個 CI workflow 會先跑 `build-v2.mjs` 再使用。
+這五個檔都不進 git：Deploy Pages 與各個 CI workflow 會先跑 `build-v2.mjs` 再使用。
 
 **日常收錄只改單筆原始檔**，不要手動修改產生的 Catalog／Manifest。
 
