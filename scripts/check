@@ -9,6 +9,8 @@ run() {
   n=$((n + 1))
 }
 
+# 多餘檔案；CI 沒有 ~/.agents，只在本機跑
+[ -f "$HOME/.agents/bin/check-clutter" ] && run python3 -I "$HOME/.agents/bin/check-clutter"
 run node scripts/build-v2.mjs
 run node scripts/validate-v2.mjs
 run node --test tests/test-taxonomy-v1.mjs
