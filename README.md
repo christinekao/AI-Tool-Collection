@@ -80,7 +80,7 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 | 5 | [.github/workflows/check.yml](.github/workflows/check.yml) | PR 與 `main` 的驗收（`scripts/check --full`）；發布見 `pages.yml` |
 | 6 | [scripts/validate-v2.mjs](scripts/validate-v2.mjs) | 只讀驗證 Source／Catalog／Manifest 與 Typed References |
 | 7 | `docs/dev/ARCHITECTURE.md` | 程式、資料流、建置產物、CI／Pages；末段「規則文件」表列出收錄時要參考的文件 |
-| 8 | `docs/dev/intake-policy.md`、`docs/dev/tag-rules.md`、`docs/dev/resource-layer-rules.md` | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約；CI 由 `scripts/check-intake-gate.mjs` 執行同一套關卡 |
+| 8 | `docs/dev/intake-policy.md`、`docs/dev/tag-rules.md`、`docs/dev/resource-layer-rules.md` | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約；可自動檢查的部分由 CI 執行 `scripts/check-intake-gate.mjs` |
 | 9 | `docs/dev/skill-content-rules.md`、`docs/dev/knowledge-layers.md`、`docs/dev/learning-content-rules.md`、`docs/dev/classification-rules.md` | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構 |
 
 **唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/dev/ARCHITECTURE.md` 的「欄位定義」與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從 git 歷史查閱。
@@ -268,7 +268,7 @@ https://github.com/christinekao/AI-Tool-Collection
 Repository: https://github.com/christinekao/AI-Tool-Collection
 Website: https://christinekao.github.io/AI-Tool-Collection/
 
-請先閱讀 Repo 根目錄 README.md、docs/dev/ARCHITECTURE.md、scripts/build-v2.mjs、docs/dev/intake-policy.md，並讀取 main 最新版本。
+請先閱讀 Repo 根目錄 README.md、AGENTS.md、scripts/build-v2.mjs、scripts/check-intake-gate.mjs，以及只在維護者本機的 docs/dev/ARCHITECTURE.md、docs/dev/intake-policy.md（讀不到就說明，不要猜），並讀取 main 最新版本。
 
 這個 Session 只做「收錄新的 AI 工具、GitHub Repo、Skill、Prompt、Concept 或 Workflow」，不安裝、不實測外部工具、不修改網站 UI、不重構專案。
 

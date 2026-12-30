@@ -3,7 +3,7 @@
 ## 意圖
 
 - 目的：收錄工程類的工具與方法（AI 工具、Skill、Prompt、Concept、Workflow、Combination，以及非 AI 的軟體、設計、部署、效率、資料工具），以「問題 → Concept → Workflow → 現在用什麼實作」連成可追溯的知識圖譜（private-collection D-012）。
-- Done：每筆新資料通過下方驗收指令與 `docs/dev/intake-policy.md` 的收錄關卡；來源可追溯，沒查證的不寫成已驗證。
+- Done：每筆新資料通過下方驗收指令與 `docs/dev/intake-policy.md`（只在本機主 checkout，worktree 裡沒有）的收錄關卡；來源可追溯，沒查證的不寫成已驗證。
 - 不做：個人資訊與私人脈絡（放 `../private-collection/`）；不自動刪改既有 ID 與紀錄。
 - 這是公開展示用 repo：工作紀錄（根目錄的 `DEVNOTE.md`、`DECISIONS.md`、`BUGS.md`）只留在本機，已列入 `.gitignore`；PR 與文件不貼它們的全文（D-032）。
 
