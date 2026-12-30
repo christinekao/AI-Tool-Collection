@@ -1,7 +1,7 @@
 # Repo Resource Spec v0.1｜純 GitHub Repo 的可重建／可組合知識
 
 > 狀態：試行，非全部 Repo 的強制改版。
-> 案例：[`tip31812/ai-usage-bar`](../data/resources/tip31812-ai-usage-bar.json)。
+> 案例：[`tip31812/ai-usage-bar`](../../data/resources/tip31812-ai-usage-bar.json)。
 > 頁面：https://christinekao.github.io/AI-Tool-Collection/index.html#/resources/tip31812-ai-usage-bar
 > 核對的上游版本：`0c9b77736da008e56f06de056dc7e3fd84bbe194`。
 > 上游原始專案：https://github.com/tip31812/ai-usage-bar

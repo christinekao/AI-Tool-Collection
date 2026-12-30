@@ -2,7 +2,7 @@
 
 > 狀態：試行規格；2026-11-18（Asia/Taipei）。
 > 已核對的兩筆現有資料：`data/prompts/star-resume-experience-three-rewrites.json` 與 `data/prompts/cv-jd-tailored-interview-questions-deep-followups.json`。
-> 對照：`docs/learning-content-rules.md`、`docs/repo-content-rules.md`、`docs/skill-content-rules.md`。
+> 對照：`docs/dev/learning-content-rules.md`、`docs/dev/repo-content-rules.md`、`docs/dev/skill-content-rules.md`。
 
 ## 定位與目標
 
@@ -131,4 +131,4 @@ Prompt 可用於人工複製貼上，也可能只是更大 Workflow 的一個節
 
 ## 日後使用方式
 
-> 請依 `docs/prompt-content-rules.md` 整理指定 Prompt。先核對原始來源並保存原文，再以白話整理適用情境、必要輸入及可直接複製的版本（原始或清楚標記的改良版）。提供非機敏範例、預期輸出、變數調整、測試與驗收條件，以及可組合的 Workflow 能力契約。不得編造結果、來源或執行狀態；不必為簡單 Prompt 硬湊全部區塊。
+> 請依 `docs/dev/prompt-content-rules.md` 整理指定 Prompt。先核對原始來源並保存原文，再以白話整理適用情境、必要輸入及可直接複製的版本（原始或清楚標記的改良版）。提供非機敏範例、預期輸出、變數調整、測試與驗收條件，以及可組合的 Workflow 能力契約。不得編造結果、來源或執行狀態；不必為簡單 Prompt 硬湊全部區塊。

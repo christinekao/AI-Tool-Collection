@@ -15,7 +15,7 @@
 - `classification.purposeFacets`：學習與參考用途，不屬於 Domain。
 - `tags`：**歷史原始關鍵字，不是受控分類值**；保留在 Canonical 以免遺失來源用語。
 - `category`：舊分類顯示文字，不再新增任意的 Category 作為主分類；正式分類只讀 Domain，原值保留供查閱。
-- `tagDimensions` + `tagVocabulary`：集中於 [data/taxonomy-v1.json](../data/taxonomy-v1.json)。Tag 可變成 Agent Host、Technology、Protocol、Method、Deployment、Risk Review、License Mention、Record Hint、Purpose Hint、Legacy Status、Locale 等**具型別的歷史線索**。
+- `tagDimensions` + `tagVocabulary`：集中於 [data/taxonomy-v1.json](../../data/taxonomy-v1.json)。Tag 可變成 Agent Host、Technology、Protocol、Method、Deployment、Risk Review、License Mention、Record Hint、Purpose Hint、Legacy Status、Locale 等**具型別的歷史線索**。
 
 ## 標準化範例
 

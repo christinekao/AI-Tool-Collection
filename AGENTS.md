@@ -3,7 +3,7 @@
 ## 意圖
 
 - 目的：收錄工程類的工具與方法（AI 工具、Skill、Prompt、Concept、Workflow、Combination，以及非 AI 的軟體、設計、部署、效率、資料工具），以「問題 → Concept → Workflow → 現在用什麼實作」連成可追溯的知識圖譜（private-collection D-012）。
-- Done：每筆新資料通過下方驗收指令與 `docs/intake-policy.md` 的收錄關卡；來源可追溯，沒查證的不寫成已驗證。
+- Done：每筆新資料通過下方驗收指令與 `docs/dev/intake-policy.md` 的收錄關卡；來源可追溯，沒查證的不寫成已驗證。
 - 不做：個人資訊與私人脈絡（放 `../private-collection/`）；不自動刪改既有 ID 與紀錄。
 - 這是公開展示用 repo：工作紀錄（根目錄的 `DEVNOTE.md`、`DECISIONS.md`、`BUGS.md`）只留在本機，已列入 `.gitignore`；PR 與文件不貼它們的全文（D-032）。
 
@@ -20,12 +20,12 @@
 
 | 要找 | 位置 |
 |---|---|
-| 收錄規則（唯一來源） | `docs/intake-policy.md` |
-| 長期架構、程式與資料流、CI | `README.md`、`docs/ARCHITECTURE.md`（含規則文件表） |
-| 啟動、部署、回滾、故障排除 | `docs/OPERATIONS.md` |
-| Entity 欄位定義 | `docs/ARCHITECTURE.md`「欄位定義」 |
-| 收錄前必讀 | `docs/intake-policy.md`、`docs/tag-rules.md`、`docs/resource-layer-rules.md` |
-| 依類型參考 | `docs/skill-content-rules.md`、`docs/knowledge-layers.md`、`docs/repo-content-rules.md`、`docs/prompt-content-rules.md`、`docs/knowledge-diagram-rules.md`、`docs/learning-content-rules.md`、`docs/classification-rules.md` |
+| 收錄規則（唯一來源） | `docs/dev/intake-policy.md` |
+| 長期架構、程式與資料流、CI | `README.md`、`docs/dev/ARCHITECTURE.md`（含規則文件表） |
+| 啟動、部署、回滾、故障排除 | `docs/dev/OPERATIONS.md` |
+| Entity 欄位定義 | `docs/dev/ARCHITECTURE.md`「欄位定義」 |
+| 收錄前必讀 | `docs/dev/intake-policy.md`、`docs/dev/tag-rules.md`、`docs/dev/resource-layer-rules.md` |
+| 依類型參考 | `docs/dev/skill-content-rules.md`、`docs/dev/knowledge-layers.md`、`docs/dev/repo-content-rules.md`、`docs/dev/prompt-content-rules.md`、`docs/dev/knowledge-diagram-rules.md`、`docs/dev/learning-content-rules.md`、`docs/dev/classification-rules.md` |
 | 正式資料（進 git，一筆一檔） | `data/{resources,skills,prompts,concepts,workflows,combinations}/*.json` |
 | 人工策展的 Problem、Workflow 範本 | `data/problems/`、`data/workflow-recipes/` |
 | 待查來源 | `data/pending-sources/` |
