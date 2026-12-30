@@ -20,12 +20,12 @@
 
 | 要找 | 位置 |
 |---|---|
-| 收錄規則（唯一來源） | `docs/dev/intake-policy.md` |
+| 收錄規則（唯一來源） | `docs/dev/intake-policy.md`（`docs/dev/` 只在本機） |
 | 長期架構、程式與資料流、CI | `README.md`、`docs/dev/ARCHITECTURE.md`（含規則文件表） |
-| 啟動、部署、回滾、故障排除 | `docs/dev/OPERATIONS.md` |
-| Entity 欄位定義 | `docs/dev/ARCHITECTURE.md`「欄位定義」 |
-| 收錄前必讀 | `docs/dev/intake-policy.md`、`docs/dev/tag-rules.md`、`docs/dev/resource-layer-rules.md` |
-| 依類型參考 | `docs/dev/skill-content-rules.md`、`docs/dev/knowledge-layers.md`、`docs/dev/repo-content-rules.md`、`docs/dev/prompt-content-rules.md`、`docs/dev/knowledge-diagram-rules.md`、`docs/dev/learning-content-rules.md`、`docs/dev/classification-rules.md` |
+| 啟動、部署、回滾、故障排除 | `docs/dev/OPERATIONS.md`（`docs/dev/` 只在本機） |
+| Entity 欄位定義 | `docs/dev/ARCHITECTURE.md`「欄位定義」（`docs/dev/` 只在本機） |
+| 收錄前必讀 | `docs/dev/intake-policy.md`、`docs/dev/tag-rules.md`、`docs/dev/resource-layer-rules.md`（`docs/dev/` 只在本機） |
+| 依類型參考 | `docs/dev/skill-content-rules.md`、`docs/dev/knowledge-layers.md`、`docs/dev/repo-content-rules.md`、`docs/dev/prompt-content-rules.md`、`docs/dev/knowledge-diagram-rules.md`、`docs/dev/learning-content-rules.md`、`docs/dev/classification-rules.md`（`docs/dev/` 只在本機） |
 | 正式資料（進 git，一筆一檔） | `data/{resources,skills,prompts,concepts,workflows,combinations}/*.json` |
 | 人工策展的 Problem、Workflow 範本 | `data/problems/`、`data/workflow-recipes/` |
 | 待查來源 | `data/pending-sources/` |

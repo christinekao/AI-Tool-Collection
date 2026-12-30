@@ -2,7 +2,7 @@
 
 > **AI 工具、Skills、Concepts、Prompts、Combinations、Workflows 的可追溯知識庫。**
 >
-> 本 README 保存長期架構；各階段的工作進度記在根目錄的 `DEVNOTE.md`（只在本機、不進 git，D-032），不在這個公開 repo。新的 ChatGPT／Claude／Codex Session 應先核對 GitHub main、AGENTS.md、現行 Schema 與各項 CI，不可只依賴前一段聊天。程式與資料流見 [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md)。
+> 本 README 保存長期架構；各階段的工作進度記在根目錄的 `DEVNOTE.md`（只在本機、不進 git，D-032），不在這個公開 repo。`docs/dev/` 的架構、操作與收錄規則文件也只留在維護者本機，本文提到它們時只寫路徑。新的 ChatGPT／Claude／Codex Session 應先核對 GitHub main、AGENTS.md、現行 Schema 與各項 CI，不可只依賴前一段聊天。程式與資料流見 `docs/dev/ARCHITECTURE.md`。
 
 - **網站：** https://christinekao.github.io/AI-Tool-Collection/
 - **GitHub：** https://github.com/christinekao/AI-Tool-Collection
@@ -14,7 +14,7 @@
 
 工具更新速度快，因此收藏原始 Resource／Skill／Prompt 後，應優先萃取跨工具有效的 Concept、辨識可重用 Workflow，再按 Input／Output／Gate 和證據選擇目前可用的實作工具。**Problem → Concept → Workflow → Implementation Options** 是主要理解路徑，不是要求每篇來源都產生四筆資料。
 
-Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值才建立**；原有資料不因分類改版自動合併、刪除或更名。完整使用邊界與驗收詳見 [Knowledge Layers Policy](docs/dev/knowledge-layers.md)。首輪 548 筆的領域註記已寫入每筆 V2 Canonical 的可選 `classification`，保留原始 `category`／`tags` 與六種 Entity；詳見 [主題、來源形式、能力分類架構](docs/dev/classification-rules.md)。分類目前均為候選，需複核項目不代表已驗證。
+Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值才建立**；原有資料不因分類改版自動合併、刪除或更名。完整使用邊界與驗收詳見 Knowledge Layers Policy（本機 `docs/dev/knowledge-layers.md`）。首輪 548 筆的領域註記已寫入每筆 V2 Canonical 的可選 `classification`，保留原始 `category`／`tags` 與六種 Entity；詳見 主題、來源形式、能力分類架構（本機 `docs/dev/classification-rules.md`）。分類目前均為候選，需複核項目不代表已驗證。
 
 ## 核心理念｜Problem-Centric Knowledge Graph（以問題為核心的知識關聯圖）
 
@@ -39,7 +39,7 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 
 **架構現況：** 正式 V2 Entity 仍只有六種；此外有獨立但不屬於 V2 Entity 的人工策展 Problem Layer，以及由原始資料產生的 Knowledge Graph 投影。
 
-**架構現況與各網站頁面（Problem Layer、Playground、Knowledge 閱讀入口等）的資料流見 [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md)。**
+**架構現況與各網站頁面（Problem Layer、Playground、Knowledge 閱讀入口等）的資料流見 `docs/dev/ARCHITECTURE.md`。**
 
 ---
 
@@ -74,14 +74,14 @@ Combination 保留為六種 V2 Entity 之一，但改採**有獨立重用價值�
 | 優先順序 | 檔案 | 作用 |
 |---|---|---|
 | 1 | [README.md](README.md) | 任務範圍與跨 Session 工作方式 |
-| 2 | [docs/dev/ARCHITECTURE.md「欄位定義」](docs/dev/ARCHITECTURE.md#欄位定義schema-v2) | 六種 Entity、欄位、Typed References 與分離規則 |
+| 2 | `docs/dev/ARCHITECTURE.md`「欄位定義」 | 六種 Entity、欄位、Typed References 與分離規則 |
 | 3 | [data/](data/) | **唯一 V2 Canonical Source**：一筆實體一個 JSON |
 | 4 | [scripts/build-v2.mjs](scripts/build-v2.mjs) | 驗證單筆原始檔並產生 Catalog／Manifest |
 | 5 | [.github/workflows/check.yml](.github/workflows/check.yml) | PR 與 `main` 的驗收（`scripts/check --full`）；發布見 `pages.yml` |
 | 6 | [scripts/validate-v2.mjs](scripts/validate-v2.mjs) | 只讀驗證 Source／Catalog／Manifest 與 Typed References |
-| 7 | [docs/dev/ARCHITECTURE.md](docs/dev/ARCHITECTURE.md) | 程式、資料流、建置產物、CI／Pages；末段「規則文件」表列出收錄時要參考的文件 |
-| 8 | [docs/dev/intake-policy.md](docs/dev/intake-policy.md)、[docs/dev/tag-rules.md](docs/dev/tag-rules.md)、[docs/dev/resource-layer-rules.md](docs/dev/resource-layer-rules.md) | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約（CI 會讀） |
-| 9 | [docs/dev/skill-content-rules.md](docs/dev/skill-content-rules.md)、[docs/dev/knowledge-layers.md](docs/dev/knowledge-layers.md)、[docs/dev/learning-content-rules.md](docs/dev/learning-content-rules.md)、[docs/dev/classification-rules.md](docs/dev/classification-rules.md) | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構 |
+| 7 | `docs/dev/ARCHITECTURE.md` | 程式、資料流、建置產物、CI／Pages；末段「規則文件」表列出收錄時要參考的文件 |
+| 8 | `docs/dev/intake-policy.md`、`docs/dev/tag-rules.md`、`docs/dev/resource-layer-rules.md` | **收錄前必讀**：收錄政策、Tag 標準、Resource 雙層契約；CI 由 `scripts/check-intake-gate.mjs` 執行同一套關卡 |
+| 9 | `docs/dev/skill-content-rules.md`、`docs/dev/knowledge-layers.md`、`docs/dev/learning-content-rules.md`、`docs/dev/classification-rules.md` | 依類型參考：Skill 規格、知識層次、教學型內容、分類架構 |
 
 **唯一維護規則：**以 `data/` 的 Canonical JSON、`docs/dev/ARCHITECTURE.md` 的「欄位定義」與 `scripts/build-v2.mjs` 為準。舊版直接寫入根目錄 `*.json`、把 Workflow 嵌入 Combination 的流程均已退役。歷史內容可從 git 歷史查閱。
 
@@ -146,11 +146,11 @@ data/
 
 ## 所有 AI 協作者共用的收錄與驗收政策（2026-11-19）
 
-原始 5,407 個 Tag 使用次數／2,431 個不同 Tag 與 82 種舊 Category 已建立可回溯的 [標準化規則](docs/dev/tag-rules.md)；標準 Domain 已覆蓋全部 548 筆，`data/tag-index-v1.json` 會從未修改的原始 Tags 自動生成受控維度與待覆核清單。Tag 只作為原始線索，不能自動當成已驗證能力、授權或測試結果；新增 Tag 必須接受共用 Intake Gate 審查，僅刪減或替換為相同受控 ID 的別名可免重審。
+原始 5,407 個 Tag 使用次數／2,431 個不同 Tag 與 82 種舊 Category 已建立可回溯的 標準化規則（本機 `docs/dev/tag-rules.md`）；標準 Domain 已覆蓋全部 548 筆，`data/tag-index-v1.json` 會從未修改的原始 Tags 自動生成受控維度與待覆核清單。Tag 只作為原始線索，不能自動當成已驗證能力、授權或測試結果；新增 Tag 必須接受共用 Intake Gate 審查，僅刪減或替換為相同受控 ID 的別名可免重審。
 
-不論使用 ChatGPT、Claude、Codex 或其他 Agent，新增／實質修改 Canonical 記錄都必須先遵守 [Unified Intake Policy](docs/dev/intake-policy.md) 與根目錄 [AGENTS.md](AGENTS.md)。同一套來源查核、去重、Domain／Format／Capability、Concept 審查及 CI Release Gate；Resource／Skill／Prompt 依適用的專門閱讀規格，**不是每筆硬套四套**。新增或實質改寫資料須保存 `intakeReview`，GitHub Actions [Unified Intake Gate](.github/workflows/unified-intake-gate.yml) 會執行檢查。無來源時使用 Pending Sources，不虛構資料。
+不論使用 ChatGPT、Claude、Codex 或其他 Agent，新增／實質修改 Canonical 記錄都必須先遵守 Unified Intake Policy（本機 `docs/dev/intake-policy.md`） 與根目錄 [AGENTS.md](AGENTS.md)。同一套來源查核、去重、Domain／Format／Capability、Concept 審查及 CI Release Gate；Resource／Skill／Prompt 依適用的專門閱讀規格，**不是每筆硬套四套**。新增或實質改寫資料須保存 `intakeReview`，GitHub Actions [Unified Intake Gate](.github/workflows/unified-intake-gate.yml) 會執行檢查。無來源時使用 Pending Sources，不虛構資料。
 
-所有新建或實質改寫 Resource 必須通過 [雙層知識收錄 Gate](docs/dev/intake-policy.md#resource-雙層知識收錄-gate2026-11-24)：人類用途、Agent 技術／來源證據、雙向對應、明確的 mapped / evidence-linked / deferred 狀態。詳細欄位與 Agent 查詢見 [Human / Agent 規格](docs/dev/resource-layer-rules.md)。未改寫的歷史紀錄不回溯強制；不得略過新資料的對應審查。
+所有新建或實質改寫 Resource 必須通過 雙層知識收錄 Gate（本機 `docs/dev/intake-policy.md`）：人類用途、Agent 技術／來源證據、雙向對應、明確的 mapped / evidence-linked / deferred 狀態。詳細欄位與 Agent 查詢見 Human / Agent 規格（本機 `docs/dev/resource-layer-rules.md`）。未改寫的歷史紀錄不回溯強制；不得略過新資料的對應審查。
 
 ## 4. 每次收錄的標準作業程序（SOP）
 
@@ -298,7 +298,7 @@ Website: https://christinekao.github.io/AI-Tool-Collection/
 
 
 
-**精簡 Tag 原則：**先重用既有詞彙，不自動擴充全域分類。新紀錄最多六個 Tag，既有紀錄每次最多新增兩個；受控詞彙擴充須具至少三筆實際使用與書面證據，並經獨立審查。詳見 [Tag Standardization](docs/dev/tag-rules.md) 與 Unified Intake Gate。
+**精簡 Tag 原則：**先重用既有詞彙，不自動擴充全域分類。新紀錄最多六個 Tag，既有紀錄每次最多新增兩個；受控詞彙擴充須具至少三筆實際使用與書面證據，並經獨立審查。詳見 Tag Standardization（本機 `docs/dev/tag-rules.md`） 與 Unified Intake Gate。
 
 
 **舊 Tags 精簡：**經使用者明確授權，可逐批刪除已證實冗餘的舊 Tags；保留唯一技術知識、來源、分類與使用者標記。首批 12 筆的核對及變更依據見 git 歷史：`git show 990ec1f^:docs/TAG_CLEANUP_BATCH01_RECONCILIATION_20261201.md`。
